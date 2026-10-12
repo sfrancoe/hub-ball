@@ -4,6 +4,7 @@ struct BetaUpdateNotice: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     let update: () -> Void
     let later: () -> Void
+    var rehearsal = false
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             if typeSize.isAccessibilitySize {
@@ -19,7 +20,7 @@ struct BetaUpdateNotice: View {
     }
     @ViewBuilder private var actions: some View {
         Button(action: later) { Text("Dismiss").frame(minHeight: 44) }.buttonStyle(.bordered)
-            .accessibilityHint("Hides this update reminder for seven days")
+            .accessibilityHint(rehearsal ? "Continues the private test without changing saved reminders" : "Hides this update reminder for seven days")
             .accessibilityIdentifier("beta-update.later")
         Button(action: update) { Text("Open TestFlight to update").fixedSize(horizontal: false, vertical: true).frame(minHeight: 44) }
             .buttonStyle(.borderedProminent)

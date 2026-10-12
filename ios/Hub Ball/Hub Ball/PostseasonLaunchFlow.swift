@@ -14,6 +14,13 @@ import Observation
     private var featuredPrepared = true
     @ObservationIgnored private var featuredTask: Task<Void, Never>?
     static let checkTimeout: Duration = .seconds(2)
+    private let allowsRehearsal: Bool
+    init(allowsRehearsal: Bool = false) { self.allowsRehearsal = allowsRehearsal }
+    /// No candidate or fabricated release: this is an explicitly opted-in QA notice.
+    func beginRehearsal() {
+        guard allowsRehearsal && phase == .idle else { return }
+        updatesResolved = true; featuredPrepared = true; phase = .notice
+    }
 
     func begin(updates: BetaUpdateStore, featured: FeaturedStoryStore? = nil, timeout: Duration = checkTimeout) {
         guard phase == .idle else { return }

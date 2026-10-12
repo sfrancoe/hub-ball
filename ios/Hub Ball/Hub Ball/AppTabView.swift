@@ -58,6 +58,9 @@ struct AppTabView: View {
     @State private var hitterPresented = false
     @State private var featuredStory: StoryEntry?
     @State private var remoteFeaturedStory: FeaturedStoryItem?
+    @State private var pendingOpeningRehearsal: FeaturedStoryItem?
+    @State private var openingRehearsal: FeaturedStoryItem?
+    @State private var openingRehearsalRun = UUID()
     @State private var launchStoryPresented = false
     @State private var updateInstructionsPresented = false
     @State private var postseasonLanding = true
@@ -211,8 +214,17 @@ struct AppTabView: View {
             }
             .preferredColorScheme(.dark)
         }
-        .fullScreenCover(isPresented: $storiesPresented, onDismiss: driveLaunchFlow) {
-            StoriesView(closeLibrary: { storiesPresented = false })
+        .fullScreenCover(isPresented: $storiesPresented, onDismiss: {
+            if let pendingOpeningRehearsal { openingRehearsalRun = UUID(); openingRehearsal = pendingOpeningRehearsal; self.pendingOpeningRehearsal = nil }
+            else { driveLaunchFlow() }
+        }) {
+            StoriesView(closeLibrary: { storiesPresented = false }, rehearseOpening: { item in
+                guard model.featured.privateOpeningRehearsalEnabled else { return }
+                pendingOpeningRehearsal = item; storiesPresented = false
+            })
+        }
+        .sheet(item: $openingRehearsal, onDismiss: { postseasonLanding = true }) { item in
+            PrivateOpeningRehearsalView(item: item, close: { openingRehearsal = nil }).id(openingRehearsalRun)
         }
         .fullScreenCover(isPresented: $hitterPresented, onDismiss: driveLaunchFlow) { MLB300HitterStory() }
         .sheet(item: $remoteFeaturedStory, onDismiss: {
@@ -256,7 +268,7 @@ struct AppTabView: View {
     }
 
     private var launchBusy: Bool {
-        launchStoryPresented || featuredStory != nil || remoteFeaturedStory != nil || playoffsPresented || storiesPresented || hitterPresented || settingsPresented || updateInstructionsPresented || scenePhase != .active
+        launchStoryPresented || featuredStory != nil || remoteFeaturedStory != nil || openingRehearsal != nil || pendingOpeningRehearsal != nil || playoffsPresented || storiesPresented || hitterPresented || settingsPresented || updateInstructionsPresented || scenePhase != .active
     }
 
     private func driveLaunchFlow() {

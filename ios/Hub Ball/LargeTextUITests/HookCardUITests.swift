@@ -98,4 +98,33 @@ final class HookCardUITests: XCTestCase {
         XCTAssertTrue(app.descendants(matching:.any).matching(identifier:"trajectory.chart").firstMatch.waitForExistence(timeout:5));shot("griffin-private-manual-replay")
         XCTAssertFalse(app.buttons["featured.close"].exists)
     }
+    private func startPrivateRehearsal() {
+        app.buttons["stories.open"].tap()
+        let button=app.buttons["stories.qa-opening"]
+        for _ in 0..<10 { if button.isHittable { break };app.scrollViews.firstMatch.swipeUp() }
+        XCTAssertTrue(button.isHittable);button.tap()
+        XCTAssertTrue(app.staticTexts["qa.opening.explanation"].waitForExistence(timeout:6))
+        XCTAssertFalse(app.staticTexts["featured.hook"].exists)
+        XCTAssertFalse(app.descendants(matching:.any).matching(identifier:"trajectory.chart").firstMatch.exists)
+    }
+    @MainActor func testPrivateQARemainsOptInAfterNormalAcknowledgement() async throws {
+        app.launchEnvironment.removeValue(forKey:"HUB_FEATURED_ROOT");app.launch();card()
+        app.buttons["featured.dismiss"].tap();landing();app.terminate();app.launch();landing()
+        startPrivateRehearsal();shot("private-qa-notice")
+        app.buttons["beta-update.later"].tap();card();shot("private-qa-hook-only")
+        app.buttons["featured.dismiss"].tap();landing()
+        startPrivateRehearsal();app.buttons["beta-update.later"].tap();card();app.buttons["featured.dismiss"].tap();landing()
+        app.terminate();app.launch();landing()
+    }
+    @MainActor func testPrivateQAPlayHandoffFailureCompletionAndManualReplay() async throws {
+        app.launchEnvironment.removeValue(forKey:"HUB_FEATURED_ROOT");app.launchEnvironment["HUB_STORY_REDUCE_MOTION"]="1"
+        app.launch();card();app.buttons["featured.dismiss"].tap();landing();startPrivateRehearsal()
+        app.buttons["beta-update.update"].tap()
+        XCTAssertTrue(app.buttons["beta-update.done"].waitForExistence(timeout:6));app.buttons["beta-update.done"].tap();card();play()
+        let chart=app.descendants(matching:.any).matching(identifier:"trajectory.chart").firstMatch
+        XCTAssertTrue(chart.value.debugDescription.contains("172⅔"));XCTAssertTrue(chart.value.debugDescription.contains("JAPAN"))
+        shot("private-qa-chart-final")
+        XCTAssertTrue(app.buttons["featured.close"].waitForNonExistence(timeout:12));landing();app.terminate();app.launch();landing()
+    }
+
 }

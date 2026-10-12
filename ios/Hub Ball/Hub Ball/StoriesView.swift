@@ -3,6 +3,7 @@ import SwiftUI
 struct StoriesView: View {
     var team: HubTeam? = nil
     var closeLibrary: (() -> Void)? = nil
+    var rehearseOpening: ((FeaturedStoryItem) -> Void)? = nil
     @State private var hitterPresented = false
     @Environment(AppModel.self) private var model
     private var remoteEntries: [StoryEntry] {
@@ -78,6 +79,11 @@ struct StoriesView: View {
                                 NavigationLink { FeaturedStoryManualView(item: item) } label: {
                                     StoryPreviewCard(title: item.entry.title, summary: item.entry.summary, action: "PLAY")
                                 }.buttonStyle(.plain).accessibilityIdentifier("stories.preview.\(item.entry.id)")
+                                if model.featured.privateOpeningRehearsalEnabled, let rehearseOpening {
+                                    Button("Test opening flow · private QA") { rehearseOpening(item) }
+                                        .frame(minHeight: 48).accessibilityIdentifier("stories.qa-opening")
+                                        .accessibilityHint("Replays a demo update notice and this story card without clearing your saved choices")
+                                }
                             }
                             if !remoteEntries.isEmpty {
                                 teamHeading("NEW IN HUB BALL")

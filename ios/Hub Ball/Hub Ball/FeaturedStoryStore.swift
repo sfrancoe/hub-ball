@@ -39,6 +39,7 @@ nonisolated struct FeaturedStorySnapshot: Codable, Sendable {
     let manifest: FeaturedStoryManifest
     let payload: Data
     let savedAt: Date
+    var qaOpeningReplay: Bool? = nil
     func document(build: Int, now: Date) throws -> StoryDocument {
         try manifest.validate()
         try StoryContract.check(manifest.eligible(build: build, now: now) && now >= savedAt && now.timeIntervalSince(savedAt) <= 86400)
@@ -88,6 +89,7 @@ actor FeaturedStoryCache {
     private let preview: FeaturedStorySnapshot?
     private let previewDefaults: UserDefaults
     private var previewRetirementKey: String? { preview.map { "hubFeaturedPreviewRetired/" + $0.manifest.revision } }
+    var privateOpeningRehearsalEnabled: Bool { preview?.qaOpeningReplay == true && previewLibraryItem != nil }
     var previewLibraryItem: FeaturedStoryItem? {
         guard let preview, let entry = preview.manifest.entry,
               let document = try? StoryContract.decodeDocument(preview.payload, entry: entry) else { return nil }
@@ -208,7 +210,7 @@ struct FeaturedStoryDocumentView: View {
 
 /// Generic reviewed JSON seed, present only in a private preview binary. No story IDs in code.
 nonisolated enum FeaturedStoryPreview {
-    struct Envelope: Codable { let manifest: FeaturedStoryManifest; let payloadBase64: String }
+    struct Envelope: Codable { let manifest: FeaturedStoryManifest; let payloadBase64: String; let qaOpeningReplay: Bool? }
     static func bundled(now: Date = Date()) -> FeaturedStorySnapshot? {
         #if DEBUG
         if ProcessInfo.processInfo.environment["HUB_UNIT_TESTS"] == "1" || ProcessInfo.processInfo.environment["HUB_FEATURED_ROOT"] != nil { return nil }
@@ -219,7 +221,7 @@ nonisolated enum FeaturedStoryPreview {
               let payload = Data(base64Encoded: value.payloadBase64),
               (try? value.manifest.validate()) != nil, let entry = value.manifest.entry,
               (try? StoryContract.decodeDocument(payload, entry: entry)) != nil else { return nil }
-        return FeaturedStorySnapshot(manifest: value.manifest, payload: payload, savedAt: ISO8601DateFormatter().date(from: value.manifest.publishedAt) ?? now)
+        return FeaturedStorySnapshot(manifest: value.manifest, payload: payload, savedAt: ISO8601DateFormatter().date(from: value.manifest.publishedAt) ?? now, qaOpeningReplay: value.qaOpeningReplay)
     }
 }
 
@@ -229,7 +231,7 @@ extension FeaturedStoryItem {
         return entry.title
     }
     var hookSummary: String {
-        if case .trajectory(let value) = document, let presentation = value.presentation, presentation.hookIsCurrent() { return presentation.subheadline }
+        if case .trajectory(let value) = document, let presentation = value.presentation { return presentation.subheadline }
         return entry.summary
     }
 }
