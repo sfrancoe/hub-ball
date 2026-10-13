@@ -3,7 +3,7 @@
 Creative approval and installed renderer support are separate facts. This registry
 records Scott's approved reusable styles; it does not authorize publication or a
 TestFlight release. As of October 13, 2026, the externally distributed **1.1 (129)**
-has renderer capability **5**. The next release number is not assigned here.
+has renderer capability **5**. Private candidate 1.1 (130) includes capability 6; external distribution remains 129.
 
 | Visual | Contract / minimum capability | Status in installed 129 | Appropriate use |
 | --- | --- | --- | --- |
@@ -12,7 +12,7 @@ has renderer capability **5**. The next release number is not assigned here.
 | Sequential trajectory / comparison beats | chart-trajectory v1 / 3 | Supported | Ordered series and factual comparisons using the bounded sequencing options. |
 | Nine-inning out grid | inning-out-grid v1 / 4 | Supported | Exactly 27 chronological outs; strikeout/other results. Never repurpose for at-bats. |
 | Screening-room annual chart | chart-trajectory v1 with presentation / 5 | Supported | Annual line/bar data with the existing finite presentation. Categorical stories need the standard layout because this variant says “Annual” in accessibility and omits a visible series legend/x caption. |
-| **Grouped at-bat tiles** | **grouped-unit-grid v1 / 6** | **Approved, implemented locally for next planned release; unsupported in 129** | Aggregate hitters/groups: one tile per at-bat, highlighted hits and explicitly labelled hitless at-bats. |
+| **Grouped at-bat tiles** | **grouped-unit-grid v1 / 6** | **Approved; implemented in private candidate 130; unsupported in 129** | Aggregate hitters/groups: one tile per at-bat, highlighted hits and explicitly labelled hitless at-bats. |
 
 ## Grouped at-bat tiles: selected design
 
@@ -47,13 +47,13 @@ be remote JSON updates after the next planned bootstrap is installed.
 
 The new style does **not** run on installed129. Its entries require minimum
 capability6 and any future featured pointer must gate the actual newly verified
-release build. Do not publish tiles or the discarded bar adaptation during this
-preparation. Do not relabel an old renderer to evade compatibility checks. Keep
+release build. The Scott-only build bundles tiles; it does not publish live story pointers.
+Do not publish the discarded bar adaptation. Do not relabel an old renderer to evade compatibility checks. Keep
 the normal update-first, hook-only Dismiss/Play, pinned revision, once-per-story
 acknowledgement, bounded/offline cache and manual replay behavior. The snapshot
 remains dated; release timing does not authorize rewriting it as current results.
 
 Implementation: `GroupedAtBatStory.swift`, `GroupedAtBatStoryView.swift`, native
 document/catalog integration and producer validators. Private fixture:
-`HubBallTests/Fixtures/grouped-at-bats.json`. This is a local planned capability,
-not a claim that a new binary has been distributed.
+`HubBallTests/Fixtures/grouped-at-bats.json`. This records the private candidate source. Verify the actual Apple release receipt
+before claiming tester availability.

@@ -16,7 +16,7 @@ The active app identity is `com.sfrancoe.HubBall`. The retired Boston Baseball H
 identity (App Store Connect record removed Oct 12, 2026) and retired standalone Yankees app are documented in
 [docs/PRODUCTS.md](docs/PRODUCTS.md). Yankees content is part of Hub Ball.
 
-`config/hub-ball-release.json` currently declares version 1.1, build 127. Always read
+`config/hub-ball-release.json` currently declares version 1.1, private candidate build 130. Always read
 the manifest and run `python3 scripts/check_hub_ball_release.py` before answering a
 release question or installing on a device. A successful simulator build does not
 declare or publish a release. Build changes require updating both Xcode configurations
@@ -33,10 +33,11 @@ saved page ordering are implemented in the native app.
 Current external distribution is **1.1 (129)**, with renderer capability **5**;
 the current reminder target is verified from the live endpoint. The historical
 private-build notes below do not describe today's distribution. Scott's approved
-**grouped at-bat tiles** are now implemented locally for the next planned release
-as capability **6**, and cannot run in installed129. See the
-[approved visual registry](docs/stories/approved-visuals.md). No tile content or
-new binary is published by this local preparation.
+**grouped at-bat tiles** are implemented in private candidate **130**, capability
+**6**, and cannot run in installed 129. See the
+[approved visual registry](docs/stories/approved-visuals.md) and
+[Pages private preview](docs/stories/pages-private-release.md). Pages content is
+bundled privately; live catalog/featured/update feeds are unchanged.
 
 League-wide features include the playoff bracket, postseason history, news and
 scorecards, plus the story library. Story playback includes the Boston Game 108

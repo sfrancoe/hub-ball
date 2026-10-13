@@ -6,7 +6,7 @@ from publish_story import stage
 class ScreeningContentTests(unittest.TestCase):
     def setUp(self):
         root=Path(__file__).resolve().parents[1]
-        envelope=json.loads((root/'ios/Hub Ball/Hub Ball/featured-preview.json').read_text())
+        envelope=json.loads((root/'ios/Hub Ball/HubBallTests/Fixtures/griffin-private-preview.json').read_text())
         self.payload=json.loads(base64.b64decode(envelope['payloadBase64'])); self.entry=envelope['manifest']['entry']
     def test_exact_annual_outs_and_japan_interval(self):
         validate_payload(self.payload,self.entry)

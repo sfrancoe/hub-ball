@@ -2,10 +2,11 @@ import Foundation
 import Testing
 @testable import Hub_Ball
 
+private final class HookCardFixtureBundle: NSObject {}
 @Suite(.serialized) @MainActor struct HookCardTests {
     private let now = ISO8601DateFormatter().date(from: "2026-10-12T20:00:00Z")!
     private func seed() throws -> FeaturedStorySnapshot {
-        let url = try #require(Bundle.main.url(forResource: "featured-preview", withExtension: "json"))
+        let url = try #require(Bundle(for: HookCardFixtureBundle.self).url(forResource: "griffin-private-preview", withExtension: "json"))
         let value = try JSONDecoder().decode(FeaturedStoryPreview.Envelope.self, from: Data(contentsOf: url))
         return FeaturedStorySnapshot(manifest: value.manifest, payload: try #require(Data(base64Encoded: value.payloadBase64)), savedAt: now)
     }
