@@ -30,6 +30,14 @@ Standings, Schedule, Newspapers, X Posts, Players, Pitching, Leaders and Stories
 Team capabilities control available pages. Team selection, onboarding, settings and
 saved page ordering are implemented in the native app.
 
+Current external distribution is **1.1 (129)**, with renderer capability **5**;
+the current reminder target is verified from the live endpoint. The historical
+private-build notes below do not describe today's distribution. Scott's approved
+**grouped at-bat tiles** are now implemented locally for the next planned release
+as capability **6**, and cannot run in installed129. See the
+[approved visual registry](docs/stories/approved-visuals.md). No tile content or
+new binary is published by this local preparation.
+
 League-wide features include the playoff bracket, postseason history, news and
 scorecards, plus the story library. Story playback includes the Boston Game 108
 story, the MLB 300-hitter story and validated trajectory stories. The home-run chase

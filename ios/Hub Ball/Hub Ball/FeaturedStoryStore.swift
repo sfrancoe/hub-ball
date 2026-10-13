@@ -193,6 +193,9 @@ struct FeaturedStoryDocumentView: View {
             Group {
                 switch item.document {
                 case .outGrid(let value): InningOutGridStoryView(story: value, close: close, onCompleted: close)
+                case .groupedGrid(let value):
+                    GroupedAtBatStoryView(story: value, onCompleted: close)
+                        .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("Dismiss", action: close).accessibilityIdentifier("featured.close") } }
                 case .trajectory(let value):
                     TrajectoryStoryView(story: value, refresh: {}, onCompleted: close)
                         .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("Dismiss", action: close).accessibilityIdentifier("featured.close") } }
@@ -244,6 +247,7 @@ struct FeaturedStoryManualView: View {
         switch item.document {
         case .trajectory(let value): TrajectoryStoryView(story: value, refresh: {})
         case .outGrid(let value): InningOutGridStoryView(story: value)
+        case .groupedGrid(let value): GroupedAtBatStoryView(story: value)
         case .guess(let value): GuessRevealStoryView(story: value, refresh: {})
         }
     }

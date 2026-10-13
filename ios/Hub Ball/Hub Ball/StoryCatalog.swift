@@ -5,7 +5,7 @@ nonisolated enum StoryContentError: Error { case invalid, unsupported, oversized
 
 /// Content can select these bundled capabilities; it cannot supply code or formulas.
 nonisolated enum StoryContract {
-    static let rendererVersion = 5
+    static let rendererVersion = 6
     static let catalogLimit = 128 * 1_024
     static let payloadLimit = 512 * 1_024
 
@@ -53,6 +53,13 @@ nonisolated enum StoryContract {
             try check(story.id == entry.id && story.title == entry.title && story.renderer == entry.renderer && story.rendererVersion == entry.rendererVersion)
             return .outGrid(story)
         }
+        if entry.renderer == "grouped-unit-grid" {
+            try check(entry.minimumRendererVersion >= 6)
+            let story = try JSONDecoder().decode(GroupedAtBatStory.self, from: data)
+            try story.validate()
+            try check(story.id == entry.id && story.title == entry.title && story.rendererVersion == entry.rendererVersion)
+            return .groupedGrid(story)
+        }
         try check(entry.minimumRendererVersion >= 2)
         let story = try JSONDecoder().decode(TrajectoryStory.self, from: data)
         try story.validate()
@@ -91,10 +98,10 @@ nonisolated struct StoryEntry: Codable, Identifiable, Sendable, Equatable {
     var cacheKey: String { "\(id)-\(revision)" }
     func isSupported(by capability: Int) -> Bool {
         minimumRendererVersion <= capability && rendererVersion == 1 &&
-        (renderer == "guess-reveal" || (renderer == "chart-trajectory" && capability >= 2) || (renderer == "inning-out-grid" && capability >= 4))
+        (renderer == "guess-reveal" || (renderer == "chart-trajectory" && capability >= 2) || (renderer == "inning-out-grid" && capability >= 4) || (renderer == "grouped-unit-grid" && capability >= 6))
     }
     var isSupported: Bool { isSupported(by: StoryContract.rendererVersion) }
-    var actionLabel: String { !isSupported ? "READ THE SUMMARY" : ["chart-trajectory", "inning-out-grid"].contains(renderer) ? "WATCH THE CHART" : "GUESS · REVEAL · EXPLORE" }
+    var actionLabel: String { !isSupported ? "READ THE SUMMARY" : ["chart-trajectory", "inning-out-grid", "grouped-unit-grid"].contains(renderer) ? "WATCH THE CHART" : "GUESS · REVEAL · EXPLORE" }
     func validate() throws {
         try StoryContract.check(StoryContract.slug(id) && StoryContract.slug(renderer))
         try StoryContract.check(revision.count == 64 && revision.range(of: "^[a-f0-9]{64}$", options: .regularExpression) != nil)

@@ -10,7 +10,7 @@ try {
     const result=await handler(new Request(`https://${host}${prefix}stories/featured-v1.json`,{headers:{'If-None-Match':'anything'}}));
     assert.equal(result.status,200);assert.equal(result.headers.get('Cache-Control'),'no-store');
     assert.equal(result.headers.get('Netlify-CDN-Cache-Control'),'no-store');assert.equal(result.headers.get('ETag'),null);
-    assert.equal((await result.json()).entry.id,'almost-every-out-a-k');
+    assert.equal((await result.json()).entry.id,value.entry.id);
   }
   for(const mutate of [v=>v.enabled='true',v=>v.entry.revision='../bad',v=>v.entry.id='../bad',v=>v.expiresAt='2026-10-30T00:00:00Z',v=>v.schemaVersion=2,v=>v.entry.teamIDs=[114,114],v=>v.minimumBuild=0,v=>v.enabled=false]) {
     const copy=structuredClone(value);mutate(copy);globalThis.fetch=async()=>new Response(JSON.stringify(copy));

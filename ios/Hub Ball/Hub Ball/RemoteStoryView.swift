@@ -12,6 +12,8 @@ struct RemoteStoryView: View {
     let entry: StoryEntry
     @Environment(AppModel.self) private var model
     private var store: StoryCatalogStore { model.stories }
+    private var groupedGrid: Bool { entry.renderer == "grouped-unit-grid" }
+    private var background: Color { groupedGrid ? Color(hubHex: "#0B1628") : EditorialStyle.paper }
 
     var body: some View {
         Group {
@@ -28,6 +30,8 @@ struct RemoteStoryView: View {
                         GuessRevealStoryView(story: value, note: store.notes[entry.id]) { await store.load(entry, force: true) }
                     case .outGrid(let value):
                         InningOutGridStoryView(story: value)
+                    case .groupedGrid(let value):
+                        GroupedAtBatStoryView(story: value)
                     case .trajectory(let value):
                         TrajectoryStoryView(story: value, note: store.notes[entry.id]) { await store.load(entry, force: true) }
                     }
@@ -42,13 +46,13 @@ struct RemoteStoryView: View {
                 actions: { Button("Try again") { Task { await store.load(entry, force: true) } }.accessibilityIdentifier("remote.retry") }
             }
         }
-        .background(EditorialStyle.paper.ignoresSafeArea())
-        .foregroundStyle(EditorialStyle.ink)
+        .background(background.ignoresSafeArea())
+        .foregroundStyle(groupedGrid ? .white : EditorialStyle.ink)
         .navigationTitle("Hub Ball / Stories")
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(EditorialStyle.paper, for: .navigationBar)
+        .toolbarBackground(background, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
-        .preferredColorScheme(.light)
+        .preferredColorScheme(groupedGrid ? .dark : .light)
         .task(id: entry.cacheKey) { await store.load(entry) }
     }
 }
@@ -277,7 +281,7 @@ struct GuessRevealStoryView: View {
     }
 }
 
-private struct ChoiceArc: Shape {
+private nonisolated struct ChoiceArc: Shape {
     var mirrored: Bool
     func path(in rect: CGRect) -> Path {
         Path { path in
