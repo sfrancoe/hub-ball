@@ -2,8 +2,22 @@
   "articles": [
     {
       "category": "Mariners",
+      "description": "As the Mariners begin calls with managerial candidates this week, the first name publicly linked to the team has surfaced, and it's a familiar one.",
+      "published": "2026-10-13T02:53:00+00:00",
+      "title": "Mariners to meet with Astros’ Joe Espada about managerial opening",
+      "url": "https://www.seattletimes.com/sports/mariners/mariners-to-meet-with-astros-joe-espada-about-managerial-opening/"
+    },
+    {
+      "category": "Mariners",
+      "description": "What will the Mariners' payroll look like next season? We dive into the numbers to project what the M's will have available to spend on upgrading their roster.",
+      "published": "2026-10-13T05:00:00+00:00",
+      "title": "Projecting Mariners’ payroll budget for 2027 season",
+      "url": "https://www.seattletimes.com/sports/mariners/what-will-mariners-2027-payroll-budget-look-like/"
+    },
+    {
+      "category": "Mariners",
       "description": "As the Mariners begin the process for hiring their next manager, we take a look at some potential candidates worth considering.",
-      "published": "2026-10-10T23:01:00+00:00",
+      "published": "2026-10-10T23:00:00+00:00",
       "title": "Looking at possible candidates for Mariners’ open manager search",
       "url": "https://www.seattletimes.com/sports/mariners/looking-at-possible-candidates-for-mariners-open-manager-search/"
     },
@@ -37,20 +51,6 @@
     },
     {
       "category": "Mariners",
-      "description": "Mariners chairman John Stanton called the team’s 2026 flop ‘brutal.’ In a Q&A, he discussed the team’s expectations, manager change, payroll budget and more.",
-      "published": "2026-09-29T03:48:00+00:00",
-      "title": "Mariners chairman John Stanton on 2026 flop: ‘I’m embarrassed’ | Q&A",
-      "url": "https://www.seattletimes.com/sports/mariners/mariners-chairman-john-stanton-on-2026-flop-im-embarrassed-qa/"
-    },
-    {
-      "category": "Mariners",
-      "description": "RAVE to the kindness of strangers. The other week, my husband and I visited Seattle overnight to meet up with friends for a Mariners game. Having been prior long-term Seattle residents, I was excited ...",
-      "published": "2026-10-10T23:01:00+00:00",
-      "title": "Rant & Rave: Reader impressed by kind strangers",
-      "url": "https://www.seattletimes.com/life/lifestyle/rant-rave-reader-impressed-by-kind-strangers/"
-    },
-    {
-      "category": "Mariners",
       "description": "First baseman-outfielder Michael Toglia is expected to compete for a bench spot on the Mariners’ roster next spring. He may also offer valuable Triple-A depth.",
       "published": "2026-10-02T06:25:00+00:00",
       "title": "Mariners claim Gig Harbor grad Michael Toglia off waivers",
@@ -65,13 +65,13 @@
     },
     {
       "category": "Mariners",
-      "description": "RAVE to the young man wearing Cal’s No. 29 jersey sitting in Section 127 at the M’s game the other day. We were both scrambling to retrieve a foul ball and momentarily co-possessed it until you ...",
-      "published": "2026-10-09T23:01:00+00:00",
-      "title": "Rant and Rave: Fellow Mariners fan gave foul ball to reader",
-      "url": "https://www.seattletimes.com/life/lifestyle/rant-and-rave-fellow-mariners-fan-gave-foul-ball-to-reader/"
+      "description": "RAVE to the kindness of strangers. The other week, my husband and I visited Seattle overnight to meet up with friends for a Mariners game. Having been prior long-term Seattle residents, I was excited ...",
+      "published": "2026-10-10T23:01:00+00:00",
+      "title": "Rant & Rave: Reader impressed by kind strangers",
+      "url": "https://www.seattletimes.com/life/lifestyle/rant-rave-reader-impressed-by-kind-strangers/"
     }
   ],
-  "generated_at": "2026-10-13T07:56:09.782972+00:00",
+  "generated_at": "2026-10-14T09:09:08.312817+00:00",
   "source": "Seattle Times",
   "source_url": "https://www.seattletimes.com/sports/mariners/"
 }
