@@ -4,8 +4,9 @@ import Testing
 
 @Suite(.serialized) @MainActor struct PrivateOhtaniPreviewTests {
     private func envelope() throws -> FeaturedStoryPreview.Envelope {
-        let url = try #require(Bundle.main.url(forResource: "featured-preview", withExtension: "json"))
-        return try JSONDecoder().decode(FeaturedStoryPreview.Envelope.self, from: Data(contentsOf: url))
+        let url = try #require(Bundle.main.url(forResource: "featured-preview-library", withExtension: "json"))
+        let envelopes = try JSONDecoder().decode([FeaturedStoryPreview.Envelope].self, from: Data(contentsOf: url))
+        return try #require(envelopes.first { $0.manifest.entry?.id == "ohtani-trouble-with-heat-oct14" })
     }
     @Test func exactReviewedPayloadUsesRecentSpeedGroupsAndKeepsPriorPreviews() throws {
         let e = try envelope(), entry = try #require(e.manifest.entry), payload = try #require(Data(base64Encoded: e.payloadBase64))

@@ -57,3 +57,8 @@ Implementation: `GroupedAtBatStory.swift`, `GroupedAtBatStoryView.swift`, native
 document/catalog integration and producer validators. Private fixture:
 `HubBallTests/Fixtures/grouped-at-bats.json`. This records the private candidate source. Verify the actual Apple release receipt
 before claiming tester availability.
+
+
+## Compact grouped bars · October14,2026 · capability7
+
+Scott approved the native clean preview at14:39:52UTC ("Yes build it please"). Four bars grow together in two seconds; blue is beforeAugust19, red is August19 onward. Title "Ohtani’s slump", below95mph then95+mph; final labels .297/.210 and .280/.036. Counts and sources move to Details. Exact payload SHA256 `8ee5b3bc6f386944d2cb7cd3f1faef6a3cbe7e3f802faa7ca5172f42126d949f`. Scoped optional `compactBars` preserves earlier renderers. Supporting private binary132 is required; installed130/131 cannot render this style. See [release boundaries](compact-ohtani-private-release.md).

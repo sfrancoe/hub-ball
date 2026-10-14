@@ -5,7 +5,7 @@ nonisolated enum StoryContentError: Error { case invalid, unsupported, oversized
 
 /// Content can select these bundled capabilities; it cannot supply code or formulas.
 nonisolated enum StoryContract {
-    static let rendererVersion = 6
+    static let rendererVersion = 7
     static let catalogLimit = 128 * 1_024
     static let payloadLimit = 512 * 1_024
 

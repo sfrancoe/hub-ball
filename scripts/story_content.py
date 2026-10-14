@@ -204,6 +204,18 @@ def validate_trajectory(payload, entry=None):
         if chart['kind'] == 'line' and source_points[lower]['x'] < beat['x']:
             a,b = source_points[lower:lower+2]; value += (b['y']-a['y']) * (beat['x']-a['x']) / (b['x']-a['x'])
         require(target < source and value == beat['y'] and series[target]['points'][-1]['y'] == beat['y'] and beat['holdSeconds'] >= 1.9, 'Comparison must join equal factual values on an earlier completed series')
+    compact = payload.get('compactBars')
+    if compact is not None:
+        require(type(compact) is dict and compact['style'] == 'compact-grouped-bars' and compact['numberFormat'] == 'batting-average-points', 'Unknown compact presentation')
+        require(presentation is None and sequence is None and not beats and chart['kind'] == 'bar' and len(series) == 2 and all(len(r['points']) == 2 for r in series), 'Compact bars require two pairs without other presentations')
+        require(series[0]['color'] == 'navy' and series[1]['color'] == 'coral' and ya['minimum'] == 0 and ya['maximum'] <= 1000 and chart['durationSeconds'] == 2, 'Invalid compact colors, baseline or timing')
+        text(compact['caveat'],140); require(len(compact['categories']) == 2, 'Compact bars require two categories')
+        for index, category in enumerate(compact['categories']):
+            text(category['label'],40); number(category['x'])
+            for row, key in zip(series,['before','after']):
+                sample=category[key]; integer(sample['atBats'],1,1000000); integer(sample['hits'],0,sample['atBats'])
+                point=row['points'][index]
+                require(point['x'] == category['x'] and 0 <= point['y'] <= 1000 and point['y'] == math.floor(sample['hits']/sample['atBats']*1000+.5), 'Compact value must match its factual count')
     require(1 <= len(payload['methodology']) <= 12 and 1 <= len(payload['sources']) <= 12, 'Missing methodology or sources'); unique(payload['sources'])
     for paragraph in payload['methodology']: text(paragraph)
     for source in payload['sources']:
@@ -212,7 +224,7 @@ def validate_trajectory(payload, entry=None):
         require(url.scheme == 'https' and url.hostname and not url.username and not url.password and len(source['url']) <= 2000, 'Unsafe source URL')
     if entry:
         require(all(payload[k] == entry[k] for k in ['id', 'title', 'renderer', 'rendererVersion']) and entry['minimumRendererVersion'] >= 2, 'Chart capability or identity mismatch')
-        require(entry['minimumRendererVersion'] >= (5 if presentation else 3 if sequence or any(b.get('comparison') for b in beats) else 2), 'Presentation/sequence/comparison capability mismatch')
+        require(entry['minimumRendererVersion'] >= (7 if compact else 5 if presentation else 3 if sequence or any(b.get('comparison') for b in beats) else 2), 'Presentation/sequence/comparison capability mismatch')
     return payload
 
 

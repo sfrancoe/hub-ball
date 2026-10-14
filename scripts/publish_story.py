@@ -50,7 +50,7 @@ def stage(payload_path, root, summary, teams, published_at=None):
     timestamp = published_at or now()
     entry = {'id': payload['id'], 'revision': digest(data), 'title': payload['title'], 'summary': summary,
              'fallback': payload.get('answer') or payload.get('conclusion') or payload.get('commentary') or payload['payoff'], 'teamIDs': teams, 'publishedAt': timestamp,
-             'renderer': payload['renderer'], 'rendererVersion': payload['rendererVersion'], 'minimumRendererVersion': 6 if payload['renderer']=='grouped-unit-grid' else 4 if payload['renderer'] == 'inning-out-grid' else (5 if payload.get('presentation') else 3 if payload['chart'].get('sequence') or any(b.get('comparison') for b in payload['chart']['emphasis']) else 2) if payload['renderer'] == 'chart-trajectory' else 1}
+             'renderer': payload['renderer'], 'rendererVersion': payload['rendererVersion'], 'minimumRendererVersion': 6 if payload['renderer']=='grouped-unit-grid' else 4 if payload['renderer'] == 'inning-out-grid' else (7 if payload.get('compactBars') else 5 if payload.get('presentation') else 3 if payload['chart'].get('sequence') or any(b.get('comparison') for b in payload['chart']['emphasis']) else 2) if payload['renderer'] == 'chart-trajectory' else 1}
     catalog = {'schemaVersion': 1, 'revision': 'release-' + uuid4().hex, 'publishedAt': timestamp,
                'stories': [entry] + [e for e in previous['stories'] if e['id'] != entry['id']]}
     validate_catalog(catalog)

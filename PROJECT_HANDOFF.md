@@ -16,7 +16,7 @@ The active app identity is `com.sfrancoe.HubBall`. The retired Boston Baseball H
 identity (App Store Connect record removed Oct 12, 2026) and retired standalone Yankees app are documented in
 [docs/PRODUCTS.md](docs/PRODUCTS.md). Yankees content is part of Hub Ball.
 
-`config/hub-ball-release.json` currently declares version 1.1, private candidate build 130. Always read
+`config/hub-ball-release.json` currently declares version 1.1, private candidate build 132. Always read
 the manifest and run `python3 scripts/check_hub_ball_release.py` before answering a
 release question or installing on a device. A successful simulator build does not
 declare or publish a release. Build changes require updating both Xcode configurations
@@ -34,11 +34,13 @@ Current external distribution is **1.1 (130)**, with renderer capability **6**;
 the current reminder target is verified from the live endpoint. The historical
 private-build notes below do not describe today's distribution. The approved Pages
 grouped at-bat story is published for supported build130 users. Private candidate
-**131** bundles the reviewed Ohtani speed comparison and retains earlier previews;
+**132** bundles the approved clean four-bar Ohtani comparison with capability **7**,
+retaining the earlier Ohtani131 and Pages130 previews;
 it must remain limited to Scott’s existing internal group. See the
 [approved visual registry](docs/stories/approved-visuals.md),
 [Pages private preview](docs/stories/pages-private-release.md), and
-[Ohtani private release](docs/stories/ohtani-private-release.md). Build131 must not
+[Ohtani private release](docs/stories/ohtani-private-release.md), and
+[compact Ohtani private release](docs/stories/compact-ohtani-private-release.md). Build132 must not
 replace the public update-reminder target or publish its Ohtani content to shared feeds.
 
 League-wide features include the playoff bracket, postseason history, news and

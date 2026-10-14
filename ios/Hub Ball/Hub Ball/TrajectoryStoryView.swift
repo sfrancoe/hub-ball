@@ -51,7 +51,9 @@ struct TrajectoryStoryView: View {
         story.chart.series.map { "\($0.label): \(numbers.axis($0.points.last?.y ?? 0)) \(story.chart.yAxis.label)" }.joined(separator: ". ")
     }
     var body: some View {
-        if let presentation = story.presentation {
+        if let compact = story.compactBars {
+            CompactGroupedBarStoryView(story: story, presentation: compact, onCompleted: onCompleted)
+        } else if let presentation = story.presentation {
             ScreeningTrajectoryStoryView(story: story, presentation: presentation, onCompleted: onCompleted)
         } else { legacyBody }
     }

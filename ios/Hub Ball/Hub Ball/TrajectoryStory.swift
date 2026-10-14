@@ -115,7 +115,39 @@ nonisolated struct TrajectoryStory: Codable, Sendable {
     let chart: Chart
     let conclusion: String
     let presentation: Presentation?
-    var minimumCapability: Int { presentation == nil ? chart.minimumCapability : 5 }
+    var compactBars: CompactBars? = nil
+    var minimumCapability: Int { compactBars != nil ? 7 : presentation == nil ? chart.minimumCapability : 5 }
+    struct CompactBars: Codable, Sendable {
+        struct Sample: Codable, Sendable { let hits: Int; let atBats: Int }
+        struct Category: Codable, Sendable { let x: Double; let label: String; let before: Sample; let after: Sample }
+        let style: String
+        let numberFormat: String
+        let categories: [Category]
+        let caveat: String
+        static func averageLabel(_ points: Double) -> String {
+            let value = Int(points.rounded())
+            return value == 1000 ? "1.000" : String(format: ".%03d", value)
+        }
+        static func growth(elapsed: Double, duration: Double, reducedMotion: Bool = false) -> Double {
+            if reducedMotion { return 1 }
+            let fraction = min(1, max(0, elapsed / duration))
+            return 1 - pow(1 - fraction, 3)
+        }
+        func validate(chart: Chart) throws {
+            try StoryContract.check(style == "compact-grouped-bars" && numberFormat == "batting-average-points")
+            try StoryContract.check(chart.kind == "bar" && chart.series.count == 2 && chart.series.allSatisfy { $0.points.count == 2 } && categories.count == 2 && chart.sequence == nil && chart.emphasis.isEmpty)
+            try StoryContract.check(chart.series[0].color == "navy" && chart.series[1].color == "coral" && chart.yAxis.minimum == 0 && chart.yAxis.maximum <= 1000 && chart.durationSeconds == 2)
+            try StoryContract.text(caveat, limit: 140)
+            for (index, category) in categories.enumerated() {
+                try StoryContract.text(category.label, limit: 40)
+                for seriesIndex in 0..<2 {
+                    let point = chart.series[seriesIndex].points[index], sample = seriesIndex == 0 ? category.before : category.after
+                    try StoryContract.check(point.x == category.x && (1...1_000_000).contains(sample.atBats) && (0...sample.atBats).contains(sample.hits))
+                    try StoryContract.check(point.y >= 0 && point.y <= 1000 && point.y == (Double(sample.hits) / Double(sample.atBats) * 1000).rounded())
+                }
+            }
+        }
+    }
     struct Presentation: Codable, Sendable {
         struct Interval: Codable, Sendable { let start: Double; let end: Double; let label: String }
         let style: String
@@ -156,6 +188,7 @@ nonisolated struct TrajectoryStory: Codable, Sendable {
         try StoryContract.text(intro); try StoryContract.text(conclusion)
         try chart.validate()
         try presentation?.validate(chart: chart)
+        if let compactBars { try StoryContract.check(presentation == nil); try compactBars.validate(chart: chart) }
         try StoryContract.check((1...12).contains(methodology.count) && (1...12).contains(sources.count) && Set(sources.map(\.id)).count == sources.count)
         for text in methodology { try StoryContract.text(text) }
         for source in sources {
