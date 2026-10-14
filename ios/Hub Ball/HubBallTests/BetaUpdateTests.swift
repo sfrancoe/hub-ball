@@ -104,8 +104,9 @@ private actor BetaFixture {
     @Test func realHTTPManifestBypassesCaches() async throws {
         let root = try #require(ProcessInfo.processInfo.environment["HUB_HTTP_CACHE_FIXTURE_ORIGIN"])
         let url = try #require(URL(string: root + "/beta-fixture/releases/testflight-v1.json"))
-        let current = Date(), api = APIClient(session: URLSession(configuration: .ephemeral))
-        let store = BetaUpdateStore(installed: installed(build: 1), clock: { current }, eligibility: { true }, fetch: {
+        let api = APIClient(session: URLSession(configuration: .ephemeral))
+        // The fixture timestamps its response after this request starts; use the real clock.
+        let store = BetaUpdateStore(installed: installed(build: 1), clock: Date.init, eligibility: { true }, fetch: {
             try await api.data(.url(url), cachePolicy: .reloadIgnoringLocalAndRemoteCacheData)
         })
         await store.check(); #expect(store.candidate?.build == 9999)

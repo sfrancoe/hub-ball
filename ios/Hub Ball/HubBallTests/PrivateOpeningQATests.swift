@@ -48,8 +48,9 @@ private final class PrivateOpeningFixtureBundle: NSObject {}
         #expect(story.presentation?.hookIsCurrent(now:ISO8601DateFormatter().date(from:"2026-10-13T00:00:00Z")!) == false)
     }
     @Test func privatePagesBundleMatchesReviewedPayloadAndBuildScope() throws {
-        let url = try #require(Bundle.main.url(forResource:"featured-preview",withExtension:"json"))
-        let envelope = try JSONDecoder().decode(FeaturedStoryPreview.Envelope.self,from:Data(contentsOf:url))
+        let url = try #require(Bundle.main.url(forResource:"featured-preview-library",withExtension:"json"))
+        let envelopes = try JSONDecoder().decode([FeaturedStoryPreview.Envelope].self,from:Data(contentsOf:url))
+        let envelope = try #require(envelopes.first { $0.manifest.entry?.id == "pages-two-of-twenty-six" })
         let payload = try #require(Data(base64Encoded:envelope.payloadBase64)), entry = try #require(envelope.manifest.entry)
         let fixture = try #require(Bundle(for:PrivateOpeningFixtureBundle.self).url(forResource:"grouped-at-bats",withExtension:"json"))
         #expect(payload == (try Data(contentsOf:fixture)))

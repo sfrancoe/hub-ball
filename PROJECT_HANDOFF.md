@@ -30,14 +30,16 @@ Standings, Schedule, Newspapers, X Posts, Players, Pitching, Leaders and Stories
 Team capabilities control available pages. Team selection, onboarding, settings and
 saved page ordering are implemented in the native app.
 
-Current external distribution is **1.1 (129)**, with renderer capability **5**;
+Current external distribution is **1.1 (130)**, with renderer capability **6**;
 the current reminder target is verified from the live endpoint. The historical
-private-build notes below do not describe today's distribution. Scott's approved
-**grouped at-bat tiles** are implemented in private candidate **130**, capability
-**6**, and cannot run in installed 129. See the
-[approved visual registry](docs/stories/approved-visuals.md) and
-[Pages private preview](docs/stories/pages-private-release.md). Pages content is
-bundled privately; live catalog/featured/update feeds are unchanged.
+private-build notes below do not describe today's distribution. The approved Pages
+grouped at-bat story is published for supported build130 users. Private candidate
+**131** bundles the reviewed Ohtani speed comparison and retains earlier previews;
+it must remain limited to Scott’s existing internal group. See the
+[approved visual registry](docs/stories/approved-visuals.md),
+[Pages private preview](docs/stories/pages-private-release.md), and
+[Ohtani private release](docs/stories/ohtani-private-release.md). Build131 must not
+replace the public update-reminder target or publish its Ohtani content to shared feeds.
 
 League-wide features include the playoff bracket, postseason history, news and
 scorecards, plus the story library. Story playback includes the Boston Game 108

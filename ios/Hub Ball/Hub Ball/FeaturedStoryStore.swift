@@ -40,6 +40,7 @@ nonisolated struct FeaturedStorySnapshot: Codable, Sendable {
     let payload: Data
     let savedAt: Date
     var qaOpeningReplay: Bool? = nil
+    var archivalHookSummary: String? = nil
     func document(build: Int, now: Date) throws -> StoryDocument {
         try manifest.validate()
         try StoryContract.check(manifest.eligible(build: build, now: now) && now >= savedAt && now.timeIntervalSince(savedAt) <= 86400)
@@ -93,7 +94,11 @@ actor FeaturedStoryCache {
     var previewLibraryItem: FeaturedStoryItem? {
         guard let preview, let entry = preview.manifest.entry,
               let document = try? StoryContract.decodeDocument(preview.payload, entry: entry) else { return nil }
-        return FeaturedStoryItem(entry: entry, document: document)
+        return FeaturedStoryItem(entry: entry, document: document, archivalHookSummary: preview.archivalHookSummary, hookExpiresAt: ISO8601DateFormatter().date(from: preview.manifest.expiresAt), privateQAOpeningEnabled: preview.qaOpeningReplay == true)
+    }
+    var previewLibraryItems: [FeaturedStoryItem] {
+        let current = previewLibraryItem.map { [$0] } ?? []
+        return current + FeaturedStoryPreview.additionalLibraryItems.filter { item in !current.contains { $0.entry.id == item.entry.id } }
     }
     private(set) var prepared = false
     @ObservationIgnored private var requestTask: Task<Void, Never>?
@@ -181,6 +186,9 @@ nonisolated struct FeaturedStoryItem: Identifiable, Sendable {
     let entry: StoryEntry
     let document: StoryDocument
     var offerExpiresAt: Date? = nil
+    var archivalHookSummary: String? = nil
+    var hookExpiresAt: Date? = nil
+    var privateQAOpeningEnabled = false
     var id: String { entry.cacheKey }
 }
 
@@ -213,7 +221,27 @@ struct FeaturedStoryDocumentView: View {
 
 /// Generic reviewed JSON seed, present only in a private preview binary. No story IDs in code.
 nonisolated enum FeaturedStoryPreview {
-    struct Envelope: Codable { let manifest: FeaturedStoryManifest; let payloadBase64: String; let qaOpeningReplay: Bool? }
+    struct Envelope: Codable { let manifest: FeaturedStoryManifest; let payloadBase64: String; let qaOpeningReplay: Bool?; var archivalHookSummary: String? = nil }
+    static var additionalLibraryItems: [FeaturedStoryItem] {
+        guard let url = Bundle.main.url(forResource: "featured-preview-library", withExtension: "json"),
+              let bytes = try? Data(contentsOf: url) else { return [] }
+        return (try? decodeLibrary(bytes)) ?? []
+    }
+    static func decodeLibrary(_ bytes: Data) throws -> [FeaturedStoryItem] {
+        try StoryContract.check(bytes.count <= 750 * 1_024)
+        let envelopes = try JSONDecoder().decode([Envelope].self, from: bytes)
+        try StoryContract.check(envelopes.count <= 12)
+        var items: [FeaturedStoryItem] = []
+        for envelope in envelopes {
+            try envelope.manifest.validate()
+            guard let entry = envelope.manifest.entry, let payload = Data(base64Encoded: envelope.payloadBase64) else { throw StoryContentError.invalid }
+            if let summary = envelope.archivalHookSummary { try StoryContract.text(summary, limit: 400) }
+            let document = try StoryContract.decodeDocument(payload, entry: entry)
+            try StoryContract.check(!items.contains { $0.entry.id == entry.id })
+            items.append(FeaturedStoryItem(entry: entry, document: document, archivalHookSummary: envelope.archivalHookSummary, hookExpiresAt: ISO8601DateFormatter().date(from: envelope.manifest.expiresAt), privateQAOpeningEnabled: envelope.qaOpeningReplay == true))
+        }
+        return items
+    }
     static func bundled(now: Date = Date()) -> FeaturedStorySnapshot? {
         #if DEBUG
         if ProcessInfo.processInfo.environment["HUB_UNIT_TESTS"] == "1" || ProcessInfo.processInfo.environment["HUB_FEATURED_ROOT"] != nil { return nil }
@@ -224,7 +252,7 @@ nonisolated enum FeaturedStoryPreview {
               let payload = Data(base64Encoded: value.payloadBase64),
               (try? value.manifest.validate()) != nil, let entry = value.manifest.entry,
               (try? StoryContract.decodeDocument(payload, entry: entry)) != nil else { return nil }
-        return FeaturedStorySnapshot(manifest: value.manifest, payload: payload, savedAt: ISO8601DateFormatter().date(from: value.manifest.publishedAt) ?? now, qaOpeningReplay: value.qaOpeningReplay)
+        return FeaturedStorySnapshot(manifest: value.manifest, payload: payload, savedAt: ISO8601DateFormatter().date(from: value.manifest.publishedAt) ?? now, qaOpeningReplay: value.qaOpeningReplay, archivalHookSummary: value.archivalHookSummary)
     }
 }
 
@@ -233,7 +261,9 @@ extension FeaturedStoryItem {
         if case .trajectory(let value) = document, let presentation = value.presentation, presentation.hookIsCurrent() { return presentation.headline }
         return entry.title
     }
-    var hookSummary: String {
+    var hookSummary: String { hookSummary(at: Date()) }
+    func hookSummary(at now: Date) -> String {
+        if let expiry = hookExpiresAt, now >= expiry, let archivalHookSummary { return archivalHookSummary }
         if case .trajectory(let value) = document, let presentation = value.presentation { return presentation.subheadline }
         return entry.summary
     }

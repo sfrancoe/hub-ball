@@ -73,15 +73,17 @@ struct StoriesView: View {
                                     StoryPreviewCard(title: "Three October 9 stories", summary: "Cleveland’s sixth. Milwaukee’s margins. Baker’s breakout. Watch all three and choose your favorite.", action: "COMPARE ALL THREE")
                                 }.buttonStyle(.plain).accessibilityIdentifier("stories.private-previews")
                             }
-                            if let item = model.featured.previewLibraryItem,
-                               (team == nil || item.entry.teamIDs.contains(team!.mlbID)),
-                               !remoteEntries.contains(where: { $0.id == item.entry.id }) {
+                            ForEach(model.featured.previewLibraryItems.filter { item in
+                                (team == nil || item.entry.teamIDs.contains(team!.mlbID)) &&
+                                (item.entry.id != model.featured.previewLibraryItem?.entry.id || !remoteEntries.contains { $0.id == item.entry.id })
+                            }) { item in
+                                teamHeading("PRIVATE PREVIEW")
                                 NavigationLink { FeaturedStoryManualView(item: item) } label: {
-                                    StoryPreviewCard(title: item.entry.title, summary: item.entry.summary, action: "PLAY")
+                                    StoryPreviewCard(title: item.entry.title, summary: item.hookSummary, action: "PLAY")
                                 }.buttonStyle(.plain).accessibilityIdentifier("stories.preview.\(item.entry.id)")
-                                if model.featured.privateOpeningRehearsalEnabled, let rehearseOpening {
-                                    Button("Test opening flow · private QA") { rehearseOpening(item) }
-                                        .frame(minHeight: 48).accessibilityIdentifier("stories.qa-opening")
+                                if model.featured.privateOpeningRehearsalEnabled, item.privateQAOpeningEnabled, let rehearseOpening {
+                                    Button(item.entry.id == model.featured.previewLibraryItem?.entry.id ? "Test opening flow · private QA" : "Test earlier opening flow · private QA") { rehearseOpening(item) }
+                                        .frame(minHeight: 48).accessibilityIdentifier(item.entry.id == model.featured.previewLibraryItem?.entry.id ? "stories.qa-opening" : "stories.qa-opening." + item.entry.id)
                                         .accessibilityHint("Replays a demo update notice and this story card without clearing your saved choices")
                                 }
                             }

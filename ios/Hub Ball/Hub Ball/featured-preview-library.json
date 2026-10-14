@@ -1,0 +1,29 @@
+[
+  {
+    "manifest": {
+      "schemaVersion": 1,
+      "enabled": true,
+      "revision": "scott-preview-pages-october13-build130",
+      "publishedAt": "2026-10-13T15:03:36Z",
+      "notBefore": "2026-10-13T00:00:00Z",
+      "expiresAt": "2026-10-14T00:00:00Z",
+      "minimumBuild": 130,
+      "entry": {
+        "id": "pages-two-of-twenty-six",
+        "revision": "db576e17a6f9973cab629f19630cf697a251eddb7253b5125d4b80ec29a79572",
+        "title": "One man. Both hits.",
+        "summary": "26 at-bats with runners in scoring position. Two hits. Both by Andy Pages.",
+        "fallback": "Pages: 2 for 3.\nEveryone else: 0 for 23.",
+        "teamIDs": [
+          119
+        ],
+        "publishedAt": "2026-10-13T15:03:36Z",
+        "renderer": "grouped-unit-grid",
+        "rendererVersion": 1,
+        "minimumRendererVersion": 6
+      }
+    },
+    "payloadBase64": "ewogICJzY2hlbWFWZXJzaW9uIjogMSwKICAiaWQiOiAicGFnZXMtdHdvLW9mLXR3ZW50eS1zaXgiLAogICJyZW5kZXJlciI6ICJncm91cGVkLXVuaXQtZ3JpZCIsCiAgInJlbmRlcmVyVmVyc2lvbiI6IDEsCiAgInVuaXQiOiAiYXQtYmF0IiwKICAidGl0bGUiOiAiT25lIG1hbi4gQm90aCBoaXRzLiIsCiAgImRlY2siOiAiMjYgYXQtYmF0cyB3aXRoIHJ1bm5lcnMgaW4gc2NvcmluZyBwb3NpdGlvbi4gVHdvIGhpdHMuIEJvdGggYnkgQW5keSBQYWdlcy4iLAogICJwYXlvZmYiOiAiUGFnZXM6IDIgZm9yIDMuXG5FdmVyeW9uZSBlbHNlOiAwIGZvciAyMy4iLAogICJjYXZlYXQiOiAiU2l4IHBvc3RzZWFzb24gZ2FtZXMgdGhyb3VnaCBPY3RvYmVyIDEyLiBBIHNtYWxsIHNhbXBsZSBvZiBhdC1iYXRzLCBub3QgcGxhdGUgYXBwZWFyYW5jZXMuIFNxdWFyZXMgYXJlIGdyb3VwZWQgYnkgYmF0dGVyIGFuZCBvdXRjb21lLCBub3QgZ2FtZSBvcmRlci4gUnVubmVycyBpbiBzY29yaW5nIHBvc2l0aW9uIG1lYW5zIGEgcnVubmVyIG9uIHNlY29uZCBvciB0aGlyZCBiYXNlLiIsCiAgImdyb3VwZWRDYXB0aW9uIjogIkdST1VQRUQgQVQtQkFUUyDCtyBOT1QgQSBUSU1FTElORSIsCiAgImZpbmFsQ2FwdGlvbiI6ICJUV08gSElUUy4gQk9USCBGUk9NIFBBR0VTLiIsCiAgIm9wZW5pbmdTZWNvbmRzIjogMSwKICAicGF5b2ZmU2Vjb25kcyI6IDgsCiAgImR1cmF0aW9uU2Vjb25kcyI6IDEwLAogICJncm91cHMiOiBbCiAgICB7CiAgICAgICJpZCI6ICJwYWdlcyIsCiAgICAgICJsYWJlbCI6ICJBbmR5IFBhZ2VzIiwKICAgICAgImF0QmF0cyI6IDMsCiAgICAgICJoaXRzIjogMiwKICAgICAgInJldmVhbFN0YXJ0U2Vjb25kcyI6IDUuNSwKICAgICAgInJldmVhbEVuZFNlY29uZHMiOiA4CiAgICB9LAogICAgewogICAgICAiaWQiOiAib3RoZXItZG9kZ2VycyIsCiAgICAgICJsYWJlbCI6ICJFdmVyeW9uZSBlbHNlIiwKICAgICAgImF0QmF0cyI6IDIzLAogICAgICAiaGl0cyI6IDAsCiAgICAgICJyZXZlYWxTdGFydFNlY29uZHMiOiAxLAogICAgICAicmV2ZWFsRW5kU2Vjb25kcyI6IDUuMwogICAgfQogIF0sCiAgIm1ldGhvZG9sb2d5IjogWwogICAgImdyb3VwZWQgYnkgYmF0dGVyIGFuZCBvdXRjb21lOyBubyBjaHJvbm9sb2d5IGluZmVycmVkIiwKICAgICJPZmZpY2lhbCBNTEIgcmVwb3J0IGRpcmVjdGx5IHN1cHBvcnRzIFBhZ2VzIDIgZm9yIDMgYW5kIHRoZSBvdGhlciBEb2RnZXJzIDAgZm9yIDIzLiBUZWFtIDIgZm9yIDI2IGlzIGFyaXRobWV0aWM7IFN0YXRzQVBJIHdhcyBub3QgaW5kZXBlbmRlbnRseSByZWNvbXB1dGVkLiIsCiAgICAiSGl0bGVzcyBhdC1iYXRzIGFyZSBub3QgbGFiZWxsZWQgb3V0cy4gQXQtYmF0cyBhcmUgbm90IHBsYXRlIGFwcGVhcmFuY2VzLiBUaGUgc25hcHNob3QgY292ZXJzIHNpeCBwb3N0c2Vhc29uIGdhbWVzIHRocm91Z2ggT2N0b2JlciAxMiwgMjAyNi4iCiAgXSwKICAic291cmNlcyI6IFsKICAgIHsKICAgICAgImlkIjogIm1sYi1nYW1lMiIsCiAgICAgICJ0aXRsZSI6ICJNTEIgwrcgRG9kZ2VycyBsb3NlIE5MQ1MgR2FtZSAyIMK3IE9jdG9iZXIgMTIiLAogICAgICAidXJsIjogImh0dHBzOi8vd3d3Lm1sYi5jb20vZG9kZ2Vycy9uZXdzL2RvZGdlcnMtbG9zZS1ubGNzLWdhbWUtMi0yMDI2IiwKICAgICAgInJldHJpZXZlZEF0IjogIjIwMjYtMTAtMTNUMTI6NDA6MTJaIgogICAgfQogIF0KfQo=",
+    "qaOpeningReplay": true
+  }
+]
