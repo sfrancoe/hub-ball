@@ -1,23 +1,24 @@
 {
   "enabled": true,
   "entry": {
-    "fallback": "Six postseason games through October 12. Pages: 2 for 3.\nEveryone else: 0 for 23.",
-    "id": "pages-two-of-twenty-six",
-    "minimumRendererVersion": 6,
-    "publishedAt": "2026-10-14T00:00:43Z",
-    "renderer": "grouped-unit-grid",
+    "fallback": "2025: Dodgers sweep. 2026: Brewers sweep. Milwaukee goes from 4 runs to 21.",
+    "id": "same-teams-opposite-sweep",
+    "minimumRendererVersion": 2,
+    "publishedAt": "2026-10-16T11:54:11Z",
+    "renderer": "chart-trajectory",
     "rendererVersion": 1,
-    "revision": "e45b7069243459ad82bf989cc4d7d04633187a02ba3606a16cae191957f61e5f",
-    "summary": "Six postseason games through October 12. 26 at-bats with runners in scoring position. Two hits. Both by Andy Pages.",
+    "revision": "5a9a6ae5f399c8a3ef4fd77c0c0a7019e36aef9fe08783096bf37dd212d2d29b",
+    "summary": "Los Angeles swept Milwaukee in 2025. One year later, Milwaukee returned the favor.",
     "teamIDs": [
-      119
+      119,
+      158
     ],
-    "title": "One man. Both hits."
+    "title": "Same teams. Opposite sweep."
   },
-  "expiresAt": "2026-10-15T00:00:43Z",
+  "expiresAt": "2026-10-17T00:00:00Z",
   "minimumBuild": 130,
-  "notBefore": "2026-10-14T00:00:43Z",
-  "publishedAt": "2026-10-14T00:00:43Z",
-  "revision": "pages-dated-snapshot-public-130",
+  "notBefore": "2026-10-16T11:54:11Z",
+  "publishedAt": "2026-10-16T11:54:11Z",
+  "revision": "same-teams-october16-approved",
   "schemaVersion": 1
 }
