@@ -75,7 +75,9 @@ struct FeaturedStoryCardView: View {
         }
     }
     @ViewBuilder private var content: some View {
-        if playing {
+        if case .fact(let story) = item.document {
+            FactCardStoryView(story: story, close: { acknowledge(); close() })
+        } else if playing {
             FeaturedStoryDocumentView(item: item, close: close)
         } else {
             NavigationStack {

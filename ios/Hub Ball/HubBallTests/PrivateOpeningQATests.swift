@@ -21,7 +21,7 @@ private final class PrivateOpeningFixtureBundle: NSObject {}
         defaults.removePersistentDomain(forName:name)
     }
     @Test func privateFlagIsLocalSeedOnlyAndDoesNotEraseStableAcknowledgements() throws {
-        let url = try #require(Bundle.main.url(forResource:"featured-preview",withExtension:"json"))
+        let url = try #require(Bundle(for: PrivateOpeningFixtureBundle.self).url(forResource:"compact-private-preview",withExtension:"json"))
         let bytes = try Data(contentsOf:url), envelope = try JSONDecoder().decode(FeaturedStoryPreview.Envelope.self,from:bytes)
         let payload = try #require(Data(base64Encoded:envelope.payloadBase64)), entry = try #require(envelope.manifest.entry)
         let now = ISO8601DateFormatter().date(from:"2026-10-12T20:00:00Z")!

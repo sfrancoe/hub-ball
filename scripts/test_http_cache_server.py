@@ -30,6 +30,24 @@ class FixtureState:
 STATE = FixtureState()
 
 
+def fact_fixture(mode):
+    import base64, hashlib
+    base = Path(__file__).resolve().parents[1]
+    envelope = json.loads((base/'ios/Hub Ball/HubBallTests/Fixtures/fact-card-preview.json').read_text())
+    payload = json.loads(base64.b64decode(envelope['payloadBase64']))
+    manifest = envelope['manifest']; entry = manifest['entry']
+    now = datetime.now(timezone.utc)
+    manifest.update(publishedAt=now.strftime('%Y-%m-%dT%H:%M:%SZ'),notBefore=(now-timedelta(hours=2)).strftime('%Y-%m-%dT%H:%M:%SZ'),expiresAt=(now+timedelta(hours=2)).strftime('%Y-%m-%dT%H:%M:%SZ'))
+    if mode == 'fact-b': payload['id'] += '-b'; entry['id'] = payload['id']
+    if mode == 'fact-revised': payload['body'] += ' Revised copy.'
+    if mode == 'fact-invalid': payload['chart'] = {'kind':'bar'}
+    if mode == 'fact-expired': manifest['expiresAt'] = (now-timedelta(hours=1)).strftime('%Y-%m-%dT%H:%M:%SZ'); manifest['publishedAt'] = manifest['notBefore']
+    if mode == 'fact-unsupported': manifest['minimumBuild'] = 999999
+    body = (json.dumps(payload,ensure_ascii=False,sort_keys=True,indent=2)+'\n').encode()
+    entry['revision'] = hashlib.sha256(body).hexdigest()
+    return manifest, payload
+
+
 class Handler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
 
@@ -94,16 +112,33 @@ class Handler(BaseHTTPRequestHandler):
         if parsed.path == '/featured-fixture-control':
             with STATE.lock: STATE.featured_mode = query.get('mode', ['good'])[0]
             self.send_json({'ok': True}, 'no-store'); return
+        if parsed.path.startswith('/fact-library-fixture/stories/'):
+            with STATE.lock: mode = getattr(STATE, 'featured_mode', 'fact')
+            if mode == 'offline': self.send_json({'offline':True},'no-store',status=503); return
+            manifest, payload = fact_fixture(mode)
+            if parsed.path.endswith('/catalog-v1.json'):
+                self.send_json({'schemaVersion':1,'revision':'fact-library','publishedAt':manifest['publishedAt'],'stories':[manifest['entry']]},'no-store'); return
+            if parsed.path == '/fact-library-fixture/' + 'stories/' + manifest['entry']['id'] + '/' + manifest['entry']['revision'] + '.json':
+                self.send_fact_payload(payload); return
+            self.send_json({'missing':True},'no-store',status=404); return
         if parsed.path.startswith('/featured-fixture/stories/'):
             base = Path(__file__).resolve().parents[1]
             with STATE.lock: mode = getattr(STATE, 'featured_mode', 'good')
             if mode == 'offline': self.send_json({'offline': True}, 'no-store', status=503); return
             if mode == 'slow': time.sleep(3)
+            if mode.startswith('fact'):
+                manifest, payload = fact_fixture(mode)
+                if parsed.path.endswith('/featured-v1.json'): self.send_json(manifest,'no-store'); return
+                self.send_fact_payload(payload); return
+
             if mode.startswith('screening'):
                 import base64, hashlib
-                envelope = json.loads((base/'ios/Hub Ball/Hub Ball/featured-preview.json').read_text())
+                envelope = json.loads((base/'ios/Hub Ball/HubBallTests/Fixtures/griffin-private-preview.json').read_text())
                 payload = json.loads(base64.b64decode(envelope['payloadBase64']))
                 manifest = envelope['manifest']; entry = manifest['entry']
+                now = datetime.now(timezone.utc)
+                manifest.update(publishedAt=now.strftime('%Y-%m-%dT%H:%M:%SZ'),notBefore=(now-timedelta(hours=1)).strftime('%Y-%m-%dT%H:%M:%SZ'),expiresAt=(now+timedelta(hours=1)).strftime('%Y-%m-%dT%H:%M:%SZ'))
+                payload['presentation']['hookExpiresAt'] = manifest['expiresAt']
                 if mode == 'screening-b':
                     payload['id'] = 'second-screening-story'; entry['id'] = payload['id']
                     payload['presentation']['headline'] = 'A second story for the next opening.'
@@ -193,6 +228,10 @@ class Handler(BaseHTTPRequestHandler):
             return
 
         self.send_json({"error": "not found"}, "no-store", status=404)
+
+    def send_fact_payload(self, payload):
+        body = (json.dumps(payload,ensure_ascii=False,sort_keys=True,indent=2)+'\n').encode()
+        self.send_response(200); self.send_header('Content-Type','application/json'); self.send_header('Cache-Control','no-store'); self.send_header('Content-Length',str(len(body))); self.end_headers(); self.wfile.write(body)
 
     def send_json(self, payload: object, cache_control: str, status: int = 200) -> None:
         body = json.dumps(payload).encode("utf-8")

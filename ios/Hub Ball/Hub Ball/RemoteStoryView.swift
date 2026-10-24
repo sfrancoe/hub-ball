@@ -12,7 +12,7 @@ struct RemoteStoryView: View {
     let entry: StoryEntry
     @Environment(AppModel.self) private var model
     private var store: StoryCatalogStore { model.stories }
-    private var groupedGrid: Bool { entry.renderer == "grouped-unit-grid" }
+    private var groupedGrid: Bool { entry.renderer == "grouped-unit-grid" || entry.renderer == "fact-card" }
     private var background: Color { groupedGrid ? Color(hubHex: "#0B1628") : EditorialStyle.paper }
 
     var body: some View {
@@ -26,6 +26,8 @@ struct RemoteStoryView: View {
             } else if let story = store.stories[entry.id] {
                 Group {
                     switch story {
+                    case .fact(let value):
+                        FactCardStoryView(story: value)
                     case .guess(let value):
                         GuessRevealStoryView(story: value, note: store.notes[entry.id]) { await store.load(entry, force: true) }
                     case .outGrid(let value):

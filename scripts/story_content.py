@@ -84,6 +84,8 @@ def validate_catalog(catalog):
 def validate_payload(payload, entry=None):
     require(type(payload['schemaVersion']) is int and payload['schemaVersion'] == 1, 'Unsupported story schema')
     identifier(payload['id'])
+    if payload['renderer'] == 'fact-card':
+        return validate_fact_card(payload, entry)
     if payload['renderer'] == 'inning-out-grid':
         return validate_out_grid(payload, entry)
     if payload['renderer'] == 'chart-trajectory':
@@ -291,4 +293,20 @@ def validate_grouped_grid(payload, entry=None):
         url = urlsplit(source['url']); require(url.scheme == 'https' and url.hostname and not url.username and not url.password and len(source['url']) <= 2000,'Unsafe source URL')
     if entry:
         require(all(payload[k] == entry[k] for k in ['id','title','renderer','rendererVersion']) and entry['minimumRendererVersion'] >= 6, 'Grouped-grid capability or identity mismatch')
+    return payload
+
+
+def validate_fact_card(payload, entry=None):
+    fields = {'schemaVersion','id','renderer','rendererVersion','title','kicker','headline','subheadline','body','footnote','methodology','sources'}
+    require(set(payload) == fields, 'Fact cards accept prose and provenance only')
+    require(type(payload['rendererVersion']) is int and payload['rendererVersion'] == 1, 'Unsupported fact-card renderer')
+    for field, limit in [('title',160),('kicker',80),('headline',160),('subheadline',160),('body',800),('footnote',300)]: text(payload[field],limit)
+    require(1 <= len(payload['methodology']) <= 12 and 1 <= len(payload['sources']) <= 12, 'Missing methodology or sources'); unique(payload['sources'])
+    for paragraph in payload['methodology']: text(paragraph)
+    for source in payload['sources']:
+        identifier(source['id']); text(source['title'],200); timestamp(source['retrievedAt'])
+        url=urlsplit(source['url'])
+        require(url.scheme == 'https' and url.hostname and not url.username and not url.password and len(source['url']) <= 2000, 'Unsafe source URL')
+    if entry:
+        require(all(payload[k] == entry[k] for k in ['id','title','renderer','rendererVersion']) and entry['minimumRendererVersion'] >= 8, 'Fact-card capability or identity mismatch')
     return payload

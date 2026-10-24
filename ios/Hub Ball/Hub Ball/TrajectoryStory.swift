@@ -5,7 +5,8 @@ nonisolated enum StoryDocument: Sendable {
     case trajectory(TrajectoryStory)
     case outGrid(InningOutGridStory)
     case groupedGrid(GroupedAtBatStory)
-    var title: String { switch self { case .guess(let s): s.title; case .trajectory(let s): s.title; case .outGrid(let s): s.title; case .groupedGrid(let s): s.title } }
+    case fact(FactCardStory)
+    var title: String { switch self { case .guess(let s): s.title; case .trajectory(let s): s.title; case .outGrid(let s): s.title; case .groupedGrid(let s): s.title; case .fact(let s): s.title } }
 }
 
 /// A finite, declarative chart contract. No code, formulas or arbitrary assets.

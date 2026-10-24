@@ -77,9 +77,9 @@ struct StoriesView: View {
                                 (team == nil || item.entry.teamIDs.contains(team!.mlbID)) &&
                                 (item.entry.id != model.featured.previewLibraryItem?.entry.id || !remoteEntries.contains { $0.id == item.entry.id })
                             }) { item in
-                                teamHeading("PRIVATE PREVIEW")
+                                teamHeading(item.entry.renderer == "fact-card" ? "FACTS" : "STORY ARCHIVE")
                                 NavigationLink { FeaturedStoryManualView(item: item) } label: {
-                                    StoryPreviewCard(title: item.entry.title, summary: item.hookSummary, action: "PLAY")
+                                    StoryPreviewCard(title: item.entry.title, summary: item.hookSummary, action: item.entry.renderer == "fact-card" ? "READ THE FACT" : "PLAY")
                                 }.buttonStyle(.plain).accessibilityIdentifier("stories.preview.\(item.entry.id)")
                                 if model.featured.privateOpeningRehearsalEnabled, item.privateQAOpeningEnabled, let rehearseOpening {
                                     Button(item.entry.id == model.featured.previewLibraryItem?.entry.id ? "Test opening flow · private QA" : "Test earlier opening flow · private QA") { rehearseOpening(item) }

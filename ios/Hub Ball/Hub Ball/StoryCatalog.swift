@@ -5,7 +5,7 @@ nonisolated enum StoryContentError: Error { case invalid, unsupported, oversized
 
 /// Content can select these bundled capabilities; it cannot supply code or formulas.
 nonisolated enum StoryContract {
-    static let rendererVersion = 7
+    static let rendererVersion = 8
     static let catalogLimit = 128 * 1_024
     static let payloadLimit = 512 * 1_024
 
@@ -45,6 +45,15 @@ nonisolated enum StoryContract {
         guard data.count <= payloadLimit else { throw StoryContentError.oversized }
         guard entry.isSupported else { throw StoryContentError.unsupported }
         guard hash(data) == entry.revision else { throw StoryContentError.integrity }
+        if entry.renderer == "fact-card" {
+            try check(entry.minimumRendererVersion >= 8)
+            guard let object = try JSONSerialization.jsonObject(with: data) as? [String: Any] else { throw StoryContentError.invalid }
+            try check(Set(object.keys) == FactCardStory.fields)
+            let story = try JSONDecoder().decode(FactCardStory.self, from: data)
+            try story.validate()
+            try check(story.id == entry.id && story.title == entry.title && story.rendererVersion == entry.rendererVersion)
+            return .fact(story)
+        }
         if entry.renderer == "guess-reveal" { return .guess(try decodeStory(data, entry: entry)) }
         if entry.renderer == "inning-out-grid" {
             try check(entry.minimumRendererVersion >= 4)
@@ -98,10 +107,10 @@ nonisolated struct StoryEntry: Codable, Identifiable, Sendable, Equatable {
     var cacheKey: String { "\(id)-\(revision)" }
     func isSupported(by capability: Int) -> Bool {
         minimumRendererVersion <= capability && rendererVersion == 1 &&
-        (renderer == "guess-reveal" || (renderer == "chart-trajectory" && capability >= 2) || (renderer == "inning-out-grid" && capability >= 4) || (renderer == "grouped-unit-grid" && capability >= 6))
+        (renderer == "guess-reveal" || (renderer == "chart-trajectory" && capability >= 2) || (renderer == "inning-out-grid" && capability >= 4) || (renderer == "grouped-unit-grid" && capability >= 6) || (renderer == "fact-card" && capability >= 8))
     }
     var isSupported: Bool { isSupported(by: StoryContract.rendererVersion) }
-    var actionLabel: String { !isSupported ? "READ THE SUMMARY" : ["chart-trajectory", "inning-out-grid", "grouped-unit-grid"].contains(renderer) ? "WATCH THE CHART" : "GUESS · REVEAL · EXPLORE" }
+    var actionLabel: String { !isSupported ? "READ THE SUMMARY" : renderer == "fact-card" ? "READ THE FACT" : ["chart-trajectory", "inning-out-grid", "grouped-unit-grid"].contains(renderer) ? "WATCH THE CHART" : "GUESS · REVEAL · EXPLORE" }
     func validate() throws {
         try StoryContract.check(StoryContract.slug(id) && StoryContract.slug(renderer))
         try StoryContract.check(revision.count == 64 && revision.range(of: "^[a-f0-9]{64}$", options: .regularExpression) != nil)

@@ -200,6 +200,7 @@ struct FeaturedStoryDocumentView: View {
         NavigationStack {
             Group {
                 switch item.document {
+                case .fact(let value): FactCardStoryView(story: value, close: close)
                 case .outGrid(let value): InningOutGridStoryView(story: value, close: close, onCompleted: close)
                 case .groupedGrid(let value):
                     GroupedAtBatStoryView(story: value, onCompleted: close)
@@ -219,7 +220,7 @@ struct FeaturedStoryDocumentView: View {
 }
 
 
-/// Generic reviewed JSON seed, present only in a private preview binary. No story IDs in code.
+/// Reviewed bundled launch fallback; compatibility, expiry and stable acknowledgements still apply.
 nonisolated enum FeaturedStoryPreview {
     struct Envelope: Codable { let manifest: FeaturedStoryManifest; let payloadBase64: String; let qaOpeningReplay: Bool?; var archivalHookSummary: String? = nil }
     static var additionalLibraryItems: [FeaturedStoryItem] {
@@ -275,6 +276,7 @@ struct FeaturedStoryManualView: View {
     let item: FeaturedStoryItem
     var body: some View {
         switch item.document {
+        case .fact(let value): FactCardStoryView(story: value)
         case .trajectory(let value): TrajectoryStoryView(story: value, refresh: {})
         case .outGrid(let value): InningOutGridStoryView(story: value)
         case .groupedGrid(let value): GroupedAtBatStoryView(story: value)

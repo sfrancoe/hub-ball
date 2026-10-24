@@ -16,12 +16,25 @@ The active app identity is `com.sfrancoe.HubBall`. The retired Boston Baseball H
 identity (App Store Connect record removed Oct 12, 2026) and retired standalone Yankees app are documented in
 [docs/PRODUCTS.md](docs/PRODUCTS.md). Yankees content is part of Hub Ball.
 
-`config/hub-ball-release.json` currently declares version 1.1, private candidate build 132. Always read
+`config/hub-ball-release.json` currently declares version 1.1, consolidated candidate build 133. Always read
 the manifest and run `python3 scripts/check_hub_ball_release.py` before answering a
 release question or installing on a device. A successful simulator build does not
 declare or publish a release. Build changes require updating both Xcode configurations
 and the manifest together. Device installation goes through
 `scripts/install_hub_ball.sh`.
+
+## October 24 consolidated release candidate
+
+Build **133 / capability 8** adds an original-prose fact card with one Dismiss
+button and no chart, Play action, timer or autoplay. The first approved card is
+Misiorowski’s 103.5 mph first World Series pitch. It preserves update-first launch,
+stable-ID acknowledgements and the Postseason landing. Cards require capability8;
+130 skips them before fetching content. Future cards can arrive as content only.
+The approved compact four-bar capability7 and exact “Ohtani’s Two Month Slump”
+title are retained for intentional manual replay; that historical story is not
+the opening feature. Existing strikeout and RISP grids remain unchanged.
+External availability is not implied by this candidate; use the Apple receipt
+and live reminder target. See [fact-card release](docs/stories/fact-card-release.md).
 
 ## Native features and architecture
 
@@ -42,6 +55,9 @@ it must remain limited to Scott’s existing internal group. See the
 [Ohtani private release](docs/stories/ohtani-private-release.md), and
 [compact Ohtani private release](docs/stories/compact-ohtani-private-release.md). Build132 must not
 replace the public update-reminder target or publish its Ohtani content to shared feeds.
+An unreleased title-only edit prepares “Ohtani’s Two Month Slump” under the same
+compact story ID. Installed132 retains its original title; its release receipt
+remains authoritative. A later release needs a fresh build/gate.
 
 League-wide features include the playoff bracket, postseason history, news and
 scorecards, plus the story library. Story playback includes the Boston Game 108
