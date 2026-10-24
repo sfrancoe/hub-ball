@@ -1,7 +1,9 @@
 # October 24 consolidated candidate · 1.1 (133)
 
-Scott authorized a consolidated external update, syncing his private132 features
-with the existing Family beta. New work is capability8 `fact-card` v1, matching
+Scott authorized a consolidated update, then explicitly required Scott-only
+internal testing first on October24 at13:02UTC. Family promotion and external
+review require his later explicit approval of this exact Apple build. No public
+content or reminder retargeting accompanies the private preview. New work is capability8 `fact-card` v1, matching
 the approved Library image `libfile_ea944acf6c2c8191a1357074bf8fde6b`.
 The card contains a kicker, two white headline lines, gold body, muted footnote
 and one Dismiss button. It has no chart, hidden renderer, clock, Play, Replay,

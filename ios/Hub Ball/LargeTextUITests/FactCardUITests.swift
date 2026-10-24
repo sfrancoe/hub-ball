@@ -10,7 +10,7 @@ final class FactCardUITests: XCTestCase {
         app=XCUIApplication(bundleIdentifier:"com.sfrancoe.HubBall")
         app.launchEnvironment=["HUB_API_ROOT":"http://127.0.0.1:1","HUB_DATA_ROOT":"http://127.0.0.1:1/data",
             "HUB_STORY_ROOT":root.replacingOccurrences(of:"/featured-fixture",with:"/fact-library-fixture"),
-            "HUB_FEATURED_ROOT":root,"HUB_FEATURED_CACHE_NAME":"fact-"+UUID().uuidString,
+            "HUB_FEATURED_ROOT":root,"HUB_FEATURED_CACHE_NAME":"fact-"+UUID().uuidString.lowercased(),
             "HUB_FEATURED_ACK_DEFAULTS":"fact-"+UUID().uuidString,"HUB_UPDATE_TEST_BETA":"1",
             "HUB_UPDATE_TEST_BUILD":"133","HUB_UPDATE_TEST_DEFAULTS":"fact-"+UUID().uuidString,
             "HUB_UPDATE_ROOT":updates.replacingOccurrences(of:"/beta-fixture",with:"/beta-disabled-fixture"),
@@ -100,7 +100,7 @@ final class FactCardUITests: XCTestCase {
     @MainActor func testExistingCompactAndStrikeoutManualReplayRemainAvailable() async throws {
         app.launchEnvironment.removeValue(forKey:"HUB_FEATURED_ROOT")
         app.launchEnvironment["HUB_STORY_REDUCE_MOTION"]="1"
-        app.launch();card();dismissCard();landing();app.buttons["stories.open"].tap()
+        app.launch();shot("bundled-card-before-manual");card();dismissCard();landing();app.buttons["stories.open"].tap()
         let compact=app.buttons["stories.preview.ohtani-compact-local"]
         for _ in 0..<14 { if compact.isHittable { break };app.scrollViews.firstMatch.swipeUp() }
         XCTAssertTrue(compact.isHittable);compact.tap()

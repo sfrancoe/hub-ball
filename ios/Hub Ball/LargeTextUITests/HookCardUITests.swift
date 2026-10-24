@@ -9,7 +9,7 @@ final class HookCardUITests: XCTestCase {
         continueAfterFailure = false
         app = XCUIApplication(bundleIdentifier: "com.sfrancoe.HubBall")
         app.launchEnvironment = ["HUB_API_ROOT":"http://127.0.0.1:1","HUB_DATA_ROOT":"http://127.0.0.1:1/data","HUB_STORY_ROOT":"http://127.0.0.1:1/data",
-            "HUB_FEATURED_CACHE_NAME":"hook-"+UUID().uuidString,"HUB_FEATURED_ACK_DEFAULTS":"hook-"+UUID().uuidString,
+            "HUB_FEATURED_CACHE_NAME":"hook-"+UUID().uuidString.lowercased(),"HUB_FEATURED_ACK_DEFAULTS":"hook-"+UUID().uuidString,
             "HUB_UPDATE_ROOT":updateRoot.replacingOccurrences(of:"/beta-fixture",with:"/beta-disabled-fixture"),
             "HUB_UPDATE_TEST_BETA":"1","HUB_UPDATE_TEST_BUILD":"128","HUB_UPDATE_TEST_DEFAULTS":"hook-"+UUID().uuidString,"HUB_TESTFLIGHT_HANDOFF":"failure"]
         app.launchEnvironment["HUB_FEATURED_ROOT"] = root

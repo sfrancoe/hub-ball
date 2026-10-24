@@ -25,6 +25,10 @@ and the manifest together. Device installation goes through
 
 ## October 24 consolidated release candidate
 
+Scott must test this candidate privately before any external review or Family
+promotion. Later explicit approval must promote the same Apple build. Shared
+featured content and the external reminder stay unchanged at build130.
+
 Build **133 / capability 8** adds an original-prose fact card with one Dismiss
 button and no chart, Play action, timer or autoplay. The first approved card is
 Misiorowski’s 103.5 mph first World Series pitch. It preserves update-first launch,

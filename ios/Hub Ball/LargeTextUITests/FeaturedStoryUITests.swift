@@ -10,7 +10,7 @@ final class FeaturedStoryUITests: XCTestCase {
         continueAfterFailure = false
         app = XCUIApplication(bundleIdentifier: "com.sfrancoe.HubBall")
         app.launchEnvironment = ["HUB_API_ROOT":"http://127.0.0.1:1","HUB_DATA_ROOT":"http://127.0.0.1:1/data","HUB_STORY_ROOT":"http://127.0.0.1:1/data",
-            "HUB_FEATURED_ACK_DEFAULTS":"featured-"+UUID().uuidString,"HUB_FEATURED_CACHE_NAME":"featured-"+UUID().uuidString,"HUB_UPDATE_ROOT":updateRoot.replacingOccurrences(of:"/beta-fixture",with:"/beta-disabled-fixture"),
+            "HUB_FEATURED_ACK_DEFAULTS":"featured-"+UUID().uuidString,"HUB_FEATURED_CACHE_NAME":"featured-"+UUID().uuidString.lowercased(),"HUB_UPDATE_ROOT":updateRoot.replacingOccurrences(of:"/beta-fixture",with:"/beta-disabled-fixture"),
             "HUB_UPDATE_TEST_BETA":"1","HUB_UPDATE_TEST_BUILD":"127","HUB_UPDATE_TEST_DEFAULTS":"featured-"+UUID().uuidString,"HUB_TESTFLIGHT_HANDOFF":"failure"]
         if !root.isEmpty { app.launchEnvironment["HUB_FEATURED_ROOT"] = root }
         app.launchArguments = ["-hubCompletedTeamOnboarding","YES","-hubSelectedTeam","rays","-UIPreferredContentSizeCategoryName","UICTContentSizeCategoryL"]
@@ -58,7 +58,7 @@ final class FeaturedStoryUITests: XCTestCase {
     }
     @MainActor func testEmptyExpiredUnsupportedAndLateFetchSkipSafely() async throws {
         for value in ["offline","expired","unsupported","bad-hash","slow"] {
-            app.launchEnvironment["HUB_FEATURED_CACHE_NAME"]="empty-"+UUID().uuidString
+            app.launchEnvironment["HUB_FEATURED_CACHE_NAME"]="empty-"+UUID().uuidString.lowercased()
             try await mode(value);app.launch();try await wait(4);landing();shot("remote-skip-"+value)
             XCUIDevice.shared.press(.home);app.activate();landing();app.terminate()
         }

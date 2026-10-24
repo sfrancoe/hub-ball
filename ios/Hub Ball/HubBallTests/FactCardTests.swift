@@ -85,4 +85,37 @@ private final class FactFixtureBundle: NSObject {}
         #expect(ClevelandLaunchStory.item != nil)
         for item in items { #expect(item.entry.isSupported) }
     }
+    @Test func expiredExternal130CacheCannotReplaceNewFactSeed() async throws {
+        let value=try seed(), slot=cache(), clock=now, defaults=preferences()
+        let url=try #require(Bundle(for:FactFixtureBundle.self).url(forResource:"griffin-private-preview",withExtension:"json"))
+        let old=try JSONDecoder().decode(FeaturedStoryPreview.Envelope.self,from:Data(contentsOf:url))
+        let oldPayload=try #require(Data(base64Encoded:old.payloadBase64))
+        let oldDate=try #require(ISO8601DateFormatter().date(from:old.manifest.publishedAt))
+        await slot.save(FeaturedStorySnapshot(manifest:old.manifest,payload:oldPayload,savedAt:oldDate))
+        defaults.set(true,forKey:"hubFeaturedPreviewRetired/scott-preview-compact-ohtani-build132")
+        let upgraded=FeaturedStoryStore(cache:slot,build:133,clock:{clock},fetch:{_,_ in throw URLError(.notConnectedToInternet)},preview:value,previewDefaults:defaults)
+        await upgraded.prepare()
+        let selected=try #require(upgraded.selected())
+        #expect(selected.entry.id==value.manifest.entry?.id && selected.entry.revision==value.manifest.entry?.revision)
+        guard case .fact=selected.document else { Issue.record("Expired130 cache replaced fact seed");return }
+    }
+    @Test func newerVerifiedRevisionWinsColdCacheAndStaysPinned() async throws {
+        let value=try seed(), slot=cache(), clock=now, metadata=try #require(value.manifest.entry)
+        var object=try #require(JSONSerialization.jsonObject(with:value.payload) as? [String:Any])
+        object["body"]="A reviewed newer factual revision."
+        let bytes=try JSONSerialization.data(withJSONObject:object), revised=entry(metadata,revision:StoryContract.hash(bytes))
+        let manifest=FeaturedStoryManifest(schemaVersion:1,enabled:true,revision:"newer-reviewed-fact",publishedAt:"2026-10-24T12:50:00Z",notBefore:"2026-10-24T12:40:00Z",expiresAt:"2026-10-25T12:40:00Z",minimumBuild:133,entry:revised)
+        await slot.save(FeaturedStorySnapshot(manifest:manifest,payload:bytes,savedAt:clock))
+        let cold=FeaturedStoryStore(cache:slot,build:133,clock:{clock},fetch:{_,_ in throw URLError(.notConnectedToInternet)},preview:value,previewDefaults:preferences())
+        await cold.prepare()
+        let pinned=try #require(cold.selected())
+        #expect(pinned.entry.revision==revised.revision)
+        guard case .fact(let story)=pinned.document else { Issue.record("Wrong cached renderer");return }
+        #expect(story.body=="A reviewed newer factual revision.")
+        var ack=FeaturedStoryLaunch(defaults:preferences())
+        #expect(ack.offer(completedOnboarding:true,busy:false,entry:pinned.entry) != nil)
+        ack.acknowledge(pinned.entry.id)
+        #expect(pinned.entry.revision==revised.revision && story.body=="A reviewed newer factual revision.")
+    }
+
 }
