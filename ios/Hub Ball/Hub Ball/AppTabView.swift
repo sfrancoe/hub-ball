@@ -88,11 +88,15 @@ struct AppTabView: View {
     var body: some View {
         GeometryReader { window in
             VStack(spacing: 0) {
+                #if HUB_NBA_PROTOTYPE
+                labNavigation
+                #else
                 if dynamicTypeSize.usesExpandedReadingLayout {
                     expandedNavigation
                 } else {
                     topNavigation
                 }
+                #endif
                 if let update = updateOffer {
                     BetaUpdateNotice(update: { openUpdate(update) }, later: {
                         if model.launchFlow.phase == .notice { model.launchFlow.dismissNotice(updates: model.updates) }
@@ -105,6 +109,10 @@ struct AppTabView: View {
                         .environment(session)
                         .environment(\.hubContentWidth, window.size.width)
                 }
+                #if HUB_NBA_PROTOTYPE
+                LabFooter { labSettingsMenu }
+                    .overlay(alignment: .leading) { labTeamMenu.padding(.leading, 12) }
+                #endif
             }
             // iPad window controls float over the upper-left corner in narrow
             // windows. Keep the custom page heading below their touch area.
@@ -115,7 +123,13 @@ struct AppTabView: View {
         .foregroundStyle(AppColor.ink)
         .font(AppFont.body)
         .environment(\.hubTeamPalette, palette)
-        .task { if completedTeamOnboarding { model.launchFlow.begin(updates: model.updates, featured: model.featured) } }
+        .task {
+            #if HUB_NBA_PROTOTYPE
+            model.launchFlow.skip()
+            #else
+            if completedTeamOnboarding { model.launchFlow.begin(updates: model.updates, featured: model.featured) }
+            #endif
+        }
         .onAppear {
             if session == nil { session = TeamSession(team: team) }
             guard !hasAppeared else { return }
@@ -153,6 +167,11 @@ struct AppTabView: View {
             #else
             selectedTab = team.supportsHome ? .home : .recent
             model.launchFlow.begin(updates: model.updates, featured: model.featured)
+            #endif
+            #if HUB_NBA_PROTOTYPE
+            completedTeamOnboarding = true
+            postseasonLanding = false
+            model.launchFlow.skip()
             #endif
             hasAppeared = true
         }
@@ -364,6 +383,16 @@ struct AppTabView: View {
     private var selectedTabContent: some View {
         switch selectedTab {
         case .home:
+                #if HUB_NBA_PROTOTYPE
+                LabMLBHomeView { destination in
+                    switch destination {
+                    case "standings": selectedTab = .standings
+                    case "schedule": selectedTab = .schedule
+                    default: selectedTab = .recent
+                    }
+                }
+                .mainTabSwipe(selection: $selectedTab, current: .home, availableTabs: availableTabs)
+                #else
                 HomeView(team: team) { destination in
                     switch destination {
                     case .october: playoffsPresented = true
@@ -373,6 +402,7 @@ struct AppTabView: View {
                     }
                 }
                 .mainTabSwipe(selection: $selectedTab, current: .home, availableTabs: availableTabs)
+                #endif
         case .recent:
                 RecentGameView(team: team, onSelectPlayer: showPlayer)
                     .mainTabSwipe(selection: $selectedTab, current: .recent, availableTabs: availableTabs)
@@ -392,6 +422,9 @@ struct AppTabView: View {
                 PlayersView(team: team, requestedPlayerID: selectedPlayerID) {
                     selectedPlayerID = nil
                 }
+                #if HUB_NBA_PROTOTYPE
+                .mainTabSwipe(selection: $selectedTab, current: .players, availableTabs: availableTabs)
+                #endif
                 // Player history contains a horizontally scrollable stats table.
                 // Keep its gestures inside the player screen instead of switching tabs.
         case .pitching:
@@ -404,6 +437,9 @@ struct AppTabView: View {
                 // Stories can contain their own horizontal paging and sliders. An outer
                 // page swipe would interpret those interactions as a trip to another tab.
                 StoriesView(team: team)
+                #if HUB_NBA_PROTOTYPE
+                .mainTabSwipe(selection: $selectedTab, current: .stories, availableTabs: availableTabs)
+                #endif
         }
     }
 
@@ -468,6 +504,74 @@ struct AppTabView: View {
         .accessibilityIdentifier("stories.open")
         .accessibilityHint("Opens baseball stories from across MLB")
     }
+
+    #if HUB_NBA_PROTOTYPE
+    private var labNavigation: some View {
+        HStack(spacing: 0) {
+            if dynamicTypeSize.usesExpandedReadingLayout || postseasonLanding {
+                Menu {
+                    ForEach(availableTabs, id: \.self) { tab in
+                        Button(tab.title) { selectedTab = tab; postseasonLanding = false }
+                    }
+                } label: {
+                    HStack {
+                        Text(postseasonLanding ? "Postseason" : selectedTab.title).font(.headline)
+                        Spacer()
+                        Image(systemName: "chevron.down")
+                    }.frame(minHeight: 44).padding(.horizontal, 16)
+                }
+            } else {
+                pageStrip
+            }
+        }
+        .buttonStyle(.plain)
+        .modifier(LabPageNavigationHeight())
+    }
+
+    private var labSettingsMenu: some View {
+        Menu {
+            Button("Settings", systemImage: "gearshape") { settingsPresented = true }
+            Button("Stories", systemImage: "book") { storiesPresented = true }
+            if OctoberFeature.enabled {
+                Button("Postseason", systemImage: "trophy") { postseasonLanding = true }
+            }
+        } label: {
+            LabSettingsIcon()
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("MLB settings and features")
+        .accessibilityIdentifier("mlb.settings")
+    }
+
+    private var labTeamMenu: some View {
+        Menu {
+            ForEach(HubTeam.allCases.filter { $0.features.nativePicker }) { item in
+                Button { selectedTeamID = item.id } label: {
+                    if team == item { Label(item.pickerTitle, systemImage: "checkmark") }
+                    else { Text(item.pickerTitle) }
+                }
+                .accessibilityIdentifier("mlb.team.\(item.id)")
+            }
+        } label: {
+            HStack(spacing: 4) {
+                Text(team.shortName)
+                    .font(.subheadline.weight(.bold))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+                Image(systemName: "chevron.down").font(.caption2.weight(.bold))
+            }
+            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+            .frame(width: 88, height: 44, alignment: .leading)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .menuOrder(.fixed)
+        .accessibilityLabel("Switch team")
+        .accessibilityValue(team.pickerTitle)
+        .accessibilityHint("Opens the team menu")
+        .accessibilityIdentifier("mlb.footerTeam")
+    }
+    #endif
 
     private var teamAndPlayoffsNavigation: some View {
         HStack(spacing: 0) {
@@ -587,6 +691,9 @@ private struct MainTabSwipeModifier: ViewModifier {
     let availableTabs: [MainTab]
     let edgeOnly: Bool
 
+    #if HUB_NBA_PROTOTYPE
+    @State private var topFiveFrame: CGRect = .null
+    #endif
     @Environment(\.hubContentWidth) private var contentWidth
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
@@ -594,10 +701,16 @@ private struct MainTabSwipeModifier: ViewModifier {
     private let edgeWidth: CGFloat = 44
 
     func body(content: Content) -> some View {
+        #if HUB_NBA_PROTOTYPE
+        content
+            .onPreferenceChange(LabTopFiveFrameKey.self) { topFiveFrame = $0 }
+            .simultaneousGesture(DragGesture(minimumDistance: 20, coordinateSpace: .global).onEnded(handleSwipe))
+        #else
         content.simultaneousGesture(
             DragGesture(minimumDistance: 20, coordinateSpace: .local)
                 .onEnded(handleSwipe)
         )
+        #endif
     }
 
     private func handleSwipe(_ value: DragGesture.Value) {
@@ -609,6 +722,9 @@ private struct MainTabSwipeModifier: ViewModifier {
             return
         }
 
+        #if HUB_NBA_PROTOTYPE
+        guard !(current == .home && topFiveFrame.contains(value.startLocation)) else { return }
+        #else
         if edgeOnly || dynamicTypeSize.usesExpandedReadingLayout {
             let screenWidth = contentWidth
             let beganAtRequiredEdge = horizontalDistance < 0
@@ -616,12 +732,18 @@ private struct MainTabSwipeModifier: ViewModifier {
                 : value.startLocation.x <= edgeWidth
             guard beganAtRequiredEdge else { return }
         }
+        #endif
 
         let direction = horizontalDistance < 0 ? 1 : -1
         let swipeTabs = availableTabs
         guard !swipeTabs.isEmpty,
               let currentIndex = swipeTabs.firstIndex(of: current) else { return }
+        #if HUB_NBA_PROTOTYPE
+        let destinationIndex = currentIndex + direction
+        guard swipeTabs.indices.contains(destinationIndex) else { return }
+        #else
         let destinationIndex = (currentIndex + direction + swipeTabs.count) % swipeTabs.count
+        #endif
         let destination = swipeTabs[destinationIndex]
 
         withAnimation(.easeOut(duration: 0.2)) {

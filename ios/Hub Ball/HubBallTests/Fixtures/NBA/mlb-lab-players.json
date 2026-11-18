@@ -1,0 +1,1094 @@
+{
+  "team": {
+    "id": "2"
+  },
+  "requestedSeason": {
+    "year": 2026,
+    "type": 2,
+    "name": "Regular Season",
+    "displayName": "2026",
+    "qualifiedPostSeason": true
+  },
+  "results": [
+    {
+      "name": "batting",
+      "leaders": [
+        {
+          "athlete": {
+            "id": "4990055",
+            "displayName": "Wilyer Abreu"
+          },
+          "statistics": [
+            {
+              "name": "batting",
+              "stats": [
+                {
+                  "name": "hits",
+                  "value": 148.0,
+                  "displayValue": "148"
+                },
+                {
+                  "name": "RBIs",
+                  "value": 76.0,
+                  "displayValue": "76"
+                },
+                {
+                  "name": "homeRuns",
+                  "value": 24.0,
+                  "displayValue": "24"
+                },
+                {
+                  "name": "stolenBases",
+                  "value": 8.0,
+                  "displayValue": "8"
+                },
+                {
+                  "name": "runs",
+                  "value": 81.0,
+                  "displayValue": "81"
+                },
+                {
+                  "name": "doubles",
+                  "value": 38.0,
+                  "displayValue": "38"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "athlete": {
+            "id": "41610",
+            "displayName": "Jarren Duran"
+          },
+          "statistics": [
+            {
+              "name": "batting",
+              "stats": [
+                {
+                  "name": "hits",
+                  "value": 114.0,
+                  "displayValue": "114"
+                },
+                {
+                  "name": "RBIs",
+                  "value": 69.0,
+                  "displayValue": "69"
+                },
+                {
+                  "name": "homeRuns",
+                  "value": 20.0,
+                  "displayValue": "20"
+                },
+                {
+                  "name": "stolenBases",
+                  "value": 21.0,
+                  "displayValue": "21"
+                },
+                {
+                  "name": "runs",
+                  "value": 66.0,
+                  "displayValue": "66"
+                },
+                {
+                  "name": "doubles",
+                  "value": 15.0,
+                  "displayValue": "15"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "athlete": {
+            "id": "4987382",
+            "displayName": "Ceddanne Rafaela"
+          },
+          "statistics": [
+            {
+              "name": "batting",
+              "stats": [
+                {
+                  "name": "hits",
+                  "value": 153.0,
+                  "displayValue": "153"
+                },
+                {
+                  "name": "RBIs",
+                  "value": 70.0,
+                  "displayValue": "70"
+                },
+                {
+                  "name": "homeRuns",
+                  "value": 16.0,
+                  "displayValue": "16"
+                },
+                {
+                  "name": "stolenBases",
+                  "value": 17.0,
+                  "displayValue": "17"
+                },
+                {
+                  "name": "runs",
+                  "value": 67.0,
+                  "displayValue": "67"
+                },
+                {
+                  "name": "doubles",
+                  "value": 32.0,
+                  "displayValue": "32"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "athlete": {
+            "id": "5007615",
+            "displayName": "Caleb Durbin"
+          },
+          "statistics": [
+            {
+              "name": "batting",
+              "stats": [
+                {
+                  "name": "hits",
+                  "value": 126.0,
+                  "displayValue": "126"
+                },
+                {
+                  "name": "RBIs",
+                  "value": 64.0,
+                  "displayValue": "64"
+                },
+                {
+                  "name": "homeRuns",
+                  "value": 13.0,
+                  "displayValue": "13"
+                },
+                {
+                  "name": "stolenBases",
+                  "value": 20.0,
+                  "displayValue": "20"
+                },
+                {
+                  "name": "runs",
+                  "value": 74.0,
+                  "displayValue": "74"
+                },
+                {
+                  "name": "doubles",
+                  "value": 25.0,
+                  "displayValue": "25"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "athlete": {
+            "id": "32532",
+            "displayName": "Willson Contreras"
+          },
+          "statistics": [
+            {
+              "name": "batting",
+              "stats": [
+                {
+                  "name": "hits",
+                  "value": 123.0,
+                  "displayValue": "123"
+                },
+                {
+                  "name": "RBIs",
+                  "value": 81.0,
+                  "displayValue": "81"
+                },
+                {
+                  "name": "homeRuns",
+                  "value": 27.0,
+                  "displayValue": "27"
+                },
+                {
+                  "name": "stolenBases",
+                  "value": 3.0,
+                  "displayValue": "3"
+                },
+                {
+                  "name": "runs",
+                  "value": 68.0,
+                  "displayValue": "68"
+                },
+                {
+                  "name": "doubles",
+                  "value": 21.0,
+                  "displayValue": "21"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "athlete": {
+            "id": "36950",
+            "displayName": "Andruw Monasterio"
+          },
+          "statistics": [
+            {
+              "name": "batting",
+              "stats": [
+                {
+                  "name": "hits",
+                  "value": 73.0,
+                  "displayValue": "73"
+                },
+                {
+                  "name": "RBIs",
+                  "value": 43.0,
+                  "displayValue": "43"
+                },
+                {
+                  "name": "homeRuns",
+                  "value": 6.0,
+                  "displayValue": "6"
+                },
+                {
+                  "name": "stolenBases",
+                  "value": 4.0,
+                  "displayValue": "4"
+                },
+                {
+                  "name": "runs",
+                  "value": 35.0,
+                  "displayValue": "35"
+                },
+                {
+                  "name": "doubles",
+                  "value": 23.0,
+                  "displayValue": "23"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "athlete": {
+            "id": "4872598",
+            "displayName": "Masataka Yoshida"
+          },
+          "statistics": [
+            {
+              "name": "batting",
+              "stats": [
+                {
+                  "name": "hits",
+                  "value": 72.0,
+                  "displayValue": "72"
+                },
+                {
+                  "name": "RBIs",
+                  "value": 28.0,
+                  "displayValue": "28"
+                },
+                {
+                  "name": "homeRuns",
+                  "value": 5.0,
+                  "displayValue": "5"
+                },
+                {
+                  "name": "stolenBases",
+                  "value": 2.0,
+                  "displayValue": "2"
+                },
+                {
+                  "name": "runs",
+                  "value": 34.0,
+                  "displayValue": "34"
+                },
+                {
+                  "name": "doubles",
+                  "value": 16.0,
+                  "displayValue": "16"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "athlete": {
+            "id": "32150",
+            "displayName": "Trevor Story"
+          },
+          "statistics": [
+            {
+              "name": "batting",
+              "stats": [
+                {
+                  "name": "hits",
+                  "value": 59.0,
+                  "displayValue": "59"
+                },
+                {
+                  "name": "RBIs",
+                  "value": 29.0,
+                  "displayValue": "29"
+                },
+                {
+                  "name": "homeRuns",
+                  "value": 5.0,
+                  "displayValue": "5"
+                },
+                {
+                  "name": "stolenBases",
+                  "value": 5.0,
+                  "displayValue": "5"
+                },
+                {
+                  "name": "runs",
+                  "value": 24.0,
+                  "displayValue": "24"
+                },
+                {
+                  "name": "doubles",
+                  "value": 14.0,
+                  "displayValue": "14"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "athlete": {
+            "id": "42979",
+            "displayName": "Nick Sogard"
+          },
+          "statistics": [
+            {
+              "name": "batting",
+              "stats": [
+                {
+                  "name": "hits",
+                  "value": 61.0,
+                  "displayValue": "61"
+                },
+                {
+                  "name": "RBIs",
+                  "value": 19.0,
+                  "displayValue": "19"
+                },
+                {
+                  "name": "homeRuns",
+                  "value": 5.0,
+                  "displayValue": "5"
+                },
+                {
+                  "name": "stolenBases",
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                {
+                  "name": "runs",
+                  "value": 29.0,
+                  "displayValue": "29"
+                },
+                {
+                  "name": "doubles",
+                  "value": 14.0,
+                  "displayValue": "14"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "athlete": {
+            "id": "5080767",
+            "displayName": "Roman Anthony"
+          },
+          "statistics": [
+            {
+              "name": "batting",
+              "stats": [
+                {
+                  "name": "hits",
+                  "value": 52.0,
+                  "displayValue": "52"
+                },
+                {
+                  "name": "RBIs",
+                  "value": 15.0,
+                  "displayValue": "15"
+                },
+                {
+                  "name": "homeRuns",
+                  "value": 5.0,
+                  "displayValue": "5"
+                },
+                {
+                  "name": "stolenBases",
+                  "value": 2.0,
+                  "displayValue": "2"
+                },
+                {
+                  "name": "runs",
+                  "value": 24.0,
+                  "displayValue": "24"
+                },
+                {
+                  "name": "doubles",
+                  "value": 11.0,
+                  "displayValue": "11"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "athlete": {
+            "id": "40086",
+            "displayName": "Connor Wong"
+          },
+          "statistics": [
+            {
+              "name": "batting",
+              "stats": [
+                {
+                  "name": "hits",
+                  "value": 49.0,
+                  "displayValue": "49"
+                },
+                {
+                  "name": "RBIs",
+                  "value": 25.0,
+                  "displayValue": "25"
+                },
+                {
+                  "name": "homeRuns",
+                  "value": 4.0,
+                  "displayValue": "4"
+                },
+                {
+                  "name": "stolenBases",
+                  "value": 3.0,
+                  "displayValue": "3"
+                },
+                {
+                  "name": "runs",
+                  "value": 22.0,
+                  "displayValue": "22"
+                },
+                {
+                  "name": "doubles",
+                  "value": 12.0,
+                  "displayValue": "12"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "athlete": {
+            "id": "4872648",
+            "displayName": "Marcelo Mayer"
+          },
+          "statistics": [
+            {
+              "name": "batting",
+              "stats": [
+                {
+                  "name": "hits",
+                  "value": 45.0,
+                  "displayValue": "45"
+                },
+                {
+                  "name": "RBIs",
+                  "value": 22.0,
+                  "displayValue": "22"
+                },
+                {
+                  "name": "homeRuns",
+                  "value": 3.0,
+                  "displayValue": "3"
+                },
+                {
+                  "name": "stolenBases",
+                  "value": 3.0,
+                  "displayValue": "3"
+                },
+                {
+                  "name": "runs",
+                  "value": 19.0,
+                  "displayValue": "19"
+                },
+                {
+                  "name": "doubles",
+                  "value": 10.0,
+                  "displayValue": "10"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "athlete": {
+            "id": "5132012",
+            "displayName": "Mickey Gasper"
+          },
+          "statistics": [
+            {
+              "name": "batting",
+              "stats": [
+                {
+                  "name": "hits",
+                  "value": 48.0,
+                  "displayValue": "48"
+                },
+                {
+                  "name": "RBIs",
+                  "value": 24.0,
+                  "displayValue": "24"
+                },
+                {
+                  "name": "homeRuns",
+                  "value": 10.0,
+                  "displayValue": "10"
+                },
+                {
+                  "name": "stolenBases",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "runs",
+                  "value": 26.0,
+                  "displayValue": "26"
+                },
+                {
+                  "name": "doubles",
+                  "value": 9.0,
+                  "displayValue": "9"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "athlete": {
+            "id": "5012120",
+            "displayName": "Carlos Narvaez"
+          },
+          "statistics": [
+            {
+              "name": "batting",
+              "stats": [
+                {
+                  "name": "hits",
+                  "value": 32.0,
+                  "displayValue": "32"
+                },
+                {
+                  "name": "RBIs",
+                  "value": 10.0,
+                  "displayValue": "10"
+                },
+                {
+                  "name": "homeRuns",
+                  "value": 3.0,
+                  "displayValue": "3"
+                },
+                {
+                  "name": "stolenBases",
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                {
+                  "name": "runs",
+                  "value": 17.0,
+                  "displayValue": "17"
+                },
+                {
+                  "name": "doubles",
+                  "value": 6.0,
+                  "displayValue": "6"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "athlete": {
+            "id": "33572",
+            "displayName": "Isiah Kiner-Falefa"
+          },
+          "statistics": [
+            {
+              "name": "batting",
+              "stats": [
+                {
+                  "name": "hits",
+                  "value": 39.0,
+                  "displayValue": "39"
+                },
+                {
+                  "name": "RBIs",
+                  "value": 16.0,
+                  "displayValue": "16"
+                },
+                {
+                  "name": "homeRuns",
+                  "value": 2.0,
+                  "displayValue": "2"
+                },
+                {
+                  "name": "stolenBases",
+                  "value": 8.0,
+                  "displayValue": "8"
+                },
+                {
+                  "name": "runs",
+                  "value": 23.0,
+                  "displayValue": "23"
+                },
+                {
+                  "name": "doubles",
+                  "value": 5.0,
+                  "displayValue": "5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "athlete": {
+            "id": "41194",
+            "displayName": "Anthony Seigler"
+          },
+          "statistics": [
+            {
+              "name": "batting",
+              "stats": [
+                {
+                  "name": "hits",
+                  "value": 37.0,
+                  "displayValue": "37"
+                },
+                {
+                  "name": "RBIs",
+                  "value": 13.0,
+                  "displayValue": "13"
+                },
+                {
+                  "name": "homeRuns",
+                  "value": 3.0,
+                  "displayValue": "3"
+                },
+                {
+                  "name": "stolenBases",
+                  "value": 2.0,
+                  "displayValue": "2"
+                },
+                {
+                  "name": "runs",
+                  "value": 21.0,
+                  "displayValue": "21"
+                },
+                {
+                  "name": "doubles",
+                  "value": 12.0,
+                  "displayValue": "12"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "athlete": {
+            "id": "42178",
+            "displayName": "Adley Rutschman"
+          },
+          "statistics": [
+            {
+              "name": "batting",
+              "stats": [
+                {
+                  "name": "hits",
+                  "value": 26.0,
+                  "displayValue": "26"
+                },
+                {
+                  "name": "RBIs",
+                  "value": 13.0,
+                  "displayValue": "13"
+                },
+                {
+                  "name": "homeRuns",
+                  "value": 5.0,
+                  "displayValue": "5"
+                },
+                {
+                  "name": "stolenBases",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "runs",
+                  "value": 14.0,
+                  "displayValue": "14"
+                },
+                {
+                  "name": "doubles",
+                  "value": 7.0,
+                  "displayValue": "7"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "athlete": {
+            "id": "34958",
+            "displayName": "Jahmai Jones"
+          },
+          "statistics": [
+            {
+              "name": "batting",
+              "stats": [
+                {
+                  "name": "hits",
+                  "value": 20.0,
+                  "displayValue": "20"
+                },
+                {
+                  "name": "RBIs",
+                  "value": 9.0,
+                  "displayValue": "9"
+                },
+                {
+                  "name": "homeRuns",
+                  "value": 4.0,
+                  "displayValue": "4"
+                },
+                {
+                  "name": "stolenBases",
+                  "value": 3.0,
+                  "displayValue": "3"
+                },
+                {
+                  "name": "runs",
+                  "value": 13.0,
+                  "displayValue": "13"
+                },
+                {
+                  "name": "doubles",
+                  "value": 4.0,
+                  "displayValue": "4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "athlete": {
+            "id": "42826",
+            "displayName": "Romy Gonzalez"
+          },
+          "statistics": [
+            {
+              "name": "batting",
+              "stats": [
+                {
+                  "name": "hits",
+                  "value": 12.0,
+                  "displayValue": "12"
+                },
+                {
+                  "name": "RBIs",
+                  "value": 7.0,
+                  "displayValue": "7"
+                },
+                {
+                  "name": "homeRuns",
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                {
+                  "name": "stolenBases",
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                {
+                  "name": "runs",
+                  "value": 7.0,
+                  "displayValue": "7"
+                },
+                {
+                  "name": "doubles",
+                  "value": 3.0,
+                  "displayValue": "3"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "athlete": {
+            "id": "39963",
+            "displayName": "Eli White"
+          },
+          "statistics": [
+            {
+              "name": "batting",
+              "stats": [
+                {
+                  "name": "hits",
+                  "value": 16.0,
+                  "displayValue": "16"
+                },
+                {
+                  "name": "RBIs",
+                  "value": 12.0,
+                  "displayValue": "12"
+                },
+                {
+                  "name": "homeRuns",
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                {
+                  "name": "stolenBases",
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                {
+                  "name": "runs",
+                  "value": 10.0,
+                  "displayValue": "10"
+                },
+                {
+                  "name": "doubles",
+                  "value": 3.0,
+                  "displayValue": "3"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "athlete": {
+            "id": "42845",
+            "displayName": "Nate Eaton"
+          },
+          "statistics": [
+            {
+              "name": "batting",
+              "stats": [
+                {
+                  "name": "hits",
+                  "value": 8.0,
+                  "displayValue": "8"
+                },
+                {
+                  "name": "RBIs",
+                  "value": 6.0,
+                  "displayValue": "6"
+                },
+                {
+                  "name": "homeRuns",
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                {
+                  "name": "stolenBases",
+                  "value": 2.0,
+                  "displayValue": "2"
+                },
+                {
+                  "name": "runs",
+                  "value": 4.0,
+                  "displayValue": "4"
+                },
+                {
+                  "name": "doubles",
+                  "value": 2.0,
+                  "displayValue": "2"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "athlete": {
+            "id": "42692",
+            "displayName": "Tsung-Che Cheng"
+          },
+          "statistics": [
+            {
+              "name": "batting",
+              "stats": [
+                {
+                  "name": "hits",
+                  "value": 10.0,
+                  "displayValue": "10"
+                },
+                {
+                  "name": "RBIs",
+                  "value": 5.0,
+                  "displayValue": "5"
+                },
+                {
+                  "name": "homeRuns",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "stolenBases",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "runs",
+                  "value": 7.0,
+                  "displayValue": "7"
+                },
+                {
+                  "name": "doubles",
+                  "value": 1.0,
+                  "displayValue": "1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "athlete": {
+            "id": "39900",
+            "displayName": "Jake Rogers"
+          },
+          "statistics": [
+            {
+              "name": "batting",
+              "stats": [
+                {
+                  "name": "hits",
+                  "value": 3.0,
+                  "displayValue": "3"
+                },
+                {
+                  "name": "RBIs",
+                  "value": 2.0,
+                  "displayValue": "2"
+                },
+                {
+                  "name": "homeRuns",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "stolenBases",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "runs",
+                  "value": 4.0,
+                  "displayValue": "4"
+                },
+                {
+                  "name": "doubles",
+                  "value": 2.0,
+                  "displayValue": "2"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "athlete": {
+            "id": "5133869",
+            "displayName": "Brett Harris"
+          },
+          "statistics": [
+            {
+              "name": "batting",
+              "stats": [
+                {
+                  "name": "hits",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "RBIs",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "homeRuns",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "stolenBases",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "runs",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "doubles",
+                  "value": 0.0,
+                  "displayValue": "0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "athlete": {
+            "id": "42360",
+            "displayName": "Curtis Mead"
+          },
+          "statistics": [
+            {
+              "name": "batting",
+              "stats": [
+                {
+                  "name": "hits",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "RBIs",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "homeRuns",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "stolenBases",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "runs",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "doubles",
+                  "value": 0.0,
+                  "displayValue": "0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

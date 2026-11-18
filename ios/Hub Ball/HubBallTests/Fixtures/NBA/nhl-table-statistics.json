@@ -1,0 +1,1213 @@
+{
+  "team": {
+    "id": "1",
+    "displayName": "Boston Bruins"
+  },
+  "requestedSeason": {
+    "year": 2027,
+    "type": 2,
+    "name": "Regular Season",
+    "displayName": "2026-27",
+    "qualifiedPostSeason": false
+  },
+  "season": {
+    "year": 2027,
+    "type": 2,
+    "name": "Regular Season",
+    "displayName": "2026-27"
+  },
+  "results": [
+    {
+      "name": "team",
+      "leaders": [
+        {
+          "athlete": {
+            "id": "3114778",
+            "displayName": "David Pastrnak"
+          },
+          "statistics": [
+            {
+              "name": "general",
+              "displayName": "General",
+              "abbreviation": "gen",
+              "stats": [
+                {
+                  "name": "games",
+                  "displayName": "Games Played",
+                  "shortDisplayName": "Games",
+                  "description": "Total games played.",
+                  "abbreviation": "GP",
+                  "value": 18.0,
+                  "displayValue": "18"
+                },
+                {
+                  "name": "timeOnIce",
+                  "displayName": "Time On Ice",
+                  "shortDisplayName": "Time On Ice",
+                  "description": "Total time on ice.",
+                  "abbreviation": "TOI",
+                  "value": 22103.0,
+                  "displayValue": "368:23"
+                },
+                {
+                  "name": "timeOnIcePerGame",
+                  "displayName": "Time On Ice Per Game",
+                  "shortDisplayName": "Time On Ice/Game",
+                  "description": "Total time on ice per game.",
+                  "abbreviation": "TOI/G",
+                  "value": 1227.944,
+                  "displayValue": "20:27"
+                },
+                {
+                  "name": "plusMinus",
+                  "displayName": "Plus/Minus Rating",
+                  "shortDisplayName": "Plus/Minus",
+                  "description": "Plus/Minus Rating",
+                  "abbreviation": "+/-",
+                  "value": 8.0,
+                  "displayValue": "8"
+                },
+                {
+                  "name": "production",
+                  "displayName": "Production",
+                  "shortDisplayName": "Production",
+                  "description": "Total production.",
+                  "abbreviation": "PROD",
+                  "value": 920.958,
+                  "displayValue": "15:20"
+                },
+                {
+                  "name": "shifts",
+                  "displayName": "Shifts",
+                  "shortDisplayName": "Shifts",
+                  "description": "Total shifts.",
+                  "abbreviation": "SHFT",
+                  "value": 371.0,
+                  "displayValue": "371"
+                },
+                {
+                  "name": "losses",
+                  "displayName": "Losses",
+                  "shortDisplayName": "Losses",
+                  "description": "Losses",
+                  "abbreviation": "L",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "wins",
+                  "displayName": "Wins",
+                  "shortDisplayName": "Wins",
+                  "description": "Wins",
+                  "abbreviation": "WINS",
+                  "value": 0.0,
+                  "displayValue": "0"
+                }
+              ]
+            },
+            {
+              "name": "offensive",
+              "displayName": "Offensive",
+              "abbreviation": "off",
+              "stats": [
+                {
+                  "name": "goals",
+                  "displayName": "Goals",
+                  "shortDisplayName": "Goals",
+                  "description": "Total goals scored.",
+                  "abbreviation": "G",
+                  "value": 8.0,
+                  "displayValue": "8"
+                },
+                {
+                  "name": "assists",
+                  "displayName": "Assists",
+                  "shortDisplayName": "Assists",
+                  "description": "Total goal assists.",
+                  "abbreviation": "A",
+                  "value": 16.0,
+                  "displayValue": "16"
+                },
+                {
+                  "name": "faceoffsWon",
+                  "displayName": "Faceoffs Won",
+                  "shortDisplayName": "Faceoffs Won",
+                  "description": "Total faceoffs won.",
+                  "abbreviation": "FW",
+                  "value": 3.0,
+                  "displayValue": "3"
+                },
+                {
+                  "name": "faceoffsLost",
+                  "displayName": "Faceoffs Lost",
+                  "shortDisplayName": "Faceoffs Lost",
+                  "description": "Total faceoffs lost.",
+                  "abbreviation": "FL",
+                  "value": 4.0,
+                  "displayValue": "4"
+                },
+                {
+                  "name": "gameWinningGoals",
+                  "displayName": "Game-Winning Goals",
+                  "shortDisplayName": "Game-Winning Goals",
+                  "description": "Total game-winning goals",
+                  "abbreviation": "GWG",
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                {
+                  "name": "points",
+                  "displayName": "Points",
+                  "shortDisplayName": "Points",
+                  "description": "Points",
+                  "abbreviation": "PTS",
+                  "value": 24.0,
+                  "displayValue": "24"
+                },
+                {
+                  "name": "powerPlayGoals",
+                  "displayName": "Power Play Goals",
+                  "shortDisplayName": "Power Play Goals",
+                  "description": "Total power play goals.",
+                  "abbreviation": "PPG",
+                  "value": 3.0,
+                  "displayValue": "3"
+                },
+                {
+                  "name": "powerPlayAssists",
+                  "displayName": "Power Play Assists",
+                  "shortDisplayName": "Power Play Assists",
+                  "description": "Total power play assists.",
+                  "abbreviation": "PPA",
+                  "value": 5.0,
+                  "displayValue": "5"
+                },
+                {
+                  "name": "shortHandedGoals",
+                  "displayName": "Short Handed Goals",
+                  "shortDisplayName": "Short Handed Goals",
+                  "description": "Total short handed goals.",
+                  "abbreviation": "SHG",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shortHandedAssists",
+                  "displayName": "Short Handed Assists",
+                  "shortDisplayName": "Short Handed Assists",
+                  "description": "Total short handed assists.",
+                  "abbreviation": "SHA",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shotsTotal",
+                  "displayName": "Shots",
+                  "shortDisplayName": "Shots",
+                  "description": "Total shots.",
+                  "abbreviation": "S",
+                  "value": 64.0,
+                  "displayValue": "64"
+                },
+                {
+                  "name": "shootoutAttempts",
+                  "displayName": "Shootout Attempts",
+                  "shortDisplayName": "Shootout Attempts",
+                  "description": "Total shootout attempts.",
+                  "abbreviation": "SOA",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutGoals",
+                  "displayName": "Shootout Goals",
+                  "shortDisplayName": "Shootout Goals",
+                  "description": "Total shootout goals.",
+                  "abbreviation": "SOG",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutShotPct",
+                  "displayName": "Shootout Shot Percentage",
+                  "shortDisplayName": "Shootout Shot Percentage",
+                  "description": "Percentage of shootout goals made.",
+                  "abbreviation": "SOPCT",
+                  "value": 0.0,
+                  "displayValue": "0.0"
+                },
+                {
+                  "name": "shootingPct",
+                  "displayName": "Shooting Percentage",
+                  "shortDisplayName": "Shooting Percentage",
+                  "description": "Percentage of shots scored.",
+                  "abbreviation": "SPCT",
+                  "value": 12.5,
+                  "displayValue": "12.5"
+                },
+                {
+                  "name": "faceoffPercent",
+                  "displayName": "Faceoff Win Percent",
+                  "shortDisplayName": "Faceoff Win Percent",
+                  "description": "Percentage of faceoffs won.",
+                  "abbreviation": "FO%",
+                  "value": 42.857,
+                  "displayValue": "42.9"
+                }
+              ]
+            },
+            {
+              "name": "penalties",
+              "displayName": "Penalties",
+              "abbreviation": "p",
+              "stats": [
+                {
+                  "name": "penaltyMinutes",
+                  "displayName": "Penalty Minutes",
+                  "shortDisplayName": "Penalty Minutes",
+                  "description": "Total penalty minutes.",
+                  "abbreviation": "PIM",
+                  "value": 6.0,
+                  "displayValue": "6"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "athlete": {
+            "id": "3041994",
+            "displayName": "Elias Lindholm"
+          },
+          "statistics": [
+            {
+              "name": "general",
+              "displayName": "General",
+              "abbreviation": "gen",
+              "stats": [
+                {
+                  "name": "games",
+                  "displayName": "Games Played",
+                  "shortDisplayName": "Games",
+                  "description": "Total games played.",
+                  "abbreviation": "GP",
+                  "value": 18.0,
+                  "displayValue": "18"
+                },
+                {
+                  "name": "timeOnIce",
+                  "displayName": "Time On Ice",
+                  "shortDisplayName": "Time On Ice",
+                  "description": "Total time on ice.",
+                  "abbreviation": "TOI",
+                  "value": 18533.0,
+                  "displayValue": "308:53"
+                },
+                {
+                  "name": "timeOnIcePerGame",
+                  "displayName": "Time On Ice Per Game",
+                  "shortDisplayName": "Time On Ice/Game",
+                  "description": "Total time on ice per game.",
+                  "abbreviation": "TOI/G",
+                  "value": 1029.611,
+                  "displayValue": "17:09"
+                },
+                {
+                  "name": "plusMinus",
+                  "displayName": "Plus/Minus Rating",
+                  "shortDisplayName": "Plus/Minus",
+                  "description": "Plus/Minus Rating",
+                  "abbreviation": "+/-",
+                  "value": 7.0,
+                  "displayValue": "7"
+                },
+                {
+                  "name": "production",
+                  "displayName": "Production",
+                  "shortDisplayName": "Production",
+                  "description": "Total production.",
+                  "abbreviation": "PROD",
+                  "value": 1235.533,
+                  "displayValue": "20:35"
+                },
+                {
+                  "name": "shifts",
+                  "displayName": "Shifts",
+                  "shortDisplayName": "Shifts",
+                  "description": "Total shifts.",
+                  "abbreviation": "SHFT",
+                  "value": 398.0,
+                  "displayValue": "398"
+                },
+                {
+                  "name": "losses",
+                  "displayName": "Losses",
+                  "shortDisplayName": "Losses",
+                  "description": "Losses",
+                  "abbreviation": "L",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "wins",
+                  "displayName": "Wins",
+                  "shortDisplayName": "Wins",
+                  "description": "Wins",
+                  "abbreviation": "WINS",
+                  "value": 0.0,
+                  "displayValue": "0"
+                }
+              ]
+            },
+            {
+              "name": "offensive",
+              "displayName": "Offensive",
+              "abbreviation": "off",
+              "stats": [
+                {
+                  "name": "goals",
+                  "displayName": "Goals",
+                  "shortDisplayName": "Goals",
+                  "description": "Total goals scored.",
+                  "abbreviation": "G",
+                  "value": 7.0,
+                  "displayValue": "7"
+                },
+                {
+                  "name": "assists",
+                  "displayName": "Assists",
+                  "shortDisplayName": "Assists",
+                  "description": "Total goal assists.",
+                  "abbreviation": "A",
+                  "value": 8.0,
+                  "displayValue": "8"
+                },
+                {
+                  "name": "faceoffsWon",
+                  "displayName": "Faceoffs Won",
+                  "shortDisplayName": "Faceoffs Won",
+                  "description": "Total faceoffs won.",
+                  "abbreviation": "FW",
+                  "value": 217.0,
+                  "displayValue": "217"
+                },
+                {
+                  "name": "faceoffsLost",
+                  "displayName": "Faceoffs Lost",
+                  "shortDisplayName": "Faceoffs Lost",
+                  "description": "Total faceoffs lost.",
+                  "abbreviation": "FL",
+                  "value": 139.0,
+                  "displayValue": "139"
+                },
+                {
+                  "name": "gameWinningGoals",
+                  "displayName": "Game-Winning Goals",
+                  "shortDisplayName": "Game-Winning Goals",
+                  "description": "Total game-winning goals",
+                  "abbreviation": "GWG",
+                  "value": 3.0,
+                  "displayValue": "3"
+                },
+                {
+                  "name": "points",
+                  "displayName": "Points",
+                  "shortDisplayName": "Points",
+                  "description": "Points",
+                  "abbreviation": "PTS",
+                  "value": 15.0,
+                  "displayValue": "15"
+                },
+                {
+                  "name": "powerPlayGoals",
+                  "displayName": "Power Play Goals",
+                  "shortDisplayName": "Power Play Goals",
+                  "description": "Total power play goals.",
+                  "abbreviation": "PPG",
+                  "value": 2.0,
+                  "displayValue": "2"
+                },
+                {
+                  "name": "powerPlayAssists",
+                  "displayName": "Power Play Assists",
+                  "shortDisplayName": "Power Play Assists",
+                  "description": "Total power play assists.",
+                  "abbreviation": "PPA",
+                  "value": 2.0,
+                  "displayValue": "2"
+                },
+                {
+                  "name": "shortHandedGoals",
+                  "displayName": "Short Handed Goals",
+                  "shortDisplayName": "Short Handed Goals",
+                  "description": "Total short handed goals.",
+                  "abbreviation": "SHG",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shortHandedAssists",
+                  "displayName": "Short Handed Assists",
+                  "shortDisplayName": "Short Handed Assists",
+                  "description": "Total short handed assists.",
+                  "abbreviation": "SHA",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shotsTotal",
+                  "displayName": "Shots",
+                  "shortDisplayName": "Shots",
+                  "description": "Total shots.",
+                  "abbreviation": "S",
+                  "value": 33.0,
+                  "displayValue": "33"
+                },
+                {
+                  "name": "shootoutAttempts",
+                  "displayName": "Shootout Attempts",
+                  "shortDisplayName": "Shootout Attempts",
+                  "description": "Total shootout attempts.",
+                  "abbreviation": "SOA",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutGoals",
+                  "displayName": "Shootout Goals",
+                  "shortDisplayName": "Shootout Goals",
+                  "description": "Total shootout goals.",
+                  "abbreviation": "SOG",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutShotPct",
+                  "displayName": "Shootout Shot Percentage",
+                  "shortDisplayName": "Shootout Shot Percentage",
+                  "description": "Percentage of shootout goals made.",
+                  "abbreviation": "SOPCT",
+                  "value": 0.0,
+                  "displayValue": "0.0"
+                },
+                {
+                  "name": "shootingPct",
+                  "displayName": "Shooting Percentage",
+                  "shortDisplayName": "Shooting Percentage",
+                  "description": "Percentage of shots scored.",
+                  "abbreviation": "SPCT",
+                  "value": 21.212,
+                  "displayValue": "21.2"
+                },
+                {
+                  "name": "faceoffPercent",
+                  "displayName": "Faceoff Win Percent",
+                  "shortDisplayName": "Faceoff Win Percent",
+                  "description": "Percentage of faceoffs won.",
+                  "abbreviation": "FO%",
+                  "value": 60.955,
+                  "displayValue": "61.0"
+                }
+              ]
+            },
+            {
+              "name": "penalties",
+              "displayName": "Penalties",
+              "abbreviation": "p",
+              "stats": [
+                {
+                  "name": "penaltyMinutes",
+                  "displayName": "Penalty Minutes",
+                  "shortDisplayName": "Penalty Minutes",
+                  "description": "Total penalty minutes.",
+                  "abbreviation": "PIM",
+                  "value": 6.0,
+                  "displayValue": "6"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "goalkeeping",
+      "leaders": [
+        {
+          "athlete": {
+            "id": "4712036",
+            "displayName": "Jeremy Swayman"
+          },
+          "statistics": [
+            {
+              "name": "general",
+              "displayName": "General",
+              "abbreviation": "gen",
+              "stats": [
+                {
+                  "name": "games",
+                  "displayName": "Games Played",
+                  "shortDisplayName": "Games",
+                  "description": "Total games played.",
+                  "abbreviation": "GP",
+                  "value": 13.0,
+                  "displayValue": "13"
+                },
+                {
+                  "name": "timeOnIce",
+                  "displayName": "Time On Ice",
+                  "shortDisplayName": "Time On Ice",
+                  "description": "Total time on ice.",
+                  "abbreviation": "TOI",
+                  "value": 47302.0,
+                  "displayValue": "788:22"
+                },
+                {
+                  "name": "timeOnIcePerGame",
+                  "displayName": "Time On Ice Per Game",
+                  "shortDisplayName": "Time On Ice/Game",
+                  "description": "Total time on ice per game.",
+                  "abbreviation": "TOI/G",
+                  "value": 3638.615,
+                  "displayValue": "60:38"
+                },
+                {
+                  "name": "plusMinus",
+                  "displayName": "Plus/Minus Rating",
+                  "shortDisplayName": "Plus/Minus",
+                  "description": "Plus/Minus Rating",
+                  "abbreviation": "+/-",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "production",
+                  "displayName": "Production",
+                  "shortDisplayName": "Production",
+                  "description": "Total production.",
+                  "abbreviation": "PROD",
+                  "value": 0.0,
+                  "displayValue": "0:00"
+                },
+                {
+                  "name": "shifts",
+                  "displayName": "Shifts",
+                  "shortDisplayName": "Shifts",
+                  "description": "Total shifts.",
+                  "abbreviation": "SHFT",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "losses",
+                  "displayName": "Losses",
+                  "shortDisplayName": "Losses",
+                  "description": "Losses",
+                  "abbreviation": "L",
+                  "value": 3.0,
+                  "displayValue": "3"
+                },
+                {
+                  "name": "wins",
+                  "displayName": "Wins",
+                  "shortDisplayName": "Wins",
+                  "description": "Wins",
+                  "abbreviation": "WINS",
+                  "value": 9.0,
+                  "displayValue": "9"
+                }
+              ]
+            },
+            {
+              "name": "offensive",
+              "displayName": "Offensive",
+              "abbreviation": "off",
+              "stats": [
+                {
+                  "name": "goals",
+                  "displayName": "Goals",
+                  "shortDisplayName": "Goals",
+                  "description": "Total goals scored.",
+                  "abbreviation": "G",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "assists",
+                  "displayName": "Assists",
+                  "shortDisplayName": "Assists",
+                  "description": "Total goal assists.",
+                  "abbreviation": "A",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "faceoffsWon",
+                  "displayName": "Faceoffs Won",
+                  "shortDisplayName": "Faceoffs Won",
+                  "description": "Total faceoffs won.",
+                  "abbreviation": "FW",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "faceoffsLost",
+                  "displayName": "Faceoffs Lost",
+                  "shortDisplayName": "Faceoffs Lost",
+                  "description": "Total faceoffs lost.",
+                  "abbreviation": "FL",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "gameWinningGoals",
+                  "displayName": "Game-Winning Goals",
+                  "shortDisplayName": "Game-Winning Goals",
+                  "description": "Total game-winning goals",
+                  "abbreviation": "GWG",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "points",
+                  "displayName": "Points",
+                  "shortDisplayName": "Points",
+                  "description": "Points",
+                  "abbreviation": "PTS",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "powerPlayGoals",
+                  "displayName": "Power Play Goals",
+                  "shortDisplayName": "Power Play Goals",
+                  "description": "Total power play goals.",
+                  "abbreviation": "PPG",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "powerPlayAssists",
+                  "displayName": "Power Play Assists",
+                  "shortDisplayName": "Power Play Assists",
+                  "description": "Total power play assists.",
+                  "abbreviation": "PPA",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shortHandedGoals",
+                  "displayName": "Short Handed Goals",
+                  "shortDisplayName": "Short Handed Goals",
+                  "description": "Total short handed goals.",
+                  "abbreviation": "SHG",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shortHandedAssists",
+                  "displayName": "Short Handed Assists",
+                  "shortDisplayName": "Short Handed Assists",
+                  "description": "Total short handed assists.",
+                  "abbreviation": "SHA",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shotsTotal",
+                  "displayName": "Shots",
+                  "shortDisplayName": "Shots",
+                  "description": "Total shots.",
+                  "abbreviation": "S",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutAttempts",
+                  "displayName": "Shootout Attempts",
+                  "shortDisplayName": "Shootout Attempts",
+                  "description": "Total shootout attempts.",
+                  "abbreviation": "SOA",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutGoals",
+                  "displayName": "Shootout Goals",
+                  "shortDisplayName": "Shootout Goals",
+                  "description": "Total shootout goals.",
+                  "abbreviation": "SOG",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutShotPct",
+                  "displayName": "Shootout Shot Percentage",
+                  "shortDisplayName": "Shootout Shot Percentage",
+                  "description": "Percentage of shootout goals made.",
+                  "abbreviation": "SOPCT",
+                  "value": 0.0,
+                  "displayValue": "0.0"
+                },
+                {
+                  "name": "shootingPct",
+                  "displayName": "Shooting Percentage",
+                  "shortDisplayName": "Shooting Percentage",
+                  "description": "Percentage of shots scored.",
+                  "abbreviation": "SPCT",
+                  "value": 0.0,
+                  "displayValue": "0.0"
+                },
+                {
+                  "name": "faceoffPercent",
+                  "displayName": "Faceoff Win Percent",
+                  "shortDisplayName": "Faceoff Win Percent",
+                  "description": "Percentage of faceoffs won.",
+                  "abbreviation": "FO%",
+                  "value": 0.0,
+                  "displayValue": "0.0"
+                }
+              ]
+            },
+            {
+              "name": "defensive",
+              "displayName": "Defensive",
+              "abbreviation": "def",
+              "stats": [
+                {
+                  "name": "avgGoalsAgainst",
+                  "displayName": "Goals Against Average",
+                  "shortDisplayName": "Goals Against Average",
+                  "description": "Goals against average.",
+                  "abbreviation": "GAA",
+                  "value": 2.207,
+                  "displayValue": "2.21"
+                },
+                {
+                  "name": "saves",
+                  "displayName": "Saves",
+                  "shortDisplayName": "Saves",
+                  "description": "Total saves.",
+                  "abbreviation": "SV",
+                  "value": 332.0,
+                  "displayValue": "332"
+                },
+                {
+                  "name": "savePct",
+                  "displayName": "Save Percentage",
+                  "shortDisplayName": "Save Percentage",
+                  "description": "Percentage of shots saved.",
+                  "abbreviation": "SV%",
+                  "value": 0.92,
+                  "displayValue": ".920"
+                },
+                {
+                  "name": "goalsAgainst",
+                  "displayName": "Goals Against",
+                  "shortDisplayName": "Goals Against",
+                  "description": "Total goals against.",
+                  "abbreviation": "GA",
+                  "value": 29.0,
+                  "displayValue": "29"
+                },
+                {
+                  "name": "shotsAgainst",
+                  "displayName": "Shots Against",
+                  "shortDisplayName": "Shots Against",
+                  "description": "Total shots against.",
+                  "abbreviation": "SA",
+                  "value": 361.0,
+                  "displayValue": "361"
+                },
+                {
+                  "name": "overtimeLosses",
+                  "displayName": "Overtime Losses",
+                  "shortDisplayName": "Overtime Losses",
+                  "description": "Total games lost in overtime.",
+                  "abbreviation": "OTL",
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                {
+                  "name": "shootoutSaves",
+                  "displayName": "Shootout Saves",
+                  "shortDisplayName": "Shootout Saves",
+                  "description": "Total shootout saves.",
+                  "abbreviation": "SOS",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutShotsAgainst",
+                  "displayName": "Shootout Shots Against",
+                  "shortDisplayName": "Shootout Shots Against",
+                  "description": "Total shootout shots against.",
+                  "abbreviation": "SOSA",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutSavePct",
+                  "displayName": "Shootout Save Percentage",
+                  "shortDisplayName": "Shootout Save Percentage",
+                  "description": "Percentage of shootout shots saved.",
+                  "abbreviation": "SOSPCT",
+                  "value": 0.0,
+                  "displayValue": ".000"
+                }
+              ]
+            },
+            {
+              "name": "penalties",
+              "displayName": "Penalties",
+              "abbreviation": "p",
+              "stats": [
+                {
+                  "name": "penaltyMinutes",
+                  "displayName": "Penalty Minutes",
+                  "shortDisplayName": "Penalty Minutes",
+                  "description": "Total penalty minutes.",
+                  "abbreviation": "PIM",
+                  "value": 0.0,
+                  "displayValue": "0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "athlete": {
+            "id": "4392765",
+            "displayName": "Michael DiPietro"
+          },
+          "statistics": [
+            {
+              "name": "general",
+              "displayName": "General",
+              "abbreviation": "gen",
+              "stats": [
+                {
+                  "name": "games",
+                  "displayName": "Games Played",
+                  "shortDisplayName": "Games",
+                  "description": "Total games played.",
+                  "abbreviation": "GP",
+                  "value": 5.0,
+                  "displayValue": "5"
+                },
+                {
+                  "name": "timeOnIce",
+                  "displayName": "Time On Ice",
+                  "shortDisplayName": "Time On Ice",
+                  "description": "Total time on ice.",
+                  "abbreviation": "TOI",
+                  "value": 17961.0,
+                  "displayValue": "299:21"
+                },
+                {
+                  "name": "timeOnIcePerGame",
+                  "displayName": "Time On Ice Per Game",
+                  "shortDisplayName": "Time On Ice/Game",
+                  "description": "Total time on ice per game.",
+                  "abbreviation": "TOI/G",
+                  "value": 3592.2,
+                  "displayValue": "59:52"
+                },
+                {
+                  "name": "plusMinus",
+                  "displayName": "Plus/Minus Rating",
+                  "shortDisplayName": "Plus/Minus",
+                  "description": "Plus/Minus Rating",
+                  "abbreviation": "+/-",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "production",
+                  "displayName": "Production",
+                  "shortDisplayName": "Production",
+                  "description": "Total production.",
+                  "abbreviation": "PROD",
+                  "value": 0.0,
+                  "displayValue": "0:00"
+                },
+                {
+                  "name": "shifts",
+                  "displayName": "Shifts",
+                  "shortDisplayName": "Shifts",
+                  "description": "Total shifts.",
+                  "abbreviation": "SHFT",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "losses",
+                  "displayName": "Losses",
+                  "shortDisplayName": "Losses",
+                  "description": "Losses",
+                  "abbreviation": "L",
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                {
+                  "name": "wins",
+                  "displayName": "Wins",
+                  "shortDisplayName": "Wins",
+                  "description": "Wins",
+                  "abbreviation": "WINS",
+                  "value": 4.0,
+                  "displayValue": "4"
+                }
+              ]
+            },
+            {
+              "name": "offensive",
+              "displayName": "Offensive",
+              "abbreviation": "off",
+              "stats": [
+                {
+                  "name": "goals",
+                  "displayName": "Goals",
+                  "shortDisplayName": "Goals",
+                  "description": "Total goals scored.",
+                  "abbreviation": "G",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "assists",
+                  "displayName": "Assists",
+                  "shortDisplayName": "Assists",
+                  "description": "Total goal assists.",
+                  "abbreviation": "A",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "faceoffsWon",
+                  "displayName": "Faceoffs Won",
+                  "shortDisplayName": "Faceoffs Won",
+                  "description": "Total faceoffs won.",
+                  "abbreviation": "FW",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "faceoffsLost",
+                  "displayName": "Faceoffs Lost",
+                  "shortDisplayName": "Faceoffs Lost",
+                  "description": "Total faceoffs lost.",
+                  "abbreviation": "FL",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "gameWinningGoals",
+                  "displayName": "Game-Winning Goals",
+                  "shortDisplayName": "Game-Winning Goals",
+                  "description": "Total game-winning goals",
+                  "abbreviation": "GWG",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "points",
+                  "displayName": "Points",
+                  "shortDisplayName": "Points",
+                  "description": "Points",
+                  "abbreviation": "PTS",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "powerPlayGoals",
+                  "displayName": "Power Play Goals",
+                  "shortDisplayName": "Power Play Goals",
+                  "description": "Total power play goals.",
+                  "abbreviation": "PPG",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "powerPlayAssists",
+                  "displayName": "Power Play Assists",
+                  "shortDisplayName": "Power Play Assists",
+                  "description": "Total power play assists.",
+                  "abbreviation": "PPA",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shortHandedGoals",
+                  "displayName": "Short Handed Goals",
+                  "shortDisplayName": "Short Handed Goals",
+                  "description": "Total short handed goals.",
+                  "abbreviation": "SHG",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shortHandedAssists",
+                  "displayName": "Short Handed Assists",
+                  "shortDisplayName": "Short Handed Assists",
+                  "description": "Total short handed assists.",
+                  "abbreviation": "SHA",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shotsTotal",
+                  "displayName": "Shots",
+                  "shortDisplayName": "Shots",
+                  "description": "Total shots.",
+                  "abbreviation": "S",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutAttempts",
+                  "displayName": "Shootout Attempts",
+                  "shortDisplayName": "Shootout Attempts",
+                  "description": "Total shootout attempts.",
+                  "abbreviation": "SOA",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutGoals",
+                  "displayName": "Shootout Goals",
+                  "shortDisplayName": "Shootout Goals",
+                  "description": "Total shootout goals.",
+                  "abbreviation": "SOG",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutShotPct",
+                  "displayName": "Shootout Shot Percentage",
+                  "shortDisplayName": "Shootout Shot Percentage",
+                  "description": "Percentage of shootout goals made.",
+                  "abbreviation": "SOPCT",
+                  "value": 0.0,
+                  "displayValue": "0.0"
+                },
+                {
+                  "name": "shootingPct",
+                  "displayName": "Shooting Percentage",
+                  "shortDisplayName": "Shooting Percentage",
+                  "description": "Percentage of shots scored.",
+                  "abbreviation": "SPCT",
+                  "value": 0.0,
+                  "displayValue": "0.0"
+                },
+                {
+                  "name": "faceoffPercent",
+                  "displayName": "Faceoff Win Percent",
+                  "shortDisplayName": "Faceoff Win Percent",
+                  "description": "Percentage of faceoffs won.",
+                  "abbreviation": "FO%",
+                  "value": 0.0,
+                  "displayValue": "0.0"
+                }
+              ]
+            },
+            {
+              "name": "defensive",
+              "displayName": "Defensive",
+              "abbreviation": "def",
+              "stats": [
+                {
+                  "name": "avgGoalsAgainst",
+                  "displayName": "Goals Against Average",
+                  "shortDisplayName": "Goals Against Average",
+                  "description": "Goals against average.",
+                  "abbreviation": "GAA",
+                  "value": 2.205,
+                  "displayValue": "2.21"
+                },
+                {
+                  "name": "saves",
+                  "displayName": "Saves",
+                  "shortDisplayName": "Saves",
+                  "description": "Total saves.",
+                  "abbreviation": "SV",
+                  "value": 135.0,
+                  "displayValue": "135"
+                },
+                {
+                  "name": "savePct",
+                  "displayName": "Save Percentage",
+                  "shortDisplayName": "Save Percentage",
+                  "description": "Percentage of shots saved.",
+                  "abbreviation": "SV%",
+                  "value": 0.925,
+                  "displayValue": ".925"
+                },
+                {
+                  "name": "goalsAgainst",
+                  "displayName": "Goals Against",
+                  "shortDisplayName": "Goals Against",
+                  "description": "Total goals against.",
+                  "abbreviation": "GA",
+                  "value": 11.0,
+                  "displayValue": "11"
+                },
+                {
+                  "name": "shotsAgainst",
+                  "displayName": "Shots Against",
+                  "shortDisplayName": "Shots Against",
+                  "description": "Total shots against.",
+                  "abbreviation": "SA",
+                  "value": 146.0,
+                  "displayValue": "146"
+                },
+                {
+                  "name": "overtimeLosses",
+                  "displayName": "Overtime Losses",
+                  "shortDisplayName": "Overtime Losses",
+                  "description": "Total games lost in overtime.",
+                  "abbreviation": "OTL",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutSaves",
+                  "displayName": "Shootout Saves",
+                  "shortDisplayName": "Shootout Saves",
+                  "description": "Total shootout saves.",
+                  "abbreviation": "SOS",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutShotsAgainst",
+                  "displayName": "Shootout Shots Against",
+                  "shortDisplayName": "Shootout Shots Against",
+                  "description": "Total shootout shots against.",
+                  "abbreviation": "SOSA",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutSavePct",
+                  "displayName": "Shootout Save Percentage",
+                  "shortDisplayName": "Shootout Save Percentage",
+                  "description": "Percentage of shootout shots saved.",
+                  "abbreviation": "SOSPCT",
+                  "value": 0.0,
+                  "displayValue": ".000"
+                }
+              ]
+            },
+            {
+              "name": "penalties",
+              "displayName": "Penalties",
+              "abbreviation": "p",
+              "stats": [
+                {
+                  "name": "penaltyMinutes",
+                  "displayName": "Penalty Minutes",
+                  "shortDisplayName": "Penalty Minutes",
+                  "description": "Total penalty minutes.",
+                  "abbreviation": "PIM",
+                  "value": 0.0,
+                  "displayValue": "0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

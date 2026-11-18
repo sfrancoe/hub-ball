@@ -314,7 +314,11 @@ struct PitchingView: View {
     private func sourcesNote(_ feed: PitchingFeed) -> some View {
         VStack(alignment: .leading, spacing: 5) {
             Text("Forecast by now prorates each pitcher’s preseason Steamer projection to \(team.cityName)’s games played. Actual value is FanGraphs fWAR.")
+            #if HUB_NBA_PROTOTYPE
+            Text("FanGraphs + MLB")
+            #else
             Text("Updated \(feed.updatedText) · FanGraphs + MLB")
+            #endif
         }
         .font(.caption)
         .foregroundStyle(AppColor.ink.opacity(0.82))

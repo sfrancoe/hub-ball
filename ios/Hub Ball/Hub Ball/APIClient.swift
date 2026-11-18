@@ -73,12 +73,21 @@ nonisolated struct APIClient: Sendable {
 
     @concurrent func data(
         _ endpoint: Endpoint,
-        cachePolicy: URLRequest.CachePolicy = .reloadRevalidatingCacheData
+        cachePolicy: URLRequest.CachePolicy = .reloadRevalidatingCacheData,
+        headers: [String: String] = [:]
     ) async throws -> Data {
         do {
             try Task.checkCancellation()
+            #if HUB_NBA_PROTOTYPE || HUB_FOUR_SPORTS
+            // This guard runs before URLSession, including in the inherited MLB UI.
+            guard !["x-posts", "x-discovery"].contains(endpoint.url.lastPathComponent),
+                  !["api.x.ai", "api.x.com", "api.twitter.com"].contains(endpoint.url.host ?? "") else {
+                throw APIError.http(status: 403)
+            }
+            #endif
             var request = URLRequest(url: endpoint.url)
             request.cachePolicy = cachePolicy
+            for (field, value) in headers { request.setValue(value, forHTTPHeaderField: field) }
             request.timeoutInterval = 20
             let (data, response) = try await session.data(for: request)
             try Task.checkCancellation()

@@ -1,0 +1,2166 @@
+{
+  "nfl:22": {
+    "teamName": "Arizona Cardinals",
+    "terms": [
+      "Cardinals"
+    ],
+    "sources": [
+      {
+        "key": "azcentral.com",
+        "name": "The Arizona Republic",
+        "url": "https://www.azcentral.com/sports/cardinals-nfl/"
+      }
+    ]
+  },
+  "nfl:1": {
+    "teamName": "Atlanta Falcons",
+    "terms": [
+      "Falcons"
+    ],
+    "sources": [
+      {
+        "key": "ajc.com",
+        "name": "The Atlanta Journal-Constitution",
+        "url": "https://www.ajc.com/sports/atlanta-falcons/"
+      }
+    ]
+  },
+  "nfl:33": {
+    "teamName": "Baltimore Ravens",
+    "terms": [
+      "Ravens"
+    ],
+    "sources": [
+      {
+        "key": "thebanner.com",
+        "name": "The Baltimore Banner",
+        "url": "https://www.thebanner.com/topic/sports/ravens-nfl/"
+      },
+      {
+        "key": "baltimoresun.com",
+        "name": "The Baltimore Sun",
+        "url": "https://www.baltimoresun.com/sports/nfl/baltimore-ravens/"
+      }
+    ]
+  },
+  "nfl:2": {
+    "teamName": "Buffalo Bills",
+    "terms": [
+      "Bills"
+    ],
+    "sources": [
+      {
+        "key": "democratandchronicle.com",
+        "name": "Democrat and Chronicle",
+        "url": "https://www.democratandchronicle.com/sports/bills/"
+      },
+      {
+        "key": "buffalonews.com",
+        "name": "The Buffalo News",
+        "url": "https://buffalonews.com/sports/bills/"
+      }
+    ]
+  },
+  "nfl:29": {
+    "teamName": "Carolina Panthers",
+    "terms": [
+      "Panthers"
+    ],
+    "sources": [
+      {
+        "key": "charlotteobserver.com",
+        "name": "The Charlotte Observer",
+        "url": "https://www.charlotteobserver.com/sports/nfl/carolina-panthers/"
+      }
+    ]
+  },
+  "nfl:3": {
+    "teamName": "Chicago Bears",
+    "terms": [
+      "Bears"
+    ],
+    "sources": [
+      {
+        "key": "chicago.suntimes.com",
+        "name": "Chicago Sun-Times",
+        "url": "https://chicago.suntimes.com/bears"
+      },
+      {
+        "key": "chicagotribune.com",
+        "name": "Chicago Tribune",
+        "url": "https://www.chicagotribune.com/sports/nfl/chicago-bears/"
+      }
+    ]
+  },
+  "nfl:4": {
+    "teamName": "Cincinnati Bengals",
+    "terms": [
+      "Bengals"
+    ],
+    "sources": [
+      {
+        "key": "cincinnati.com",
+        "name": "The Cincinnati Enquirer",
+        "url": "https://www.cincinnati.com/sports/bengals/"
+      }
+    ]
+  },
+  "nfl:5": {
+    "teamName": "Cleveland Browns",
+    "terms": [
+      "Browns"
+    ],
+    "sources": [
+      {
+        "key": "beaconjournal.com",
+        "name": "Akron Beacon Journal",
+        "url": "https://www.beaconjournal.com/sports/browns/"
+      },
+      {
+        "key": "cleveland.com",
+        "name": "The Plain Dealer / cleveland.com",
+        "url": "https://www.cleveland.com/browns/"
+      }
+    ]
+  },
+  "nfl:6": {
+    "teamName": "Dallas Cowboys",
+    "terms": [
+      "Cowboys"
+    ],
+    "sources": [
+      {
+        "key": "star-telegram.com",
+        "name": "Fort Worth Star-Telegram",
+        "url": "https://www.star-telegram.com/sports/nfl/dallas-cowboys/"
+      },
+      {
+        "key": "dallasnews.com",
+        "name": "The Dallas Morning News",
+        "url": "https://www.dallasnews.com/sports/cowboys/"
+      }
+    ]
+  },
+  "nfl:7": {
+    "teamName": "Denver Broncos",
+    "terms": [
+      "Broncos"
+    ],
+    "sources": [
+      {
+        "key": "denvergazette.com",
+        "name": "The Denver Gazette",
+        "url": "https://www.denvergazette.com/category/sports/denver-broncos/"
+      },
+      {
+        "key": "denverpost.com",
+        "name": "The Denver Post",
+        "url": "https://www.denverpost.com/sports/denver-broncos/"
+      }
+    ]
+  },
+  "nfl:8": {
+    "teamName": "Detroit Lions",
+    "terms": [
+      "Lions"
+    ],
+    "sources": [
+      {
+        "key": "freep.com",
+        "name": "Detroit Free Press",
+        "url": "https://www.freep.com/sports/lions/"
+      },
+      {
+        "key": "detroitnews.com",
+        "name": "The Detroit News",
+        "url": "https://www.detroitnews.com/sports/lions/"
+      }
+    ]
+  },
+  "nfl:9": {
+    "teamName": "Green Bay Packers",
+    "terms": [
+      "Packers"
+    ],
+    "sources": [
+      {
+        "key": "greenbaypressgazette.com",
+        "name": "Green Bay Press-Gazette",
+        "url": "https://www.greenbaypressgazette.com/packers/"
+      },
+      {
+        "key": "jsonline.com",
+        "name": "Milwaukee Journal Sentinel",
+        "url": "https://www.jsonline.com/sports/packers/"
+      }
+    ]
+  },
+  "nfl:34": {
+    "teamName": "Houston Texans",
+    "terms": [
+      "Texans"
+    ],
+    "sources": [
+      {
+        "key": "houstonchronicle.com",
+        "name": "Houston Chronicle",
+        "url": "https://www.houstonchronicle.com/sports/texans/"
+      }
+    ]
+  },
+  "nfl:11": {
+    "teamName": "Indianapolis Colts",
+    "terms": [
+      "Colts"
+    ],
+    "sources": [
+      {
+        "key": "indystar.com",
+        "name": "The Indianapolis Star",
+        "url": "https://www.indystar.com/sports/colts/"
+      }
+    ]
+  },
+  "nfl:30": {
+    "teamName": "Jacksonville Jaguars",
+    "terms": [
+      "Jaguars"
+    ],
+    "sources": [
+      {
+        "key": "jacksonville.com",
+        "name": "The Florida Times-Union",
+        "url": "https://www.jacksonville.com/sports/"
+      }
+    ]
+  },
+  "nfl:12": {
+    "teamName": "Kansas City Chiefs",
+    "terms": [
+      "Chiefs"
+    ],
+    "sources": [
+      {
+        "key": "kansascity.com",
+        "name": "The Kansas City Star",
+        "url": "https://www.kansascity.com/sports/nfl/kansas-city-chiefs/"
+      }
+    ]
+  },
+  "nfl:13": {
+    "teamName": "Las Vegas Raiders",
+    "terms": [
+      "Raiders"
+    ],
+    "sources": [
+      {
+        "key": "reviewjournal.com",
+        "name": "Las Vegas Review-Journal",
+        "url": "https://www.reviewjournal.com/sports/raiders/"
+      }
+    ]
+  },
+  "nfl:24": {
+    "teamName": "Los Angeles Chargers",
+    "terms": [
+      "Chargers"
+    ],
+    "sources": [
+      {
+        "key": "latimes.com",
+        "name": "Los Angeles Times",
+        "url": "https://www.latimes.com/sports/chargers"
+      },
+      {
+        "key": "ocregister.com",
+        "name": "Orange County Register",
+        "url": "https://www.ocregister.com/sports/nfl/los-angeles-chargers/"
+      }
+    ]
+  },
+  "nfl:14": {
+    "teamName": "Los Angeles Rams",
+    "terms": [
+      "Rams"
+    ],
+    "sources": [
+      {
+        "key": "latimes.com",
+        "name": "Los Angeles Times",
+        "url": "https://www.latimes.com/sports/rams"
+      },
+      {
+        "key": "ocregister.com",
+        "name": "Orange County Register",
+        "url": "https://www.ocregister.com/sports/nfl/los-angeles-rams/"
+      }
+    ]
+  },
+  "nfl:15": {
+    "teamName": "Miami Dolphins",
+    "terms": [
+      "Dolphins"
+    ],
+    "sources": [
+      {
+        "key": "miamiherald.com",
+        "name": "Miami Herald",
+        "url": "https://www.miamiherald.com/sports/nfl/miami-dolphins/"
+      },
+      {
+        "key": "sun-sentinel.com",
+        "name": "South Florida Sun Sentinel",
+        "url": "https://www.sun-sentinel.com/sports/miami-dolphins/"
+      },
+      {
+        "key": "palmbeachpost.com",
+        "name": "The Palm Beach Post",
+        "url": "https://www.palmbeachpost.com/sports/dolphins/"
+      }
+    ]
+  },
+  "nfl:16": {
+    "teamName": "Minnesota Vikings",
+    "terms": [
+      "Vikings"
+    ],
+    "sources": [
+      {
+        "key": "twincities.com",
+        "name": "St. Paul Pioneer Press",
+        "url": "https://www.twincities.com/sports/nfl/minnesota-vikings/"
+      },
+      {
+        "key": "startribune.com",
+        "name": "The Minnesota Star Tribune",
+        "url": "https://www.startribune.com/sports/vikings"
+      }
+    ]
+  },
+  "nfl:17": {
+    "teamName": "New England Patriots",
+    "terms": [
+      "Patriots"
+    ],
+    "sources": [
+      {
+        "key": "bostonherald.com",
+        "name": "Boston Herald",
+        "url": "https://www.bostonherald.com/sports/nfl/new-england-patriots/"
+      },
+      {
+        "key": "bostonglobe.com",
+        "name": "The Boston Globe",
+        "url": "https://www.bostonglobe.com/sports/football/patriots/"
+      },
+      {
+        "key": "providencejournal.com",
+        "name": "The Providence Journal",
+        "url": "https://www.providencejournal.com/sports/patriots/"
+      }
+    ]
+  },
+  "nfl:18": {
+    "teamName": "New Orleans Saints",
+    "terms": [
+      "Saints"
+    ],
+    "sources": [
+      {
+        "key": "nola.com",
+        "name": "The Times-Picayune / The New Orleans Advocate",
+        "url": "https://www.nola.com/sports/saints/"
+      }
+    ]
+  },
+  "nfl:19": {
+    "teamName": "New York Giants",
+    "terms": [
+      "Giants"
+    ],
+    "sources": [
+      {
+        "key": "nydailynews.com",
+        "name": "New York Daily News",
+        "url": "https://www.nydailynews.com/sports/"
+      },
+      {
+        "key": "nypost.com",
+        "name": "New York Post",
+        "url": "https://nypost.com/sports/"
+      },
+      {
+        "key": "newsday.com",
+        "name": "Newsday",
+        "url": "https://www.newsday.com/sports/football/giants"
+      },
+      {
+        "key": "northjersey.com",
+        "name": "The Record (Bergen County)",
+        "url": "https://www.northjersey.com/sports/"
+      }
+    ]
+  },
+  "nfl:20": {
+    "teamName": "New York Jets",
+    "terms": [
+      "Jets"
+    ],
+    "sources": [
+      {
+        "key": "nydailynews.com",
+        "name": "New York Daily News",
+        "url": "https://www.nydailynews.com/sports/"
+      },
+      {
+        "key": "nypost.com",
+        "name": "New York Post",
+        "url": "https://nypost.com/sports/"
+      },
+      {
+        "key": "newsday.com",
+        "name": "Newsday",
+        "url": "https://www.newsday.com/sports/football/jets"
+      },
+      {
+        "key": "northjersey.com",
+        "name": "The Record (Bergen County)",
+        "url": "https://www.northjersey.com/sports/"
+      }
+    ]
+  },
+  "nfl:21": {
+    "teamName": "Philadelphia Eagles",
+    "terms": [
+      "Eagles"
+    ],
+    "sources": [
+      {
+        "key": "inquirer.com",
+        "name": "The Philadelphia Inquirer",
+        "url": "https://www.inquirer.com/eagles/"
+      }
+    ]
+  },
+  "nfl:23": {
+    "teamName": "Pittsburgh Steelers",
+    "terms": [
+      "Steelers"
+    ],
+    "sources": [
+      {
+        "key": "post-gazette.com",
+        "name": "Pittsburgh Post-Gazette",
+        "url": "https://www.post-gazette.com/sports/steelers"
+      },
+      {
+        "key": "triblive.com",
+        "name": "Tribune-Review / TribLIVE",
+        "url": "https://triblive.com/category/sports/steelers/"
+      }
+    ]
+  },
+  "nfl:25": {
+    "teamName": "San Francisco 49ers",
+    "terms": [
+      "49ers"
+    ],
+    "sources": [
+      {
+        "key": "sfchronicle.com",
+        "name": "San Francisco Chronicle",
+        "url": "https://www.sfchronicle.com/sports/49ers/"
+      },
+      {
+        "key": "mercurynews.com",
+        "name": "The Mercury News",
+        "url": "https://www.mercurynews.com/sports/nfl/san-francisco-49ers/"
+      }
+    ]
+  },
+  "nfl:26": {
+    "teamName": "Seattle Seahawks",
+    "terms": [
+      "Seahawks"
+    ],
+    "sources": [
+      {
+        "key": "thenewstribune.com",
+        "name": "The News Tribune",
+        "url": "https://www.thenewstribune.com/sports/nfl/seattle-seahawks/"
+      },
+      {
+        "key": "seattletimes.com",
+        "name": "The Seattle Times",
+        "url": "https://www.seattletimes.com/sports/seahawks/"
+      }
+    ]
+  },
+  "nfl:27": {
+    "teamName": "Tampa Bay Buccaneers",
+    "terms": [
+      "Buccaneers",
+      "Bucs"
+    ],
+    "sources": [
+      {
+        "key": "tampabay.com",
+        "name": "Tampa Bay Times",
+        "url": "https://www.tampabay.com/sports/bucs/"
+      }
+    ],
+    "query": "(\"Tampa Bay Buccaneers\" OR Bucs)"
+  },
+  "nfl:10": {
+    "teamName": "Tennessee Titans",
+    "terms": [
+      "Titans"
+    ],
+    "sources": [
+      {
+        "key": "tennessean.com",
+        "name": "The Tennessean",
+        "url": "https://www.tennessean.com/sports/titans/"
+      }
+    ]
+  },
+  "nfl:28": {
+    "teamName": "Washington Commanders",
+    "terms": [
+      "Commanders"
+    ],
+    "sources": [
+      {
+        "key": "washingtonpost.com",
+        "name": "The Washington Post",
+        "url": "https://www.washingtonpost.com/sports/commanders/"
+      },
+      {
+        "key": "washingtontimes.com",
+        "name": "The Washington Times",
+        "url": "https://www.washingtontimes.com/sports/"
+      }
+    ]
+  },
+  "nba:1": {
+    "teamName": "Atlanta Hawks",
+    "terms": [
+      "Hawks"
+    ],
+    "sources": [
+      {
+        "key": "ajc.com",
+        "name": "The Atlanta Journal-Constitution",
+        "url": "https://www.ajc.com/sports/atlanta-hawks/"
+      }
+    ]
+  },
+  "nba:2": {
+    "teamName": "Boston Celtics",
+    "terms": [
+      "Celtics"
+    ],
+    "sources": [
+      {
+        "key": "bostonherald.com",
+        "name": "Boston Herald",
+        "url": "https://www.bostonherald.com/sports/nba/boston-celtics/"
+      },
+      {
+        "key": "bostonglobe.com",
+        "name": "The Boston Globe",
+        "url": "https://www.bostonglobe.com/sports/basketball/celtics/?p1=Sports_HeaderNav_TeamPage"
+      }
+    ]
+  },
+  "nba:17": {
+    "teamName": "Brooklyn Nets",
+    "terms": [
+      "Nets"
+    ],
+    "sources": [
+      {
+        "key": "nydailynews.com",
+        "name": "New York Daily News",
+        "url": "https://www.nydailynews.com/sports/nba/brooklyn-nets/"
+      },
+      {
+        "key": "nypost.com",
+        "name": "New York Post",
+        "url": "https://nypost.com/brooklyn-nets/"
+      },
+      {
+        "key": "newsday.com",
+        "name": "Newsday",
+        "url": "https://www.newsday.com/sports/basketball/nets"
+      }
+    ]
+  },
+  "nba:30": {
+    "teamName": "Charlotte Hornets",
+    "terms": [
+      "Hornets"
+    ],
+    "sources": [
+      {
+        "key": "charlotteobserver.com",
+        "name": "The Charlotte Observer",
+        "url": "https://www.charlotteobserver.com/sports/charlotte-hornets/"
+      }
+    ]
+  },
+  "nba:4": {
+    "teamName": "Chicago Bulls",
+    "terms": [
+      "Bulls"
+    ],
+    "sources": [
+      {
+        "key": "chicago.suntimes.com",
+        "name": "Chicago Sun-Times",
+        "url": "https://chicago.suntimes.com/bulls"
+      },
+      {
+        "key": "chicagotribune.com",
+        "name": "Chicago Tribune",
+        "url": "https://www.chicagotribune.com/sports/nba/chicago-bulls/"
+      }
+    ]
+  },
+  "nba:5": {
+    "teamName": "Cleveland Cavaliers",
+    "terms": [
+      "Cavaliers"
+    ],
+    "sources": [
+      {
+        "key": "beaconjournal.com",
+        "name": "Akron Beacon Journal",
+        "url": "https://www.beaconjournal.com/sports/cavs/"
+      },
+      {
+        "key": "news-herald.com",
+        "name": "The News-Herald",
+        "url": "https://www.news-herald.com/sports/nba/cleveland-cavaliers/"
+      },
+      {
+        "key": "cleveland.com",
+        "name": "The Plain Dealer / cleveland.com",
+        "url": "https://www.cleveland.com/cavs/"
+      }
+    ]
+  },
+  "nba:6": {
+    "teamName": "Dallas Mavericks",
+    "terms": [
+      "Mavericks"
+    ],
+    "sources": [
+      {
+        "key": "star-telegram.com",
+        "name": "Fort Worth Star-Telegram",
+        "url": "https://www.star-telegram.com/sports/nba/dallas-mavericks/"
+      },
+      {
+        "key": "dallasnews.com",
+        "name": "The Dallas Morning News",
+        "url": "https://www.dallasnews.com/sports/mavericks/?hootPostID=2115bcfca19102430b63a42418485c1c"
+      }
+    ]
+  },
+  "nba:7": {
+    "teamName": "Denver Nuggets",
+    "terms": [
+      "Nuggets"
+    ],
+    "sources": [
+      {
+        "key": "denvergazette.com",
+        "name": "The Denver Gazette",
+        "url": "https://www.denvergazette.com/category/sports/denver-nuggets/"
+      },
+      {
+        "key": "denverpost.com",
+        "name": "The Denver Post",
+        "url": "https://www.denverpost.com/sports/nba/denver-nuggets/"
+      }
+    ]
+  },
+  "nba:8": {
+    "teamName": "Detroit Pistons",
+    "terms": [
+      "Pistons"
+    ],
+    "sources": [
+      {
+        "key": "freep.com",
+        "name": "Detroit Free Press",
+        "url": "https://www.freep.com/sports/"
+      },
+      {
+        "key": "detroitnews.com",
+        "name": "The Detroit News",
+        "url": "https://www.detroitnews.com/sports/pistons/"
+      }
+    ]
+  },
+  "nba:9": {
+    "teamName": "Golden State Warriors",
+    "terms": [
+      "Warriors"
+    ],
+    "sources": [
+      {
+        "key": "eastbaytimes.com",
+        "name": "East Bay Times",
+        "url": "https://www.eastbaytimes.com/sports/nba/golden-state-warriors/"
+      },
+      {
+        "key": "sfchronicle.com",
+        "name": "San Francisco Chronicle",
+        "url": "https://www.sfchronicle.com/sports/warriors/"
+      },
+      {
+        "key": "mercurynews.com",
+        "name": "The Mercury News",
+        "url": "https://www.mercurynews.com/sports/nba/golden-state-warriors/"
+      }
+    ]
+  },
+  "nba:10": {
+    "teamName": "Houston Rockets",
+    "terms": [
+      "Rockets"
+    ],
+    "sources": [
+      {
+        "key": "houstonchronicle.com",
+        "name": "Houston Chronicle",
+        "url": "https://www.houstonchronicle.com/sports/rockets/"
+      }
+    ]
+  },
+  "nba:11": {
+    "teamName": "Indiana Pacers",
+    "terms": [
+      "Pacers"
+    ],
+    "sources": [
+      {
+        "key": "indystar.com",
+        "name": "The Indianapolis Star",
+        "url": "https://www.indystar.com/sports/pacers/"
+      }
+    ]
+  },
+  "nba:12": {
+    "teamName": "LA Clippers",
+    "terms": [
+      "Clippers"
+    ],
+    "sources": [
+      {
+        "key": "dailynews.com",
+        "name": "Los Angeles Daily News",
+        "url": "https://www.dailynews.com/sports/nba/clippers/"
+      },
+      {
+        "key": "latimes.com",
+        "name": "Los Angeles Times",
+        "url": "https://www.latimes.com/sports/clippers"
+      },
+      {
+        "key": "ocregister.com",
+        "name": "Orange County Register",
+        "url": "https://www.ocregister.com/sports/nba/clippers/"
+      }
+    ]
+  },
+  "nba:13": {
+    "teamName": "Los Angeles Lakers",
+    "terms": [
+      "Lakers"
+    ],
+    "sources": [
+      {
+        "key": "dailynews.com",
+        "name": "Los Angeles Daily News",
+        "url": "https://www.dailynews.com/sports/nba/lakers/"
+      },
+      {
+        "key": "latimes.com",
+        "name": "Los Angeles Times",
+        "url": "https://www.latimes.com/sports/lakers"
+      },
+      {
+        "key": "ocregister.com",
+        "name": "Orange County Register",
+        "url": "https://www.ocregister.com/sports/nba/lakers/"
+      }
+    ]
+  },
+  "nba:29": {
+    "teamName": "Memphis Grizzlies",
+    "terms": [
+      "Grizzlies"
+    ],
+    "sources": [
+      {
+        "key": "commercialappeal.com",
+        "name": "The Commercial Appeal",
+        "url": "https://www.commercialappeal.com/sports/grizzlies/"
+      }
+    ]
+  },
+  "nba:14": {
+    "teamName": "Miami Heat",
+    "terms": [
+      "Heat"
+    ],
+    "sources": [
+      {
+        "key": "miamiherald.com",
+        "name": "Miami Herald",
+        "url": "https://www.miamiherald.com/sports/nba/miami-heat/"
+      },
+      {
+        "key": "sun-sentinel.com",
+        "name": "South Florida Sun Sentinel",
+        "url": "https://www.sun-sentinel.com/sports/nba/miami-heat/"
+      }
+    ]
+  },
+  "nba:15": {
+    "teamName": "Milwaukee Bucks",
+    "terms": [
+      "Bucks"
+    ],
+    "sources": [
+      {
+        "key": "jsonline.com",
+        "name": "Milwaukee Journal Sentinel",
+        "url": "https://www.jsonline.com/sports/bucks/"
+      }
+    ]
+  },
+  "nba:16": {
+    "teamName": "Minnesota Timberwolves",
+    "terms": [
+      "Timberwolves"
+    ],
+    "sources": [
+      {
+        "key": "twincities.com",
+        "name": "St. Paul Pioneer Press",
+        "url": "https://www.twincities.com/sports/nba/minnesota-timberwolves/"
+      },
+      {
+        "key": "startribune.com",
+        "name": "The Minnesota Star Tribune",
+        "url": "https://www.startribune.com/sports/wolves"
+      }
+    ]
+  },
+  "nba:3": {
+    "teamName": "New Orleans Pelicans",
+    "terms": [
+      "Pelicans"
+    ],
+    "sources": [
+      {
+        "key": "nola.com",
+        "name": "The Times-Picayune / The New Orleans Advocate",
+        "url": "https://www.nola.com/sports/pelicans/"
+      }
+    ]
+  },
+  "nba:18": {
+    "teamName": "New York Knicks",
+    "terms": [
+      "Knicks"
+    ],
+    "sources": [
+      {
+        "key": "nydailynews.com",
+        "name": "New York Daily News",
+        "url": "https://www.nydailynews.com/sports/nba/new-york-knicks/"
+      },
+      {
+        "key": "nypost.com",
+        "name": "New York Post",
+        "url": "https://nypost.com/new-york-knicks/"
+      },
+      {
+        "key": "newsday.com",
+        "name": "Newsday",
+        "url": "https://www.newsday.com/sports/basketball/knicks"
+      }
+    ]
+  },
+  "nba:25": {
+    "teamName": "Oklahoma City Thunder",
+    "terms": [
+      "Thunder"
+    ],
+    "sources": [
+      {
+        "key": "oklahoman.com",
+        "name": "The Oklahoman",
+        "url": "https://www.oklahoman.com/sports/thunder/"
+      },
+      {
+        "key": "tulsaworld.com",
+        "name": "Tulsa World",
+        "url": "https://tulsaworld.com/sports/professional/nba/"
+      }
+    ]
+  },
+  "nba:19": {
+    "teamName": "Orlando Magic",
+    "terms": [
+      "Magic"
+    ],
+    "sources": [
+      {
+        "key": "orlandosentinel.com",
+        "name": "Orlando Sentinel",
+        "url": "https://www.orlandosentinel.com/sports/nba/orlando-magic/"
+      }
+    ]
+  },
+  "nba:20": {
+    "teamName": "Philadelphia 76ers",
+    "terms": [
+      "76ers"
+    ],
+    "sources": [
+      {
+        "key": "inquirer.com",
+        "name": "The Philadelphia Inquirer",
+        "url": "https://www.inquirer.com/sixers/"
+      }
+    ]
+  },
+  "nba:21": {
+    "teamName": "Phoenix Suns",
+    "terms": [
+      "Suns"
+    ],
+    "sources": [
+      {
+        "key": "azcentral.com",
+        "name": "The Arizona Republic",
+        "url": "https://www.azcentral.com/sports/suns-nba/"
+      }
+    ]
+  },
+  "nba:22": {
+    "teamName": "Portland Trail Blazers",
+    "terms": [
+      "Trail Blazers"
+    ],
+    "sources": [
+      {
+        "key": "portlandtribune.com",
+        "name": "Portland Tribune",
+        "url": "https://www.portlandtribune.com/category/sports/"
+      },
+      {
+        "key": "oregonlive.com",
+        "name": "The Oregonian / OregonLive",
+        "url": "https://www.oregonlive.com/blazers/"
+      }
+    ]
+  },
+  "nba:23": {
+    "teamName": "Sacramento Kings",
+    "terms": [
+      "Kings"
+    ],
+    "sources": [
+      {
+        "key": "sacbee.com",
+        "name": "The Sacramento Bee",
+        "url": "https://www.sacbee.com/sports/nba/sacramento-kings/"
+      }
+    ]
+  },
+  "nba:24": {
+    "teamName": "San Antonio Spurs",
+    "terms": [
+      "Spurs"
+    ],
+    "sources": [
+      {
+        "key": "expressnews.com",
+        "name": "San Antonio Express-News",
+        "url": "https://www.expressnews.com/sports/spurs/"
+      }
+    ]
+  },
+  "nba:28": {
+    "teamName": "Toronto Raptors",
+    "terms": [
+      "Raptors"
+    ],
+    "sources": [
+      {
+        "key": "theglobeandmail.com",
+        "name": "The Globe and Mail",
+        "url": "https://www.theglobeandmail.com/topics/toronto-raptors/"
+      },
+      {
+        "key": "thestar.com",
+        "name": "Toronto Star",
+        "url": "https://www.thestar.com/sports/raptors/"
+      },
+      {
+        "key": "torontosun.com",
+        "name": "Toronto Sun",
+        "url": "https://torontosun.com/category/sports/basketball/nba/toronto-raptors/"
+      }
+    ]
+  },
+  "nba:26": {
+    "teamName": "Utah Jazz",
+    "terms": [
+      "Jazz"
+    ],
+    "sources": [
+      {
+        "key": "deseret.com",
+        "name": "Deseret News",
+        "url": "https://www.deseret.com/sports/utah-jazz/"
+      },
+      {
+        "key": "sltrib.com",
+        "name": "The Salt Lake Tribune",
+        "url": "https://www.sltrib.com/sports/jazz/"
+      }
+    ]
+  },
+  "nba:27": {
+    "teamName": "Washington Wizards",
+    "terms": [
+      "Wizards"
+    ],
+    "sources": [
+      {
+        "key": "washingtonpost.com",
+        "name": "The Washington Post",
+        "url": "https://www.washingtonpost.com/sports/wizards/"
+      },
+      {
+        "key": "washingtontimes.com",
+        "name": "The Washington Times",
+        "url": "https://www.washingtontimes.com/sports/washington-wizards/"
+      }
+    ]
+  },
+  "nhl:25": {
+    "teamName": "Anaheim Ducks",
+    "terms": [
+      "Ducks"
+    ],
+    "sources": [
+      {
+        "key": "latimes.com",
+        "name": "Los Angeles Times",
+        "url": "https://www.latimes.com/sports/hockey/ducks"
+      },
+      {
+        "key": "ocregister.com",
+        "name": "Orange County Register",
+        "url": "https://www.ocregister.com/sports/nhl/anaheim-ducks/"
+      }
+    ]
+  },
+  "nhl:1": {
+    "teamName": "Boston Bruins",
+    "terms": [
+      "Bruins"
+    ],
+    "sources": [
+      {
+        "key": "bostonherald.com",
+        "name": "Boston Herald",
+        "url": "https://www.bostonherald.com/sports/nhl/boston-bruins/"
+      },
+      {
+        "key": "bostonglobe.com",
+        "name": "The Boston Globe",
+        "url": "https://www.bostonglobe.com/sports/hockey/bruins/"
+      }
+    ]
+  },
+  "nhl:2": {
+    "teamName": "Buffalo Sabres",
+    "terms": [
+      "Sabres"
+    ],
+    "sources": [
+      {
+        "key": "buffalonews.com",
+        "name": "The Buffalo News",
+        "url": "https://buffalonews.com/sports/sabres/"
+      }
+    ]
+  },
+  "nhl:3": {
+    "teamName": "Calgary Flames",
+    "terms": [
+      "Flames"
+    ],
+    "sources": [
+      {
+        "key": "calgaryherald.com",
+        "name": "Calgary Herald",
+        "url": "https://calgaryherald.com/category/sports/hockey/nhl/calgary-flames/"
+      },
+      {
+        "key": "calgarysun.com",
+        "name": "Calgary Sun",
+        "url": "https://calgarysun.com/category/sports/hockey/nhl/calgary-flames/"
+      }
+    ]
+  },
+  "nhl:7": {
+    "teamName": "Carolina Hurricanes",
+    "terms": [
+      "Hurricanes"
+    ],
+    "sources": [
+      {
+        "key": "newsobserver.com",
+        "name": "The News & Observer",
+        "url": "https://www.newsobserver.com/sports/nhl/carolina-hurricanes/"
+      }
+    ]
+  },
+  "nhl:4": {
+    "teamName": "Chicago Blackhawks",
+    "terms": [
+      "Blackhawks"
+    ],
+    "sources": [
+      {
+        "key": "chicago.suntimes.com",
+        "name": "Chicago Sun-Times",
+        "url": "https://chicago.suntimes.com/blackhawks"
+      },
+      {
+        "key": "chicagotribune.com",
+        "name": "Chicago Tribune",
+        "url": "https://www.chicagotribune.com/sports/nhl/chicago-blackhawks/"
+      },
+      {
+        "key": "dailyherald.com",
+        "name": "Daily Herald",
+        "url": "https://www.dailyherald.com/pro-sports/chicago-blackhawks/"
+      }
+    ]
+  },
+  "nhl:17": {
+    "teamName": "Colorado Avalanche",
+    "terms": [
+      "Avalanche"
+    ],
+    "sources": [
+      {
+        "key": "denvergazette.com",
+        "name": "The Denver Gazette",
+        "url": "https://denvergazette.com/category/sports/colorado-avalanche/"
+      },
+      {
+        "key": "denverpost.com",
+        "name": "The Denver Post",
+        "url": "https://www.denverpost.com/sports/nhl/colorado-avalanche/"
+      },
+      {
+        "key": "gazette.com",
+        "name": "The Gazette",
+        "url": "https://gazette.com/category/sports/colorado-avalanche/"
+      }
+    ]
+  },
+  "nhl:29": {
+    "teamName": "Columbus Blue Jackets",
+    "terms": [
+      "Blue Jackets"
+    ],
+    "sources": [
+      {
+        "key": "dispatch.com",
+        "name": "The Columbus Dispatch",
+        "url": "https://www.dispatch.com/sports/columbus-blue-jackets/"
+      }
+    ]
+  },
+  "nhl:9": {
+    "teamName": "Dallas Stars",
+    "terms": [
+      "Stars"
+    ],
+    "sources": [
+      {
+        "key": "star-telegram.com",
+        "name": "Fort Worth Star-Telegram",
+        "url": "https://www.star-telegram.com/sports/nhl/dallas-stars/"
+      },
+      {
+        "key": "dallasnews.com",
+        "name": "The Dallas Morning News",
+        "url": "https://www.dallasnews.com/sports/stars/"
+      }
+    ]
+  },
+  "nhl:5": {
+    "teamName": "Detroit Red Wings",
+    "terms": [
+      "Red Wings"
+    ],
+    "sources": [
+      {
+        "key": "freep.com",
+        "name": "Detroit Free Press",
+        "url": "https://www.freep.com/sports/red-wings/"
+      },
+      {
+        "key": "detroitnews.com",
+        "name": "The Detroit News",
+        "url": "https://www.detroitnews.com/sports/red-wings/"
+      }
+    ]
+  },
+  "nhl:6": {
+    "teamName": "Edmonton Oilers",
+    "terms": [
+      "Oilers"
+    ],
+    "sources": [
+      {
+        "key": "edmontonjournal.com",
+        "name": "Edmonton Journal",
+        "url": "https://edmontonjournal.com/category/sports/hockey/nhl/edmonton-oilers/"
+      },
+      {
+        "key": "edmontonsun.com",
+        "name": "Edmonton Sun",
+        "url": "https://edmontonsun.com/category/sports/hockey/nhl/edmonton-oilers/"
+      }
+    ]
+  },
+  "nhl:26": {
+    "teamName": "Florida Panthers",
+    "terms": [
+      "Panthers"
+    ],
+    "sources": [
+      {
+        "key": "miamiherald.com",
+        "name": "Miami Herald",
+        "url": "https://www.miamiherald.com/sports/nhl/florida-panthers/"
+      },
+      {
+        "key": "sun-sentinel.com",
+        "name": "South Florida Sun Sentinel",
+        "url": "https://www.sun-sentinel.com/sports/nhl/florida-panthers/"
+      },
+      {
+        "key": "palmbeachpost.com",
+        "name": "The Palm Beach Post",
+        "url": "https://www.palmbeachpost.com/sports/"
+      }
+    ]
+  },
+  "nhl:8": {
+    "teamName": "Los Angeles Kings",
+    "terms": [
+      "Kings"
+    ],
+    "sources": [
+      {
+        "key": "dailynews.com",
+        "name": "Los Angeles Daily News",
+        "url": "https://www.dailynews.com/sports/nhl/los-angeles-kings/"
+      },
+      {
+        "key": "latimes.com",
+        "name": "Los Angeles Times",
+        "url": "https://www.latimes.com/sports/hockey/kings"
+      }
+    ]
+  },
+  "nhl:30": {
+    "teamName": "Minnesota Wild",
+    "terms": [
+      "Wild"
+    ],
+    "sources": [
+      {
+        "key": "twincities.com",
+        "name": "St. Paul Pioneer Press",
+        "url": "https://www.twincities.com/sports/nhl/minnesota-wild/"
+      },
+      {
+        "key": "startribune.com",
+        "name": "The Minnesota Star Tribune",
+        "url": "https://www.startribune.com/sports/wild"
+      }
+    ]
+  },
+  "nhl:10": {
+    "teamName": "Montréal Canadiens",
+    "terms": [
+      "Canadiens",
+      "Canadien",
+      "Habs"
+    ],
+    "sources": [
+      {
+        "key": "lapresse.ca",
+        "name": "La Presse",
+        "url": "https://www.lapresse.ca/sports/hockey/"
+      },
+      {
+        "key": "journaldemontreal.com",
+        "name": "Le Journal de Montréal",
+        "url": "https://www.journaldemontreal.com/sports/hockey/canadien"
+      },
+      {
+        "key": "montrealgazette.com",
+        "name": "Montreal Gazette",
+        "url": "https://montrealgazette.com/canadiens"
+      }
+    ],
+    "query": "(\"Montreal Canadiens\" OR \"Canadien de Montréal\")"
+  },
+  "nhl:27": {
+    "teamName": "Nashville Predators",
+    "terms": [
+      "Predators"
+    ],
+    "sources": [
+      {
+        "key": "tennessean.com",
+        "name": "The Tennessean",
+        "url": "https://www.tennessean.com/sports/predators/"
+      }
+    ]
+  },
+  "nhl:11": {
+    "teamName": "New Jersey Devils",
+    "terms": [
+      "Devils"
+    ],
+    "sources": [
+      {
+        "key": "northjersey.com",
+        "name": "The Record (Bergen County)",
+        "url": "https://www.northjersey.com/sports/devils/"
+      },
+      {
+        "key": "nj.com",
+        "name": "The Star-Ledger (NJ.com)",
+        "url": "https://www.nj.com/devils/"
+      }
+    ]
+  },
+  "nhl:12": {
+    "teamName": "New York Islanders",
+    "terms": [
+      "Islanders"
+    ],
+    "sources": [
+      {
+        "key": "nypost.com",
+        "name": "New York Post",
+        "url": "https://nypost.com/new-york-islanders/"
+      },
+      {
+        "key": "newsday.com",
+        "name": "Newsday",
+        "url": "https://www.newsday.com/sports/hockey/islanders"
+      }
+    ]
+  },
+  "nhl:13": {
+    "teamName": "New York Rangers",
+    "terms": [
+      "Rangers"
+    ],
+    "sources": [
+      {
+        "key": "nydailynews.com",
+        "name": "New York Daily News",
+        "url": "https://www.nydailynews.com/sports/hockey/"
+      },
+      {
+        "key": "nypost.com",
+        "name": "New York Post",
+        "url": "https://nypost.com/new-york-rangers/"
+      },
+      {
+        "key": "newsday.com",
+        "name": "Newsday",
+        "url": "https://www.newsday.com/sports/hockey/rangers"
+      }
+    ]
+  },
+  "nhl:14": {
+    "teamName": "Ottawa Senators",
+    "terms": [
+      "Senators",
+      "Sénateurs"
+    ],
+    "sources": [
+      {
+        "key": "ledroit.com",
+        "name": "Le Droit",
+        "url": "https://www.ledroit.com/sports/hockey/senateurs/"
+      },
+      {
+        "key": "ottawacitizen.com",
+        "name": "Ottawa Citizen",
+        "url": "https://ottawacitizen.com/category/sports/hockey/nhl/senators-extra/"
+      },
+      {
+        "key": "ottawasun.com",
+        "name": "Ottawa Sun",
+        "url": "https://ottawasun.com/category/sports/hockey/nhl/ottawa-senators/"
+      }
+    ],
+    "query": "(\"Ottawa Senators\" OR \"Sénateurs\")"
+  },
+  "nhl:15": {
+    "teamName": "Philadelphia Flyers",
+    "terms": [
+      "Flyers"
+    ],
+    "sources": [
+      {
+        "key": "inquirer.com",
+        "name": "The Philadelphia Inquirer",
+        "url": "https://www.inquirer.com/flyers/"
+      }
+    ]
+  },
+  "nhl:16": {
+    "teamName": "Pittsburgh Penguins",
+    "terms": [
+      "Penguins"
+    ],
+    "sources": [
+      {
+        "key": "post-gazette.com",
+        "name": "Pittsburgh Post-Gazette",
+        "url": "https://www.post-gazette.com/sports/penguins"
+      },
+      {
+        "key": "triblive.com",
+        "name": "Tribune-Review / TribLIVE",
+        "url": "https://triblive.com/sports/penguins/"
+      }
+    ]
+  },
+  "nhl:18": {
+    "teamName": "San Jose Sharks",
+    "terms": [
+      "Sharks"
+    ],
+    "sources": [
+      {
+        "key": "sfchronicle.com",
+        "name": "San Francisco Chronicle",
+        "url": "https://www.sfchronicle.com/sports/sharks/"
+      },
+      {
+        "key": "mercurynews.com",
+        "name": "The Mercury News",
+        "url": "https://www.mercurynews.com/sports/nhl/san-jose-sharks/"
+      }
+    ]
+  },
+  "nhl:124292": {
+    "teamName": "Seattle Kraken",
+    "terms": [
+      "Kraken"
+    ],
+    "sources": [
+      {
+        "key": "seattletimes.com",
+        "name": "The Seattle Times",
+        "url": "https://www.seattletimes.com/sports/kraken/"
+      }
+    ]
+  },
+  "nhl:19": {
+    "teamName": "St. Louis Blues",
+    "terms": [
+      "Blues"
+    ],
+    "sources": [
+      {
+        "key": "stltoday.com",
+        "name": "St. Louis Post-Dispatch",
+        "url": "https://www.stltoday.com/sports/professional/nhl/blues/"
+      }
+    ]
+  },
+  "nhl:20": {
+    "teamName": "Tampa Bay Lightning",
+    "terms": [
+      "Lightning"
+    ],
+    "sources": [
+      {
+        "key": "tampabay.com",
+        "name": "Tampa Bay Times",
+        "url": "https://www.tampabay.com/sports/lightning/"
+      }
+    ]
+  },
+  "nhl:21": {
+    "teamName": "Toronto Maple Leafs",
+    "terms": [
+      "Maple Leafs"
+    ],
+    "sources": [
+      {
+        "key": "thestar.com",
+        "name": "Toronto Star",
+        "url": "https://www.thestar.com/sports/hockey/"
+      },
+      {
+        "key": "torontosun.com",
+        "name": "Toronto Sun",
+        "url": "https://torontosun.com/category/sports/hockey/nhl/toronto-maple-leafs/"
+      }
+    ]
+  },
+  "nhl:129764": {
+    "teamName": "Utah Mammoth",
+    "terms": [
+      "Mammoth"
+    ],
+    "sources": [
+      {
+        "key": "deseret.com",
+        "name": "Deseret News",
+        "url": "https://www.deseret.com/sports/utah-hockey/"
+      },
+      {
+        "key": "sltrib.com",
+        "name": "The Salt Lake Tribune",
+        "url": "https://www.sltrib.com/sports/utah-hockey-club/"
+      }
+    ]
+  },
+  "nhl:22": {
+    "teamName": "Vancouver Canucks",
+    "terms": [
+      "Canucks"
+    ],
+    "sources": [
+      {
+        "key": "theprovince.com",
+        "name": "The Province",
+        "url": "https://theprovince.com/category/sports/hockey/nhl/vancouver-canucks/"
+      },
+      {
+        "key": "vancouversun.com",
+        "name": "The Vancouver Sun",
+        "url": "https://vancouversun.com/category/sports/hockey/nhl/vancouver-canucks/"
+      }
+    ]
+  },
+  "nhl:37": {
+    "teamName": "Vegas Golden Knights",
+    "terms": [
+      "Golden Knights"
+    ],
+    "sources": [
+      {
+        "key": "reviewjournal.com",
+        "name": "Las Vegas Review-Journal",
+        "url": "https://www.reviewjournal.com/sports/goldenknights/"
+      },
+      {
+        "key": "lasvegassun.com",
+        "name": "Las Vegas Sun",
+        "url": "https://lasvegassun.com/news/sports/nhl/vgk/"
+      }
+    ]
+  },
+  "nhl:23": {
+    "teamName": "Washington Capitals",
+    "terms": [
+      "Capitals"
+    ],
+    "sources": [
+      {
+        "key": "washingtonpost.com",
+        "name": "The Washington Post",
+        "url": "https://www.washingtonpost.com/sports/capitals/"
+      },
+      {
+        "key": "washingtontimes.com",
+        "name": "The Washington Times",
+        "url": "https://www.washingtontimes.com/categories/sports/washington-capitals/"
+      }
+    ]
+  },
+  "nhl:28": {
+    "teamName": "Winnipeg Jets",
+    "terms": [
+      "Jets"
+    ],
+    "sources": [
+      {
+        "key": "winnipegfreepress.com",
+        "name": "Winnipeg Free Press",
+        "url": "https://www.winnipegfreepress.com/sports/hockey/jets"
+      },
+      {
+        "key": "winnipegsun.com",
+        "name": "Winnipeg Sun",
+        "url": "https://www.winnipegsun.com/sports/winnipeg/"
+      }
+    ]
+  },
+  "mlb:29": {
+    "teamName": "Arizona Diamondbacks",
+    "terms": [
+      "Diamondbacks"
+    ],
+    "sources": [
+      {
+        "key": "azcentral.com",
+        "name": "The Arizona Republic",
+        "url": "https://www.azcentral.com/sports/diamondbacks-mlb/"
+      }
+    ]
+  },
+  "mlb:11": {
+    "teamName": "Athletics",
+    "terms": [
+      "Athletics"
+    ],
+    "sources": [
+      {
+        "key": "sfchronicle.com",
+        "name": "San Francisco Chronicle",
+        "url": "https://www.sfchronicle.com/sports/"
+      },
+      {
+        "key": "mercurynews.com",
+        "name": "The Mercury News",
+        "url": "https://www.mercurynews.com/sports/mlb/oakland-athletics/"
+      },
+      {
+        "key": "sacbee.com",
+        "name": "The Sacramento Bee",
+        "url": "https://www.sacbee.com/sports/mlb/"
+      }
+    ]
+  },
+  "mlb:15": {
+    "teamName": "Atlanta Braves",
+    "terms": [
+      "Braves"
+    ],
+    "sources": [
+      {
+        "key": "ajc.com",
+        "name": "The Atlanta Journal-Constitution",
+        "url": "https://www.ajc.com/sports/atlanta-braves/"
+      }
+    ]
+  },
+  "mlb:1": {
+    "teamName": "Baltimore Orioles",
+    "terms": [
+      "Orioles"
+    ],
+    "sources": [
+      {
+        "key": "thebanner.com",
+        "name": "The Baltimore Banner",
+        "url": "https://www.thebanner.com/topic/sports/orioles-mlb/"
+      },
+      {
+        "key": "baltimoresun.com",
+        "name": "The Baltimore Sun",
+        "url": "https://www.baltimoresun.com/sports/mlb/baltimore-orioles/"
+      }
+    ]
+  },
+  "mlb:2": {
+    "teamName": "Boston Red Sox",
+    "terms": [
+      "Red Sox"
+    ],
+    "sources": [
+      {
+        "key": "bostonherald.com",
+        "name": "Boston Herald",
+        "url": "https://www.bostonherald.com/sports/mlb/boston-red-sox/"
+      },
+      {
+        "key": "bostonglobe.com",
+        "name": "The Boston Globe",
+        "url": "https://www.bostonglobe.com/sports/baseball/redsox/"
+      },
+      {
+        "key": "providencejournal.com",
+        "name": "The Providence Journal",
+        "url": "https://www.providencejournal.com/sports/"
+      }
+    ]
+  },
+  "mlb:16": {
+    "teamName": "Chicago Cubs",
+    "terms": [
+      "Cubs"
+    ],
+    "sources": [
+      {
+        "key": "chicago.suntimes.com",
+        "name": "Chicago Sun-Times",
+        "url": "https://chicago.suntimes.com/cubs"
+      },
+      {
+        "key": "chicagotribune.com",
+        "name": "Chicago Tribune",
+        "url": "https://www.chicagotribune.com/sports/"
+      },
+      {
+        "key": "dailyherald.com",
+        "name": "Daily Herald",
+        "url": "https://www.dailyherald.com/pro-sports/chicago-cubs/"
+      }
+    ]
+  },
+  "mlb:4": {
+    "teamName": "Chicago White Sox",
+    "terms": [
+      "White Sox"
+    ],
+    "sources": [
+      {
+        "key": "chicago.suntimes.com",
+        "name": "Chicago Sun-Times",
+        "url": "https://chicago.suntimes.com/white-sox"
+      },
+      {
+        "key": "chicagotribune.com",
+        "name": "Chicago Tribune",
+        "url": "https://www.chicagotribune.com/sports/"
+      },
+      {
+        "key": "dailyherald.com",
+        "name": "Daily Herald",
+        "url": "https://www.dailyherald.com/pro-sports/chicago-white-sox/"
+      }
+    ]
+  },
+  "mlb:17": {
+    "teamName": "Cincinnati Reds",
+    "terms": [
+      "Reds"
+    ],
+    "sources": [
+      {
+        "key": "daytondailynews.com",
+        "name": "Dayton Daily News",
+        "url": "https://www.daytondailynews.com/sports/cincinnati-reds/"
+      },
+      {
+        "key": "cincinnati.com",
+        "name": "The Cincinnati Enquirer",
+        "url": "https://www.cincinnati.com/sports/"
+      }
+    ]
+  },
+  "mlb:5": {
+    "teamName": "Cleveland Guardians",
+    "terms": [
+      "Guardians"
+    ],
+    "sources": [
+      {
+        "key": "beaconjournal.com",
+        "name": "Akron Beacon Journal",
+        "url": "https://www.beaconjournal.com/sports/cleveland-guardians/"
+      },
+      {
+        "key": "cleveland.com",
+        "name": "The Plain Dealer / cleveland.com",
+        "url": "https://www.cleveland.com/guardians/"
+      }
+    ]
+  },
+  "mlb:27": {
+    "teamName": "Colorado Rockies",
+    "terms": [
+      "Rockies"
+    ],
+    "sources": [
+      {
+        "key": "denvergazette.com",
+        "name": "The Denver Gazette",
+        "url": "https://www.denvergazette.com/tag/colorado-rockies/"
+      },
+      {
+        "key": "denverpost.com",
+        "name": "The Denver Post",
+        "url": "https://www.denverpost.com/sports/mlb/colorado-rockies/"
+      }
+    ]
+  },
+  "mlb:6": {
+    "teamName": "Detroit Tigers",
+    "terms": [
+      "Tigers"
+    ],
+    "sources": [
+      {
+        "key": "freep.com",
+        "name": "Detroit Free Press",
+        "url": "https://www.freep.com/sports/tigers/"
+      },
+      {
+        "key": "detroitnews.com",
+        "name": "The Detroit News",
+        "url": "https://www.detroitnews.com/sports/tigers/"
+      }
+    ]
+  },
+  "mlb:18": {
+    "teamName": "Houston Astros",
+    "terms": [
+      "Astros"
+    ],
+    "sources": [
+      {
+        "key": "houstonchronicle.com",
+        "name": "Houston Chronicle",
+        "url": "https://www.houstonchronicle.com/sports/astros/"
+      }
+    ]
+  },
+  "mlb:7": {
+    "teamName": "Kansas City Royals",
+    "terms": [
+      "Royals"
+    ],
+    "sources": [
+      {
+        "key": "kansascity.com",
+        "name": "The Kansas City Star",
+        "url": "https://www.kansascity.com/sports/mlb/kansas-city-royals/"
+      }
+    ]
+  },
+  "mlb:3": {
+    "teamName": "Los Angeles Angels",
+    "terms": [
+      "Angels"
+    ],
+    "sources": [
+      {
+        "key": "latimes.com",
+        "name": "Los Angeles Times",
+        "url": "https://www.latimes.com/sports/angels"
+      },
+      {
+        "key": "ocregister.com",
+        "name": "Orange County Register",
+        "url": "https://www.ocregister.com/sports/mlb/los-angeles-angels/"
+      }
+    ]
+  },
+  "mlb:19": {
+    "teamName": "Los Angeles Dodgers",
+    "terms": [
+      "Dodgers"
+    ],
+    "sources": [
+      {
+        "key": "dailynews.com",
+        "name": "Los Angeles Daily News",
+        "url": "https://www.dailynews.com/sports/mlb/los-angeles-dodgers/"
+      },
+      {
+        "key": "latimes.com",
+        "name": "Los Angeles Times",
+        "url": "https://www.latimes.com/sports/dodgers"
+      },
+      {
+        "key": "ocregister.com",
+        "name": "Orange County Register",
+        "url": "https://www.ocregister.com/sports/mlb/los-angeles-dodgers/"
+      }
+    ]
+  },
+  "mlb:28": {
+    "teamName": "Miami Marlins",
+    "terms": [
+      "Marlins"
+    ],
+    "sources": [
+      {
+        "key": "miamiherald.com",
+        "name": "Miami Herald",
+        "url": "https://www.miamiherald.com/sports/mlb/miami-marlins/"
+      },
+      {
+        "key": "sun-sentinel.com",
+        "name": "South Florida Sun Sentinel",
+        "url": "https://www.sun-sentinel.com/sports/mlb/miami-marlins/"
+      }
+    ]
+  },
+  "mlb:8": {
+    "teamName": "Milwaukee Brewers",
+    "terms": [
+      "Brewers"
+    ],
+    "sources": [
+      {
+        "key": "jsonline.com",
+        "name": "Milwaukee Journal Sentinel",
+        "url": "https://www.jsonline.com/sports/"
+      }
+    ]
+  },
+  "mlb:9": {
+    "teamName": "Minnesota Twins",
+    "terms": [
+      "Twins"
+    ],
+    "sources": [
+      {
+        "key": "twincities.com",
+        "name": "St. Paul Pioneer Press",
+        "url": "https://www.twincities.com/sports/mlb/minnesota-twins/"
+      },
+      {
+        "key": "startribune.com",
+        "name": "The Minnesota Star Tribune",
+        "url": "https://www.startribune.com/sports/twins"
+      }
+    ]
+  },
+  "mlb:21": {
+    "teamName": "New York Mets",
+    "terms": [
+      "Mets"
+    ],
+    "sources": [
+      {
+        "key": "nydailynews.com",
+        "name": "New York Daily News",
+        "url": "https://www.nydailynews.com/sports/mlb/new-york-mets/"
+      },
+      {
+        "key": "nypost.com",
+        "name": "New York Post",
+        "url": "https://nypost.com/new-york-mets/"
+      },
+      {
+        "key": "newsday.com",
+        "name": "Newsday",
+        "url": "https://www.newsday.com/sports/baseball/mets"
+      }
+    ]
+  },
+  "mlb:10": {
+    "teamName": "New York Yankees",
+    "terms": [
+      "Yankees"
+    ],
+    "sources": [
+      {
+        "key": "nydailynews.com",
+        "name": "New York Daily News",
+        "url": "https://www.nydailynews.com/sports/mlb/new-york-yankees/"
+      },
+      {
+        "key": "nypost.com",
+        "name": "New York Post",
+        "url": "https://nypost.com/new-york-yankees/"
+      },
+      {
+        "key": "newsday.com",
+        "name": "Newsday",
+        "url": "https://www.newsday.com/sports/baseball/yankees"
+      }
+    ]
+  },
+  "mlb:22": {
+    "teamName": "Philadelphia Phillies",
+    "terms": [
+      "Phillies"
+    ],
+    "sources": [
+      {
+        "key": "inquirer.com",
+        "name": "The Philadelphia Inquirer",
+        "url": "https://www.inquirer.com/phillies/"
+      }
+    ]
+  },
+  "mlb:23": {
+    "teamName": "Pittsburgh Pirates",
+    "terms": [
+      "Pirates"
+    ],
+    "sources": [
+      {
+        "key": "post-gazette.com",
+        "name": "Pittsburgh Post-Gazette",
+        "url": "https://www.post-gazette.com/sports/pirates"
+      },
+      {
+        "key": "triblive.com",
+        "name": "Tribune-Review / TribLIVE",
+        "url": "https://triblive.com/category/sports/pirates/"
+      }
+    ]
+  },
+  "mlb:25": {
+    "teamName": "San Diego Padres",
+    "terms": [
+      "Padres"
+    ],
+    "sources": [
+      {
+        "key": "sandiegouniontribune.com",
+        "name": "The San Diego Union-Tribune",
+        "url": "https://www.sandiegouniontribune.com/sports/mlb/san-diego-padres/"
+      }
+    ]
+  },
+  "mlb:26": {
+    "teamName": "San Francisco Giants",
+    "terms": [
+      "Giants"
+    ],
+    "sources": [
+      {
+        "key": "sfchronicle.com",
+        "name": "San Francisco Chronicle",
+        "url": "https://www.sfchronicle.com/sports/giants/"
+      },
+      {
+        "key": "mercurynews.com",
+        "name": "The Mercury News",
+        "url": "https://www.mercurynews.com/sports/mlb/san-francisco-giants/"
+      }
+    ]
+  },
+  "mlb:12": {
+    "teamName": "Seattle Mariners",
+    "terms": [
+      "Mariners"
+    ],
+    "sources": [
+      {
+        "key": "thenewstribune.com",
+        "name": "The News Tribune",
+        "url": "https://www.thenewstribune.com/sports/mlb/seattle-mariners/"
+      },
+      {
+        "key": "seattletimes.com",
+        "name": "The Seattle Times",
+        "url": "https://www.seattletimes.com/sports/mariners/"
+      }
+    ]
+  },
+  "mlb:24": {
+    "teamName": "St. Louis Cardinals",
+    "terms": [
+      "Cardinals"
+    ],
+    "sources": [
+      {
+        "key": "stltoday.com",
+        "name": "St. Louis Post-Dispatch",
+        "url": "https://www.stltoday.com/sports/"
+      }
+    ]
+  },
+  "mlb:30": {
+    "teamName": "Tampa Bay Rays",
+    "terms": [
+      "Rays"
+    ],
+    "sources": [
+      {
+        "key": "tampabay.com",
+        "name": "Tampa Bay Times",
+        "url": "https://www.tampabay.com/sports/rays/"
+      }
+    ]
+  },
+  "mlb:13": {
+    "teamName": "Texas Rangers",
+    "terms": [
+      "Rangers"
+    ],
+    "sources": [
+      {
+        "key": "star-telegram.com",
+        "name": "Fort Worth Star-Telegram",
+        "url": "https://www.star-telegram.com/sports/mlb/texas-rangers/"
+      },
+      {
+        "key": "dallasnews.com",
+        "name": "The Dallas Morning News",
+        "url": "https://www.dallasnews.com/sports/rangers/"
+      }
+    ]
+  },
+  "mlb:14": {
+    "teamName": "Toronto Blue Jays",
+    "terms": [
+      "Blue Jays"
+    ],
+    "sources": [
+      {
+        "key": "theglobeandmail.com",
+        "name": "The Globe and Mail",
+        "url": "https://www.theglobeandmail.com/sports/baseball/"
+      },
+      {
+        "key": "thestar.com",
+        "name": "Toronto Star",
+        "url": "https://www.thestar.com/sports/blue-jays/"
+      },
+      {
+        "key": "torontosun.com",
+        "name": "Toronto Sun",
+        "url": "https://torontosun.com/category/sports/baseball/toronto-blue-jays/"
+      }
+    ]
+  },
+  "mlb:20": {
+    "teamName": "Washington Nationals",
+    "terms": [
+      "Nationals"
+    ],
+    "sources": [
+      {
+        "key": "washingtonpost.com",
+        "name": "The Washington Post",
+        "url": "https://www.washingtonpost.com/sports/nationals/"
+      },
+      {
+        "key": "washingtontimes.com",
+        "name": "The Washington Times",
+        "url": "https://www.washingtontimes.com/sports/baseball/"
+      }
+    ]
+  }
+}

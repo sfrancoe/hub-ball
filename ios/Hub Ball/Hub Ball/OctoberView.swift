@@ -410,10 +410,17 @@ struct OctoberView: View {
                     }
                 }
 
+                #if HUB_NBA_PROTOTYPE
+                Text("All times ET · Headlines link to their publishers")
+                    .font(AppFont.label)
+                    .foregroundStyle(AppColor.boneDim)
+                    .padding(.top, 4)
+                #else
                 Text("Checked \(payload.generatedText) · All times ET · Headlines link to their publishers")
                     .font(AppFont.label)
                     .foregroundStyle(AppColor.boneDim)
                     .padding(.top, 4)
+                #endif
             }
             .padding(.horizontal, 14)
             .padding(.bottom, 14)

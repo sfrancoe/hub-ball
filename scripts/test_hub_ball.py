@@ -63,7 +63,8 @@ def main() -> None:
             temporary_run.write_bytes(plistlib.dumps(settings))
             try:
                 command = ['xcodebuild', 'test-without-building', '-xctestrun', str(temporary_run),
-                           '-destination', destination, '-parallel-testing-enabled', 'NO']
+                           '-destination', destination, '-parallel-testing-enabled', 'NO',
+                           '-collect-test-diagnostics', 'never']
                 if args.suite: command.append(f'-only-testing:HubBallTests/{args.suite}')
                 run(command, 'test-results')
                 if 'Test run with 0 tests' in (derived / 'test-results.log').read_text():

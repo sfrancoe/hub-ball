@@ -1,0 +1,3480 @@
+{
+  "team": {
+    "id": "1"
+  },
+  "requestedSeason": {
+    "year": 2027,
+    "type": 2,
+    "name": "Regular Season",
+    "displayName": "2026-27",
+    "qualifiedPostSeason": false
+  },
+  "results": [
+    {
+      "name": "team",
+      "leaders": [
+        {
+          "athlete": {
+            "id": "3114778",
+            "displayName": "David Pastrnak"
+          },
+          "statistics": [
+            {
+              "name": "general",
+              "stats": [
+                {
+                  "name": "games",
+                  "value": 17.0,
+                  "displayValue": "17"
+                },
+                {
+                  "name": "timeOnIce",
+                  "value": 20827.0,
+                  "displayValue": "347:07"
+                },
+                {
+                  "name": "timeOnIcePerGame",
+                  "value": 1225.118,
+                  "displayValue": "20:25"
+                },
+                {
+                  "name": "plusMinus",
+                  "value": 7.0,
+                  "displayValue": "7"
+                },
+                {
+                  "name": "production",
+                  "value": 946.682,
+                  "displayValue": "15:46"
+                },
+                {
+                  "name": "shifts",
+                  "value": 351.0,
+                  "displayValue": "351"
+                },
+                {
+                  "name": "losses",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "wins",
+                  "value": 0.0,
+                  "displayValue": "0"
+                }
+              ]
+            },
+            {
+              "name": "offensive",
+              "stats": [
+                {
+                  "name": "goals",
+                  "value": 8.0,
+                  "displayValue": "8"
+                },
+                {
+                  "name": "assists",
+                  "value": 14.0,
+                  "displayValue": "14"
+                },
+                {
+                  "name": "faceoffsWon",
+                  "value": 3.0,
+                  "displayValue": "3"
+                },
+                {
+                  "name": "faceoffsLost",
+                  "value": 4.0,
+                  "displayValue": "4"
+                },
+                {
+                  "name": "gameWinningGoals",
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                {
+                  "name": "points",
+                  "value": 22.0,
+                  "displayValue": "22"
+                },
+                {
+                  "name": "powerPlayGoals",
+                  "value": 3.0,
+                  "displayValue": "3"
+                },
+                {
+                  "name": "powerPlayAssists",
+                  "value": 4.0,
+                  "displayValue": "4"
+                },
+                {
+                  "name": "shortHandedGoals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shortHandedAssists",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shotsTotal",
+                  "value": 61.0,
+                  "displayValue": "61"
+                },
+                {
+                  "name": "shootoutAttempts",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutGoals",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutShotPct",
+                  "value": 0.0,
+                  "displayValue": "0.0"
+                },
+                {
+                  "name": "shootingPct",
+                  "value": 13.115,
+                  "displayValue": "13.1"
+                },
+                {
+                  "name": "faceoffPercent",
+                  "value": 42.857,
+                  "displayValue": "42.9"
+                }
+              ]
+            },
+            {
+              "name": "penalties",
+              "stats": [
+                {
+                  "name": "penaltyMinutes",
+                  "value": 6.0,
+                  "displayValue": "6"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "athlete": {
+            "id": "3041994",
+            "displayName": "Elias Lindholm"
+          },
+          "statistics": [
+            {
+              "name": "general",
+              "stats": [
+                {
+                  "name": "games",
+                  "value": 17.0,
+                  "displayValue": "17"
+                },
+                {
+                  "name": "timeOnIce",
+                  "value": 17395.0,
+                  "displayValue": "289:55"
+                },
+                {
+                  "name": "timeOnIcePerGame",
+                  "value": 1023.235,
+                  "displayValue": "17:03"
+                },
+                {
+                  "name": "plusMinus",
+                  "value": 6.0,
+                  "displayValue": "6"
+                },
+                {
+                  "name": "production",
+                  "value": 1242.5,
+                  "displayValue": "20:42"
+                },
+                {
+                  "name": "shifts",
+                  "value": 376.0,
+                  "displayValue": "376"
+                },
+                {
+                  "name": "losses",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "wins",
+                  "value": 0.0,
+                  "displayValue": "0"
+                }
+              ]
+            },
+            {
+              "name": "offensive",
+              "stats": [
+                {
+                  "name": "goals",
+                  "value": 6.0,
+                  "displayValue": "6"
+                },
+                {
+                  "name": "assists",
+                  "value": 8.0,
+                  "displayValue": "8"
+                },
+                {
+                  "name": "faceoffsWon",
+                  "value": 195.0,
+                  "displayValue": "195"
+                },
+                {
+                  "name": "faceoffsLost",
+                  "value": 129.0,
+                  "displayValue": "129"
+                },
+                {
+                  "name": "gameWinningGoals",
+                  "value": 3.0,
+                  "displayValue": "3"
+                },
+                {
+                  "name": "points",
+                  "value": 14.0,
+                  "displayValue": "14"
+                },
+                {
+                  "name": "powerPlayGoals",
+                  "value": 2.0,
+                  "displayValue": "2"
+                },
+                {
+                  "name": "powerPlayAssists",
+                  "value": 2.0,
+                  "displayValue": "2"
+                },
+                {
+                  "name": "shortHandedGoals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shortHandedAssists",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shotsTotal",
+                  "value": 29.0,
+                  "displayValue": "29"
+                },
+                {
+                  "name": "shootoutAttempts",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutGoals",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutShotPct",
+                  "value": 0.0,
+                  "displayValue": "0.0"
+                },
+                {
+                  "name": "shootingPct",
+                  "value": 20.69,
+                  "displayValue": "20.7"
+                },
+                {
+                  "name": "faceoffPercent",
+                  "value": 60.185,
+                  "displayValue": "60.2"
+                }
+              ]
+            },
+            {
+              "name": "penalties",
+              "stats": [
+                {
+                  "name": "penaltyMinutes",
+                  "value": 6.0,
+                  "displayValue": "6"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "athlete": {
+            "id": "4697438",
+            "displayName": "JJ Peterka"
+          },
+          "statistics": [
+            {
+              "name": "general",
+              "stats": [
+                {
+                  "name": "games",
+                  "value": 17.0,
+                  "displayValue": "17"
+                },
+                {
+                  "name": "timeOnIce",
+                  "value": 18000.0,
+                  "displayValue": "300:00"
+                },
+                {
+                  "name": "timeOnIcePerGame",
+                  "value": 1058.824,
+                  "displayValue": "17:38"
+                },
+                {
+                  "name": "plusMinus",
+                  "value": 11.0,
+                  "displayValue": "11"
+                },
+                {
+                  "name": "production",
+                  "value": 1384.615,
+                  "displayValue": "23:04"
+                },
+                {
+                  "name": "shifts",
+                  "value": 345.0,
+                  "displayValue": "345"
+                },
+                {
+                  "name": "losses",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "wins",
+                  "value": 0.0,
+                  "displayValue": "0"
+                }
+              ]
+            },
+            {
+              "name": "offensive",
+              "stats": [
+                {
+                  "name": "goals",
+                  "value": 4.0,
+                  "displayValue": "4"
+                },
+                {
+                  "name": "assists",
+                  "value": 9.0,
+                  "displayValue": "9"
+                },
+                {
+                  "name": "faceoffsWon",
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                {
+                  "name": "faceoffsLost",
+                  "value": 3.0,
+                  "displayValue": "3"
+                },
+                {
+                  "name": "gameWinningGoals",
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                {
+                  "name": "points",
+                  "value": 13.0,
+                  "displayValue": "13"
+                },
+                {
+                  "name": "powerPlayGoals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "powerPlayAssists",
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                {
+                  "name": "shortHandedGoals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shortHandedAssists",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shotsTotal",
+                  "value": 31.0,
+                  "displayValue": "31"
+                },
+                {
+                  "name": "shootoutAttempts",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutGoals",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutShotPct",
+                  "value": 0.0,
+                  "displayValue": "0.0"
+                },
+                {
+                  "name": "shootingPct",
+                  "value": 12.903,
+                  "displayValue": "12.9"
+                },
+                {
+                  "name": "faceoffPercent",
+                  "value": 25.0,
+                  "displayValue": "25.0"
+                }
+              ]
+            },
+            {
+              "name": "penalties",
+              "stats": [
+                {
+                  "name": "penaltyMinutes",
+                  "value": 4.0,
+                  "displayValue": "4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "athlete": {
+            "id": "4268466",
+            "displayName": "Morgan Geekie"
+          },
+          "statistics": [
+            {
+              "name": "general",
+              "stats": [
+                {
+                  "name": "games",
+                  "value": 17.0,
+                  "displayValue": "17"
+                },
+                {
+                  "name": "timeOnIce",
+                  "value": 17175.0,
+                  "displayValue": "286:15"
+                },
+                {
+                  "name": "timeOnIcePerGame",
+                  "value": 1010.294,
+                  "displayValue": "16:50"
+                },
+                {
+                  "name": "plusMinus",
+                  "value": 4.0,
+                  "displayValue": "4"
+                },
+                {
+                  "name": "production",
+                  "value": 1321.154,
+                  "displayValue": "22:01"
+                },
+                {
+                  "name": "shifts",
+                  "value": 301.0,
+                  "displayValue": "301"
+                },
+                {
+                  "name": "losses",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "wins",
+                  "value": 0.0,
+                  "displayValue": "0"
+                }
+              ]
+            },
+            {
+              "name": "offensive",
+              "stats": [
+                {
+                  "name": "goals",
+                  "value": 4.0,
+                  "displayValue": "4"
+                },
+                {
+                  "name": "assists",
+                  "value": 9.0,
+                  "displayValue": "9"
+                },
+                {
+                  "name": "faceoffsWon",
+                  "value": 17.0,
+                  "displayValue": "17"
+                },
+                {
+                  "name": "faceoffsLost",
+                  "value": 20.0,
+                  "displayValue": "20"
+                },
+                {
+                  "name": "gameWinningGoals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "points",
+                  "value": 13.0,
+                  "displayValue": "13"
+                },
+                {
+                  "name": "powerPlayGoals",
+                  "value": 2.0,
+                  "displayValue": "2"
+                },
+                {
+                  "name": "powerPlayAssists",
+                  "value": 3.0,
+                  "displayValue": "3"
+                },
+                {
+                  "name": "shortHandedGoals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shortHandedAssists",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shotsTotal",
+                  "value": 24.0,
+                  "displayValue": "24"
+                },
+                {
+                  "name": "shootoutAttempts",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutGoals",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutShotPct",
+                  "value": 0.0,
+                  "displayValue": "0.0"
+                },
+                {
+                  "name": "shootingPct",
+                  "value": 16.667,
+                  "displayValue": "16.7"
+                },
+                {
+                  "name": "faceoffPercent",
+                  "value": 45.946,
+                  "displayValue": "45.9"
+                }
+              ]
+            },
+            {
+              "name": "penalties",
+              "stats": [
+                {
+                  "name": "penaltyMinutes",
+                  "value": 8.0,
+                  "displayValue": "8"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "athlete": {
+            "id": "5275337",
+            "displayName": "James Hagens"
+          },
+          "statistics": [
+            {
+              "name": "general",
+              "stats": [
+                {
+                  "name": "games",
+                  "value": 17.0,
+                  "displayValue": "17"
+                },
+                {
+                  "name": "timeOnIce",
+                  "value": 13608.0,
+                  "displayValue": "226:48"
+                },
+                {
+                  "name": "timeOnIcePerGame",
+                  "value": 800.471,
+                  "displayValue": "13:20"
+                },
+                {
+                  "name": "plusMinus",
+                  "value": 7.0,
+                  "displayValue": "7"
+                },
+                {
+                  "name": "production",
+                  "value": 1134.0,
+                  "displayValue": "18:54"
+                },
+                {
+                  "name": "shifts",
+                  "value": 279.0,
+                  "displayValue": "279"
+                },
+                {
+                  "name": "losses",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "wins",
+                  "value": 0.0,
+                  "displayValue": "0"
+                }
+              ]
+            },
+            {
+              "name": "offensive",
+              "stats": [
+                {
+                  "name": "goals",
+                  "value": 6.0,
+                  "displayValue": "6"
+                },
+                {
+                  "name": "assists",
+                  "value": 6.0,
+                  "displayValue": "6"
+                },
+                {
+                  "name": "faceoffsWon",
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                {
+                  "name": "faceoffsLost",
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                {
+                  "name": "gameWinningGoals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "points",
+                  "value": 12.0,
+                  "displayValue": "12"
+                },
+                {
+                  "name": "powerPlayGoals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "powerPlayAssists",
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                {
+                  "name": "shortHandedGoals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shortHandedAssists",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shotsTotal",
+                  "value": 34.0,
+                  "displayValue": "34"
+                },
+                {
+                  "name": "shootoutAttempts",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutGoals",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutShotPct",
+                  "value": 0.0,
+                  "displayValue": "0.0"
+                },
+                {
+                  "name": "shootingPct",
+                  "value": 17.647,
+                  "displayValue": "17.6"
+                },
+                {
+                  "name": "faceoffPercent",
+                  "value": 50.0,
+                  "displayValue": "50.0"
+                }
+              ]
+            },
+            {
+              "name": "penalties",
+              "stats": [
+                {
+                  "name": "penaltyMinutes",
+                  "value": 4.0,
+                  "displayValue": "4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "athlete": {
+            "id": "3899949",
+            "displayName": "Pavel Zacha"
+          },
+          "statistics": [
+            {
+              "name": "general",
+              "stats": [
+                {
+                  "name": "games",
+                  "value": 16.0,
+                  "displayValue": "16"
+                },
+                {
+                  "name": "timeOnIce",
+                  "value": 18387.0,
+                  "displayValue": "306:27"
+                },
+                {
+                  "name": "timeOnIcePerGame",
+                  "value": 1149.188,
+                  "displayValue": "19:09"
+                },
+                {
+                  "name": "plusMinus",
+                  "value": 6.0,
+                  "displayValue": "6"
+                },
+                {
+                  "name": "production",
+                  "value": 1532.25,
+                  "displayValue": "25:32"
+                },
+                {
+                  "name": "shifts",
+                  "value": 335.0,
+                  "displayValue": "335"
+                },
+                {
+                  "name": "losses",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "wins",
+                  "value": 0.0,
+                  "displayValue": "0"
+                }
+              ]
+            },
+            {
+              "name": "offensive",
+              "stats": [
+                {
+                  "name": "goals",
+                  "value": 5.0,
+                  "displayValue": "5"
+                },
+                {
+                  "name": "assists",
+                  "value": 7.0,
+                  "displayValue": "7"
+                },
+                {
+                  "name": "faceoffsWon",
+                  "value": 121.0,
+                  "displayValue": "121"
+                },
+                {
+                  "name": "faceoffsLost",
+                  "value": 105.0,
+                  "displayValue": "105"
+                },
+                {
+                  "name": "gameWinningGoals",
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                {
+                  "name": "points",
+                  "value": 12.0,
+                  "displayValue": "12"
+                },
+                {
+                  "name": "powerPlayGoals",
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                {
+                  "name": "powerPlayAssists",
+                  "value": 5.0,
+                  "displayValue": "5"
+                },
+                {
+                  "name": "shortHandedGoals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shortHandedAssists",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shotsTotal",
+                  "value": 27.0,
+                  "displayValue": "27"
+                },
+                {
+                  "name": "shootoutAttempts",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutGoals",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutShotPct",
+                  "value": 0.0,
+                  "displayValue": "0.0"
+                },
+                {
+                  "name": "shootingPct",
+                  "value": 18.519,
+                  "displayValue": "18.5"
+                },
+                {
+                  "name": "faceoffPercent",
+                  "value": 53.54,
+                  "displayValue": "53.5"
+                }
+              ]
+            },
+            {
+              "name": "penalties",
+              "stats": [
+                {
+                  "name": "penaltyMinutes",
+                  "value": 8.0,
+                  "displayValue": "8"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "athlete": {
+            "id": "5080207",
+            "displayName": "Fraser Minten"
+          },
+          "statistics": [
+            {
+              "name": "general",
+              "stats": [
+                {
+                  "name": "games",
+                  "value": 17.0,
+                  "displayValue": "17"
+                },
+                {
+                  "name": "timeOnIce",
+                  "value": 16825.0,
+                  "displayValue": "280:25"
+                },
+                {
+                  "name": "timeOnIcePerGame",
+                  "value": 989.706,
+                  "displayValue": "16:29"
+                },
+                {
+                  "name": "plusMinus",
+                  "value": 10.0,
+                  "displayValue": "10"
+                },
+                {
+                  "name": "production",
+                  "value": 1529.545,
+                  "displayValue": "25:29"
+                },
+                {
+                  "name": "shifts",
+                  "value": 347.0,
+                  "displayValue": "347"
+                },
+                {
+                  "name": "losses",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "wins",
+                  "value": 0.0,
+                  "displayValue": "0"
+                }
+              ]
+            },
+            {
+              "name": "offensive",
+              "stats": [
+                {
+                  "name": "goals",
+                  "value": 6.0,
+                  "displayValue": "6"
+                },
+                {
+                  "name": "assists",
+                  "value": 5.0,
+                  "displayValue": "5"
+                },
+                {
+                  "name": "faceoffsWon",
+                  "value": 86.0,
+                  "displayValue": "86"
+                },
+                {
+                  "name": "faceoffsLost",
+                  "value": 91.0,
+                  "displayValue": "91"
+                },
+                {
+                  "name": "gameWinningGoals",
+                  "value": 2.0,
+                  "displayValue": "2"
+                },
+                {
+                  "name": "points",
+                  "value": 11.0,
+                  "displayValue": "11"
+                },
+                {
+                  "name": "powerPlayGoals",
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                {
+                  "name": "powerPlayAssists",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shortHandedGoals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shortHandedAssists",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shotsTotal",
+                  "value": 34.0,
+                  "displayValue": "34"
+                },
+                {
+                  "name": "shootoutAttempts",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutGoals",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutShotPct",
+                  "value": 0.0,
+                  "displayValue": "0.0"
+                },
+                {
+                  "name": "shootingPct",
+                  "value": 17.647,
+                  "displayValue": "17.6"
+                },
+                {
+                  "name": "faceoffPercent",
+                  "value": 48.588,
+                  "displayValue": "48.6"
+                }
+              ]
+            },
+            {
+              "name": "penalties",
+              "stats": [
+                {
+                  "name": "penaltyMinutes",
+                  "value": 20.0,
+                  "displayValue": "20"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "athlete": {
+            "id": "4233575",
+            "displayName": "Casey Mittelstadt"
+          },
+          "statistics": [
+            {
+              "name": "general",
+              "stats": [
+                {
+                  "name": "games",
+                  "value": 17.0,
+                  "displayValue": "17"
+                },
+                {
+                  "name": "timeOnIce",
+                  "value": 14502.0,
+                  "displayValue": "241:42"
+                },
+                {
+                  "name": "timeOnIcePerGame",
+                  "value": 853.059,
+                  "displayValue": "14:13"
+                },
+                {
+                  "name": "plusMinus",
+                  "value": 9.0,
+                  "displayValue": "9"
+                },
+                {
+                  "name": "production",
+                  "value": 1611.333,
+                  "displayValue": "26:51"
+                },
+                {
+                  "name": "shifts",
+                  "value": 302.0,
+                  "displayValue": "302"
+                },
+                {
+                  "name": "losses",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "wins",
+                  "value": 0.0,
+                  "displayValue": "0"
+                }
+              ]
+            },
+            {
+              "name": "offensive",
+              "stats": [
+                {
+                  "name": "goals",
+                  "value": 5.0,
+                  "displayValue": "5"
+                },
+                {
+                  "name": "assists",
+                  "value": 4.0,
+                  "displayValue": "4"
+                },
+                {
+                  "name": "faceoffsWon",
+                  "value": 10.0,
+                  "displayValue": "10"
+                },
+                {
+                  "name": "faceoffsLost",
+                  "value": 15.0,
+                  "displayValue": "15"
+                },
+                {
+                  "name": "gameWinningGoals",
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                {
+                  "name": "points",
+                  "value": 9.0,
+                  "displayValue": "9"
+                },
+                {
+                  "name": "powerPlayGoals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "powerPlayAssists",
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                {
+                  "name": "shortHandedGoals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shortHandedAssists",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shotsTotal",
+                  "value": 24.0,
+                  "displayValue": "24"
+                },
+                {
+                  "name": "shootoutAttempts",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutGoals",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutShotPct",
+                  "value": 0.0,
+                  "displayValue": "0.0"
+                },
+                {
+                  "name": "shootingPct",
+                  "value": 20.833,
+                  "displayValue": "20.8"
+                },
+                {
+                  "name": "faceoffPercent",
+                  "value": 40.0,
+                  "displayValue": "40.0"
+                }
+              ]
+            },
+            {
+              "name": "penalties",
+              "stats": [
+                {
+                  "name": "penaltyMinutes",
+                  "value": 2.0,
+                  "displayValue": "2"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "athlete": {
+            "id": "3988803",
+            "displayName": "Charlie McAvoy"
+          },
+          "statistics": [
+            {
+              "name": "general",
+              "stats": [
+                {
+                  "name": "games",
+                  "value": 11.0,
+                  "displayValue": "11"
+                },
+                {
+                  "name": "timeOnIce",
+                  "value": 16308.0,
+                  "displayValue": "271:48"
+                },
+                {
+                  "name": "timeOnIcePerGame",
+                  "value": 1482.545,
+                  "displayValue": "24:42"
+                },
+                {
+                  "name": "plusMinus",
+                  "value": 9.0,
+                  "displayValue": "9"
+                },
+                {
+                  "name": "production",
+                  "value": 2038.5,
+                  "displayValue": "33:58"
+                },
+                {
+                  "name": "shifts",
+                  "value": 311.0,
+                  "displayValue": "311"
+                },
+                {
+                  "name": "losses",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "wins",
+                  "value": 0.0,
+                  "displayValue": "0"
+                }
+              ]
+            },
+            {
+              "name": "offensive",
+              "stats": [
+                {
+                  "name": "goals",
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                {
+                  "name": "assists",
+                  "value": 7.0,
+                  "displayValue": "7"
+                },
+                {
+                  "name": "faceoffsWon",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "faceoffsLost",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "gameWinningGoals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "points",
+                  "value": 8.0,
+                  "displayValue": "8"
+                },
+                {
+                  "name": "powerPlayGoals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "powerPlayAssists",
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                {
+                  "name": "shortHandedGoals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shortHandedAssists",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shotsTotal",
+                  "value": 19.0,
+                  "displayValue": "19"
+                },
+                {
+                  "name": "shootoutAttempts",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutGoals",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutShotPct",
+                  "value": 0.0,
+                  "displayValue": "0.0"
+                },
+                {
+                  "name": "shootingPct",
+                  "value": 5.263,
+                  "displayValue": "5.3"
+                },
+                {
+                  "name": "faceoffPercent",
+                  "value": 0.0,
+                  "displayValue": "0.0"
+                }
+              ]
+            },
+            {
+              "name": "penalties",
+              "stats": [
+                {
+                  "name": "penaltyMinutes",
+                  "value": 12.0,
+                  "displayValue": "12"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "athlete": {
+            "id": "5080221",
+            "displayName": "Matthew Poitras"
+          },
+          "statistics": [
+            {
+              "name": "general",
+              "stats": [
+                {
+                  "name": "games",
+                  "value": 12.0,
+                  "displayValue": "12"
+                },
+                {
+                  "name": "timeOnIce",
+                  "value": 6876.0,
+                  "displayValue": "114:36"
+                },
+                {
+                  "name": "timeOnIcePerGame",
+                  "value": 573.0,
+                  "displayValue": "9:33"
+                },
+                {
+                  "name": "plusMinus",
+                  "value": 3.0,
+                  "displayValue": "3"
+                },
+                {
+                  "name": "production",
+                  "value": 982.286,
+                  "displayValue": "16:22"
+                },
+                {
+                  "name": "shifts",
+                  "value": 151.0,
+                  "displayValue": "151"
+                },
+                {
+                  "name": "losses",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "wins",
+                  "value": 0.0,
+                  "displayValue": "0"
+                }
+              ]
+            },
+            {
+              "name": "offensive",
+              "stats": [
+                {
+                  "name": "goals",
+                  "value": 4.0,
+                  "displayValue": "4"
+                },
+                {
+                  "name": "assists",
+                  "value": 3.0,
+                  "displayValue": "3"
+                },
+                {
+                  "name": "faceoffsWon",
+                  "value": 19.0,
+                  "displayValue": "19"
+                },
+                {
+                  "name": "faceoffsLost",
+                  "value": 14.0,
+                  "displayValue": "14"
+                },
+                {
+                  "name": "gameWinningGoals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "points",
+                  "value": 7.0,
+                  "displayValue": "7"
+                },
+                {
+                  "name": "powerPlayGoals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "powerPlayAssists",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shortHandedGoals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shortHandedAssists",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shotsTotal",
+                  "value": 14.0,
+                  "displayValue": "14"
+                },
+                {
+                  "name": "shootoutAttempts",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutGoals",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutShotPct",
+                  "value": 0.0,
+                  "displayValue": "0.0"
+                },
+                {
+                  "name": "shootingPct",
+                  "value": 28.571,
+                  "displayValue": "28.6"
+                },
+                {
+                  "name": "faceoffPercent",
+                  "value": 57.576,
+                  "displayValue": "57.6"
+                }
+              ]
+            },
+            {
+              "name": "penalties",
+              "stats": [
+                {
+                  "name": "penaltyMinutes",
+                  "value": 2.0,
+                  "displayValue": "2"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "athlete": {
+            "id": "4587985",
+            "displayName": "Mark Kastelic"
+          },
+          "statistics": [
+            {
+              "name": "general",
+              "stats": [
+                {
+                  "name": "games",
+                  "value": 17.0,
+                  "displayValue": "17"
+                },
+                {
+                  "name": "timeOnIce",
+                  "value": 11248.0,
+                  "displayValue": "187:28"
+                },
+                {
+                  "name": "timeOnIcePerGame",
+                  "value": 661.647,
+                  "displayValue": "11:01"
+                },
+                {
+                  "name": "plusMinus",
+                  "value": 3.0,
+                  "displayValue": "3"
+                },
+                {
+                  "name": "production",
+                  "value": 1606.857,
+                  "displayValue": "26:46"
+                },
+                {
+                  "name": "shifts",
+                  "value": 262.0,
+                  "displayValue": "262"
+                },
+                {
+                  "name": "losses",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "wins",
+                  "value": 0.0,
+                  "displayValue": "0"
+                }
+              ]
+            },
+            {
+              "name": "offensive",
+              "stats": [
+                {
+                  "name": "goals",
+                  "value": 3.0,
+                  "displayValue": "3"
+                },
+                {
+                  "name": "assists",
+                  "value": 4.0,
+                  "displayValue": "4"
+                },
+                {
+                  "name": "faceoffsWon",
+                  "value": 41.0,
+                  "displayValue": "41"
+                },
+                {
+                  "name": "faceoffsLost",
+                  "value": 27.0,
+                  "displayValue": "27"
+                },
+                {
+                  "name": "gameWinningGoals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "points",
+                  "value": 7.0,
+                  "displayValue": "7"
+                },
+                {
+                  "name": "powerPlayGoals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "powerPlayAssists",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shortHandedGoals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shortHandedAssists",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shotsTotal",
+                  "value": 20.0,
+                  "displayValue": "20"
+                },
+                {
+                  "name": "shootoutAttempts",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutGoals",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutShotPct",
+                  "value": 0.0,
+                  "displayValue": "0.0"
+                },
+                {
+                  "name": "shootingPct",
+                  "value": 15.0,
+                  "displayValue": "15.0"
+                },
+                {
+                  "name": "faceoffPercent",
+                  "value": 60.294,
+                  "displayValue": "60.3"
+                }
+              ]
+            },
+            {
+              "name": "penalties",
+              "stats": [
+                {
+                  "name": "penaltyMinutes",
+                  "value": 19.0,
+                  "displayValue": "19"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "athlete": {
+            "id": "4697442",
+            "displayName": "Marat Khusnutdinov"
+          },
+          "statistics": [
+            {
+              "name": "general",
+              "stats": [
+                {
+                  "name": "games",
+                  "value": 17.0,
+                  "displayValue": "17"
+                },
+                {
+                  "name": "timeOnIce",
+                  "value": 14094.0,
+                  "displayValue": "234:54"
+                },
+                {
+                  "name": "timeOnIcePerGame",
+                  "value": 829.059,
+                  "displayValue": "13:49"
+                },
+                {
+                  "name": "plusMinus",
+                  "value": 4.0,
+                  "displayValue": "4"
+                },
+                {
+                  "name": "production",
+                  "value": 2349.0,
+                  "displayValue": "39:09"
+                },
+                {
+                  "name": "shifts",
+                  "value": 313.0,
+                  "displayValue": "313"
+                },
+                {
+                  "name": "losses",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "wins",
+                  "value": 0.0,
+                  "displayValue": "0"
+                }
+              ]
+            },
+            {
+              "name": "offensive",
+              "stats": [
+                {
+                  "name": "goals",
+                  "value": 3.0,
+                  "displayValue": "3"
+                },
+                {
+                  "name": "assists",
+                  "value": 3.0,
+                  "displayValue": "3"
+                },
+                {
+                  "name": "faceoffsWon",
+                  "value": 8.0,
+                  "displayValue": "8"
+                },
+                {
+                  "name": "faceoffsLost",
+                  "value": 9.0,
+                  "displayValue": "9"
+                },
+                {
+                  "name": "gameWinningGoals",
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                {
+                  "name": "points",
+                  "value": 6.0,
+                  "displayValue": "6"
+                },
+                {
+                  "name": "powerPlayGoals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "powerPlayAssists",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shortHandedGoals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shortHandedAssists",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shotsTotal",
+                  "value": 16.0,
+                  "displayValue": "16"
+                },
+                {
+                  "name": "shootoutAttempts",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutGoals",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutShotPct",
+                  "value": 0.0,
+                  "displayValue": "0.0"
+                },
+                {
+                  "name": "shootingPct",
+                  "value": 18.75,
+                  "displayValue": "18.8"
+                },
+                {
+                  "name": "faceoffPercent",
+                  "value": 47.059,
+                  "displayValue": "47.1"
+                }
+              ]
+            },
+            {
+              "name": "penalties",
+              "stats": [
+                {
+                  "name": "penaltyMinutes",
+                  "value": 0.0,
+                  "displayValue": "0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "athlete": {
+            "id": "4697461",
+            "displayName": "Mason Lohrei"
+          },
+          "statistics": [
+            {
+              "name": "general",
+              "stats": [
+                {
+                  "name": "games",
+                  "value": 17.0,
+                  "displayValue": "17"
+                },
+                {
+                  "name": "timeOnIce",
+                  "value": 18255.0,
+                  "displayValue": "304:15"
+                },
+                {
+                  "name": "timeOnIcePerGame",
+                  "value": 1073.824,
+                  "displayValue": "17:53"
+                },
+                {
+                  "name": "plusMinus",
+                  "value": 2.0,
+                  "displayValue": "2"
+                },
+                {
+                  "name": "production",
+                  "value": 3042.5,
+                  "displayValue": "50:42"
+                },
+                {
+                  "name": "shifts",
+                  "value": 358.0,
+                  "displayValue": "358"
+                },
+                {
+                  "name": "losses",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "wins",
+                  "value": 0.0,
+                  "displayValue": "0"
+                }
+              ]
+            },
+            {
+              "name": "offensive",
+              "stats": [
+                {
+                  "name": "goals",
+                  "value": 3.0,
+                  "displayValue": "3"
+                },
+                {
+                  "name": "assists",
+                  "value": 3.0,
+                  "displayValue": "3"
+                },
+                {
+                  "name": "faceoffsWon",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "faceoffsLost",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "gameWinningGoals",
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                {
+                  "name": "points",
+                  "value": 6.0,
+                  "displayValue": "6"
+                },
+                {
+                  "name": "powerPlayGoals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "powerPlayAssists",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shortHandedGoals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shortHandedAssists",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shotsTotal",
+                  "value": 16.0,
+                  "displayValue": "16"
+                },
+                {
+                  "name": "shootoutAttempts",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutGoals",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutShotPct",
+                  "value": 0.0,
+                  "displayValue": "0.0"
+                },
+                {
+                  "name": "shootingPct",
+                  "value": 18.75,
+                  "displayValue": "18.8"
+                },
+                {
+                  "name": "faceoffPercent",
+                  "value": 0.0,
+                  "displayValue": "0.0"
+                }
+              ]
+            },
+            {
+              "name": "penalties",
+              "stats": [
+                {
+                  "name": "penaltyMinutes",
+                  "value": 0.0,
+                  "displayValue": "0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "athlete": {
+            "id": "5103647",
+            "displayName": "Frederic Brunet"
+          },
+          "statistics": [
+            {
+              "name": "general",
+              "stats": [
+                {
+                  "name": "games",
+                  "value": 11.0,
+                  "displayValue": "11"
+                },
+                {
+                  "name": "timeOnIce",
+                  "value": 10819.0,
+                  "displayValue": "180:19"
+                },
+                {
+                  "name": "timeOnIcePerGame",
+                  "value": 983.545,
+                  "displayValue": "16:23"
+                },
+                {
+                  "name": "plusMinus",
+                  "value": 5.0,
+                  "displayValue": "5"
+                },
+                {
+                  "name": "production",
+                  "value": 2163.8,
+                  "displayValue": "36:03"
+                },
+                {
+                  "name": "shifts",
+                  "value": 218.0,
+                  "displayValue": "218"
+                },
+                {
+                  "name": "losses",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "wins",
+                  "value": 0.0,
+                  "displayValue": "0"
+                }
+              ]
+            },
+            {
+              "name": "offensive",
+              "stats": [
+                {
+                  "name": "goals",
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                {
+                  "name": "assists",
+                  "value": 4.0,
+                  "displayValue": "4"
+                },
+                {
+                  "name": "faceoffsWon",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "faceoffsLost",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "gameWinningGoals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "points",
+                  "value": 5.0,
+                  "displayValue": "5"
+                },
+                {
+                  "name": "powerPlayGoals",
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                {
+                  "name": "powerPlayAssists",
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                {
+                  "name": "shortHandedGoals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shortHandedAssists",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shotsTotal",
+                  "value": 8.0,
+                  "displayValue": "8"
+                },
+                {
+                  "name": "shootoutAttempts",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutGoals",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutShotPct",
+                  "value": 0.0,
+                  "displayValue": "0.0"
+                },
+                {
+                  "name": "shootingPct",
+                  "value": 12.5,
+                  "displayValue": "12.5"
+                },
+                {
+                  "name": "faceoffPercent",
+                  "value": 0.0,
+                  "displayValue": "0.0"
+                }
+              ]
+            },
+            {
+              "name": "penalties",
+              "stats": [
+                {
+                  "name": "penaltyMinutes",
+                  "value": 2.0,
+                  "displayValue": "2"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "athlete": {
+            "id": "4064780",
+            "displayName": "Tanner Jeannot"
+          },
+          "statistics": [
+            {
+              "name": "general",
+              "stats": [
+                {
+                  "name": "games",
+                  "value": 17.0,
+                  "displayValue": "17"
+                },
+                {
+                  "name": "timeOnIce",
+                  "value": 11063.0,
+                  "displayValue": "184:23"
+                },
+                {
+                  "name": "timeOnIcePerGame",
+                  "value": 650.765,
+                  "displayValue": "10:50"
+                },
+                {
+                  "name": "plusMinus",
+                  "value": 5.0,
+                  "displayValue": "5"
+                },
+                {
+                  "name": "production",
+                  "value": 2212.6,
+                  "displayValue": "36:52"
+                },
+                {
+                  "name": "shifts",
+                  "value": 254.0,
+                  "displayValue": "254"
+                },
+                {
+                  "name": "losses",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "wins",
+                  "value": 0.0,
+                  "displayValue": "0"
+                }
+              ]
+            },
+            {
+              "name": "offensive",
+              "stats": [
+                {
+                  "name": "goals",
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                {
+                  "name": "assists",
+                  "value": 4.0,
+                  "displayValue": "4"
+                },
+                {
+                  "name": "faceoffsWon",
+                  "value": 9.0,
+                  "displayValue": "9"
+                },
+                {
+                  "name": "faceoffsLost",
+                  "value": 11.0,
+                  "displayValue": "11"
+                },
+                {
+                  "name": "gameWinningGoals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "points",
+                  "value": 5.0,
+                  "displayValue": "5"
+                },
+                {
+                  "name": "powerPlayGoals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "powerPlayAssists",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shortHandedGoals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shortHandedAssists",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shotsTotal",
+                  "value": 12.0,
+                  "displayValue": "12"
+                },
+                {
+                  "name": "shootoutAttempts",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutGoals",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutShotPct",
+                  "value": 0.0,
+                  "displayValue": "0.0"
+                },
+                {
+                  "name": "shootingPct",
+                  "value": 8.333,
+                  "displayValue": "8.3"
+                },
+                {
+                  "name": "faceoffPercent",
+                  "value": 45.0,
+                  "displayValue": "45.0"
+                }
+              ]
+            },
+            {
+              "name": "penalties",
+              "stats": [
+                {
+                  "name": "penaltyMinutes",
+                  "value": 30.0,
+                  "displayValue": "30"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "athlete": {
+            "id": "3042021",
+            "displayName": "Nikita Zadorov"
+          },
+          "statistics": [
+            {
+              "name": "general",
+              "stats": [
+                {
+                  "name": "games",
+                  "value": 16.0,
+                  "displayValue": "16"
+                },
+                {
+                  "name": "timeOnIce",
+                  "value": 18705.0,
+                  "displayValue": "311:45"
+                },
+                {
+                  "name": "timeOnIcePerGame",
+                  "value": 1169.063,
+                  "displayValue": "19:29"
+                },
+                {
+                  "name": "plusMinus",
+                  "value": 7.0,
+                  "displayValue": "7"
+                },
+                {
+                  "name": "production",
+                  "value": 3741.0,
+                  "displayValue": "62:21"
+                },
+                {
+                  "name": "shifts",
+                  "value": 391.0,
+                  "displayValue": "391"
+                },
+                {
+                  "name": "losses",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "wins",
+                  "value": 0.0,
+                  "displayValue": "0"
+                }
+              ]
+            },
+            {
+              "name": "offensive",
+              "stats": [
+                {
+                  "name": "goals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "assists",
+                  "value": 5.0,
+                  "displayValue": "5"
+                },
+                {
+                  "name": "faceoffsWon",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "faceoffsLost",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "gameWinningGoals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "points",
+                  "value": 5.0,
+                  "displayValue": "5"
+                },
+                {
+                  "name": "powerPlayGoals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "powerPlayAssists",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shortHandedGoals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shortHandedAssists",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shotsTotal",
+                  "value": 14.0,
+                  "displayValue": "14"
+                },
+                {
+                  "name": "shootoutAttempts",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutGoals",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutShotPct",
+                  "value": 0.0,
+                  "displayValue": "0.0"
+                },
+                {
+                  "name": "shootingPct",
+                  "value": 0.0,
+                  "displayValue": "0.0"
+                },
+                {
+                  "name": "faceoffPercent",
+                  "value": 0.0,
+                  "displayValue": "0.0"
+                }
+              ]
+            },
+            {
+              "name": "penalties",
+              "stats": [
+                {
+                  "name": "penaltyMinutes",
+                  "value": 47.0,
+                  "displayValue": "47"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "athlete": {
+            "id": "2968818",
+            "displayName": "Hampus Lindholm"
+          },
+          "statistics": [
+            {
+              "name": "general",
+              "stats": [
+                {
+                  "name": "games",
+                  "value": 17.0,
+                  "displayValue": "17"
+                },
+                {
+                  "name": "timeOnIce",
+                  "value": 21263.0,
+                  "displayValue": "354:23"
+                },
+                {
+                  "name": "timeOnIcePerGame",
+                  "value": 1250.765,
+                  "displayValue": "20:50"
+                },
+                {
+                  "name": "plusMinus",
+                  "value": 14.0,
+                  "displayValue": "14"
+                },
+                {
+                  "name": "production",
+                  "value": 4252.6,
+                  "displayValue": "70:52"
+                },
+                {
+                  "name": "shifts",
+                  "value": 435.0,
+                  "displayValue": "435"
+                },
+                {
+                  "name": "losses",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "wins",
+                  "value": 0.0,
+                  "displayValue": "0"
+                }
+              ]
+            },
+            {
+              "name": "offensive",
+              "stats": [
+                {
+                  "name": "goals",
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                {
+                  "name": "assists",
+                  "value": 4.0,
+                  "displayValue": "4"
+                },
+                {
+                  "name": "faceoffsWon",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "faceoffsLost",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "gameWinningGoals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "points",
+                  "value": 5.0,
+                  "displayValue": "5"
+                },
+                {
+                  "name": "powerPlayGoals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "powerPlayAssists",
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                {
+                  "name": "shortHandedGoals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shortHandedAssists",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shotsTotal",
+                  "value": 22.0,
+                  "displayValue": "22"
+                },
+                {
+                  "name": "shootoutAttempts",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutGoals",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutShotPct",
+                  "value": 0.0,
+                  "displayValue": "0.0"
+                },
+                {
+                  "name": "shootingPct",
+                  "value": 4.545,
+                  "displayValue": "4.5"
+                },
+                {
+                  "name": "faceoffPercent",
+                  "value": 0.0,
+                  "displayValue": "0.0"
+                }
+              ]
+            },
+            {
+              "name": "penalties",
+              "stats": [
+                {
+                  "name": "penaltyMinutes",
+                  "value": 4.0,
+                  "displayValue": "4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "athlete": {
+            "id": "3941946",
+            "displayName": "Will Borgen"
+          },
+          "statistics": [
+            {
+              "name": "general",
+              "stats": [
+                {
+                  "name": "games",
+                  "value": 17.0,
+                  "displayValue": "17"
+                },
+                {
+                  "name": "timeOnIce",
+                  "value": 19310.0,
+                  "displayValue": "321:50"
+                },
+                {
+                  "name": "timeOnIcePerGame",
+                  "value": 1135.882,
+                  "displayValue": "18:55"
+                },
+                {
+                  "name": "plusMinus",
+                  "value": 16.0,
+                  "displayValue": "16"
+                },
+                {
+                  "name": "production",
+                  "value": 4827.5,
+                  "displayValue": "80:27"
+                },
+                {
+                  "name": "shifts",
+                  "value": 423.0,
+                  "displayValue": "423"
+                },
+                {
+                  "name": "losses",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "wins",
+                  "value": 0.0,
+                  "displayValue": "0"
+                }
+              ]
+            },
+            {
+              "name": "offensive",
+              "stats": [
+                {
+                  "name": "goals",
+                  "value": 2.0,
+                  "displayValue": "2"
+                },
+                {
+                  "name": "assists",
+                  "value": 2.0,
+                  "displayValue": "2"
+                },
+                {
+                  "name": "faceoffsWon",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "faceoffsLost",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "gameWinningGoals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "points",
+                  "value": 4.0,
+                  "displayValue": "4"
+                },
+                {
+                  "name": "powerPlayGoals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "powerPlayAssists",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shortHandedGoals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shortHandedAssists",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shotsTotal",
+                  "value": 13.0,
+                  "displayValue": "13"
+                },
+                {
+                  "name": "shootoutAttempts",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutGoals",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutShotPct",
+                  "value": 0.0,
+                  "displayValue": "0.0"
+                },
+                {
+                  "name": "shootingPct",
+                  "value": 15.385,
+                  "displayValue": "15.4"
+                },
+                {
+                  "name": "faceoffPercent",
+                  "value": 0.0,
+                  "displayValue": "0.0"
+                }
+              ]
+            },
+            {
+              "name": "penalties",
+              "stats": [
+                {
+                  "name": "penaltyMinutes",
+                  "value": 14.0,
+                  "displayValue": "14"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "athlete": {
+            "id": "3042191",
+            "displayName": "Connor Clifton"
+          },
+          "statistics": [
+            {
+              "name": "general",
+              "stats": [
+                {
+                  "name": "games",
+                  "value": 7.0,
+                  "displayValue": "7"
+                },
+                {
+                  "name": "timeOnIce",
+                  "value": 8278.0,
+                  "displayValue": "137:58"
+                },
+                {
+                  "name": "timeOnIcePerGame",
+                  "value": 1182.571,
+                  "displayValue": "19:42"
+                },
+                {
+                  "name": "plusMinus",
+                  "value": -1.0,
+                  "displayValue": "-1"
+                },
+                {
+                  "name": "production",
+                  "value": 8278.0,
+                  "displayValue": "137:58"
+                },
+                {
+                  "name": "shifts",
+                  "value": 166.0,
+                  "displayValue": "166"
+                },
+                {
+                  "name": "losses",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "wins",
+                  "value": 0.0,
+                  "displayValue": "0"
+                }
+              ]
+            },
+            {
+              "name": "offensive",
+              "stats": [
+                {
+                  "name": "goals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "assists",
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                {
+                  "name": "faceoffsWon",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "faceoffsLost",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "gameWinningGoals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "points",
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                {
+                  "name": "powerPlayGoals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "powerPlayAssists",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shortHandedGoals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shortHandedAssists",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shotsTotal",
+                  "value": 8.0,
+                  "displayValue": "8"
+                },
+                {
+                  "name": "shootoutAttempts",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutGoals",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutShotPct",
+                  "value": 0.0,
+                  "displayValue": "0.0"
+                },
+                {
+                  "name": "shootingPct",
+                  "value": 0.0,
+                  "displayValue": "0.0"
+                },
+                {
+                  "name": "faceoffPercent",
+                  "value": 0.0,
+                  "displayValue": "0.0"
+                }
+              ]
+            },
+            {
+              "name": "penalties",
+              "stats": [
+                {
+                  "name": "penaltyMinutes",
+                  "value": 4.0,
+                  "displayValue": "4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "athlete": {
+            "id": "4392308",
+            "displayName": "Jonathan Aspirot"
+          },
+          "statistics": [
+            {
+              "name": "general",
+              "stats": [
+                {
+                  "name": "games",
+                  "value": 6.0,
+                  "displayValue": "6"
+                },
+                {
+                  "name": "timeOnIce",
+                  "value": 5728.0,
+                  "displayValue": "95:28"
+                },
+                {
+                  "name": "timeOnIcePerGame",
+                  "value": 954.667,
+                  "displayValue": "15:54"
+                },
+                {
+                  "name": "plusMinus",
+                  "value": -1.0,
+                  "displayValue": "-1"
+                },
+                {
+                  "name": "production",
+                  "value": 0.0,
+                  "displayValue": "0:00"
+                },
+                {
+                  "name": "shifts",
+                  "value": 131.0,
+                  "displayValue": "131"
+                },
+                {
+                  "name": "losses",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "wins",
+                  "value": 0.0,
+                  "displayValue": "0"
+                }
+              ]
+            },
+            {
+              "name": "offensive",
+              "stats": [
+                {
+                  "name": "goals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "assists",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "faceoffsWon",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "faceoffsLost",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "gameWinningGoals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "points",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "powerPlayGoals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "powerPlayAssists",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shortHandedGoals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shortHandedAssists",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shotsTotal",
+                  "value": 8.0,
+                  "displayValue": "8"
+                },
+                {
+                  "name": "shootoutAttempts",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutGoals",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutShotPct",
+                  "value": 0.0,
+                  "displayValue": "0.0"
+                },
+                {
+                  "name": "shootingPct",
+                  "value": 0.0,
+                  "displayValue": "0.0"
+                },
+                {
+                  "name": "faceoffPercent",
+                  "value": 0.0,
+                  "displayValue": "0.0"
+                }
+              ]
+            },
+            {
+              "name": "penalties",
+              "stats": [
+                {
+                  "name": "penaltyMinutes",
+                  "value": 6.0,
+                  "displayValue": "6"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "athlete": {
+            "id": "2564154",
+            "displayName": "Sean Kuraly"
+          },
+          "statistics": [
+            {
+              "name": "general",
+              "stats": [
+                {
+                  "name": "games",
+                  "value": 6.0,
+                  "displayValue": "6"
+                },
+                {
+                  "name": "timeOnIce",
+                  "value": 4470.0,
+                  "displayValue": "74:30"
+                },
+                {
+                  "name": "timeOnIcePerGame",
+                  "value": 745.0,
+                  "displayValue": "12:25"
+                },
+                {
+                  "name": "plusMinus",
+                  "value": 2.0,
+                  "displayValue": "2"
+                },
+                {
+                  "name": "production",
+                  "value": 0.0,
+                  "displayValue": "0:00"
+                },
+                {
+                  "name": "shifts",
+                  "value": 94.0,
+                  "displayValue": "94"
+                },
+                {
+                  "name": "losses",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "wins",
+                  "value": 0.0,
+                  "displayValue": "0"
+                }
+              ]
+            },
+            {
+              "name": "offensive",
+              "stats": [
+                {
+                  "name": "goals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "assists",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "faceoffsWon",
+                  "value": 32.0,
+                  "displayValue": "32"
+                },
+                {
+                  "name": "faceoffsLost",
+                  "value": 15.0,
+                  "displayValue": "15"
+                },
+                {
+                  "name": "gameWinningGoals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "points",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "powerPlayGoals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "powerPlayAssists",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shortHandedGoals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shortHandedAssists",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shotsTotal",
+                  "value": 11.0,
+                  "displayValue": "11"
+                },
+                {
+                  "name": "shootoutAttempts",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutGoals",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutShotPct",
+                  "value": 0.0,
+                  "displayValue": "0.0"
+                },
+                {
+                  "name": "shootingPct",
+                  "value": 0.0,
+                  "displayValue": "0.0"
+                },
+                {
+                  "name": "faceoffPercent",
+                  "value": 68.085,
+                  "displayValue": "68.1"
+                }
+              ]
+            },
+            {
+              "name": "penalties",
+              "stats": [
+                {
+                  "name": "penaltyMinutes",
+                  "value": 2.0,
+                  "displayValue": "2"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "goalkeeping",
+      "leaders": [
+        {
+          "athlete": {
+            "id": "4712036",
+            "displayName": "Jeremy Swayman"
+          },
+          "statistics": [
+            {
+              "name": "general",
+              "stats": [
+                {
+                  "name": "games",
+                  "value": 12.0,
+                  "displayValue": "12"
+                },
+                {
+                  "name": "timeOnIce",
+                  "value": 43714.0,
+                  "displayValue": "728:34"
+                },
+                {
+                  "name": "timeOnIcePerGame",
+                  "value": 3642.833,
+                  "displayValue": "60:42"
+                },
+                {
+                  "name": "plusMinus",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "production",
+                  "value": 0.0,
+                  "displayValue": "0:00"
+                },
+                {
+                  "name": "shifts",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "losses",
+                  "value": 3.0,
+                  "displayValue": "3"
+                },
+                {
+                  "name": "wins",
+                  "value": 8.0,
+                  "displayValue": "8"
+                }
+              ]
+            },
+            {
+              "name": "offensive",
+              "stats": [
+                {
+                  "name": "goals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "assists",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "faceoffsWon",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "faceoffsLost",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "gameWinningGoals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "points",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "powerPlayGoals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "powerPlayAssists",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shortHandedGoals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shortHandedAssists",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shotsTotal",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutAttempts",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutGoals",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutShotPct",
+                  "value": 0.0,
+                  "displayValue": "0.0"
+                },
+                {
+                  "name": "shootingPct",
+                  "value": 0.0,
+                  "displayValue": "0.0"
+                },
+                {
+                  "name": "faceoffPercent",
+                  "value": 0.0,
+                  "displayValue": "0.0"
+                }
+              ]
+            },
+            {
+              "name": "defensive",
+              "stats": [
+                {
+                  "name": "avgGoalsAgainst",
+                  "value": 2.306,
+                  "displayValue": "2.31"
+                },
+                {
+                  "name": "saves",
+                  "value": 292.0,
+                  "displayValue": "292"
+                },
+                {
+                  "name": "savePct",
+                  "value": 0.913,
+                  "displayValue": ".913"
+                },
+                {
+                  "name": "goalsAgainst",
+                  "value": 28.0,
+                  "displayValue": "28"
+                },
+                {
+                  "name": "shotsAgainst",
+                  "value": 320.0,
+                  "displayValue": "320"
+                },
+                {
+                  "name": "overtimeLosses",
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                {
+                  "name": "shootoutSaves",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutShotsAgainst",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutSavePct",
+                  "value": 0.0,
+                  "displayValue": ".000"
+                }
+              ]
+            },
+            {
+              "name": "penalties",
+              "stats": [
+                {
+                  "name": "penaltyMinutes",
+                  "value": 0.0,
+                  "displayValue": "0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "athlete": {
+            "id": "4392765",
+            "displayName": "Michael DiPietro"
+          },
+          "statistics": [
+            {
+              "name": "general",
+              "stats": [
+                {
+                  "name": "games",
+                  "value": 5.0,
+                  "displayValue": "5"
+                },
+                {
+                  "name": "timeOnIce",
+                  "value": 17961.0,
+                  "displayValue": "299:21"
+                },
+                {
+                  "name": "timeOnIcePerGame",
+                  "value": 3592.2,
+                  "displayValue": "59:52"
+                },
+                {
+                  "name": "plusMinus",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "production",
+                  "value": 0.0,
+                  "displayValue": "0:00"
+                },
+                {
+                  "name": "shifts",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "losses",
+                  "value": 1.0,
+                  "displayValue": "1"
+                },
+                {
+                  "name": "wins",
+                  "value": 4.0,
+                  "displayValue": "4"
+                }
+              ]
+            },
+            {
+              "name": "offensive",
+              "stats": [
+                {
+                  "name": "goals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "assists",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "faceoffsWon",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "faceoffsLost",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "gameWinningGoals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "points",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "powerPlayGoals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "powerPlayAssists",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shortHandedGoals",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shortHandedAssists",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shotsTotal",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutAttempts",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutGoals",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutShotPct",
+                  "value": 0.0,
+                  "displayValue": "0.0"
+                },
+                {
+                  "name": "shootingPct",
+                  "value": 0.0,
+                  "displayValue": "0.0"
+                },
+                {
+                  "name": "faceoffPercent",
+                  "value": 0.0,
+                  "displayValue": "0.0"
+                }
+              ]
+            },
+            {
+              "name": "defensive",
+              "stats": [
+                {
+                  "name": "avgGoalsAgainst",
+                  "value": 2.205,
+                  "displayValue": "2.21"
+                },
+                {
+                  "name": "saves",
+                  "value": 135.0,
+                  "displayValue": "135"
+                },
+                {
+                  "name": "savePct",
+                  "value": 0.925,
+                  "displayValue": ".925"
+                },
+                {
+                  "name": "goalsAgainst",
+                  "value": 11.0,
+                  "displayValue": "11"
+                },
+                {
+                  "name": "shotsAgainst",
+                  "value": 146.0,
+                  "displayValue": "146"
+                },
+                {
+                  "name": "overtimeLosses",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutSaves",
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutShotsAgainst",
+                  "value": 0.0,
+                  "displayValue": "0"
+                },
+                {
+                  "name": "shootoutSavePct",
+                  "value": 0.0,
+                  "displayValue": ".000"
+                }
+              ]
+            },
+            {
+              "name": "penalties",
+              "stats": [
+                {
+                  "name": "penaltyMinutes",
+                  "value": 0.0,
+                  "displayValue": "0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -65,6 +65,15 @@ struct TeamSettingsView: View {
             .toolbarBackground(.visible, for: .navigationBar)
             .toolbarColorScheme(.dark, for: .navigationBar)
             .toolbar {
+                #if HUB_NBA_PROTOTYPE
+                ToolbarItem(placement: .topBarLeading) {
+                    NavigationLink {
+                        NBALabAboutView()
+                    } label: {
+                        Label("About the lab", systemImage: "info.circle")
+                    }.accessibilityIdentifier("lab.about")
+                }
+                #endif
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") { dismiss() }
                 }

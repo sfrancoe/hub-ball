@@ -6,7 +6,9 @@ import Observation
 final class XPostsStore {
     private let api: APIClient
     private let curatedEndpoint: URL
+    #if !HUB_NBA_PROTOTYPE
     private let discoveryEndpoint: URL
+    #endif
 
     var feed: XFeed?
     var selectedMode: XFeedMode = .recent
@@ -15,8 +17,13 @@ final class XPostsStore {
 
     init(team: HubTeam, api: APIClient = .shared) {
         self.api = api
+        #if HUB_NBA_PROTOTYPE
+        // Read the existing generated snapshot; never invoke paid X functions in Lab.
+        curatedEndpoint = AppBackend.dataURL("x-posts.json", team: team)
+        #else
         curatedEndpoint = AppBackend.apiURL("x-posts", team: team)
         discoveryEndpoint = AppBackend.apiURL("x-discovery", team: team)
+        #endif
     }
 
     func load() async {
@@ -27,15 +34,35 @@ final class XPostsStore {
         defer { isLoading = false }
 
         do {
+            #if HUB_NBA_PROTOTYPE
+            let snapshot = try await fetchFeed(from: curatedEndpoint)
+            feed = Self.labSnapshot(snapshot)
+            #else
             async let curatedRequest = fetchFeed(from: curatedEndpoint)
             async let discoveryRequest = optionalFeed(from: discoveryEndpoint)
             let (curated, discovery) = try await (curatedRequest, discoveryRequest)
             feed = mergedFeed(curated: curated, discovery: discovery)
+            #endif
         } catch {
             if Task.isCancelled || APIError.isCancellation(error) { return }
             errorMessage = "We couldn't load the X posts. Check your connection and try again."
         }
     }
+
+    #if HUB_NBA_PROTOTYPE
+    static func labSnapshot(_ snapshot: XFeed, now: Date = Date()) -> XFeed {
+        let cutoff = now.addingTimeInterval(-24 * 60 * 60)
+        let popular = snapshot.popular.filter {
+            guard let published = $0.publishedDate else { return false }
+            return published >= cutoff && published <= now
+        }.sorted {
+            if $0.likes != $1.likes { return $0.likes > $1.likes }
+            return $0.published > $1.published
+        }
+        return XFeed(generatedAt: snapshot.generatedAt, source: snapshot.source,
+                     sourceUrl: snapshot.sourceUrl, recent: snapshot.recent, popular: popular)
+    }
+    #endif
 
     private func optionalFeed(from endpoint: URL) async -> XFeed? {
         try? await fetchFeed(from: endpoint)

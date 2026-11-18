@@ -272,7 +272,9 @@ struct GuessRevealStoryView: View {
                         if let url = StoryContract.sourceURL(source.url) {
                             VStack(alignment: .leading, spacing: 6) {
                                 Link(source.title, destination: url)
+                                #if !HUB_NBA_PROTOTYPE
                                 Text("Checked \(source.retrievedAt.prefix(10))").font(.caption).foregroundStyle(.secondary)
+                                #endif
                             }
                         }
                     }

@@ -1,0 +1,144 @@
+import Foundation
+import Testing
+@testable import Hub_Ball
+
+@Suite(.serialized) struct LabSocialTests {
+    @Test @MainActor func patriotsDefaultTeamHasPublishedFeedRouteAndLabOnlyBootstrap() throws {
+        let team = LabSport.nfl.defaultTeam
+        #expect(team.abbreviation == "NE")
+        #expect(team.x?.listURL?.absoluteString == "https://x.com/i/lists/1574085879840342016")
+        #expect(NBASession(team: team).jobs("social") == ["social"])
+        #expect(try NBASocialSnapshotProvider.snapshotURL(team: team).path.hasSuffix("/data/nfl/NE/x-feed.json"))
+        #expect(NBASocialFeed.permits("browser-lab", labBuild: true))
+        #expect(!NBASocialFeed.permits("browser-lab", labBuild: false))
+    }
+    private func configured(_ sport: LabSport) throws -> NBATeam {
+        try #require(sport.teams.first { $0.x?.listURL != nil })
+    }
+    private func fixture(_ team: NBATeam, sport: String? = nil, listURL: String? = nil) throws -> Data {
+        try JSONSerialization.data(withJSONObject: [
+            "generated_at": "2026-11-08T12:00:00+00:00", "likes_as_of": "2026-11-08T12:00:00+00:00",
+            "source_kind": "licensed", "team_id": team.id, "sport": sport ?? team.sport.key,
+            "source_url": listURL ?? team.x!.listURL!.absoluteString, "recent": [], "popular": []
+        ])
+    }
+    @Test func verifiedRegistriesAndDistinctRoutes() throws {
+        for sport in [LabSport.nfl, .nhl] {
+            let team = try configured(sport)
+            let url = try NBASocialSnapshotProvider.snapshotURL(team: team)
+            #expect(url.path.hasSuffix("/data/\(sport.key)/\(team.abbreviation)/x-feed.json"))
+            #expect(url.host == "raw.githubusercontent.com")
+            #expect(team.hasSocialSource)
+            var unmapped = team
+            unmapped.x = nil
+            #expect(!unmapped.hasSocialSource)
+            #expect(throws: (any Error).self) { try NBASocialSnapshotProvider.snapshotURL(team: unmapped) }
+        }
+        #expect(try NBASocialSnapshotProvider.snapshotURL(team: .boston).absoluteString == "\(NBASocialSnapshotProvider.baseURL)/BOS/x-feed.json")
+        #expect(LabXSource(listID: "not-a-number").listURL == nil)
+    }
+    @Test func rejectsOtherSportAndWrongListEvenWhenTeamIDMatches() throws {
+        for sport in [LabSport.nba, .nfl, .nhl] {
+            let team = try configured(sport)
+            let decoder = JSONDecoder()
+            let valid = try decoder.decode(NBASocialFeed.self, from: fixture(team))
+            try NBASocialSnapshotProvider.validate(valid, team: team)
+            let wrongSport = try decoder.decode(NBASocialFeed.self, from: fixture(team, sport: "mlb"))
+            #expect(throws: (any Error).self) { try NBASocialSnapshotProvider.validate(wrongSport, team: team) }
+            let wrongList = try decoder.decode(NBASocialFeed.self, from: fixture(team, listURL: "https://x.com/i/lists/1"))
+            #expect(throws: (any Error).self) { try NBASocialSnapshotProvider.validate(wrongList, team: team) }
+        }
+    }
+    @Test func fetchesOnlySportSnapshotAndHonorsForceRefresh() async throws {
+        let config = URLSessionConfiguration.ephemeral
+        config.protocolClasses = [LabSocialProbe.self]
+        let session = URLSession(configuration: config)
+        defer { session.invalidateAndCancel() }
+        let provider = NBASocialSnapshotProvider(api: APIClient(session: session))
+        for sport in [LabSport.nfl, .nhl] {
+            let team = try configured(sport)
+            LabSocialProbe.reset(try fixture(team))
+            _ = try await provider.feed(team: team, force: false)
+            _ = try await provider.feed(team: team, force: true)
+            #expect(LabSocialProbe.requests.map(\.cachePolicy) == [.reloadRevalidatingCacheData, .reloadIgnoringLocalCacheData])
+            #expect(LabSocialProbe.requests.allSatisfy { $0.url == (try? NBASocialSnapshotProvider.snapshotURL(team: team)) })
+        }
+    }
+    @Test @MainActor func onlyConfiguredTeamsScheduleSocialLoads() throws {
+        for sport in [LabSport.nfl, .nhl] {
+            let team = try configured(sport)
+            #expect(NBASession(team: team).jobs("social") == ["social"])
+            var unmapped = team
+            unmapped.x = nil
+            #expect(NBASession(team: unmapped).jobs("social").isEmpty)
+        }
+        #expect(NBASession(team: .boston).jobs("social") == ["social"])
+    }
+    @Test @MainActor func everyNFLTeamSchedulesItsOwnValidatedFeed() throws {
+        let teams = LabSport.nfl.teams
+        #expect(teams.count == 32)
+        #expect(Set(teams.compactMap { $0.x?.listURL }).count == 32)
+        for team in teams {
+            #expect(NBASession(team: team).jobs("social") == ["social"])
+            #expect(try NBASocialSnapshotProvider.snapshotURL(team: team).path.hasSuffix("/data/nfl/\(team.abbreviation)/x-feed.json"))
+            let feed = try JSONDecoder().decode(NBASocialFeed.self, from: fixture(team))
+            try NBASocialSnapshotProvider.validate(feed, team: team)
+        }
+    }
+    @Test @MainActor func everyMLBAndNBATeamUsesValidatedLabSnapshots() throws {
+        for sport in [LabSport.mlb, .nba] {
+            #expect(sport.teams.count == 30)
+            for team in sport.teams {
+                #expect(NBASession(team: team).jobs("social") == ["social"])
+                if sport == .mlb {
+                    let hub = try #require(team.hubTeamID.flatMap(HubTeam.init(rawValue:)))
+                    let source = team.hubTeamID == "boston" ? "https://x.com/i/lists/1431748439818346496" : "https://x.com/\(hub.xHandle)"
+                    let url = try MLBSocialSnapshotProvider.snapshotURL(team: team)
+                    #expect(url.host == "raw.githubusercontent.com")
+                    #expect(url.path.hasSuffix("/data/mlb/\(team.abbreviation)/x-feed.json"))
+                    _ = try MLBSocialSnapshotProvider.parse(fixture(team, listURL: source), team: team)
+                    #expect(throws: (any Error).self) { try MLBSocialSnapshotProvider.parse(fixture(team, sport: "nba", listURL: source), team: team) }
+                    #expect(throws: (any Error).self) { try MLBSocialSnapshotProvider.parse(fixture(team, listURL: "https://x.com/unrelated"), team: team) }
+                    let wrongTeam = try #require(sport.teams.first { $0.id != team.id })
+                    #expect(throws: (any Error).self) { try MLBSocialSnapshotProvider.parse(fixture(team, listURL: source), team: wrongTeam) }
+                } else {
+                    let feed = try JSONDecoder().decode(NBASocialFeed.self, from: fixture(team))
+                    try NBASocialSnapshotProvider.validate(feed, team: team)
+                }
+            }
+        }
+    }
+    @Test @MainActor func everyNHLTeamSchedulesItsOwnValidatedFeed() throws {
+        let teams = LabSport.nhl.teams
+        #expect(teams.count == 32)
+        #expect(Set(teams.compactMap { $0.x?.listURL }).count == 32)
+        for team in teams {
+            #expect(NBASession(team: team).jobs("social") == ["social"])
+            #expect(try NBASocialSnapshotProvider.snapshotURL(team: team).path.hasSuffix("/data/nhl/\(team.abbreviation)/x-feed.json"))
+            let feed = try JSONDecoder().decode(NBASocialFeed.self, from: fixture(team))
+            try NBASocialSnapshotProvider.validate(feed, team: team)
+        }
+        for (abbreviation, retiredList) in [("FLA", "2119452948002459769"), ("LA", "2119453270464774591")] {
+            let team = try #require(teams.first { $0.abbreviation == abbreviation })
+            let stale = try JSONDecoder().decode(NBASocialFeed.self, from: fixture(team, listURL: "https://x.com/i/lists/\(retiredList)"))
+            #expect(throws: (any Error).self) { try NBASocialSnapshotProvider.validate(stale, team: team) }
+        }
+    }
+}
+
+private final class LabSocialProbe: URLProtocol, @unchecked Sendable {
+    private static let lock = NSLock()
+    nonisolated(unsafe) private static var bytes = Data()
+    nonisolated(unsafe) private static var seen: [URLRequest] = []
+    static var requests: [URLRequest] { lock.withLock { seen } }
+    static func reset(_ data: Data) { lock.withLock { bytes = data; seen = [] } }
+    override class func canInit(with request: URLRequest) -> Bool { true }
+    override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
+    override func stopLoading() {}
+    override func startLoading() {
+        let data = Self.lock.withLock { Self.seen.append(request); return Self.bytes }
+        client?.urlProtocol(self, didReceive: HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: nil)!, cacheStoragePolicy: .notAllowed)
+        client?.urlProtocol(self, didLoad: data)
+        client?.urlProtocolDidFinishLoading(self)
+    }
+}

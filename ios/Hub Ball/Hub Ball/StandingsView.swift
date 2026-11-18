@@ -299,7 +299,12 @@ struct StandingsView: View {
         let updates = StandingsLeague.allCases.compactMap { store.feeds[$0]?.updatedText }
         let updated = updates.first ?? "—"
         let delayed = store.feeds.values.contains(where: \.isDelayed)
-        return Text("\(delayed ? "Data delayed · " : "")Updated \(updated) · MLB Stats API")
+        #if HUB_NBA_PROTOTYPE
+        let footer = "\(delayed ? "Data delayed · " : "")MLB Stats API"
+        #else
+        let footer = "\(delayed ? "Data delayed · " : "")Updated \(updated) · MLB Stats API"
+        #endif
+        return Text(footer)
             .font(usesExpandedReadingLayout ? .footnote : .system(size: contentWidth >= 650 ? 12 : 10, weight: .semibold))
             .foregroundStyle(AppColor.ink.opacity(0.72))
             .frame(maxWidth: .infinity, alignment: .leading)

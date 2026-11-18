@@ -2,6 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+    <key>HUB_SHARED_STATS_ORIGIN</key>
+    <string>$(HUB_SHARED_STATS_ORIGIN)</string>
     <key>HubAPIOrigin</key>
     <string>$(HUB_API_ORIGIN)</string>
 	<key>CFBundleDevelopmentRegion</key>

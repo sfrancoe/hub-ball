@@ -1,0 +1,124 @@
+{
+  "data": {
+    "id": 5060183,
+    "home_team_name": "Boston Red Sox",
+    "away_team_name": "Chicago Cubs",
+    "home_team": {
+      "id": 4,
+      "slug": "boston-red-sox",
+      "abbreviation": "BOS",
+      "display_name": "Boston Red Sox",
+      "short_display_name": "Red Sox",
+      "name": "Red Sox",
+      "location": "Boston",
+      "league": "American",
+      "division": "East"
+    },
+    "away_team": {
+      "id": 5,
+      "slug": "chicago-cubs",
+      "abbreviation": "CHC",
+      "display_name": "Chicago Cubs",
+      "short_display_name": "Cubs",
+      "name": "Cubs",
+      "location": "Chicago",
+      "league": "National",
+      "division": "Central"
+    },
+    "season": 2026,
+    "postseason": false,
+    "season_type": "regular",
+    "date": "2026-09-27T19:05:00.000Z",
+    "home_team_data": {
+      "hits": 5,
+      "runs": 2,
+      "errors": 1,
+      "inning_scores": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "away_team_data": {
+      "hits": 13,
+      "runs": 6,
+      "errors": 0,
+      "inning_scores": [
+        2,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3
+      ]
+    },
+    "venue": "Tropicana Field",
+    "attendance": 20411,
+    "conference_play": false,
+    "status": "STATUS_FINAL",
+    "status_state": "final",
+    "period": 9,
+    "clock": 0,
+    "display_clock": "0:00",
+    "scoring_summary": [
+      {
+        "play": "Bregman homered to left center (417 feet), Taylor scored.",
+        "inning": "top",
+        "period": "1st",
+        "away_score": 2,
+        "home_score": 0
+      },
+      {
+        "play": "Rutschman homered to left (402 feet).",
+        "inning": "bottom",
+        "period": "1st",
+        "away_score": 2,
+        "home_score": 1
+      },
+      {
+        "play": "Monasterio grounded into fielder's choice to shortstop, Sogard scored, Story out at second, Durbin to third.",
+        "inning": "bottom",
+        "period": "2nd",
+        "away_score": 2,
+        "home_score": 2
+      },
+      {
+        "play": "Bregman homered to left (402 feet).",
+        "inning": "top",
+        "period": "3rd",
+        "away_score": 3,
+        "home_score": 2
+      },
+      {
+        "play": "Bregman doubled to center, Amaya scored, Taylor to third.",
+        "inning": "top",
+        "period": "9th",
+        "away_score": 4,
+        "home_score": 2
+      },
+      {
+        "play": "Arias hit sacrifice fly to left, Taylor scored.",
+        "inning": "top",
+        "period": "9th",
+        "away_score": 5,
+        "home_score": 2
+      },
+      {
+        "play": "Conforto doubled to right, Bregman scored.",
+        "inning": "top",
+        "period": "9th",
+        "away_score": 6,
+        "home_score": 2
+      }
+    ]
+  }
+}

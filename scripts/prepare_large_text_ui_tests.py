@@ -6,6 +6,7 @@ import plistlib
 import subprocess
 from pathlib import Path
 import xml.etree.ElementTree as ET
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'ios/Hub Ball'
@@ -20,6 +21,12 @@ for value in o.values():
         value['path'] = str(SOURCE / value['path'])
         value['sourceTree'] = '<absolute>'
     settings = value.get('buildSettings', {})
+    if value.get('name') == 'Debug' and 'HUB_FOUR_SPORTS' in settings.get('SWIFT_ACTIVE_COMPILATION_CONDITIONS', ''):
+        local_origin = os.environ.get('HUB_UI_API_ROOT', '')
+        parsed = urlsplit(local_origin)
+        if parsed.scheme != 'http' or parsed.hostname not in ['localhost', '127.0.0.1'] or parsed.path not in ['', '/'] or parsed.query or parsed.fragment or parsed.username or parsed.password:
+            raise SystemExit('Four-sport UI checks require an isolated plain loopback origin.')
+        settings['HUB_SHARED_STATS_ORIGIN'] = local_origin
     if 'INFOPLIST_FILE' in settings:
         settings['INFOPLIST_FILE'] = str(SOURCE / settings['INFOPLIST_FILE'])
 app = '8128DAE230464115004B3947'

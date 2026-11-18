@@ -1,0 +1,3442 @@
+{
+  "children": [
+    {
+      "abbreviation": "AFC",
+      "standings": {
+        "entries": [
+          {
+            "team": {
+              "id": "2"
+            },
+            "stats": [
+              {
+                "name": "differential",
+                "value": 52.0,
+                "displayValue": "+52"
+              },
+              {
+                "name": "gamesBehind",
+                "value": 0.0,
+                "displayValue": "-"
+              },
+              {
+                "name": "losses",
+                "value": 1.0,
+                "displayValue": "1"
+              },
+              {
+                "name": "playoffSeed",
+                "value": 1.0,
+                "displayValue": "1"
+              },
+              {
+                "name": "pointDifferential",
+                "value": 52.0,
+                "displayValue": "+52"
+              },
+              {
+                "name": "pointsAgainst",
+                "value": 181.0,
+                "displayValue": "181"
+              },
+              {
+                "name": "pointsFor",
+                "value": 233.0,
+                "displayValue": "233"
+              },
+              {
+                "name": "streak",
+                "value": 3.0,
+                "displayValue": "W3"
+              },
+              {
+                "name": "ties",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "winPercent",
+                "value": 0.85714287,
+                "displayValue": ".857"
+              },
+              {
+                "name": "wins",
+                "value": 6.0,
+                "displayValue": "6"
+              },
+              {
+                "name": "divisionLosses",
+                "value": 1.0,
+                "displayValue": "1"
+              },
+              {
+                "name": "divisionRecord",
+                "value": 0.0,
+                "displayValue": "0-1"
+              },
+              {
+                "name": "divisionTies",
+                "value": 0.0,
+                "displayValue": "0.000"
+              },
+              {
+                "name": "divisionWins",
+                "value": 0.0,
+                "displayValue": "0.000"
+              },
+              {
+                "name": "lockedDivRank",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "overall",
+                "displayValue": "6-1"
+              },
+              {
+                "name": "Home",
+                "displayValue": "3-1"
+              },
+              {
+                "name": "Road",
+                "displayValue": "3-0"
+              },
+              {
+                "name": "vs. Div.",
+                "displayValue": "0-1"
+              },
+              {
+                "name": "vs. Conf.",
+                "displayValue": "4-1"
+              }
+            ]
+          },
+          {
+            "team": {
+              "id": "7"
+            },
+            "stats": [
+              {
+                "name": "differential",
+                "value": 7.0,
+                "displayValue": "+7"
+              },
+              {
+                "name": "gamesBehind",
+                "value": 0.5,
+                "displayValue": "0.5"
+              },
+              {
+                "name": "losses",
+                "value": 2.0,
+                "displayValue": "2"
+              },
+              {
+                "name": "playoffSeed",
+                "value": 2.0,
+                "displayValue": "2"
+              },
+              {
+                "name": "pointDifferential",
+                "value": 7.0,
+                "displayValue": "+7"
+              },
+              {
+                "name": "pointsAgainst",
+                "value": 165.0,
+                "displayValue": "165"
+              },
+              {
+                "name": "pointsFor",
+                "value": 172.0,
+                "displayValue": "172"
+              },
+              {
+                "name": "streak",
+                "value": 4.0,
+                "displayValue": "W4"
+              },
+              {
+                "name": "ties",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "winPercent",
+                "value": 0.75,
+                "displayValue": ".750"
+              },
+              {
+                "name": "wins",
+                "value": 6.0,
+                "displayValue": "6"
+              },
+              {
+                "name": "divisionLosses",
+                "value": 1.0,
+                "displayValue": "1"
+              },
+              {
+                "name": "divisionRecord",
+                "value": 0.0,
+                "displayValue": "2-1"
+              },
+              {
+                "name": "divisionTies",
+                "value": 0.0,
+                "displayValue": "0.000"
+              },
+              {
+                "name": "divisionWins",
+                "value": 2.0,
+                "displayValue": "2.000"
+              },
+              {
+                "name": "lockedDivRank",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "overall",
+                "displayValue": "6-2"
+              },
+              {
+                "name": "Home",
+                "displayValue": "4-0"
+              },
+              {
+                "name": "Road",
+                "displayValue": "2-2"
+              },
+              {
+                "name": "vs. Div.",
+                "displayValue": "2-1"
+              },
+              {
+                "name": "vs. Conf.",
+                "displayValue": "3-1"
+              }
+            ]
+          },
+          {
+            "team": {
+              "id": "30"
+            },
+            "stats": [
+              {
+                "name": "differential",
+                "value": 108.0,
+                "displayValue": "+108"
+              },
+              {
+                "name": "gamesBehind",
+                "value": 0.5,
+                "displayValue": "0.5"
+              },
+              {
+                "name": "losses",
+                "value": 2.0,
+                "displayValue": "2"
+              },
+              {
+                "name": "playoffSeed",
+                "value": 3.0,
+                "displayValue": "3"
+              },
+              {
+                "name": "pointDifferential",
+                "value": 108.0,
+                "displayValue": "+108"
+              },
+              {
+                "name": "pointsAgainst",
+                "value": 121.0,
+                "displayValue": "121"
+              },
+              {
+                "name": "pointsFor",
+                "value": 229.0,
+                "displayValue": "229"
+              },
+              {
+                "name": "streak",
+                "value": 2.0,
+                "displayValue": "W2"
+              },
+              {
+                "name": "ties",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "winPercent",
+                "value": 0.75,
+                "displayValue": ".750"
+              },
+              {
+                "name": "wins",
+                "value": 6.0,
+                "displayValue": "6"
+              },
+              {
+                "name": "divisionLosses",
+                "value": 1.0,
+                "displayValue": "1"
+              },
+              {
+                "name": "divisionRecord",
+                "value": 0.0,
+                "displayValue": "1-1"
+              },
+              {
+                "name": "divisionTies",
+                "value": 0.0,
+                "displayValue": "0.000"
+              },
+              {
+                "name": "divisionWins",
+                "value": 1.0,
+                "displayValue": "1.000"
+              },
+              {
+                "name": "lockedDivRank",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "overall",
+                "displayValue": "6-2"
+              },
+              {
+                "name": "Home",
+                "displayValue": "4-1"
+              },
+              {
+                "name": "Road",
+                "displayValue": "2-1"
+              },
+              {
+                "name": "vs. Div.",
+                "displayValue": "1-1"
+              },
+              {
+                "name": "vs. Conf.",
+                "displayValue": "5-2"
+              }
+            ]
+          },
+          {
+            "team": {
+              "id": "23"
+            },
+            "stats": [
+              {
+                "name": "differential",
+                "value": 36.0,
+                "displayValue": "+36"
+              },
+              {
+                "name": "gamesBehind",
+                "value": 0.5,
+                "displayValue": "0.5"
+              },
+              {
+                "name": "losses",
+                "value": 2.0,
+                "displayValue": "2"
+              },
+              {
+                "name": "playoffSeed",
+                "value": 4.0,
+                "displayValue": "4"
+              },
+              {
+                "name": "pointDifferential",
+                "value": 36.0,
+                "displayValue": "+36"
+              },
+              {
+                "name": "pointsAgainst",
+                "value": 144.0,
+                "displayValue": "144"
+              },
+              {
+                "name": "pointsFor",
+                "value": 180.0,
+                "displayValue": "180"
+              },
+              {
+                "name": "streak",
+                "value": 4.0,
+                "displayValue": "W4"
+              },
+              {
+                "name": "ties",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "winPercent",
+                "value": 0.75,
+                "displayValue": ".750"
+              },
+              {
+                "name": "wins",
+                "value": 6.0,
+                "displayValue": "6"
+              },
+              {
+                "name": "divisionLosses",
+                "value": 1.0,
+                "displayValue": "1"
+              },
+              {
+                "name": "divisionRecord",
+                "value": 0.0,
+                "displayValue": "2-1"
+              },
+              {
+                "name": "divisionTies",
+                "value": 0.0,
+                "displayValue": "0.000"
+              },
+              {
+                "name": "divisionWins",
+                "value": 2.0,
+                "displayValue": "2.000"
+              },
+              {
+                "name": "lockedDivRank",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "overall",
+                "displayValue": "6-2"
+              },
+              {
+                "name": "Home",
+                "displayValue": "4-0"
+              },
+              {
+                "name": "Road",
+                "displayValue": "2-2"
+              },
+              {
+                "name": "vs. Div.",
+                "displayValue": "2-1"
+              },
+              {
+                "name": "vs. Conf.",
+                "displayValue": "3-2"
+              }
+            ]
+          },
+          {
+            "team": {
+              "id": "12"
+            },
+            "stats": [
+              {
+                "name": "differential",
+                "value": 36.0,
+                "displayValue": "+36"
+              },
+              {
+                "name": "gamesBehind",
+                "value": 1.0,
+                "displayValue": "1"
+              },
+              {
+                "name": "losses",
+                "value": 2.0,
+                "displayValue": "2"
+              },
+              {
+                "name": "playoffSeed",
+                "value": 5.0,
+                "displayValue": "5"
+              },
+              {
+                "name": "pointDifferential",
+                "value": 36.0,
+                "displayValue": "+36"
+              },
+              {
+                "name": "pointsAgainst",
+                "value": 131.0,
+                "displayValue": "131"
+              },
+              {
+                "name": "pointsFor",
+                "value": 167.0,
+                "displayValue": "167"
+              },
+              {
+                "name": "streak",
+                "value": -2.0,
+                "displayValue": "L2"
+              },
+              {
+                "name": "ties",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "winPercent",
+                "value": 0.71428573,
+                "displayValue": ".714"
+              },
+              {
+                "name": "wins",
+                "value": 5.0,
+                "displayValue": "5"
+              },
+              {
+                "name": "divisionLosses",
+                "value": 1.0,
+                "displayValue": "1"
+              },
+              {
+                "name": "divisionRecord",
+                "value": 0.0,
+                "displayValue": "3-1"
+              },
+              {
+                "name": "divisionTies",
+                "value": 0.0,
+                "displayValue": "0.000"
+              },
+              {
+                "name": "divisionWins",
+                "value": 3.0,
+                "displayValue": "3.000"
+              },
+              {
+                "name": "lockedDivRank",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "overall",
+                "displayValue": "5-2"
+              },
+              {
+                "name": "Home",
+                "displayValue": "3-0"
+              },
+              {
+                "name": "Road",
+                "displayValue": "2-2"
+              },
+              {
+                "name": "vs. Div.",
+                "displayValue": "3-1"
+              },
+              {
+                "name": "vs. Conf.",
+                "displayValue": "5-1"
+              }
+            ]
+          },
+          {
+            "team": {
+              "id": "4"
+            },
+            "stats": [
+              {
+                "name": "differential",
+                "value": 48.0,
+                "displayValue": "+48"
+              },
+              {
+                "name": "gamesBehind",
+                "value": 1.0,
+                "displayValue": "1"
+              },
+              {
+                "name": "losses",
+                "value": 2.0,
+                "displayValue": "2"
+              },
+              {
+                "name": "playoffSeed",
+                "value": 6.0,
+                "displayValue": "6"
+              },
+              {
+                "name": "pointDifferential",
+                "value": 48.0,
+                "displayValue": "+48"
+              },
+              {
+                "name": "pointsAgainst",
+                "value": 158.0,
+                "displayValue": "158"
+              },
+              {
+                "name": "pointsFor",
+                "value": 206.0,
+                "displayValue": "206"
+              },
+              {
+                "name": "streak",
+                "value": 3.0,
+                "displayValue": "W3"
+              },
+              {
+                "name": "ties",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "winPercent",
+                "value": 0.71428573,
+                "displayValue": ".714"
+              },
+              {
+                "name": "wins",
+                "value": 5.0,
+                "displayValue": "5"
+              },
+              {
+                "name": "divisionLosses",
+                "value": 1.0,
+                "displayValue": "1"
+              },
+              {
+                "name": "divisionRecord",
+                "value": 0.0,
+                "displayValue": "1-1"
+              },
+              {
+                "name": "divisionTies",
+                "value": 0.0,
+                "displayValue": "0.000"
+              },
+              {
+                "name": "divisionWins",
+                "value": 1.0,
+                "displayValue": "1.000"
+              },
+              {
+                "name": "lockedDivRank",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "overall",
+                "displayValue": "5-2"
+              },
+              {
+                "name": "Home",
+                "displayValue": "2-1"
+              },
+              {
+                "name": "Road",
+                "displayValue": "3-1"
+              },
+              {
+                "name": "vs. Div.",
+                "displayValue": "1-1"
+              },
+              {
+                "name": "vs. Conf.",
+                "displayValue": "4-2"
+              }
+            ]
+          },
+          {
+            "team": {
+              "id": "17"
+            },
+            "stats": [
+              {
+                "name": "differential",
+                "value": 22.0,
+                "displayValue": "+22"
+              },
+              {
+                "name": "gamesBehind",
+                "value": 1.5,
+                "displayValue": "1.5"
+              },
+              {
+                "name": "losses",
+                "value": 3.0,
+                "displayValue": "3"
+              },
+              {
+                "name": "playoffSeed",
+                "value": 7.0,
+                "displayValue": "7"
+              },
+              {
+                "name": "pointDifferential",
+                "value": 22.0,
+                "displayValue": "+22"
+              },
+              {
+                "name": "pointsAgainst",
+                "value": 162.0,
+                "displayValue": "162"
+              },
+              {
+                "name": "pointsFor",
+                "value": 184.0,
+                "displayValue": "184"
+              },
+              {
+                "name": "streak",
+                "value": 1.0,
+                "displayValue": "W1"
+              },
+              {
+                "name": "ties",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "winPercent",
+                "value": 0.625,
+                "displayValue": ".625"
+              },
+              {
+                "name": "wins",
+                "value": 5.0,
+                "displayValue": "5"
+              },
+              {
+                "name": "divisionLosses",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "divisionRecord",
+                "value": 0.0,
+                "displayValue": "3-0"
+              },
+              {
+                "name": "divisionTies",
+                "value": 0.0,
+                "displayValue": "0.000"
+              },
+              {
+                "name": "divisionWins",
+                "value": 3.0,
+                "displayValue": "3.000"
+              },
+              {
+                "name": "lockedDivRank",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "overall",
+                "displayValue": "5-3"
+              },
+              {
+                "name": "Home",
+                "displayValue": "3-0"
+              },
+              {
+                "name": "Road",
+                "displayValue": "2-3"
+              },
+              {
+                "name": "vs. Div.",
+                "displayValue": "3-0"
+              },
+              {
+                "name": "vs. Conf.",
+                "displayValue": "5-1"
+              }
+            ]
+          },
+          {
+            "team": {
+              "id": "5"
+            },
+            "stats": [
+              {
+                "name": "differential",
+                "value": -34.0,
+                "displayValue": "-34"
+              },
+              {
+                "name": "gamesBehind",
+                "value": 1.5,
+                "displayValue": "1.5"
+              },
+              {
+                "name": "losses",
+                "value": 3.0,
+                "displayValue": "3"
+              },
+              {
+                "name": "playoffSeed",
+                "value": 8.0,
+                "displayValue": "8"
+              },
+              {
+                "name": "pointDifferential",
+                "value": -34.0,
+                "displayValue": "-34"
+              },
+              {
+                "name": "pointsAgainst",
+                "value": 173.0,
+                "displayValue": "173"
+              },
+              {
+                "name": "pointsFor",
+                "value": 139.0,
+                "displayValue": "139"
+              },
+              {
+                "name": "streak",
+                "value": -1.0,
+                "displayValue": "L1"
+              },
+              {
+                "name": "ties",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "winPercent",
+                "value": 0.625,
+                "displayValue": ".625"
+              },
+              {
+                "name": "wins",
+                "value": 5.0,
+                "displayValue": "5"
+              },
+              {
+                "name": "divisionLosses",
+                "value": 1.0,
+                "displayValue": "1"
+              },
+              {
+                "name": "divisionRecord",
+                "value": 0.0,
+                "displayValue": "2-1"
+              },
+              {
+                "name": "divisionTies",
+                "value": 0.0,
+                "displayValue": "0.000"
+              },
+              {
+                "name": "divisionWins",
+                "value": 2.0,
+                "displayValue": "2.000"
+              },
+              {
+                "name": "lockedDivRank",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "overall",
+                "displayValue": "5-3"
+              },
+              {
+                "name": "Home",
+                "displayValue": "3-0"
+              },
+              {
+                "name": "Road",
+                "displayValue": "2-3"
+              },
+              {
+                "name": "vs. Div.",
+                "displayValue": "2-1"
+              },
+              {
+                "name": "vs. Conf.",
+                "displayValue": "3-3"
+              }
+            ]
+          },
+          {
+            "team": {
+              "id": "13"
+            },
+            "stats": [
+              {
+                "name": "differential",
+                "value": -9.0,
+                "displayValue": "-9"
+              },
+              {
+                "name": "gamesBehind",
+                "value": 2.5,
+                "displayValue": "2.5"
+              },
+              {
+                "name": "losses",
+                "value": 4.0,
+                "displayValue": "4"
+              },
+              {
+                "name": "playoffSeed",
+                "value": 9.0,
+                "displayValue": "9"
+              },
+              {
+                "name": "pointDifferential",
+                "value": -9.0,
+                "displayValue": "-9"
+              },
+              {
+                "name": "pointsAgainst",
+                "value": 230.0,
+                "displayValue": "230"
+              },
+              {
+                "name": "pointsFor",
+                "value": 221.0,
+                "displayValue": "221"
+              },
+              {
+                "name": "streak",
+                "value": 1.0,
+                "displayValue": "W1"
+              },
+              {
+                "name": "ties",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "winPercent",
+                "value": 0.5,
+                "displayValue": ".500"
+              },
+              {
+                "name": "wins",
+                "value": 4.0,
+                "displayValue": "4"
+              },
+              {
+                "name": "divisionLosses",
+                "value": 1.0,
+                "displayValue": "1"
+              },
+              {
+                "name": "divisionRecord",
+                "value": 0.0,
+                "displayValue": "1-1"
+              },
+              {
+                "name": "divisionTies",
+                "value": 0.0,
+                "displayValue": "0.000"
+              },
+              {
+                "name": "divisionWins",
+                "value": 1.0,
+                "displayValue": "1.000"
+              },
+              {
+                "name": "lockedDivRank",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "overall",
+                "displayValue": "4-4"
+              },
+              {
+                "name": "Home",
+                "displayValue": "1-3"
+              },
+              {
+                "name": "Road",
+                "displayValue": "3-1"
+              },
+              {
+                "name": "vs. Div.",
+                "displayValue": "1-1"
+              },
+              {
+                "name": "vs. Conf.",
+                "displayValue": "3-3"
+              }
+            ]
+          },
+          {
+            "team": {
+              "id": "33"
+            },
+            "stats": [
+              {
+                "name": "differential",
+                "value": -47.0,
+                "displayValue": "-47"
+              },
+              {
+                "name": "gamesBehind",
+                "value": 3.0,
+                "displayValue": "3"
+              },
+              {
+                "name": "losses",
+                "value": 5.0,
+                "displayValue": "5"
+              },
+              {
+                "name": "playoffSeed",
+                "value": 10.0,
+                "displayValue": "10"
+              },
+              {
+                "name": "pointDifferential",
+                "value": -47.0,
+                "displayValue": "-47"
+              },
+              {
+                "name": "pointsAgainst",
+                "value": 236.0,
+                "displayValue": "236"
+              },
+              {
+                "name": "pointsFor",
+                "value": 189.0,
+                "displayValue": "189"
+              },
+              {
+                "name": "streak",
+                "value": -4.0,
+                "displayValue": "L4"
+              },
+              {
+                "name": "ties",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "winPercent",
+                "value": 0.44444445,
+                "displayValue": ".444"
+              },
+              {
+                "name": "wins",
+                "value": 4.0,
+                "displayValue": "4"
+              },
+              {
+                "name": "divisionLosses",
+                "value": 2.0,
+                "displayValue": "2"
+              },
+              {
+                "name": "divisionRecord",
+                "value": 0.0,
+                "displayValue": "0-2"
+              },
+              {
+                "name": "divisionTies",
+                "value": 0.0,
+                "displayValue": "0.000"
+              },
+              {
+                "name": "divisionWins",
+                "value": 0.0,
+                "displayValue": "0.000"
+              },
+              {
+                "name": "lockedDivRank",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "overall",
+                "displayValue": "4-5"
+              },
+              {
+                "name": "Home",
+                "displayValue": "1-3"
+              },
+              {
+                "name": "Road",
+                "displayValue": "3-2"
+              },
+              {
+                "name": "vs. Div.",
+                "displayValue": "0-2"
+              },
+              {
+                "name": "vs. Conf.",
+                "displayValue": "2-4"
+              }
+            ]
+          },
+          {
+            "team": {
+              "id": "34"
+            },
+            "stats": [
+              {
+                "name": "differential",
+                "value": -5.0,
+                "displayValue": "-5"
+              },
+              {
+                "name": "gamesBehind",
+                "value": 4.0,
+                "displayValue": "4"
+              },
+              {
+                "name": "losses",
+                "value": 5.0,
+                "displayValue": "5"
+              },
+              {
+                "name": "playoffSeed",
+                "value": 11.0,
+                "displayValue": "11"
+              },
+              {
+                "name": "pointDifferential",
+                "value": -5.0,
+                "displayValue": "-5"
+              },
+              {
+                "name": "pointsAgainst",
+                "value": 170.0,
+                "displayValue": "170"
+              },
+              {
+                "name": "pointsFor",
+                "value": 165.0,
+                "displayValue": "165"
+              },
+              {
+                "name": "streak",
+                "value": -1.0,
+                "displayValue": "L1"
+              },
+              {
+                "name": "ties",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "winPercent",
+                "value": 0.2857143,
+                "displayValue": ".286"
+              },
+              {
+                "name": "wins",
+                "value": 2.0,
+                "displayValue": "2"
+              },
+              {
+                "name": "divisionLosses",
+                "value": 1.0,
+                "displayValue": "1"
+              },
+              {
+                "name": "divisionRecord",
+                "value": 0.0,
+                "displayValue": "2-1"
+              },
+              {
+                "name": "divisionTies",
+                "value": 0.0,
+                "displayValue": "0.000"
+              },
+              {
+                "name": "divisionWins",
+                "value": 2.0,
+                "displayValue": "2.000"
+              },
+              {
+                "name": "lockedDivRank",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "overall",
+                "displayValue": "2-5"
+              },
+              {
+                "name": "Home",
+                "displayValue": "0-4"
+              },
+              {
+                "name": "Road",
+                "displayValue": "2-1"
+              },
+              {
+                "name": "vs. Div.",
+                "displayValue": "2-1"
+              },
+              {
+                "name": "vs. Conf.",
+                "displayValue": "2-3"
+              }
+            ]
+          },
+          {
+            "team": {
+              "id": "20"
+            },
+            "stats": [
+              {
+                "name": "differential",
+                "value": -18.0,
+                "displayValue": "-18"
+              },
+              {
+                "name": "gamesBehind",
+                "value": 4.5,
+                "displayValue": "4.5"
+              },
+              {
+                "name": "losses",
+                "value": 6.0,
+                "displayValue": "6"
+              },
+              {
+                "name": "playoffSeed",
+                "value": 12.0,
+                "displayValue": "12"
+              },
+              {
+                "name": "pointDifferential",
+                "value": -18.0,
+                "displayValue": "-18"
+              },
+              {
+                "name": "pointsAgainst",
+                "value": 188.0,
+                "displayValue": "188"
+              },
+              {
+                "name": "pointsFor",
+                "value": 170.0,
+                "displayValue": "170"
+              },
+              {
+                "name": "streak",
+                "value": -3.0,
+                "displayValue": "L3"
+              },
+              {
+                "name": "ties",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "winPercent",
+                "value": 0.25,
+                "displayValue": ".250"
+              },
+              {
+                "name": "wins",
+                "value": 2.0,
+                "displayValue": "2"
+              },
+              {
+                "name": "divisionLosses",
+                "value": 2.0,
+                "displayValue": "2"
+              },
+              {
+                "name": "divisionRecord",
+                "value": 0.0,
+                "displayValue": "0-2"
+              },
+              {
+                "name": "divisionTies",
+                "value": 0.0,
+                "displayValue": "0.000"
+              },
+              {
+                "name": "divisionWins",
+                "value": 0.0,
+                "displayValue": "0.000"
+              },
+              {
+                "name": "lockedDivRank",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "overall",
+                "displayValue": "2-6"
+              },
+              {
+                "name": "Home",
+                "displayValue": "1-3"
+              },
+              {
+                "name": "Road",
+                "displayValue": "1-3"
+              },
+              {
+                "name": "vs. Div.",
+                "displayValue": "0-2"
+              },
+              {
+                "name": "vs. Conf.",
+                "displayValue": "2-3"
+              }
+            ]
+          },
+          {
+            "team": {
+              "id": "11"
+            },
+            "stats": [
+              {
+                "name": "differential",
+                "value": -61.0,
+                "displayValue": "-61"
+              },
+              {
+                "name": "gamesBehind",
+                "value": 4.5,
+                "displayValue": "4.5"
+              },
+              {
+                "name": "losses",
+                "value": 6.0,
+                "displayValue": "6"
+              },
+              {
+                "name": "playoffSeed",
+                "value": 13.0,
+                "displayValue": "13"
+              },
+              {
+                "name": "pointDifferential",
+                "value": -61.0,
+                "displayValue": "-61"
+              },
+              {
+                "name": "pointsAgainst",
+                "value": 222.0,
+                "displayValue": "222"
+              },
+              {
+                "name": "pointsFor",
+                "value": 161.0,
+                "displayValue": "161"
+              },
+              {
+                "name": "streak",
+                "value": -4.0,
+                "displayValue": "L4"
+              },
+              {
+                "name": "ties",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "winPercent",
+                "value": 0.25,
+                "displayValue": ".250"
+              },
+              {
+                "name": "wins",
+                "value": 2.0,
+                "displayValue": "2"
+              },
+              {
+                "name": "divisionLosses",
+                "value": 2.0,
+                "displayValue": "2"
+              },
+              {
+                "name": "divisionRecord",
+                "value": 0.0,
+                "displayValue": "1-2"
+              },
+              {
+                "name": "divisionTies",
+                "value": 0.0,
+                "displayValue": "0.000"
+              },
+              {
+                "name": "divisionWins",
+                "value": 1.0,
+                "displayValue": "1.000"
+              },
+              {
+                "name": "lockedDivRank",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "overall",
+                "displayValue": "2-6"
+              },
+              {
+                "name": "Home",
+                "displayValue": "1-2"
+              },
+              {
+                "name": "Road",
+                "displayValue": "1-4"
+              },
+              {
+                "name": "vs. Div.",
+                "displayValue": "1-2"
+              },
+              {
+                "name": "vs. Conf.",
+                "displayValue": "1-5"
+              }
+            ]
+          },
+          {
+            "team": {
+              "id": "15"
+            },
+            "stats": [
+              {
+                "name": "differential",
+                "value": -64.0,
+                "displayValue": "-64"
+              },
+              {
+                "name": "gamesBehind",
+                "value": 5.0,
+                "displayValue": "5"
+              },
+              {
+                "name": "losses",
+                "value": 6.0,
+                "displayValue": "6"
+              },
+              {
+                "name": "playoffSeed",
+                "value": 14.0,
+                "displayValue": "14"
+              },
+              {
+                "name": "pointDifferential",
+                "value": -64.0,
+                "displayValue": "-64"
+              },
+              {
+                "name": "pointsAgainst",
+                "value": 181.0,
+                "displayValue": "181"
+              },
+              {
+                "name": "pointsFor",
+                "value": 117.0,
+                "displayValue": "117"
+              },
+              {
+                "name": "streak",
+                "value": -1.0,
+                "displayValue": "L1"
+              },
+              {
+                "name": "ties",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "winPercent",
+                "value": 0.14285715,
+                "displayValue": ".143"
+              },
+              {
+                "name": "wins",
+                "value": 1.0,
+                "displayValue": "1"
+              },
+              {
+                "name": "divisionLosses",
+                "value": 1.0,
+                "displayValue": "1"
+              },
+              {
+                "name": "divisionRecord",
+                "value": 0.0,
+                "displayValue": "1-1"
+              },
+              {
+                "name": "divisionTies",
+                "value": 0.0,
+                "displayValue": "0.000"
+              },
+              {
+                "name": "divisionWins",
+                "value": 1.0,
+                "displayValue": "1.000"
+              },
+              {
+                "name": "lockedDivRank",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "overall",
+                "displayValue": "1-6"
+              },
+              {
+                "name": "Home",
+                "displayValue": "0-3"
+              },
+              {
+                "name": "Road",
+                "displayValue": "1-3"
+              },
+              {
+                "name": "vs. Div.",
+                "displayValue": "1-1"
+              },
+              {
+                "name": "vs. Conf.",
+                "displayValue": "1-4"
+              }
+            ]
+          },
+          {
+            "team": {
+              "id": "10"
+            },
+            "stats": [
+              {
+                "name": "differential",
+                "value": -55.0,
+                "displayValue": "-55"
+              },
+              {
+                "name": "gamesBehind",
+                "value": 5.5,
+                "displayValue": "5.5"
+              },
+              {
+                "name": "losses",
+                "value": 7.0,
+                "displayValue": "7"
+              },
+              {
+                "name": "playoffSeed",
+                "value": 15.0,
+                "displayValue": "15"
+              },
+              {
+                "name": "pointDifferential",
+                "value": -55.0,
+                "displayValue": "-55"
+              },
+              {
+                "name": "pointsAgainst",
+                "value": 199.0,
+                "displayValue": "199"
+              },
+              {
+                "name": "pointsFor",
+                "value": 144.0,
+                "displayValue": "144"
+              },
+              {
+                "name": "streak",
+                "value": -2.0,
+                "displayValue": "L2"
+              },
+              {
+                "name": "ties",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "winPercent",
+                "value": 0.125,
+                "displayValue": ".125"
+              },
+              {
+                "name": "wins",
+                "value": 1.0,
+                "displayValue": "1"
+              },
+              {
+                "name": "divisionLosses",
+                "value": 1.0,
+                "displayValue": "1"
+              },
+              {
+                "name": "divisionRecord",
+                "value": 0.0,
+                "displayValue": "1-1"
+              },
+              {
+                "name": "divisionTies",
+                "value": 0.0,
+                "displayValue": "0.000"
+              },
+              {
+                "name": "divisionWins",
+                "value": 1.0,
+                "displayValue": "1.000"
+              },
+              {
+                "name": "lockedDivRank",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "overall",
+                "displayValue": "1-7"
+              },
+              {
+                "name": "Home",
+                "displayValue": "0-4"
+              },
+              {
+                "name": "Road",
+                "displayValue": "1-3"
+              },
+              {
+                "name": "vs. Div.",
+                "displayValue": "1-1"
+              },
+              {
+                "name": "vs. Conf.",
+                "displayValue": "1-5"
+              }
+            ]
+          },
+          {
+            "team": {
+              "id": "24"
+            },
+            "stats": [
+              {
+                "name": "differential",
+                "value": -76.0,
+                "displayValue": "-76"
+              },
+              {
+                "name": "gamesBehind",
+                "value": 6.0,
+                "displayValue": "6"
+              },
+              {
+                "name": "losses",
+                "value": 7.0,
+                "displayValue": "7"
+              },
+              {
+                "name": "playoffSeed",
+                "value": 16.0,
+                "displayValue": "16"
+              },
+              {
+                "name": "pointDifferential",
+                "value": -76.0,
+                "displayValue": "-76"
+              },
+              {
+                "name": "pointsAgainst",
+                "value": 175.0,
+                "displayValue": "175"
+              },
+              {
+                "name": "pointsFor",
+                "value": 99.0,
+                "displayValue": "99"
+              },
+              {
+                "name": "streak",
+                "value": -7.0,
+                "displayValue": "L7"
+              },
+              {
+                "name": "ties",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "winPercent",
+                "value": 0.0,
+                "displayValue": ".000"
+              },
+              {
+                "name": "wins",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "divisionLosses",
+                "value": 3.0,
+                "displayValue": "3"
+              },
+              {
+                "name": "divisionRecord",
+                "value": 0.0,
+                "displayValue": "0-3"
+              },
+              {
+                "name": "divisionTies",
+                "value": 0.0,
+                "displayValue": "0.000"
+              },
+              {
+                "name": "divisionWins",
+                "value": 0.0,
+                "displayValue": "0.000"
+              },
+              {
+                "name": "lockedDivRank",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "overall",
+                "displayValue": "0-7"
+              },
+              {
+                "name": "Home",
+                "displayValue": "0-3"
+              },
+              {
+                "name": "Road",
+                "displayValue": "0-4"
+              },
+              {
+                "name": "vs. Div.",
+                "displayValue": "0-3"
+              },
+              {
+                "name": "vs. Conf.",
+                "displayValue": "0-4"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "abbreviation": "NFC",
+      "standings": {
+        "entries": [
+          {
+            "team": {
+              "id": "25"
+            },
+            "stats": [
+              {
+                "name": "differential",
+                "value": 58.0,
+                "displayValue": "+58"
+              },
+              {
+                "name": "gamesBehind",
+                "value": 0.0,
+                "displayValue": "-"
+              },
+              {
+                "name": "losses",
+                "value": 1.0,
+                "displayValue": "1"
+              },
+              {
+                "name": "playoffSeed",
+                "value": 1.0,
+                "displayValue": "1"
+              },
+              {
+                "name": "pointDifferential",
+                "value": 58.0,
+                "displayValue": "+58"
+              },
+              {
+                "name": "pointsAgainst",
+                "value": 139.0,
+                "displayValue": "139"
+              },
+              {
+                "name": "pointsFor",
+                "value": 197.0,
+                "displayValue": "197"
+              },
+              {
+                "name": "streak",
+                "value": -1.0,
+                "displayValue": "L1"
+              },
+              {
+                "name": "ties",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "winPercent",
+                "value": 0.85714287,
+                "displayValue": ".857"
+              },
+              {
+                "name": "wins",
+                "value": 6.0,
+                "displayValue": "6"
+              },
+              {
+                "name": "divisionLosses",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "divisionRecord",
+                "value": 0.0,
+                "displayValue": "3-0"
+              },
+              {
+                "name": "divisionTies",
+                "value": 0.0,
+                "displayValue": "0.000"
+              },
+              {
+                "name": "divisionWins",
+                "value": 3.0,
+                "displayValue": "3.000"
+              },
+              {
+                "name": "lockedDivRank",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "overall",
+                "displayValue": "6-1"
+              },
+              {
+                "name": "Home",
+                "displayValue": "4-0"
+              },
+              {
+                "name": "Road",
+                "displayValue": "2-1"
+              },
+              {
+                "name": "vs. Div.",
+                "displayValue": "3-0"
+              },
+              {
+                "name": "vs. Conf.",
+                "displayValue": "4-1"
+              }
+            ]
+          },
+          {
+            "team": {
+              "id": "16"
+            },
+            "stats": [
+              {
+                "name": "differential",
+                "value": 47.0,
+                "displayValue": "+47"
+              },
+              {
+                "name": "gamesBehind",
+                "value": 0.0,
+                "displayValue": "-"
+              },
+              {
+                "name": "losses",
+                "value": 1.0,
+                "displayValue": "1"
+              },
+              {
+                "name": "playoffSeed",
+                "value": 2.0,
+                "displayValue": "2"
+              },
+              {
+                "name": "pointDifferential",
+                "value": 47.0,
+                "displayValue": "+47"
+              },
+              {
+                "name": "pointsAgainst",
+                "value": 93.0,
+                "displayValue": "93"
+              },
+              {
+                "name": "pointsFor",
+                "value": 140.0,
+                "displayValue": "140"
+              },
+              {
+                "name": "streak",
+                "value": -1.0,
+                "displayValue": "L1"
+              },
+              {
+                "name": "ties",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "winPercent",
+                "value": 0.85714287,
+                "displayValue": ".857"
+              },
+              {
+                "name": "wins",
+                "value": 6.0,
+                "displayValue": "6"
+              },
+              {
+                "name": "divisionLosses",
+                "value": 1.0,
+                "displayValue": "1"
+              },
+              {
+                "name": "divisionRecord",
+                "value": 0.0,
+                "displayValue": "2-1"
+              },
+              {
+                "name": "divisionTies",
+                "value": 0.0,
+                "displayValue": "0.000"
+              },
+              {
+                "name": "divisionWins",
+                "value": 2.0,
+                "displayValue": "2.000"
+              },
+              {
+                "name": "lockedDivRank",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "overall",
+                "displayValue": "6-1"
+              },
+              {
+                "name": "Home",
+                "displayValue": "3-0"
+              },
+              {
+                "name": "Road",
+                "displayValue": "3-1"
+              },
+              {
+                "name": "vs. Div.",
+                "displayValue": "2-1"
+              },
+              {
+                "name": "vs. Conf.",
+                "displayValue": "4-1"
+              }
+            ]
+          },
+          {
+            "team": {
+              "id": "3"
+            },
+            "stats": [
+              {
+                "name": "differential",
+                "value": 54.0,
+                "displayValue": "+54"
+              },
+              {
+                "name": "gamesBehind",
+                "value": 0.5,
+                "displayValue": "0.5"
+              },
+              {
+                "name": "losses",
+                "value": 2.0,
+                "displayValue": "2"
+              },
+              {
+                "name": "playoffSeed",
+                "value": 5.0,
+                "displayValue": "5"
+              },
+              {
+                "name": "pointDifferential",
+                "value": 54.0,
+                "displayValue": "+54"
+              },
+              {
+                "name": "pointsAgainst",
+                "value": 160.0,
+                "displayValue": "160"
+              },
+              {
+                "name": "pointsFor",
+                "value": 214.0,
+                "displayValue": "214"
+              },
+              {
+                "name": "streak",
+                "value": 3.0,
+                "displayValue": "W3"
+              },
+              {
+                "name": "ties",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "winPercent",
+                "value": 0.75,
+                "displayValue": ".750"
+              },
+              {
+                "name": "wins",
+                "value": 6.0,
+                "displayValue": "6"
+              },
+              {
+                "name": "divisionLosses",
+                "value": 2.0,
+                "displayValue": "2"
+              },
+              {
+                "name": "divisionRecord",
+                "value": 0.0,
+                "displayValue": "0-2"
+              },
+              {
+                "name": "divisionTies",
+                "value": 0.0,
+                "displayValue": "0.000"
+              },
+              {
+                "name": "divisionWins",
+                "value": 0.0,
+                "displayValue": "0.000"
+              },
+              {
+                "name": "lockedDivRank",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "overall",
+                "displayValue": "6-2"
+              },
+              {
+                "name": "Home",
+                "displayValue": "3-1"
+              },
+              {
+                "name": "Road",
+                "displayValue": "3-1"
+              },
+              {
+                "name": "vs. Div.",
+                "displayValue": "0-2"
+              },
+              {
+                "name": "vs. Conf.",
+                "displayValue": "4-2"
+              }
+            ]
+          },
+          {
+            "team": {
+              "id": "8"
+            },
+            "stats": [
+              {
+                "name": "differential",
+                "value": 23.0,
+                "displayValue": "+23"
+              },
+              {
+                "name": "gamesBehind",
+                "value": 1.0,
+                "displayValue": "1"
+              },
+              {
+                "name": "losses",
+                "value": 2.0,
+                "displayValue": "2"
+              },
+              {
+                "name": "playoffSeed",
+                "value": 6.0,
+                "displayValue": "6"
+              },
+              {
+                "name": "pointDifferential",
+                "value": 23.0,
+                "displayValue": "+23"
+              },
+              {
+                "name": "pointsAgainst",
+                "value": 180.0,
+                "displayValue": "180"
+              },
+              {
+                "name": "pointsFor",
+                "value": 203.0,
+                "displayValue": "203"
+              },
+              {
+                "name": "streak",
+                "value": 3.0,
+                "displayValue": "W3"
+              },
+              {
+                "name": "ties",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "winPercent",
+                "value": 0.71428573,
+                "displayValue": ".714"
+              },
+              {
+                "name": "wins",
+                "value": 5.0,
+                "displayValue": "5"
+              },
+              {
+                "name": "divisionLosses",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "divisionRecord",
+                "value": 0.0,
+                "displayValue": "2-0"
+              },
+              {
+                "name": "divisionTies",
+                "value": 0.0,
+                "displayValue": "0.000"
+              },
+              {
+                "name": "divisionWins",
+                "value": 2.0,
+                "displayValue": "2.000"
+              },
+              {
+                "name": "lockedDivRank",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "overall",
+                "displayValue": "5-2"
+              },
+              {
+                "name": "Home",
+                "displayValue": "4-0"
+              },
+              {
+                "name": "Road",
+                "displayValue": "1-2"
+              },
+              {
+                "name": "vs. Div.",
+                "displayValue": "2-0"
+              },
+              {
+                "name": "vs. Conf.",
+                "displayValue": "4-1"
+              }
+            ]
+          },
+          {
+            "team": {
+              "id": "9"
+            },
+            "stats": [
+              {
+                "name": "differential",
+                "value": 7.0,
+                "displayValue": "+7"
+              },
+              {
+                "name": "gamesBehind",
+                "value": 1.5,
+                "displayValue": "1.5"
+              },
+              {
+                "name": "losses",
+                "value": 3.0,
+                "displayValue": "3"
+              },
+              {
+                "name": "playoffSeed",
+                "value": 7.0,
+                "displayValue": "7"
+              },
+              {
+                "name": "pointDifferential",
+                "value": 7.0,
+                "displayValue": "+7"
+              },
+              {
+                "name": "pointsAgainst",
+                "value": 164.0,
+                "displayValue": "164"
+              },
+              {
+                "name": "pointsFor",
+                "value": 171.0,
+                "displayValue": "171"
+              },
+              {
+                "name": "streak",
+                "value": 1.0,
+                "displayValue": "W1"
+              },
+              {
+                "name": "ties",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "winPercent",
+                "value": 0.625,
+                "displayValue": ".625"
+              },
+              {
+                "name": "wins",
+                "value": 5.0,
+                "displayValue": "5"
+              },
+              {
+                "name": "divisionLosses",
+                "value": 2.0,
+                "displayValue": "2"
+              },
+              {
+                "name": "divisionRecord",
+                "value": 0.0,
+                "displayValue": "1-2"
+              },
+              {
+                "name": "divisionTies",
+                "value": 0.0,
+                "displayValue": "0.000"
+              },
+              {
+                "name": "divisionWins",
+                "value": 1.0,
+                "displayValue": "1.000"
+              },
+              {
+                "name": "lockedDivRank",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "overall",
+                "displayValue": "5-3"
+              },
+              {
+                "name": "Home",
+                "displayValue": "3-1"
+              },
+              {
+                "name": "Road",
+                "displayValue": "2-2"
+              },
+              {
+                "name": "vs. Div.",
+                "displayValue": "1-2"
+              },
+              {
+                "name": "vs. Conf.",
+                "displayValue": "4-3"
+              }
+            ]
+          },
+          {
+            "team": {
+              "id": "19"
+            },
+            "stats": [
+              {
+                "name": "differential",
+                "value": 2.0,
+                "displayValue": "+2"
+              },
+              {
+                "name": "gamesBehind",
+                "value": 1.5,
+                "displayValue": "1.5"
+              },
+              {
+                "name": "losses",
+                "value": 2.0,
+                "displayValue": "2"
+              },
+              {
+                "name": "playoffSeed",
+                "value": 3.0,
+                "displayValue": "3"
+              },
+              {
+                "name": "pointDifferential",
+                "value": 2.0,
+                "displayValue": "+2"
+              },
+              {
+                "name": "pointsAgainst",
+                "value": 161.0,
+                "displayValue": "161"
+              },
+              {
+                "name": "pointsFor",
+                "value": 163.0,
+                "displayValue": "163"
+              },
+              {
+                "name": "streak",
+                "value": 1.0,
+                "displayValue": "W1"
+              },
+              {
+                "name": "ties",
+                "value": 1.0,
+                "displayValue": "1"
+              },
+              {
+                "name": "winPercent",
+                "value": 0.64285713,
+                "displayValue": ".643"
+              },
+              {
+                "name": "wins",
+                "value": 4.0,
+                "displayValue": "4"
+              },
+              {
+                "name": "divisionLosses",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "divisionRecord",
+                "value": 0.0,
+                "displayValue": "1-0-1"
+              },
+              {
+                "name": "divisionTies",
+                "value": 1.0,
+                "displayValue": "1.000"
+              },
+              {
+                "name": "divisionWins",
+                "value": 1.0,
+                "displayValue": "1.000"
+              },
+              {
+                "name": "lockedDivRank",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "overall",
+                "displayValue": "4-2-1"
+              },
+              {
+                "name": "Home",
+                "displayValue": "3-1"
+              },
+              {
+                "name": "Road",
+                "displayValue": "1-1-1"
+              },
+              {
+                "name": "vs. Div.",
+                "displayValue": "1-0-1"
+              },
+              {
+                "name": "vs. Conf.",
+                "displayValue": "2-2-1"
+              }
+            ]
+          },
+          {
+            "team": {
+              "id": "26"
+            },
+            "stats": [
+              {
+                "name": "differential",
+                "value": 26.0,
+                "displayValue": "+26"
+              },
+              {
+                "name": "gamesBehind",
+                "value": 2.5,
+                "displayValue": "2.5"
+              },
+              {
+                "name": "losses",
+                "value": 4.0,
+                "displayValue": "4"
+              },
+              {
+                "name": "playoffSeed",
+                "value": 8.0,
+                "displayValue": "8"
+              },
+              {
+                "name": "pointDifferential",
+                "value": 26.0,
+                "displayValue": "+26"
+              },
+              {
+                "name": "pointsAgainst",
+                "value": 159.0,
+                "displayValue": "159"
+              },
+              {
+                "name": "pointsFor",
+                "value": 185.0,
+                "displayValue": "185"
+              },
+              {
+                "name": "streak",
+                "value": -1.0,
+                "displayValue": "L1"
+              },
+              {
+                "name": "ties",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "winPercent",
+                "value": 0.5,
+                "displayValue": ".500"
+              },
+              {
+                "name": "wins",
+                "value": 4.0,
+                "displayValue": "4"
+              },
+              {
+                "name": "divisionLosses",
+                "value": 1.0,
+                "displayValue": "1"
+              },
+              {
+                "name": "divisionRecord",
+                "value": 0.0,
+                "displayValue": "1-1"
+              },
+              {
+                "name": "divisionTies",
+                "value": 0.0,
+                "displayValue": "0.000"
+              },
+              {
+                "name": "divisionWins",
+                "value": 1.0,
+                "displayValue": "1.000"
+              },
+              {
+                "name": "lockedDivRank",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "overall",
+                "displayValue": "4-4"
+              },
+              {
+                "name": "Home",
+                "displayValue": "3-2"
+              },
+              {
+                "name": "Road",
+                "displayValue": "1-2"
+              },
+              {
+                "name": "vs. Div.",
+                "displayValue": "1-1"
+              },
+              {
+                "name": "vs. Conf.",
+                "displayValue": "1-3"
+              }
+            ]
+          },
+          {
+            "team": {
+              "id": "14"
+            },
+            "stats": [
+              {
+                "name": "differential",
+                "value": 26.0,
+                "displayValue": "+26"
+              },
+              {
+                "name": "gamesBehind",
+                "value": 2.5,
+                "displayValue": "2.5"
+              },
+              {
+                "name": "losses",
+                "value": 4.0,
+                "displayValue": "4"
+              },
+              {
+                "name": "playoffSeed",
+                "value": 9.0,
+                "displayValue": "9"
+              },
+              {
+                "name": "pointDifferential",
+                "value": 26.0,
+                "displayValue": "+26"
+              },
+              {
+                "name": "pointsAgainst",
+                "value": 168.0,
+                "displayValue": "168"
+              },
+              {
+                "name": "pointsFor",
+                "value": 194.0,
+                "displayValue": "194"
+              },
+              {
+                "name": "streak",
+                "value": 2.0,
+                "displayValue": "W2"
+              },
+              {
+                "name": "ties",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "winPercent",
+                "value": 0.5,
+                "displayValue": ".500"
+              },
+              {
+                "name": "wins",
+                "value": 4.0,
+                "displayValue": "4"
+              },
+              {
+                "name": "divisionLosses",
+                "value": 2.0,
+                "displayValue": "2"
+              },
+              {
+                "name": "divisionRecord",
+                "value": 0.0,
+                "displayValue": "0-2"
+              },
+              {
+                "name": "divisionTies",
+                "value": 0.0,
+                "displayValue": "0.000"
+              },
+              {
+                "name": "divisionWins",
+                "value": 0.0,
+                "displayValue": "0.000"
+              },
+              {
+                "name": "lockedDivRank",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "overall",
+                "displayValue": "4-4"
+              },
+              {
+                "name": "Home",
+                "displayValue": "2-3"
+              },
+              {
+                "name": "Road",
+                "displayValue": "2-1"
+              },
+              {
+                "name": "vs. Div.",
+                "displayValue": "0-2"
+              },
+              {
+                "name": "vs. Conf.",
+                "displayValue": "2-2"
+              }
+            ]
+          },
+          {
+            "team": {
+              "id": "29"
+            },
+            "stats": [
+              {
+                "name": "differential",
+                "value": -15.0,
+                "displayValue": "-15"
+              },
+              {
+                "name": "gamesBehind",
+                "value": 3.0,
+                "displayValue": "3"
+              },
+              {
+                "name": "losses",
+                "value": 4.0,
+                "displayValue": "4"
+              },
+              {
+                "name": "playoffSeed",
+                "value": 4.0,
+                "displayValue": "4"
+              },
+              {
+                "name": "pointDifferential",
+                "value": -15.0,
+                "displayValue": "-15"
+              },
+              {
+                "name": "pointsAgainst",
+                "value": 193.0,
+                "displayValue": "193"
+              },
+              {
+                "name": "pointsFor",
+                "value": 178.0,
+                "displayValue": "178"
+              },
+              {
+                "name": "streak",
+                "value": -2.0,
+                "displayValue": "L2"
+              },
+              {
+                "name": "ties",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "winPercent",
+                "value": 0.42857143,
+                "displayValue": ".429"
+              },
+              {
+                "name": "wins",
+                "value": 3.0,
+                "displayValue": "3"
+              },
+              {
+                "name": "divisionLosses",
+                "value": 1.0,
+                "displayValue": "1"
+              },
+              {
+                "name": "divisionRecord",
+                "value": 0.0,
+                "displayValue": "1-1"
+              },
+              {
+                "name": "divisionTies",
+                "value": 0.0,
+                "displayValue": "0.000"
+              },
+              {
+                "name": "divisionWins",
+                "value": 1.0,
+                "displayValue": "1.000"
+              },
+              {
+                "name": "lockedDivRank",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "overall",
+                "displayValue": "3-4"
+              },
+              {
+                "name": "Home",
+                "displayValue": "1-2"
+              },
+              {
+                "name": "Road",
+                "displayValue": "2-2"
+              },
+              {
+                "name": "vs. Div.",
+                "displayValue": "1-1"
+              },
+              {
+                "name": "vs. Conf.",
+                "displayValue": "3-3"
+              }
+            ]
+          },
+          {
+            "team": {
+              "id": "27"
+            },
+            "stats": [
+              {
+                "name": "differential",
+                "value": 27.0,
+                "displayValue": "+27"
+              },
+              {
+                "name": "gamesBehind",
+                "value": 3.5,
+                "displayValue": "3.5"
+              },
+              {
+                "name": "losses",
+                "value": 5.0,
+                "displayValue": "5"
+              },
+              {
+                "name": "playoffSeed",
+                "value": 10.0,
+                "displayValue": "10"
+              },
+              {
+                "name": "pointDifferential",
+                "value": 27.0,
+                "displayValue": "+27"
+              },
+              {
+                "name": "pointsAgainst",
+                "value": 151.0,
+                "displayValue": "151"
+              },
+              {
+                "name": "pointsFor",
+                "value": 178.0,
+                "displayValue": "178"
+              },
+              {
+                "name": "streak",
+                "value": 2.0,
+                "displayValue": "W2"
+              },
+              {
+                "name": "ties",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "winPercent",
+                "value": 0.375,
+                "displayValue": ".375"
+              },
+              {
+                "name": "wins",
+                "value": 3.0,
+                "displayValue": "3"
+              },
+              {
+                "name": "divisionLosses",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "divisionRecord",
+                "value": 0.0,
+                "displayValue": "2-0"
+              },
+              {
+                "name": "divisionTies",
+                "value": 0.0,
+                "displayValue": "0.000"
+              },
+              {
+                "name": "divisionWins",
+                "value": 2.0,
+                "displayValue": "2.000"
+              },
+              {
+                "name": "lockedDivRank",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "overall",
+                "displayValue": "3-5"
+              },
+              {
+                "name": "Home",
+                "displayValue": "1-4"
+              },
+              {
+                "name": "Road",
+                "displayValue": "2-1"
+              },
+              {
+                "name": "vs. Div.",
+                "displayValue": "2-0"
+              },
+              {
+                "name": "vs. Conf.",
+                "displayValue": "3-2"
+              }
+            ]
+          },
+          {
+            "team": {
+              "id": "1"
+            },
+            "stats": [
+              {
+                "name": "differential",
+                "value": -18.0,
+                "displayValue": "-18"
+              },
+              {
+                "name": "gamesBehind",
+                "value": 3.5,
+                "displayValue": "3.5"
+              },
+              {
+                "name": "losses",
+                "value": 5.0,
+                "displayValue": "5"
+              },
+              {
+                "name": "playoffSeed",
+                "value": 11.0,
+                "displayValue": "11"
+              },
+              {
+                "name": "pointDifferential",
+                "value": -18.0,
+                "displayValue": "-18"
+              },
+              {
+                "name": "pointsAgainst",
+                "value": 189.0,
+                "displayValue": "189"
+              },
+              {
+                "name": "pointsFor",
+                "value": 171.0,
+                "displayValue": "171"
+              },
+              {
+                "name": "streak",
+                "value": -1.0,
+                "displayValue": "L1"
+              },
+              {
+                "name": "ties",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "winPercent",
+                "value": 0.375,
+                "displayValue": ".375"
+              },
+              {
+                "name": "wins",
+                "value": 3.0,
+                "displayValue": "3"
+              },
+              {
+                "name": "divisionLosses",
+                "value": 2.0,
+                "displayValue": "2"
+              },
+              {
+                "name": "divisionRecord",
+                "value": 0.0,
+                "displayValue": "1-2"
+              },
+              {
+                "name": "divisionTies",
+                "value": 0.0,
+                "displayValue": "0.000"
+              },
+              {
+                "name": "divisionWins",
+                "value": 1.0,
+                "displayValue": "1.000"
+              },
+              {
+                "name": "lockedDivRank",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "overall",
+                "displayValue": "3-5"
+              },
+              {
+                "name": "Home",
+                "displayValue": "1-3"
+              },
+              {
+                "name": "Road",
+                "displayValue": "2-2"
+              },
+              {
+                "name": "vs. Div.",
+                "displayValue": "1-2"
+              },
+              {
+                "name": "vs. Conf.",
+                "displayValue": "3-3"
+              }
+            ]
+          },
+          {
+            "team": {
+              "id": "22"
+            },
+            "stats": [
+              {
+                "name": "differential",
+                "value": -63.0,
+                "displayValue": "-63"
+              },
+              {
+                "name": "gamesBehind",
+                "value": 3.5,
+                "displayValue": "3.5"
+              },
+              {
+                "name": "losses",
+                "value": 5.0,
+                "displayValue": "5"
+              },
+              {
+                "name": "playoffSeed",
+                "value": 12.0,
+                "displayValue": "12"
+              },
+              {
+                "name": "pointDifferential",
+                "value": -63.0,
+                "displayValue": "-63"
+              },
+              {
+                "name": "pointsAgainst",
+                "value": 238.0,
+                "displayValue": "238"
+              },
+              {
+                "name": "pointsFor",
+                "value": 175.0,
+                "displayValue": "175"
+              },
+              {
+                "name": "streak",
+                "value": 1.0,
+                "displayValue": "W1"
+              },
+              {
+                "name": "ties",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "winPercent",
+                "value": 0.375,
+                "displayValue": ".375"
+              },
+              {
+                "name": "wins",
+                "value": 3.0,
+                "displayValue": "3"
+              },
+              {
+                "name": "divisionLosses",
+                "value": 2.0,
+                "displayValue": "2"
+              },
+              {
+                "name": "divisionRecord",
+                "value": 0.0,
+                "displayValue": "1-2"
+              },
+              {
+                "name": "divisionTies",
+                "value": 0.0,
+                "displayValue": "0.000"
+              },
+              {
+                "name": "divisionWins",
+                "value": 1.0,
+                "displayValue": "1.000"
+              },
+              {
+                "name": "lockedDivRank",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "overall",
+                "displayValue": "3-5"
+              },
+              {
+                "name": "Home",
+                "displayValue": "0-3"
+              },
+              {
+                "name": "Road",
+                "displayValue": "3-2"
+              },
+              {
+                "name": "vs. Div.",
+                "displayValue": "1-2"
+              },
+              {
+                "name": "vs. Conf.",
+                "displayValue": "2-4"
+              }
+            ]
+          },
+          {
+            "team": {
+              "id": "6"
+            },
+            "stats": [
+              {
+                "name": "differential",
+                "value": 6.0,
+                "displayValue": "+6"
+              },
+              {
+                "name": "gamesBehind",
+                "value": 3.5,
+                "displayValue": "3.5"
+              },
+              {
+                "name": "losses",
+                "value": 5.0,
+                "displayValue": "5"
+              },
+              {
+                "name": "playoffSeed",
+                "value": 13.0,
+                "displayValue": "13"
+              },
+              {
+                "name": "pointDifferential",
+                "value": 6.0,
+                "displayValue": "+6"
+              },
+              {
+                "name": "pointsAgainst",
+                "value": 213.0,
+                "displayValue": "213"
+              },
+              {
+                "name": "pointsFor",
+                "value": 219.0,
+                "displayValue": "219"
+              },
+              {
+                "name": "streak",
+                "value": -1.0,
+                "displayValue": "L1"
+              },
+              {
+                "name": "ties",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "winPercent",
+                "value": 0.375,
+                "displayValue": ".375"
+              },
+              {
+                "name": "wins",
+                "value": 3.0,
+                "displayValue": "3"
+              },
+              {
+                "name": "divisionLosses",
+                "value": 1.0,
+                "displayValue": "1"
+              },
+              {
+                "name": "divisionRecord",
+                "value": 0.0,
+                "displayValue": "2-1"
+              },
+              {
+                "name": "divisionTies",
+                "value": 0.0,
+                "displayValue": "0.000"
+              },
+              {
+                "name": "divisionWins",
+                "value": 2.0,
+                "displayValue": "2.000"
+              },
+              {
+                "name": "lockedDivRank",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "overall",
+                "displayValue": "3-5"
+              },
+              {
+                "name": "Home",
+                "displayValue": "1-3"
+              },
+              {
+                "name": "Road",
+                "displayValue": "2-2"
+              },
+              {
+                "name": "vs. Div.",
+                "displayValue": "2-1"
+              },
+              {
+                "name": "vs. Conf.",
+                "displayValue": "2-4"
+              }
+            ]
+          },
+          {
+            "team": {
+              "id": "28"
+            },
+            "stats": [
+              {
+                "name": "differential",
+                "value": -23.0,
+                "displayValue": "-23"
+              },
+              {
+                "name": "gamesBehind",
+                "value": 3.5,
+                "displayValue": "3.5"
+              },
+              {
+                "name": "losses",
+                "value": 4.0,
+                "displayValue": "4"
+              },
+              {
+                "name": "playoffSeed",
+                "value": 14.0,
+                "displayValue": "14"
+              },
+              {
+                "name": "pointDifferential",
+                "value": -23.0,
+                "displayValue": "-23"
+              },
+              {
+                "name": "pointsAgainst",
+                "value": 182.0,
+                "displayValue": "182"
+              },
+              {
+                "name": "pointsFor",
+                "value": 159.0,
+                "displayValue": "159"
+              },
+              {
+                "name": "streak",
+                "value": 1.0,
+                "displayValue": "W1"
+              },
+              {
+                "name": "ties",
+                "value": 1.0,
+                "displayValue": "1"
+              },
+              {
+                "name": "winPercent",
+                "value": 0.35714287,
+                "displayValue": ".357"
+              },
+              {
+                "name": "wins",
+                "value": 2.0,
+                "displayValue": "2"
+              },
+              {
+                "name": "divisionLosses",
+                "value": 2.0,
+                "displayValue": "2"
+              },
+              {
+                "name": "divisionRecord",
+                "value": 0.0,
+                "displayValue": "1-2-1"
+              },
+              {
+                "name": "divisionTies",
+                "value": 1.0,
+                "displayValue": "1.000"
+              },
+              {
+                "name": "divisionWins",
+                "value": 1.0,
+                "displayValue": "1.000"
+              },
+              {
+                "name": "lockedDivRank",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "overall",
+                "displayValue": "2-4-1"
+              },
+              {
+                "name": "Home",
+                "displayValue": "2-1-1"
+              },
+              {
+                "name": "Road",
+                "displayValue": "0-3"
+              },
+              {
+                "name": "vs. Div.",
+                "displayValue": "1-2-1"
+              },
+              {
+                "name": "vs. Conf.",
+                "displayValue": "2-3-1"
+              }
+            ]
+          },
+          {
+            "team": {
+              "id": "18"
+            },
+            "stats": [
+              {
+                "name": "differential",
+                "value": -32.0,
+                "displayValue": "-32"
+              },
+              {
+                "name": "gamesBehind",
+                "value": 4.0,
+                "displayValue": "4"
+              },
+              {
+                "name": "losses",
+                "value": 5.0,
+                "displayValue": "5"
+              },
+              {
+                "name": "playoffSeed",
+                "value": 15.0,
+                "displayValue": "15"
+              },
+              {
+                "name": "pointDifferential",
+                "value": -32.0,
+                "displayValue": "-32"
+              },
+              {
+                "name": "pointsAgainst",
+                "value": 194.0,
+                "displayValue": "194"
+              },
+              {
+                "name": "pointsFor",
+                "value": 162.0,
+                "displayValue": "162"
+              },
+              {
+                "name": "streak",
+                "value": -1.0,
+                "displayValue": "L1"
+              },
+              {
+                "name": "ties",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "winPercent",
+                "value": 0.2857143,
+                "displayValue": ".286"
+              },
+              {
+                "name": "wins",
+                "value": 2.0,
+                "displayValue": "2"
+              },
+              {
+                "name": "divisionLosses",
+                "value": 1.0,
+                "displayValue": "1"
+              },
+              {
+                "name": "divisionRecord",
+                "value": 0.0,
+                "displayValue": "0-1"
+              },
+              {
+                "name": "divisionTies",
+                "value": 0.0,
+                "displayValue": "0.000"
+              },
+              {
+                "name": "divisionWins",
+                "value": 0.0,
+                "displayValue": "0.000"
+              },
+              {
+                "name": "lockedDivRank",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "overall",
+                "displayValue": "2-5"
+              },
+              {
+                "name": "Home",
+                "displayValue": "0-4"
+              },
+              {
+                "name": "Road",
+                "displayValue": "2-1"
+              },
+              {
+                "name": "vs. Div.",
+                "displayValue": "0-1"
+              },
+              {
+                "name": "vs. Conf.",
+                "displayValue": "1-3"
+              }
+            ]
+          },
+          {
+            "team": {
+              "id": "21"
+            },
+            "stats": [
+              {
+                "name": "differential",
+                "value": -65.0,
+                "displayValue": "-65"
+              },
+              {
+                "name": "gamesBehind",
+                "value": 4.5,
+                "displayValue": "4.5"
+              },
+              {
+                "name": "losses",
+                "value": 6.0,
+                "displayValue": "6"
+              },
+              {
+                "name": "playoffSeed",
+                "value": 16.0,
+                "displayValue": "16"
+              },
+              {
+                "name": "pointDifferential",
+                "value": -65.0,
+                "displayValue": "-65"
+              },
+              {
+                "name": "pointsAgainst",
+                "value": 202.0,
+                "displayValue": "202"
+              },
+              {
+                "name": "pointsFor",
+                "value": 137.0,
+                "displayValue": "137"
+              },
+              {
+                "name": "streak",
+                "value": -6.0,
+                "displayValue": "L6"
+              },
+              {
+                "name": "ties",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "winPercent",
+                "value": 0.25,
+                "displayValue": ".250"
+              },
+              {
+                "name": "wins",
+                "value": 2.0,
+                "displayValue": "2"
+              },
+              {
+                "name": "divisionLosses",
+                "value": 2.0,
+                "displayValue": "2"
+              },
+              {
+                "name": "divisionRecord",
+                "value": 0.0,
+                "displayValue": "1-2"
+              },
+              {
+                "name": "divisionTies",
+                "value": 0.0,
+                "displayValue": "0.000"
+              },
+              {
+                "name": "divisionWins",
+                "value": 1.0,
+                "displayValue": "1.000"
+              },
+              {
+                "name": "lockedDivRank",
+                "value": 0.0,
+                "displayValue": "0"
+              },
+              {
+                "name": "overall",
+                "displayValue": "2-6"
+              },
+              {
+                "name": "Home",
+                "displayValue": "1-3"
+              },
+              {
+                "name": "Road",
+                "displayValue": "1-3"
+              },
+              {
+                "name": "vs. Div.",
+                "displayValue": "1-2"
+              },
+              {
+                "name": "vs. Conf.",
+                "displayValue": "1-5"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

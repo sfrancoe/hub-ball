@@ -125,9 +125,11 @@ struct XPostsView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(mode.title)
                         .font(.headline.weight(.black))
+                    #if !HUB_NBA_PROTOTYPE
                     Text("Checked \(feed.checkedText)")
                         .font(.caption)
                         .foregroundStyle(AppColor.ink.opacity(0.8))
+                    #endif
                 }
                 .foregroundStyle(AppColor.ink)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -140,6 +142,14 @@ struct XPostsView: View {
                     if !pinnedHeader {
                         feedHeader(feed, mode: mode)
                     }
+                    #if HUB_NBA_PROTOTYPE
+                    if posts.isEmpty && mode == .liked {
+                        Text("No posts from the past 24 hours in the saved feed.")
+                            .font(.subheadline)
+                            .foregroundStyle(AppColor.inkMuted)
+                            .padding(.vertical, 16)
+                    }
+                    #endif
                     ForEach(posts) { post in
                         postCard(post)
                     }
@@ -164,10 +174,12 @@ struct XPostsView: View {
 
             Spacer()
 
+            #if !HUB_NBA_PROTOTYPE
             Text("Checked \(feed.checkedText)")
                         .font(AppFont.label)
                 .foregroundStyle(AppColor.ink.opacity(0.8))
                 .multilineTextAlignment(.trailing)
+            #endif
         }
         .padding(.bottom, 8)
     }
@@ -245,10 +257,17 @@ struct XPostsView: View {
                     .font(.headline.weight(.bold))
                     .foregroundStyle(AppColor.navy)
                     .fixedSize(horizontal: false, vertical: true)
+                #if HUB_NBA_PROTOTYPE
+                Text("@\(post.handle)")
+                    .font(.caption)
+                    .foregroundStyle(AppColor.ink.opacity(0.58))
+                    .fixedSize(horizontal: false, vertical: true)
+                #else
                 Text("@\(post.handle) · \(post.publishedText)")
                     .font(.caption)
                     .foregroundStyle(AppColor.ink.opacity(0.58))
                     .fixedSize(horizontal: false, vertical: true)
+                #endif
             }
         } else {
             HStack(alignment: .firstTextBaseline, spacing: 4) {
@@ -261,10 +280,12 @@ struct XPostsView: View {
                     .foregroundStyle(AppColor.ink.opacity(0.58))
                     .lineLimit(1)
                 Spacer(minLength: 2)
+                #if !HUB_NBA_PROTOTYPE
                 Text(post.publishedText)
                     .font(.system(size: contentWidth >= 650 ? 12 : 9))
                     .foregroundStyle(AppColor.ink.opacity(0.58))
                     .lineLimit(1)
+                #endif
             }
         }
     }

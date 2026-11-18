@@ -169,7 +169,9 @@ struct TrajectoryStoryView: View {
                         ForEach(story.sources) { source in
                             VStack(alignment: .leading, spacing: 5) {
                                 if let url = StoryContract.sourceURL(source.url) { Link(source.title, destination: url) }
+                                #if !HUB_NBA_PROTOTYPE
                                 Text("Checked \(source.retrievedAt.prefix(10))").font(.caption).foregroundStyle(.secondary)
+                                #endif
                             }
                         }
                     }

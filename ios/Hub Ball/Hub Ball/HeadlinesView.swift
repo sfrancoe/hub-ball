@@ -140,9 +140,11 @@ struct HeadlinesView: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
 
+            #if !HUB_NBA_PROTOTYPE
             Text(article.publishedText)
                 .font(AppFont.label)
                 .foregroundStyle(AppColor.hunterGreen)
+            #endif
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.vertical, 12)
@@ -234,10 +236,12 @@ struct HeadlinesView: View {
 
             Spacer()
 
+            #if !HUB_NBA_PROTOTYPE
             Text("Updated \(feed.refreshedText)")
                 .font(.caption)
                 .foregroundStyle(AppColor.ink.opacity(0.78))
                 .multilineTextAlignment(.trailing)
+            #endif
         }
     }
 
@@ -277,12 +281,14 @@ struct HeadlinesView: View {
                     .foregroundStyle(AppColor.red)
                     .lineLimit(1)
 
+                #if !HUB_NBA_PROTOTYPE
                 Text("·")
                     .foregroundStyle(AppColor.ink)
 
                 Text(article.publishedText)
                     .font(.system(size: 11, weight: .medium))
                     .foregroundStyle(AppColor.ink)
+                #endif
 
                 Spacer(minLength: 4)
 
@@ -340,7 +346,7 @@ private struct PresentedArticle: Identifiable {
     var id: String { url.absoluteString }
 }
 
-private struct SafariView: UIViewControllerRepresentable {
+struct SafariView: UIViewControllerRepresentable {
     let url: URL
 
     func makeUIViewController(context: Context) -> SFSafariViewController {
@@ -352,7 +358,7 @@ private struct SafariView: UIViewControllerRepresentable {
 
 // A primitive button's built-in press can complete alongside the parent page-swipe
 // gesture. A real tap opens the article, while a drag fails this tap gesture.
-private struct SwipeSafeLinkStyle: PrimitiveButtonStyle {
+struct SwipeSafeLinkStyle: PrimitiveButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .contentShape(Rectangle())

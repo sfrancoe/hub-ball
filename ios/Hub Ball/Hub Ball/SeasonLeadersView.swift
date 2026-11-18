@@ -197,7 +197,11 @@ private struct LeaderboardDetailSheet: View {
                 if !teamOutsideTopTen.isEmpty {
                     Section("\(detail.teamName) · Top 3") { ForEach(teamOutsideTopTen) { leaderRow($0) } }
                 }
+                #if HUB_NBA_PROTOTYPE
+                Section("Source") { Text("MLB Stats API").font(.footnote) }
+                #else
                 Section("Source") { Text("MLB Stats API · Generated \(detail.generatedAt)").font(.footnote) }
+                #endif
             }.environment(\.defaultMinListRowHeight, 28)
                 .scrollContentBackground(.hidden).background(AppColor.night).foregroundStyle(AppColor.ink)
                 .navigationTitle("League Leaders").navigationBarTitleDisplayMode(.inline).toolbar { ToolbarItem(placement: .confirmationAction) { Button("Close") { dismiss() } } }
