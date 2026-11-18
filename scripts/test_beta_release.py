@@ -32,6 +32,14 @@ class BetaPublisherTests(unittest.TestCase):
         with self.assertRaises(ValueError): self.target()
         self.expired = False; self.info['UIDeviceFamily'] = [1]
         with self.assertRaises(ValueError): self.target()
+    def test_phone_only_release_advertises_its_actual_native_device_family(self):
+        self.info['UIDeviceFamily'] = [1]
+        value = verified_target(123, self.receipt, self.info, self.fetch, self.now, device_families=[1])
+        self.assertEqual(value['deviceFamilies'], ['iphone'])
+        self.info['UIDeviceFamily'] = [1, 2]
+        with self.assertRaisesRegex(ValueError, 'device families'):
+            verified_target(123, self.receipt, self.info, self.fetch, self.now, device_families=[1])
+
     def test_apple_offset_expiry_preserves_exact_instant_in_utc(self):
         self.now = datetime(2026, 10, 11, 18, tzinfo=timezone.utc)
         self.expiry = '2027-01-09T09:01:01-08:00'

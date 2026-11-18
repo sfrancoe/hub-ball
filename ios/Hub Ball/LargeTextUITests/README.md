@@ -1,6 +1,6 @@
 # Native large-text regression checks
 
-Run from the `Hub Ball Large Text` checkout on a Mac with Xcode. These tests use
+Run from the intended source checkout on a Mac with Xcode. These tests use
 XCTest to operate the simulator's native app UI; no browser or third-party package
 is involved. Do not run two test processes against the same simulator.
 
@@ -48,3 +48,42 @@ uses the native Window Controls / Zoom action to restore a full-width window.
 Spoken VoiceOver, Display Zoom, older-runtime behavior, and the unexercised cases
 listed in the audit report still require separate checks. Keep failed attempts and
 superseding passes distinguishable when reporting results.
+
+## Original four-sport app with prepared HTTP data
+
+`FourSportSharedCoreUITests` targets `com.sfrancoe.HubBall`, not the private Lab
+identity. It requires an explicitly running loopback instance of the prepared
+four-sport service. The existing Lab `shared-local.mjs` harness builds an isolated
+PostgreSQL schema from recorded/synthetic fixtures and reports `providerCalls: 0`
+at `/__metrics`; it has no live-provider mode. That fixture is an exception to the
+real-data cases described above. Never substitute its scores, names or screenshots
+for live acceptance or final App Store imagery.
+
+Supply its reported loopback origin and select the desired test methods:
+
+```sh
+HUB_UI_API_ROOT=http://127.0.0.1:PORT HUB_FOUR_SPORT_SHARED_UI=1 \
+  bash scripts/test_large_text_ui.sh SIMULATOR_UUID unique-four-sport-run \
+  FourSportSharedCoreUITests/testFourSportStandingsAndKeyFreeSettings \
+  FourSportSharedCoreUITests/testCurrentStatisticsAndAllPlayers \
+  FourSportSharedCoreUITests/testFourSportGameDetails \
+  FourSportSharedCoreUITests/testFormerPlayersOpenFromStatisticsAndFantasy
+```
+
+Each method also has an `AtLargestText` variant. `HUB_SHARED_LANDSCAPE_UI=1`
+selects landscape after launch. Run one simulator at a time. The generated Debug
+project receives the loopback statistics origin; the source release project is
+unchanged. Missing fixture opt-in skips these specific cases, so check that an
+explicit matrix executes its expected tests without skips.
+
+The tests use the existing Debug-only onboarding reset and a registered legacy
+Boston preference. Sport selection stays mutable; do not pin `lab.sport` through
+launch arguments. Current-statistics cases explicitly select Offense, Batting or
+Skaters before checking rows, so a saved All Players/Fantasy choice cannot mask
+missing current statistics. No provider fixtures are injected into the app: its
+actual shared HTTP transport and parsers must handle each response.
+
+Passing these checks establishes only the recorded/synthetic prepared-data flow
+and sampled layout states for the original app. Real hosted capacity/freshness,
+physical-phone beta acceptance, licensed News/X content and final signed-archive
+checks remain separate release requirements.

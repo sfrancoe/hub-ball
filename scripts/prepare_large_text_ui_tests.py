@@ -45,7 +45,7 @@ for n, name in [(6,'Debug'),(7,'Release')]:
         'PRODUCT_BUNDLE_IDENTIFIER':'com.sfrancoe.HubBall.LargeTextUITests',
         'PRODUCT_NAME':'$(TARGET_NAME)', 'GENERATE_INFOPLIST_FILE':'YES',
         'SWIFT_VERSION':'5.0', 'IPHONEOS_DEPLOYMENT_TARGET':'17.0',
-        'TARGETED_DEVICE_FAMILY':'1,2', 'TEST_TARGET_NAME':'Hub Ball',
+        'TARGETED_DEVICE_FAMILY':'1', 'TEST_TARGET_NAME':'Hub Ball',
         'CODE_SIGNING_ALLOWED':'NO', 'SWIFT_STRICT_CONCURRENCY':'minimal',
     }))
 config = obj(8, isa='XCConfigurationList', buildConfigurations=configs, defaultConfigurationIsVisible=0, defaultConfigurationName='Debug')
@@ -75,6 +75,8 @@ ET.SubElement(envs, 'EnvironmentVariable', key='HUB_UI_API_ROOT', value=os.envir
 ET.SubElement(envs, 'EnvironmentVariable', key='HUB_UI_STORY_ROOT', value=os.environ.get('HUB_UI_STORY_ROOT', ''), isEnabled='YES')
 ET.SubElement(envs, 'EnvironmentVariable', key='HUB_UI_UPDATE_ROOT', value=os.environ.get('HUB_UI_UPDATE_ROOT', ''), isEnabled='YES')
 ET.SubElement(envs, 'EnvironmentVariable', key='HUB_UI_FEATURED_ROOT', value=os.environ.get('HUB_UI_FEATURED_ROOT', ''), isEnabled='YES')
+for key in ['HUB_FOUR_SPORT_SHARED_UI', 'HUB_SHARED_LANDSCAPE_UI']:
+    ET.SubElement(envs, 'EnvironmentVariable', key=key, value=os.environ.get(key, ''), isEnabled='YES')
 scheme.write(scheme_path,encoding='utf-8',xml_declaration=True)
 ET.SubElement(envs, 'EnvironmentVariable', key='HUBBALL_LIVE_SIZE_TEST', value='1', isEnabled='YES')
 scheme.write(scheme_path.with_name('LargeTextLiveSize.xcscheme'), encoding='utf-8', xml_declaration=True)

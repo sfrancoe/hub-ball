@@ -5,7 +5,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from check_hub_ball_release import PROJECT_FILE, project_identity
+from check_hub_ball_release import PROJECT_FILE, project_identity, project_device_families, declared_device_families
 
 
 class ReleaseIdentityTests(unittest.TestCase):
@@ -13,6 +13,7 @@ class ReleaseIdentityTests(unittest.TestCase):
         settings = {
             "PRODUCT_BUNDLE_IDENTIFIER": "com.sfrancoe.HubBall",
             "MARKETING_VERSION": "1.1", "CURRENT_PROJECT_VERSION": "117",
+            "TARGETED_DEVICE_FAMILY": "1",
         }
         self.project = {"rootObject": "root", "objects": {
             "root": {"targets": ["app", "tests"]},
@@ -41,7 +42,7 @@ class ReleaseIdentityTests(unittest.TestCase):
 
     def test_rejects_disagreement_between_app_configurations(self):
         settings = self.project["objects"]["release"]["buildSettings"]
-        for key in tuple(settings):
+        for key in ("PRODUCT_BUNDLE_IDENTIFIER", "MARKETING_VERSION", "CURRENT_PROJECT_VERSION"):
             with self.subTest(setting=key):
                 previous = settings[key]
                 settings[key] = "999"
@@ -59,6 +60,20 @@ class ReleaseIdentityTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "one application target"):
             self.identity()
 
+    def test_device_family_policy_checks_all_app_configurations(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "project.pbxproj"
+            path.write_bytes(plistlib.dumps(self.project))
+            self.assertEqual(project_device_families(path), [1])
+            self.project["objects"]["release"]["buildSettings"]["TARGETED_DEVICE_FAMILY"] = "1,2"
+            path.write_bytes(plistlib.dumps(self.project))
+            with self.assertRaisesRegex(ValueError, "TARGETED_DEVICE_FAMILY"):
+                project_device_families(path)
+        self.assertEqual(declared_device_families({}), [1, 2])
+        for families in ([2], [True], [1, 1], []):
+            with self.assertRaises(ValueError):
+                declared_device_families({"device_families": families})
+
     def test_actual_project_matches_release_manifest(self):
         import json
         from check_hub_ball_release import MANIFEST_PATH
@@ -66,6 +81,7 @@ class ReleaseIdentityTests(unittest.TestCase):
         self.assertEqual(project_identity(PROJECT_FILE), (
             manifest["bundle_id"], manifest["version"], manifest["build"],
         ))
+        self.assertEqual(project_device_families(PROJECT_FILE), declared_device_families(manifest))
 
 
 if __name__ == "__main__":

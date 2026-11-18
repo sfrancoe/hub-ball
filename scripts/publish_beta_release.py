@@ -9,6 +9,7 @@ import plistlib
 import subprocess
 import time
 import urllib.request
+from check_hub_ball_release import declared_device_families
 
 ROOT = Path(__file__).resolve().parents[1]
 APP = '6809478747'
@@ -50,14 +51,15 @@ def complete(path: str, fetch=request) -> dict:
     return value
 
 
-def verified_target(build: int, receipt: dict, info: dict, fetch=request, now=None) -> dict:
+def verified_target(build: int, receipt: dict, info: dict, fetch=request, now=None, device_families=None) -> dict:
     now = now or datetime.now(timezone.utc)
     if not (receipt['build'] == build and receipt.get('uploadStatus', receipt['status']) == 'upload_command_succeeded'):
         raise ValueError('Exact build upload receipt required')
     if not (info['CFBundleIdentifier'] == BUNDLE and int(info['CFBundleVersion']) == build):
         raise ValueError('Apple release verification failed')
-    if not (set(info['UIDeviceFamily']) == {1, 2}):
-        raise ValueError('Broad target must support iPhone and iPad')
+    expected_families = declared_device_families({'device_families': device_families} if device_families is not None else {})
+    if info.get('UIDeviceFamily') != expected_families:
+        raise ValueError('Archive device families differ from the declared release')
     groups = complete(f'/v1/apps/{APP}/betaGroups?limit=200', fetch)['data']
     if not ({g['id'] for g in groups} == GROUPS):
         raise ValueError('Unknown supported tester groups: fail open')
@@ -84,7 +86,7 @@ def verified_target(build: int, receipt: dict, info: dict, fetch=request, now=No
             raise ValueError('Private or unavailable build: cannot advance broad target')
     return {'version': version, 'build': build, 'audience': 'all-supported-testers', 'available': True,
             'confirmedAt': now.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'expiresAt': expiry.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
-            'minimumOS': info['MinimumOSVersion'], 'deviceFamilies': ['iphone', 'ipad'], 'verifiedGroupIDs': sorted(GROUPS)}
+            'minimumOS': info['MinimumOSVersion'], 'deviceFamilies': ['iphone' if family == 1 else 'ipad' for family in expected_families], 'verifiedGroupIDs': sorted(GROUPS)}
 
 
 def main():
@@ -100,7 +102,8 @@ def main():
             raise ValueError('Resolve the exact version/build receipt before publishing')
         receipt = json.loads(matches[0].read_text())
         info = plistlib.loads((Path(receipt['output']) / 'Hub Ball.xcarchive/Products/Applications/Hub Ball.app/Info.plist').read_bytes())
-        target = verified_target(args.build, receipt, info)
+        manifest = json.loads((ROOT / 'config/hub-ball-release.json').read_text())
+        target = verified_target(args.build, receipt, info, device_families=declared_device_families(manifest))
         if OUTPUT.exists():
             previous = json.loads(OUTPUT.read_text()).get('target')
             if previous:

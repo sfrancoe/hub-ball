@@ -36,7 +36,7 @@ def setting(configurations: list[dict], name: str) -> str:
     return values[0].strip()
 
 
-def project_identity(project_file: Path) -> tuple[str, str, int]:
+def project_configurations(project_file: Path) -> list[dict]:
     result = subprocess.run(
         ["plutil", "-convert", "json", "-o", "-", str(project_file)],
         capture_output=True, text=True, check=True,
@@ -53,11 +53,29 @@ def project_identity(project_file: Path) -> tuple[str, str, int]:
     configurations = [
         objects[key]["buildSettings"] for key in configuration_list["buildConfigurations"]
     ]
+    return configurations
+
+
+def project_identity(project_file: Path) -> tuple[str, str, int]:
+    configurations = project_configurations(project_file)
     return (
         setting(configurations, "PRODUCT_BUNDLE_IDENTIFIER"),
         setting(configurations, "MARKETING_VERSION"),
         int(setting(configurations, "CURRENT_PROJECT_VERSION")),
     )
+
+
+def declared_device_families(manifest: dict) -> list[int]:
+    families = manifest.get("device_families", [1, 2])
+    if families not in ([1], [1, 2]) or any(type(value) is not int for value in families):
+        raise ValueError("Expected declared iPhone or universal device families.")
+    return families
+
+
+def project_device_families(project_file: Path) -> list[int]:
+    value = setting(project_configurations(project_file), "TARGETED_DEVICE_FAMILY")
+    families = [int(part.strip()) for part in value.split(",")]
+    return declared_device_families({"device_families": families})
 
 
 def worktrees() -> list[Path]:
@@ -101,6 +119,16 @@ def main() -> int:
             f"but Xcode contains {bundle_id} {version} ({build}).",
             file=sys.stderr,
         )
+        return 1
+
+    try:
+        families = project_device_families(PROJECT_FILE)
+        declared_families = declared_device_families(manifest)
+    except ValueError as error:
+        print(f"FAIL: {error}", file=sys.stderr)
+        return 1
+    if families != declared_families:
+        print("FAIL: Xcode device families differ from the release manifest.", file=sys.stderr)
         return 1
 
     dirty = git("status", "--porcelain", "--", *RELEASE_PATHS)
