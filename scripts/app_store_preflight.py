@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import ipaddress
 import plistlib
 import re
 import subprocess
@@ -16,6 +17,7 @@ import sys
 import tempfile
 import urllib.error
 import urllib.request
+import urllib.parse
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
@@ -94,8 +96,8 @@ def setting_values(project_text: str, key: str) -> list[str]:
     return sorted({match.group(1).strip().strip('"') for match in pattern.finditer(project_text)})
 
 
-def application_settings_text(project_file: Path) -> str:
-    """Inspect the shipped application, excluding unit-test target identities."""
+def application_configurations(project_file: Path) -> list[dict]:
+    """Inspect every application configuration, excluding sibling test targets."""
     completed = subprocess.run(['plutil', '-convert', 'json', '-o', '-', str(project_file)], capture_output=True, text=True, check=True)
     project = json.loads(completed.stdout)
     objects = project['objects']
@@ -104,8 +106,53 @@ def application_settings_text(project_file: Path) -> str:
     if len(apps) != 1:
         raise ValueError('Expected exactly one application target')
     configurations = objects[apps[0]['buildConfigurationList']]['buildConfigurations']
-    return '\n'.join(f'{key} = {value};' for configuration in configurations
-                     for key, value in objects[configuration]['buildSettings'].items())
+    return [objects[configuration]['buildSettings'] for configuration in configurations]
+
+
+def application_settings_text(project_file: Path) -> str:
+    return '\n'.join(f'{key} = {value};' for settings in application_configurations(project_file)
+                     for key, value in settings.items())
+
+
+def check_four_sport_configuration(configurations: list[dict], info_plist: Path) -> Check:
+    def flags(settings: dict) -> set[str]:
+        value = settings.get('SWIFT_ACTIVE_COMPILATION_CONDITIONS', '')
+        return set(value if isinstance(value, list) else str(value).split())
+
+    active = ['HUB_FOUR_SPORTS' in flags(settings) for settings in configurations]
+    if not any(active):
+        return result('SKIP', 'Four-sport service configuration', 'Four-sport compilation is not enabled.')
+    if not all(active) or any('HUB_NBA_PROTOTYPE' in flags(settings) for settings in configurations):
+        return result('FAIL', 'Four-sport service configuration',
+                      'Every original-app configuration must enable HUB_FOUR_SPORTS without the private Lab flag.')
+    origins = [str(settings.get('HUB_SHARED_STATS_ORIGIN', '')).strip() for settings in configurations]
+    try:
+        if len(set(origins)) != 1 or not origins[0] or any(character.isspace() for character in origins[0]):
+            raise ValueError('Missing or inconsistent service origin')
+        parts = urllib.parse.urlsplit(origins[0])
+        host = parts.hostname or ''
+        if parts.scheme != 'https' or not host or parts.username is not None or parts.password is not None or '?' in origins[0] or '#' in origins[0] or parts.path not in ('', '/'):
+            raise ValueError('Plain HTTPS service origin required')
+        _ = parts.port  # Reject malformed ports before archiving.
+        if host == 'localhost' or host.endswith(('.localhost', '.local', '.invalid', '.test', '.example')):
+            raise ValueError('Public service origin required')
+        try:
+            address = ipaddress.ip_address(host)
+        except ValueError:
+            if '.' not in host:
+                raise ValueError('Public service origin required')
+        else:
+            if not address.is_global:
+                raise ValueError('Public service origin required')
+        with info_plist.open('rb') as handle:
+            info = plistlib.load(handle)
+        if not isinstance(info, dict) or info.get('HUB_SHARED_STATS_ORIGIN') != '$(HUB_SHARED_STATS_ORIGIN)':
+            raise ValueError('Service origin must be embedded from the reviewed build setting')
+    except (OSError, ValueError, plistlib.InvalidFileException):
+        return result('FAIL', 'Four-sport service configuration',
+                      'Configure the same public HTTPS statistics origin in every app configuration and embed it in Info.plist; local and missing origins cannot be released.')
+    return result('PASS', 'Four-sport service configuration',
+                  'Every app configuration embeds the same public HTTPS origin. Hosted readiness and exact archive checks remain required.')
 
 
 def check_project_settings(project_text: str) -> list[Check]:
@@ -254,7 +301,11 @@ def check_unlicensed_runtime_sources() -> Check:
 
 
 def swift_sources() -> list[Path]:
-    return sorted(SOURCE_ROOT.glob("*.swift"))
+    """Inventory nested app sources; sibling test targets are outside SOURCE_ROOT.
+
+    This is a conservative source check, not proof of compiled archive contents.
+    """
+    return sorted(SOURCE_ROOT.rglob("*.swift"))
 
 
 def release_source(path: Path) -> str:
@@ -446,6 +497,7 @@ def main() -> int:
     project_text = application_settings_text(PBXPROJ)
     checks = [result("PASS", "Xcode project", str(PROJECT.relative_to(ROOT)))]
     checks.extend(check_project_settings(project_text))
+    checks.append(check_four_sport_configuration(application_configurations(PBXPROJ), SOURCE_ROOT / 'Info.plist'))
     checks.append(check_app_icon())
     checks.append(check_privacy_manifest())
     checks.extend(check_metadata())
