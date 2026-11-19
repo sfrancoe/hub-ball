@@ -50,6 +50,21 @@ class EndpointTests(unittest.TestCase):
         with patch.object(preflight, 'discovered_urls', return_value=[url]), patch.object(preflight, 'fetch_url', return_value=(200, payload)):
             return preflight.check_live_endpoints()[0]
 
+    def test_news_probes_use_a_team_query_and_require_an_rss_channel(self):
+        for url in preflight.RSS_PROBES:
+            with patch.object(preflight, 'discovered_urls', return_value=[url]), patch.object(
+                preflight, 'fetch_url', return_value=(200, b'<rss><channel/></rss>')
+            ) as fetch:
+                self.assertEqual(preflight.check_live_endpoints()[0].status, 'PASS')
+                self.assertIn('q=', fetch.call_args.args[0])
+            self.assertEqual(self.check(url, b'<html><title>Search</title></html>').status, 'FAIL')
+
+    def test_local_sentinels_and_provider_base_make_no_live_request(self):
+        for url in {*preflight.LOCAL_SENTINELS, 'https://api.balldontlie.io'}:
+            with patch.object(preflight, 'discovered_urls', return_value=[url]), patch.object(preflight, 'fetch_url') as fetch:
+                self.assertEqual(preflight.check_live_endpoints()[0].status, 'SKIP')
+                fetch.assert_not_called()
+
     def test_editorial_article_is_html(self):
         url = next(iter(preflight.EDITORIAL_LINKS))
         self.assertEqual(self.check(url, b'<html><head><title>Brewers</title></head></html>').status, 'PASS')

@@ -18,6 +18,7 @@ import tempfile
 import urllib.error
 import urllib.request
 import urllib.parse
+import xml.etree.ElementTree as ET
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
@@ -59,13 +60,25 @@ EDITORIAL_LINKS = {
     "https://www.mlb.com/gameday/824708",
     "https://x.com/gingersnaphyde/status/2099245461748002821",
 }
+# Swift uses the invalid hosts only to parse paths or fail closed before a request.
+LOCAL_SENTINELS = {"https://invalid.invalid", "https://route.invalid"}
+NEWS_QUERY = '"Boston Celtics" site:bostonglobe.com'
+RSS_PROBES = {
+    "https://news.google.com/rss/search": urllib.parse.urlencode({"q": NEWS_QUERY, "hl": "en-US", "gl": "US", "ceid": "US:en"}),
+    "https://www.bing.com/news/search": urllib.parse.urlencode({"q": NEWS_QUERY, "format": "rss", "sortby": "date"}),
+}
 PUBLIC_WEB_PAGES = {
+    "https://www.balldontlie.io/",
+    "https://x.com/i/lists/1431748439818346496",
+    "https://x.com/search",
     "https://testflight.apple.com/",
     "https://testflight.apple.com/a",
     "https://red-sox.netlify.app/october/",
     "https://www.mlb.com/stats/batting-average/2026",
 }
 JSON_PROBE_OVERRIDES = {
+    "https://raw.githubusercontent.com/sfrancoe/hub-ball/lab-data/nba-x/data/nba": "https://raw.githubusercontent.com/sfrancoe/hub-ball/lab-data/nba-x/data/nba/BOS/x-feed.json",
+    "https://raw.githubusercontent.com/sfrancoe/hub-ball/lab-data/nba-news/data/nba": "https://raw.githubusercontent.com/sfrancoe/hub-ball/lab-data/nba-news/data/nba/BOS/globe.json",
     "https://red-sox.netlify.app": "https://red-sox.netlify.app/api/data/meta.json",
     # A configured data directory is not a JSON document; probe a real feed.
     "https://red-sox.netlify.app/api/data": "https://red-sox.netlify.app/api/data/meta.json",
@@ -344,6 +357,8 @@ def fetch_url(url: str, fallback: bool = False) -> tuple[int, bytes]:
     headers = {
         "Accept": "text/html" if url in EDITORIAL_LINKS or url in PUBLIC_WEB_PAGES else "application/json"
     }
+    if url.partition("?")[0] in RSS_PROBES:
+        headers["Accept"] = "application/rss+xml, application/xml"
     if fallback:
         headers["User-Agent"] = FALLBACK_USER_AGENT
     request = urllib.request.Request(url, headers=headers)
@@ -357,7 +372,15 @@ def check_live_endpoints() -> list[Check]:
         if url in PAID_OR_METERED_ENDPOINTS:
             checks.append(result("SKIP", "Live endpoint", f"Skipped metered endpoint: {url}"))
             continue
+        if url in LOCAL_SENTINELS:
+            checks.append(result("SKIP", "Local URL sentinel", url))
+            continue
+        if url == "https://api.balldontlie.io":
+            checks.append(result("SKIP", "Metered provider", "Direct provider probes require a server-side credential."))
+            continue
         probe_url = JSON_PROBE_OVERRIDES.get(url, url)
+        if url in RSS_PROBES:
+            probe_url = f"{url}?{RSS_PROBES[url]}"
         try:
             status, payload = fetch_url(probe_url)
         except urllib.error.HTTPError as exc:
@@ -372,6 +395,14 @@ def check_live_endpoints() -> list[Check]:
                 continue
         except Exception as exc:  # noqa: BLE001
             checks.append(result("FAIL", "Live endpoint", f"{url}: {exc}"))
+            continue
+        if url in RSS_PROBES:
+            try:
+                channel = ET.fromstring(payload).find("channel")
+            except ET.ParseError:
+                channel = None
+            checks.append(result("PASS" if channel is not None else "FAIL", "News RSS feed",
+                                 f"HTTP {status}: {probe_url}" if channel is not None else f"{probe_url}: expected an RSS channel"))
             continue
         if url in EDITORIAL_LINKS:
             valid_html = b"<html" in payload.lower() and b"<title" in payload.lower()
