@@ -24,6 +24,26 @@ import Testing
         await NBAFileCache(name: "nba-nhl-bdl-v1-leaders-table-v2-25.json", directory: directory).write(try JSONEncoder().encode(saved))
         return saved
     }
+    @Test func sharedBruinsPointsAppearWhenAnotherMetricIsUnavailable() async throws {
+        let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        NHLHomeProtocol.reset(failAfterPrimary: true)
+        let config = URLSessionConfiguration.ephemeral
+        config.protocolClasses = [NHLHomeProtocol.self]
+        let shared = HubStatsTransport(origin: URL(string: "https://home.fixture.invalid")!,
+                                      api: APIClient(session: URLSession(configuration: config)), directory: directory)
+        let client = BDLClient(directory: directory, credential: { nil }, shared: shared)
+        let provider = BDLNHLProvider(client: client, players: NHLPlayers(client: client, directory: directory))
+        let home = session(directory, provider, team: "1")
+        await home.load("leaders")
+        let rows = home.teamLeaders.value?.categories.first { $0.id == "points" }?.leaders ?? []
+        #expect(rows.map(\.name) == ["Synthetic Bruin"])
+        #expect(rows.first?.value == 20)
+        #expect(home.teamLeaders.validity?.isUsable(at: .now) == true)
+        #expect(home.teamLeaders.value?.categories.first { $0.id == "goals" }?.leaders.isEmpty == true)
+        #expect(await provider.players.cachedLeague() == nil)
+    }
+
     @Test func firstAnaheimColumnsAppearBeforeUnrelatedStatsAndRosterWithRealPacing() async throws {
         let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: directory) }
@@ -123,8 +143,9 @@ private nonisolated final class NHLHomeProtocol: URLProtocol, @unchecked Sendabl
     override func stopLoading() { stopped.withLock { cancelled = true } }
     override func startLoading() {
         let url = request.url!, route = url.path + "?" + (url.query(percentEncoded: false) ?? "")
-        let key = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first { $0.name == "type" }?.value
-        let fail = Self.lock.withLock { Self.requests.append(route); return Self.unavailable || (Self.failAfterPrimary && key != "points") }
+        let shared = url.host == "home.fixture.invalid"
+        let key = shared && url.path.contains("/player-statistics/") ? url.lastPathComponent : URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first { $0.name == "type" }?.value
+        let fail = Self.lock.withLock { Self.requests.append(route); return Self.unavailable || (Self.failAfterPrimary && key != "points" && !(shared && url.lastPathComponent == "players")) }
         let roster: [[String: Any]] = [
             ["id": 7, "full_name": "Synthetic Duck", "position_code": "C", "teams": [["id": 56, "season": 2026]]],
             ["id": 8, "full_name": "Synthetic Goalie", "position_code": "G", "teams": [["id": 56, "season": 2026]]],
@@ -133,11 +154,22 @@ private nonisolated final class NHLHomeProtocol: URLProtocol, @unchecked Sendabl
         let data: [[String: Any]]
         if let key {
             data = roster.map { player in
-                ["player": player, "name": key, "value": ["points": 20, "games_played": 10, "goals": 8, "assists": 12, "shots": 45][key] ?? 0,
+                ["player": shared ? player.filter { $0.key != "teams" } : player, "name": key, "value": ["points": 20, "games_played": 10, "goals": 8, "assists": 12, "shots": 45][key] ?? 0,
                  "season": 2026, "postseason": false]
             }
         } else { data = roster }
-        let body = try! JSONSerialization.data(withJSONObject: ["data": data, "meta": [:]])
+        var envelope: [String: Any] = ["data": data, "meta": [:]]
+        if shared {
+            let formatter = ISO8601DateFormatter()
+            formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+            let now = Date()
+            envelope = ["data": data, "sport": "nhl", "season": 2026, "schemaVersion": 1,
+                        "resource": key.map { "player-statistics/" + $0 } ?? "players", "complete": true,
+                        "generation": "12", "fetchStartedAt": formatter.string(from: now.addingTimeInterval(-1)),
+                        "freshUntil": formatter.string(from: now.addingTimeInterval(600)),
+                        "usableUntil": formatter.string(from: now.addingTimeInterval(3600))]
+        }
+        let body = try! JSONSerialization.data(withJSONObject: envelope)
         DispatchQueue.global().asyncAfter(deadline: .now() + 0.075) { [self] in
             guard !stopped.withLock({ cancelled }) else { return }
             client?.urlProtocol(self, didReceive: HTTPURLResponse(url: url, statusCode: fail ? 503 : 200, httpVersion: nil, headerFields: nil)!, cacheStoragePolicy: .notAllowed)

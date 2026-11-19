@@ -84,8 +84,9 @@ import Observation
     /// Present a validated partial download without declaring the refresh complete.
     /// Its snapshot can survive an interrupted first download; missing columns stay missing.
     func showProgress(_ saved: Saved) async {
-        guard !requiresValidity, accept(saved) else { return }
-        storedValue = saved.value; updated = saved.date; savedSnapshot = true
+        guard accept(saved) else { return }
+        storedValue = saved.value; updated = saved.validity?.fetched ?? saved.date; savedSnapshot = true
+        validity = saved.validity; watchDeadlines()
         if let data = try? JSONEncoder().encode(saved) { await cache.write(data) }
     }
     func load(observedAt: (() async -> Date?)? = nil, validityAt: (() async -> LabStatsValidity?)? = nil,
@@ -372,7 +373,7 @@ import Observation
             guard sport == .nfl else { return false }
             await fantasy.restore()
             if !force, fantasy.value?.complete == true, let date = fantasy.updated, Date().timeIntervalSince(date) < 300 { return true }
-            let showProgress = fantasy.value == nil || fantasy.value?.complete == false
+            let showProgress = fantasyProvider.snapshotCacheNamespace == nil && (fantasy.value == nil || fantasy.value?.complete == false)
             var validity: LabStatsValidity?
             return await fantasy.load(validityAt: { validity }) {
                 let result = try await fantasyProvider.fetch(force: force) { [weak self] snapshot in
@@ -766,9 +767,9 @@ import Observation
             // visit needs partial columns while the full league download finishes.
             let needsProgress = teamLeaders.value == nil
             return await teamLeaders.load(observedAt: { await provider.observedAt("leaders-" + self.team.id) }, validityAt: { await provider.validityAt("leaders-" + self.team.id) }) {
-                try await provider.homeLeaders(team: team.id, force: force) { [weak self] feed, date in
+                try await provider.homeLeaders(team: team.id, force: force) { [weak self] feed, date, validity in
                     guard needsProgress, let self else { return }
-                    await self.teamLeaders.showProgress(.init(date: date, value: feed))
+                    await self.teamLeaders.showProgress(.init(date: date, value: feed, validity: validity))
                 }
             }
         case "conference-leaders":

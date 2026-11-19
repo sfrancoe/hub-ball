@@ -255,7 +255,16 @@ actor NHLPlayers {
         var playerMap: [Int: NHLPlayer] = [:]
         var raw: [Int: [String: Double]] = [:], date = Date.distantFuture
         var validity: LabStatsValidity?
-        // Each leader response includes player identity and seasonal teams. Paint
+        let shared = client.sharedCacheNamespace != nil
+        func mergeRoster(_ roster: (players: [NHLPlayer], date: Date, validity: LabStatsValidity?)) {
+            for player in roster.players { playerMap[player.id] = player }
+            date = min(date, roster.date)
+            if let value = roster.validity { validity = validity.map { $0.intersecting(value) } ?? value }
+        }
+        // The shared stat feed identifies players by ID. Its separate season roster
+        // supplies team membership before the first team-specific rows can appear.
+        if shared { mergeRoster(try await leagueRoster(force: force)) }
+        // Direct-provider leader rows can include their own seasonal teams. Paint
         // the visible Home columns before the remaining stats and roster pages.
         let first = ["points", "games_played", "goals", "assists", "plus_minus", "shots",
                      "wins", "games_started", "losses", "ot_losses", "save_pct", "goals_against_average"]
@@ -272,21 +281,24 @@ actor NHLPlayers {
                 if playerMap[id] == nil { playerMap[id] = try NHLPlayer(row["player"], season: year) }
                 if let value = row["value"].number, value.isFinite { raw[id, default: [:]][key] = value }
             }
-            let update = Self.league(players: playerMap, raw: raw, date: date)
+            var update = Self.league(players: playerMap, raw: raw, date: date)
+            update.validity = validity
             partial = update
             for observer in Array(observers.values) { await observer(update) }
         }
-        let roster = try await client.pages("/nhl/v1/players?seasons[]=\(year)&per_page=100", ttl: 86400, force: force)
-        let rosterPlayers = try roster.rows.map { try NHLPlayer($0, season: year) }
-        guard Set(rosterPlayers.map(\.id)).count == rosterPlayers.count, !rosterPlayers.isEmpty,
-              rosterPlayers.allSatisfy({ !$0.teamIDs.isEmpty }) else { throw BDLError.invalidResponse }
-        for player in rosterPlayers { playerMap[player.id] = player }
+        if !shared { mergeRoster(try await leagueRoster(force: force)) }
         try Task.checkCancellation()
-        if let value = roster.validity { validity = validity.map { $0.intersecting(value) } ?? value }
-        var result = Self.league(players: playerMap, raw: raw, date: min(date, roster.date))
+        var result = Self.league(players: playerMap, raw: raw, date: date)
         result.validity = validity
         await file.write(try JSONEncoder().encode(result)); memory = result
         return result
+    }
+    private func leagueRoster(force: Bool) async throws -> (players: [NHLPlayer], date: Date, validity: LabStatsValidity?) {
+        let roster = try await client.pages("/nhl/v1/players?seasons[]=\(year)&per_page=100", ttl: 86400, force: force)
+        let players = try roster.rows.map { try NHLPlayer($0, season: year) }
+        guard !players.isEmpty, Set(players.map(\.id)).count == players.count,
+              players.allSatisfy({ !$0.teamIDs.isEmpty }) else { throw BDLError.invalidResponse }
+        return (players, roster.date, roster.validity)
     }
     private static func league(players playerMap: [Int: NHLPlayer], raw: [Int: [String: Double]], date: Date) -> League {
         let players = playerMap.values.sorted { $0.id < $1.id }

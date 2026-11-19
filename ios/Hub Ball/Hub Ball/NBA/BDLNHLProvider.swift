@@ -72,10 +72,10 @@ actor BDLNHLProvider: NBADataProvider {
         validities["leaders" + (team.map { "-" + $0 } ?? "")] = r.validity
         return BDLNHLParse.leaders(r, team: team, season: year)
     }
-    func homeLeaders(team: String, force: Bool, progress: @escaping @Sendable (NBALeaders, Date) async -> Void) async throws -> NBALeaders {
+    func homeLeaders(team: String, force: Bool, progress: @escaping @Sendable (NBALeaders, Date, LabStatsValidity?) async -> Void) async throws -> NBALeaders {
         let year = year
         let r = try await players.league(force: force) { update in
-            await progress(BDLNHLParse.leaders(update, team: team, season: year), update.date)
+            await progress(BDLNHLParse.leaders(update, team: team, season: year), update.date, update.validity)
         }
         observations["leaders-" + team] = r.date
         validities["leaders-" + team] = r.validity

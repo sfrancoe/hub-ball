@@ -517,7 +517,7 @@ private struct LabHomeLeaderTable: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             let players = rows
-            if feed != nil || session.teamLeaders.validity == nil {
+            if feed != nil || (session.sport != .nhl && session.teamLeaders.validity == nil) {
             GeometryReader { geometry in
                 let nameFraction = session.sport == .nba ? 0.28 : [LabSport.nfl, .mlb, .nhl].contains(session.sport) ? 0.30 : 0.34
                 let nameWidth = min(geometry.size.width * nameFraction, 200)
@@ -610,6 +610,8 @@ private struct LabHomeLeaderTable: View {
             }
             Text("Tap a column to sort · Scroll for more players · Swipe for more stats")
                 .font(.caption2).foregroundStyle(AppColor.boneMuted)
+            } else if session.sport == .nhl && session.teamLeaders.loading {
+                ProgressView("Loading player statistics…")
             } else {
                 Text("Player statistics unavailable").font(.subheadline).foregroundStyle(AppColor.boneDim)
             }
