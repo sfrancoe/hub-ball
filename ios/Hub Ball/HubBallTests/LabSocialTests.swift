@@ -12,6 +12,33 @@ import Testing
         #expect(NBASocialFeed.permits("browser-lab", labBuild: true))
         #expect(!NBASocialFeed.permits("browser-lab", labBuild: false))
     }
+    #if HUB_FOUR_SPORTS
+    @Test @MainActor func releaseReportsUnavailableSocialSourceAcrossSports() async throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let samples: [(LabSport, String)] = [(.mlb, "CHC"), (.nfl, "CHI"), (.nba, "NY"), (.nfl, "BUF"), (.nhl, "BOS")]
+        for (sport, abbreviation) in samples {
+            let team = try #require(sport.teams.first { $0.abbreviation == abbreviation })
+            let source = try #require(team.socialSourceURL)
+            if abbreviation == "CHC" { #expect(source.absoluteString == "https://x.com/Cubs") }
+            let data = try JSONSerialization.data(withJSONObject: [
+                "generated_at": "2026-11-19T14:00:00Z", "likes_as_of": "2026-11-19T14:00:00Z",
+                "source_kind": "syndication-lab", "team_id": team.id, "sport": sport.key,
+                "source_url": source.absoluteString, "recent": [], "popular": []
+            ])
+            let section = NBASection<NBASocialFeed>(key: abbreviation, directory: directory)
+            let loaded = await section.load {
+                if sport == .mlb { return try MLBSocialSnapshotProvider.parse(data, team: team) }
+                let feed = try JSONDecoder().decode(NBASocialFeed.self, from: data)
+                try NBASocialSnapshotProvider.validate(feed, team: team)
+                return feed
+            }
+            #expect(!loaded)
+            #expect(section.value == nil)
+            #expect(section.error == "In-app X posts are unavailable for this team in this build.")
+        }
+    }
+    #endif
     private func configured(_ sport: LabSport) throws -> NBATeam {
         try #require(sport.teams.first { $0.x?.listURL != nil })
     }

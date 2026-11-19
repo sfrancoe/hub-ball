@@ -108,7 +108,9 @@ import Observation
             return true
         } catch {
             if !APIError.isCancellation(error) {
-                if let bdl = error as? BDLError {
+                if let social = error as? SocialFeedError {
+                    self.error = social.message
+                } else if let bdl = error as? BDLError {
                     self.error = (bdl.errorDescription ?? "BALLDONTLIE is unavailable.") + (value == nil ? "" : " Showing the last saved update.")
                 } else {
                     self.error = value == nil ? "Couldn't load this section. Pull to retry." : "Refresh unavailable. Showing the last saved update."

@@ -419,6 +419,15 @@ def check_live_endpoints() -> list[Check]:
         except json.JSONDecodeError:
             checks.append(result("FAIL", "Live endpoint", f"{url}: response is not valid JSON"))
             continue
+        if probe_url.endswith("/x-feed.json"):
+            kind = parsed.get("source_kind") if isinstance(parsed, dict) else None
+            if not isinstance(kind, str) or not kind.strip():
+                checks.append(result("FAIL", "X snapshot source", f"{probe_url} has no source kind"))
+            elif kind in {"syndication-lab", "browser-lab"}:
+                checks.append(result("FAIL", "X snapshot source", f"{probe_url} uses {kind}, which the release app rejects"))
+            else:
+                checks.append(result("PASS", "X snapshot source", f"{probe_url} declares {kind}"))
+            continue
         if "/api/mlb/standings" in url:
             if parsed.get("freshness") != "live" or not parsed.get("source_updated_at"):
                 checks.append(result("FAIL", "Live standings", f"{url}: live data is unavailable"))

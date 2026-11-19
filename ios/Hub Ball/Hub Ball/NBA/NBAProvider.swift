@@ -156,6 +156,18 @@ nonisolated enum NBASocial {
     }
 }
 
+nonisolated enum SocialFeedError: Error {
+    case unsupportedSource
+    case invalidSnapshot
+
+    var message: String {
+        switch self {
+        case .unsupportedSource: "In-app X posts are unavailable for this team in this build."
+        case .invalidSnapshot: "Couldn’t load this team’s X feed. Pull to retry."
+        }
+    }
+}
+
 /// Snapshot wire format stays separate from the source adapter and the UI model.
 nonisolated struct NBASocialFeed: Codable, Sendable {
     nonisolated struct Post: Codable, Sendable {
@@ -232,9 +244,10 @@ nonisolated struct NBASocialSnapshotProvider: Sendable {
         return URL(string: "\(root)/\(team.abbreviation)/x-feed.json")!
     }
     static func validate(_ feed: NBASocialFeed, team: NBATeam) throws {
-        try NBAParse.require(team.hasSocialSource && team.sport != .mlb && feed.teamID == team.id && feed.permitted)
+        guard team.hasSocialSource, team.sport != .mlb, feed.teamID == team.id else { throw SocialFeedError.invalidSnapshot }
         // Team IDs overlap across sports; all published Lab feeds carry source identity.
-        try NBAParse.require(feed.sport == team.sport.key && feed.sourceURL == team.x?.listURL?.absoluteString)
+        guard feed.sport == team.sport.key, feed.sourceURL == team.x?.listURL?.absoluteString else { throw SocialFeedError.invalidSnapshot }
+        guard feed.permitted else { throw SocialFeedError.unsupportedSource }
     }
     @concurrent func feed(team: NBATeam, force: Bool) async throws -> NBASocialFeed {
         #if HUB_NBA_PROTOTYPE

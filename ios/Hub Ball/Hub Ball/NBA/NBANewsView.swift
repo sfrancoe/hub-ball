@@ -186,11 +186,11 @@ struct NBASocialView: View {
                     Text("\(session.team.name) on X").font(.title2.bold())
                     Text("Your X lists are not connected yet. Recent and most-liked posts will appear here once the lists are added.").foregroundStyle(AppColor.boneDim)
                 }.nbaPanel()
-            } else if !session.social.loading {
-                Text(mode == .recent ? "Your public X list is connected. No posts are available in the snapshot yet." : "No verified 24-hour like data is available in this snapshot yet.").nbaPanel()
+            } else if !session.social.loading && session.social.error == nil {
+                Text(mode == .recent ? "No recent posts are available." : "No verified 24-hour like data is available in this snapshot yet.").nbaPanel()
             }
-            Link(destination: session.team.x?.listURL ?? (session.sport == .mlb ? session.social.value?.sourceURL.flatMap(URL.init(string:)) : nil) ?? NBASocial.searchURL(team: session.team, recent: mode == .recent)) {
-                Label(session.sport == .mlb && session.social.value != nil ? "Open team feed on X" : session.team.x?.listURL == nil ? "More on X" : "Open team list on X", systemImage: "arrow.up.right").font(.headline)
+            Link(destination: session.team.socialSourceURL ?? NBASocial.searchURL(team: session.team, recent: mode == .recent)) {
+                Label(session.sport == .mlb && session.team.socialSourceURL != nil ? "Open team feed on X" : session.team.x?.listURL == nil ? "More on X" : "Open team list on X", systemImage: "arrow.up.right").font(.headline)
             }.foregroundStyle(AppColor.amber).padding(.top, 8)
         }
     }

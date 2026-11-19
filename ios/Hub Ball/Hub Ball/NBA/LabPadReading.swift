@@ -111,11 +111,11 @@ struct LabPadSocial: View {
                         }.frame(maxWidth: .infinity, alignment: .topLeading).foregroundStyle(palette.secondary)
                     }
                 }
-            } else if !session.social.loading {
+            } else if !session.social.loading && session.social.error == nil {
                 ContentUnavailableView("\(session.team.name) on X", systemImage: "bubble.left.and.bubble.right",
                                        description: Text(session.team.hasSocialSource ? "No posts are available in the snapshot yet." : "Your team’s X list is not connected yet."))
             }
-            Link(destination: session.team.x?.listURL ?? (session.sport == .mlb ? session.social.value?.sourceURL.flatMap(URL.init(string:)) : nil) ?? NBASocial.searchURL(team: session.team, recent: mode == .recent)) {
+            Link(destination: session.team.socialSourceURL ?? NBASocial.searchURL(team: session.team, recent: mode == .recent)) {
                 Label("More on X", systemImage: "arrow.up.right").font(.headline)
             }
         }.accessibilityElement(children: .contain).accessibilityIdentifier("lab.pad.social")
