@@ -127,15 +127,16 @@ def application_settings_text(project_file: Path) -> str:
                      for key, value in settings.items())
 
 
-def check_four_sport_configuration(configurations: list[dict], info_plist: Path) -> Check:
-    def flags(settings: dict) -> set[str]:
-        value = settings.get('SWIFT_ACTIVE_COMPILATION_CONDITIONS', '')
-        return set(value if isinstance(value, list) else str(value).split())
+def compilation_flags(settings: dict) -> set[str]:
+    value = settings.get('SWIFT_ACTIVE_COMPILATION_CONDITIONS', '')
+    return set(value if isinstance(value, list) else str(value).split())
 
-    active = ['HUB_FOUR_SPORTS' in flags(settings) for settings in configurations]
+
+def check_four_sport_configuration(configurations: list[dict], info_plist: Path) -> Check:
+    active = ['HUB_FOUR_SPORTS' in compilation_flags(settings) for settings in configurations]
     if not any(active):
         return result('SKIP', 'Four-sport service configuration', 'Four-sport compilation is not enabled.')
-    if not all(active) or any('HUB_NBA_PROTOTYPE' in flags(settings) for settings in configurations):
+    if not all(active) or any('HUB_NBA_PROTOTYPE' in compilation_flags(settings) for settings in configurations):
         return result('FAIL', 'Four-sport service configuration',
                       'Every original-app configuration must enable HUB_FOUR_SPORTS without the private Lab flag.')
     origins = [str(settings.get('HUB_SHARED_STATS_ORIGIN', '')).strip() for settings in configurations]
@@ -367,6 +368,8 @@ def fetch_url(url: str, fallback: bool = False) -> tuple[int, bytes]:
 
 
 def check_live_endpoints() -> list[Check]:
+    configs = application_configurations(PBXPROJ)
+    team_links = bool(configs) and all("HUB_X_TEAM_LINKS" in compilation_flags(settings) for settings in configs)
     checks: list[Check] = []
     for url in discovered_urls():
         if url in PAID_OR_METERED_ENDPOINTS:
@@ -379,6 +382,9 @@ def check_live_endpoints() -> list[Check]:
             checks.append(result("SKIP", "Metered provider", "Direct provider probes require a server-side credential."))
             continue
         probe_url = JSON_PROBE_OVERRIDES.get(url, url)
+        if team_links and url in JSON_PROBE_OVERRIDES and probe_url.endswith("/x-feed.json"):
+            checks.append(result("SKIP", "X snapshot", "This build opens team links on X."))
+            continue
         if url in RSS_PROBES:
             probe_url = f"{url}?{RSS_PROBES[url]}"
         try:

@@ -7,7 +7,6 @@ import Testing
         let team = LabSport.nfl.defaultTeam
         #expect(team.abbreviation == "NE")
         #expect(team.x?.listURL?.absoluteString == "https://x.com/i/lists/1574085879840342016")
-        #expect(NBASession(team: team).jobs("social") == ["social"])
         #expect(try NBASocialSnapshotProvider.snapshotURL(team: team).path.hasSuffix("/data/nfl/NE/x-feed.json"))
         #expect(NBASocialFeed.permits("browser-lab", labBuild: true))
         #expect(!NBASocialFeed.permits("browser-lab", labBuild: false))
@@ -91,22 +90,32 @@ import Testing
             #expect(LabSocialProbe.requests.allSatisfy { $0.url == (try? NBASocialSnapshotProvider.snapshotURL(team: team)) })
         }
     }
-    @Test @MainActor func onlyConfiguredTeamsScheduleSocialLoads() throws {
-        for sport in [LabSport.nfl, .nhl] {
-            let team = try configured(sport)
-            #expect(NBASession(team: team).jobs("social") == ["social"])
-            var unmapped = team
-            unmapped.x = nil
-            #expect(NBASession(team: unmapped).jobs("social").isEmpty)
+    @Test @MainActor func allTeamsHaveDistinctXDestinationsAndScheduleOnlyLabFeeds() throws {
+        var urls = Set<URL>()
+        for sport in LabSport.allCases {
+            #expect(sport.teams.count == sport.teamCount)
+            for team in sport.teams {
+                let url = try #require(team.socialSourceURL)
+                #expect(url.scheme == "https" && url.host == "x.com")
+                #expect(url.path.count > 1 && url.query == nil)
+                #expect(urls.insert(url).inserted)
+                #if HUB_FOUR_SPORTS
+                #expect(NBASession(team: team).jobs("social").isEmpty)
+                #else
+                #expect(NBASession(team: team).jobs("social") == ["social"])
+                #endif
+            }
         }
-        #expect(NBASession(team: .boston).jobs("social") == ["social"])
+        #expect(urls.count == 124)
+        var unmapped = LabSport.nfl.defaultTeam
+        unmapped.x = nil
+        #expect(NBASession(team: unmapped).jobs("social").isEmpty)
     }
-    @Test @MainActor func everyNFLTeamSchedulesItsOwnValidatedFeed() throws {
+    @Test @MainActor func everyNFLTeamHasItsOwnValidatedFeed() throws {
         let teams = LabSport.nfl.teams
         #expect(teams.count == 32)
         #expect(Set(teams.compactMap { $0.x?.listURL }).count == 32)
         for team in teams {
-            #expect(NBASession(team: team).jobs("social") == ["social"])
             #expect(try NBASocialSnapshotProvider.snapshotURL(team: team).path.hasSuffix("/data/nfl/\(team.abbreviation)/x-feed.json"))
             let feed = try JSONDecoder().decode(NBASocialFeed.self, from: fixture(team))
             try NBASocialSnapshotProvider.validate(feed, team: team)
@@ -116,7 +125,6 @@ import Testing
         for sport in [LabSport.mlb, .nba] {
             #expect(sport.teams.count == 30)
             for team in sport.teams {
-                #expect(NBASession(team: team).jobs("social") == ["social"])
                 if sport == .mlb {
                     let hub = try #require(team.hubTeamID.flatMap(HubTeam.init(rawValue:)))
                     let source = team.hubTeamID == "boston" ? "https://x.com/i/lists/1431748439818346496" : "https://x.com/\(hub.xHandle)"
@@ -135,12 +143,11 @@ import Testing
             }
         }
     }
-    @Test @MainActor func everyNHLTeamSchedulesItsOwnValidatedFeed() throws {
+    @Test @MainActor func everyNHLTeamHasItsOwnValidatedFeed() throws {
         let teams = LabSport.nhl.teams
         #expect(teams.count == 32)
         #expect(Set(teams.compactMap { $0.x?.listURL }).count == 32)
         for team in teams {
-            #expect(NBASession(team: team).jobs("social") == ["social"])
             #expect(try NBASocialSnapshotProvider.snapshotURL(team: team).path.hasSuffix("/data/nhl/\(team.abbreviation)/x-feed.json"))
             let feed = try JSONDecoder().decode(NBASocialFeed.self, from: fixture(team))
             try NBASocialSnapshotProvider.validate(feed, team: team)

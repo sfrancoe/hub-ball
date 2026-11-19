@@ -148,6 +148,23 @@ struct NBANewsView: View {
     }
 }
 
+struct TeamXLink: View {
+    let team: NBATeam
+
+    var body: some View {
+        if let url = team.socialSourceURL {
+            Link(destination: url) {
+                Label("Open \(team.name) on X", systemImage: "arrow.up.right")
+                    .font(.headline)
+                    .frame(minHeight: 44)
+            }
+            .accessibilityIdentifier("\(team.sport.key).social.teamLink")
+        } else {
+            Text("This team’s X link is unavailable.")
+        }
+    }
+}
+
 struct NBASocialView: View {
     let session: NBASession
     @Binding var teamID: String

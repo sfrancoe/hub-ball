@@ -50,13 +50,20 @@ class EndpointTests(unittest.TestCase):
         with patch.object(preflight, 'discovered_urls', return_value=[url]), patch.object(preflight, 'fetch_url', return_value=(200, payload)):
             return preflight.check_live_endpoints()[0]
 
-    def test_release_x_feed_rejects_lab_only_and_missing_source_kinds(self):
+    @patch.object(preflight, 'application_configurations', return_value=[{}])
+    def test_release_x_feed_rejects_lab_only_and_missing_source_kinds(self, _configs):
         url = 'https://raw.githubusercontent.com/sfrancoe/hub-ball/lab-data/nba-x/data/nba'
         for payload in [b'{"source_kind":"syndication-lab"}', b'{"source_kind":"browser-lab"}', b'{}', b'[]']:
             self.assertEqual(self.check(url, payload).status, 'FAIL')
         allowed = self.check(url, b'{"source_kind":"x-api"}')
         self.assertEqual(allowed.status, 'PASS')
         self.assertEqual(allowed.name, 'X snapshot source')
+
+    def test_team_link_beta_does_not_request_lab_snapshots(self):
+        url = 'https://raw.githubusercontent.com/sfrancoe/hub-ball/lab-data/nba-x/data/nba'
+        with patch.object(preflight, 'discovered_urls', return_value=[url]), patch.object(preflight, 'fetch_url') as fetch:
+            self.assertEqual(preflight.check_live_endpoints()[0].status, 'SKIP')
+            fetch.assert_not_called()
 
     def test_news_probes_use_a_team_query_and_require_an_rss_channel(self):
         for url in preflight.RSS_PROBES:

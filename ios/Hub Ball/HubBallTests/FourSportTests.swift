@@ -179,11 +179,9 @@ import UIKit
         #expect(LabSport.nhl.result(overtime, team: "1") == "OTL")
         #expect(LabSport.nhl.result(overtime, team: "2") == "W")
     }
-    @Test @MainActor func newSportsKeepStoresSeparateAndUseConfiguredSnapshots() {
+    @Test @MainActor func newSportsKeepStoresSeparate() {
         let nfl = NBASession(team: LabSport.nfl.defaultTeam)
         let nhl = NBASession(team: LabSport.nhl.defaultTeam)
-        #expect(nfl.jobs("social") == ["social"])
-        #expect(nhl.jobs("social") == ["social"])
         #expect(nfl.schedule !== nhl.schedule)
         #expect(nfl.teamLeaders !== nhl.teamLeaders)
     }

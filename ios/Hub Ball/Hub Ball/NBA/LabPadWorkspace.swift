@@ -209,7 +209,12 @@ struct LabPadWorkspace: View {
         case "standings": LabPadStandings(session: session, width: width)
         case "games": LabPadCalendar(session: session, width: width, open: { selectedGame = $0 })
         case "news": LabPadNews(session: session, width: width)
-        default: LabPadSocial(session: session, width: width)
+        default:
+            if NBASocial.opensTeamOnX {
+                TeamXLink(team: session.team)
+            } else {
+                LabPadSocial(session: session, width: width)
+            }
         }
     }
     private func selectTeam(_ sport: LabSport, _ id: String) {

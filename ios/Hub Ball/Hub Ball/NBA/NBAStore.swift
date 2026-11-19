@@ -311,7 +311,7 @@ import Observation
         case "today": ["schedule", "scoreboard", "standings", "leaders"]
         case "games": ["schedule", "scoreboard", "games-day"]
         case "stats": fantasyVisible ? ["fantasy"] : ["leaders", "conference-leaders"]
-        case "social": team.hasSocialSource ? ["social"] : []
+        case "social": !NBASocial.opensTeamOnX && team.hasSocialSource ? ["social"] : []
         default: [screen]
         }
     }
@@ -405,6 +405,7 @@ import Observation
         case "standings": return await standings.load { try await provider.standings(force: force) }
         case "stats": return await stats.load { try await provider.stats(team: team.id, force: force) }
         case "social":
+            guard !NBASocial.opensTeamOnX else { return true }
             if sport == .mlb {
                 var observed: Date?
                 return await social.load(observedAt: { observed }) {

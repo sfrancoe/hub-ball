@@ -149,6 +149,45 @@ import XCTest
         }
         app.terminate()
     }
+    func testXTabOffersSelectedTeamLinksAcrossSports() throws {
+        guard ProcessInfo.processInfo.environment["HUB_FOUR_SPORT_SHARED_UI"] == "1" else {
+            throw XCTSkip("Requires the four-sport beta configuration")
+        }
+        continueAfterFailure = false
+        let app = makeApp()
+        app.launchArguments = ["-hubFourSportMigrationVersion", "1", "-hubFourSportCompletedOnboarding", "YES"]
+        launch(app)
+        for (sport, team, fullName) in [("mlb", "Cubs", "Chicago Cubs"), ("nba", "Knicks", "New York Knicks"), ("nfl", "Bills", "Buffalo Bills"), ("nhl", "Bruins", "Boston Bruins")] {
+            let selector = app.buttons["lab.sport.\(sport)"]
+            XCTAssertTrue(selector.waitForExistence(timeout: 10))
+            selector.tap()
+            app.buttons["\(sport).tab.social"].tap()
+            app.buttons["\(sport).social.chooseTeam"].tap()
+            let choice = app.buttons[fullName]
+            for _ in 0..<4 where !choice.isHittable {
+                app.swipeUp()
+            }
+            XCTAssertTrue(choice.isHittable)
+            choice.tap()
+            let link = app.descendants(matching: .any)["\(sport).social.teamLink"]
+            XCTAssertTrue(link.waitForExistence(timeout: 5))
+            XCTAssertTrue(link.isHittable)
+            XCTAssertEqual(link.label, "Open \(team) on X")
+            XCTAssertFalse(app.segmentedControls["\(sport).social.mode"].exists)
+            let image = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+            image.name = "\(sport)-team-x-link"
+            image.lifetime = .keepAlways
+            add(image)
+            if sport == "nfl" {
+                app.buttons["nfl.social.chooseTeam"].tap()
+                app.buttons["Chicago Bears"].tap()
+                XCTAssertEqual(link.label, "Open Bears on X")
+            }
+        }
+        app.links["nhl.social.teamLink"].tap()
+        let browser = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
+        XCTAssertTrue(browser.wait(for: .runningForeground, timeout: 10))
+    }
     func testFourSportStandingsAndKeyFreeSettings() throws { try verify(large: false) }
     func testFourSportStandingsAndKeyFreeSettingsAtLargestText() throws { try verify(large: true) }
     private func verify(large: Bool) throws {

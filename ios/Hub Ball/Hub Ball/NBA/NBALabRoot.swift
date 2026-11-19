@@ -296,7 +296,7 @@ nonisolated enum NBAPage: String, CaseIterable, Identifiable {
         case .standings: "Standings"
         case .stats: "Stats"
         case .news: "News"
-        case .social: "X Posts"
+        case .social: NBASocial.opensTeamOnX ? "X" : "X Posts"
         }
     }
     var icon: String {
@@ -477,9 +477,15 @@ struct NBAHomeShell: View {
                     case "standings": NBAStandingsView(session: session, availableHeight: max(0, geometry.size.height - (session.sport == .nfl ? 8 : 24)))
                     case "stats":
                         LabLeadersView(session: session, teamID: $teamID)
-                    default: NBASocialView(session: session, teamID: $teamID)
+                    default:
+                        if NBASocial.opensTeamOnX {
+                            LabTeamScopePicker(team: session.team, teamID: $teamID, scope: .constant(0), identifier: "social", showsScopes: false)
+                            TeamXLink(team: session.team)
+                        } else {
+                            NBASocialView(session: session, teamID: $teamID)
+                        }
                     }
-                    if page != "games" && !(page == "standings" && session.sport == .nfl) && (page != "today" || session.usesBDL) {
+                    if !(page == "social" && NBASocial.opensTeamOnX) && page != "games" && !(page == "standings" && session.sport == .nfl) && (page != "today" || session.usesBDL) {
                         Text(["news", "social"].contains(page) ? "News and social · separate sources" : session.usesBDL ? "\(session.sport.rawValue) data · BALLDONTLIE" : "\(session.sport.rawValue) data · ESPN")
                             .font(.caption2).foregroundStyle(AppColor.boneMuted)
                             .frame(maxWidth: .infinity, alignment: .trailing).padding(.top, 8)

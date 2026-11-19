@@ -134,6 +134,12 @@ nonisolated struct NBASocialPost: Codable, Identifiable, Sendable {
     var media: String? = nil
 }
 nonisolated enum NBASocial {
+    #if HUB_X_TEAM_LINKS
+    static let opensTeamOnX = true
+    #else
+    static let opensTeamOnX = false
+    #endif
+
     enum Mode: String, CaseIterable { case recent = "Most recent", popular = "Most liked · 24h" }
     /// A future approved adapter supplies posts. Missing metrics never become zero
     /// likes, and future-dated / out-of-window posts cannot enter the 24h ranking.
