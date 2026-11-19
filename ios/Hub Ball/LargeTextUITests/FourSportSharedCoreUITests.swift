@@ -47,6 +47,62 @@ import XCTest
             start.press(forDuration: 0.05, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.1)
         }
     }
+    func testIsolatedNHLCareerWithAndWithoutSavedStats() async throws {
+        guard let raw = ProcessInfo.processInfo.environment["HUB_SHARED_CONFLICT_UI_ORIGIN"],
+              raw == ProcessInfo.processInfo.environment["HUB_UI_API_ROOT"],
+              let origin = URL(string: raw), origin.scheme == "http", origin.host == "127.0.0.1" else {
+            throw XCTSkip("Requires the loopback four-sport fixture with career conflict control enabled")
+        }
+        continueAfterFailure = false
+        @Sendable func fixtureMode(_ value: String) async throws {
+            var request = URLRequest(url: origin.appending(path: "__nhl-career-conflict"))
+            request.httpMethod = "POST"
+            request.setValue(value, forHTTPHeaderField: "x-fixture-mode")
+            let (_, response) = try await URLSession.shared.data(for: request)
+            XCTAssertEqual((response as? HTTPURLResponse)?.statusCode, 204)
+        }
+        addTeardownBlock { try await fixtureMode("healthy") }
+        for hasSavedStats in [false, true] {
+            try await fixtureMode(hasSavedStats ? "healthy" : "conflict")
+            let app = makeApp(teams: ["nhl": "10"])
+            app.launchArguments += ["-lab.nhl.pageOrder", "today,stats,standings,players,games,news,social"]
+            launch(app)
+            app.buttons["lab.sport.nhl"].tap()
+            if app.buttons["nhl.pageMenu"].exists {
+                app.buttons["nhl.pageMenu"].tap()
+                app.buttons["nhl.page.stats"].tap()
+            } else {
+                app.buttons["nhl.tab.stats"].tap()
+            }
+            selectCurrentStatistics("nhl", in: app)
+            let player = app.buttons["nhl.leaders.player.10:bdl-nhl-990000001"]
+            XCTAssertTrue(player.waitForExistence(timeout: 20))
+            reveal(player, in: app, sport: "nhl")
+            player.tap()
+            let table = app.descendants(matching: .any)["nhl.players.statsTable"].firstMatch
+            if hasSavedStats {
+                XCTAssertTrue(table.waitForExistence(timeout: 20))
+                try await fixtureMode("conflict")
+                let refresh = app.buttons["Refresh"]
+                for _ in 0..<12 where !refresh.isHittable { app.swipeUp() }
+                refresh.tap()
+            }
+            let notice = app.descendants(matching: .any)["nhl.players.sourceConflict"].firstMatch
+            XCTAssertTrue(notice.waitForExistence(timeout: 20))
+            XCTAssertEqual(table.exists, hasSavedStats)
+            XCTAssertEqual(notice.label.contains("last saved update"), hasSavedStats)
+            XCTAssertFalse(app.buttons["Retry"].exists)
+            let phase = app.segmentedControls["nhl.players.phase"]
+            for _ in 0..<12 where !phase.isHittable { app.swipeDown() }
+            phase.buttons["Playoffs"].tap()
+            XCTAssertTrue(table.waitForExistence(timeout: 20))
+            XCTAssertFalse(notice.exists)
+            app.buttons["Done"].tap()
+            XCTAssertTrue(player.exists)
+            app.terminate()
+        }
+    }
+
     func testFormerPlayersOpenFromStatisticsAndFantasy() throws { try verifyFormerPlayers(large: false) }
     func testFormerPlayersOpenFromStatisticsAndFantasyAtLargestText() throws { try verifyFormerPlayers(large: true) }
     private func verifyFormerPlayers(large: Bool) throws {

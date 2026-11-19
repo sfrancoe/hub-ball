@@ -120,6 +120,38 @@ import Testing
         clock.date = instant.addingTimeInterval(601)
         await #expect(throws: (any Error).self) { try await transport(directory: directory, clock: clock).request(route, force: false) }
     }
+    @Test func sourceConflictIsSpecificToOneNHLCareerAndDoesNotOverwriteTheSavedObservation() async throws {
+        HubTransportStub.state.reset(at: instant)
+        let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let service = transport(directory: directory)
+        let saved = try await service.career(player: 7, sport: .nhl, phase: .regular, force: false)
+        HubTransportStub.state.conflictPath = "nhl/seasons/2026/players/7/career/regular"
+        do {
+            _ = try await service.career(player: 7, sport: .nhl, phase: .regular, force: true)
+            Issue.record("A quarantined profile was presented as a successful career")
+        } catch let error as LabStatsError {
+            #expect(error.isSourceConflict)
+            #expect(error.errorDescription?.contains("conflicting statistics") == true)
+        }
+        _ = try await service.career(player: 8, sport: .nhl, phase: .regular, force: true)
+        _ = try await service.career(player: 7, sport: .nhl, phase: .playoffs, force: true)
+        _ = try await service.request("/nhl/v1/standings?season=2026", force: true)
+        HubTransportStub.state.wrongIdentity = true
+        do {
+            _ = try await service.career(player: 7, sport: .nhl, phase: .regular, force: true)
+            Issue.record("A mismatched notice was accepted")
+        } catch let error as LabStatsError {
+            #expect(!error.isSourceConflict)
+        }
+        HubTransportStub.state.wrongIdentity = false
+        HubTransportStub.state.conflictPath = nil
+        HubTransportStub.state.offline = true
+        let retained = try await transport(directory: directory).career(player: 7, sport: .nhl, phase: .regular, force: false)
+        #expect(retained.date == saved.date)
+        #expect(retained.validity?.freshUntil == saved.validity?.freshUntil)
+        #expect(retained.validity?.usableUntil == saved.validity?.usableUntil)
+    }
     @Test(.enabled(if: ProcessInfo.processInfo.environment["HUB_SHARED_HTTP_ORIGIN"] != nil))
     @MainActor func realHTTPServiceFeedsAllFourExistingCoreAndCurrentStatisticsParsers() async throws {
         let raw = try #require(ProcessInfo.processInfo.environment["HUB_SHARED_HTTP_ORIGIN"])
@@ -251,20 +283,29 @@ private nonisolated final class HubTransportState: @unchecked Sendable {
     private var unavailable = false
     private var mismatch = false
     private var crossedIdentity = false
+    private var conflict: String?
     var requests: [URLRequest] { lock.withLock { recorded } }
     var offline: Bool { get { lock.withLock { unavailable } } set { lock.withLock { unavailable = newValue } } }
     var wrongSport: Bool { get { lock.withLock { mismatch } } set { lock.withLock { mismatch = newValue } } }
     var wrongIdentity: Bool { get { lock.withLock { crossedIdentity } } set { lock.withLock { crossedIdentity = newValue } } }
-    func reset(at: Date) { lock.withLock { instant = at; unavailable = false; mismatch = false; crossedIdentity = false; recorded = [] } }
+    var conflictPath: String? { get { lock.withLock { conflict } } set { lock.withLock { conflict = newValue } } }
+    func reset(at: Date) { lock.withLock { instant = at; unavailable = false; mismatch = false; crossedIdentity = false; conflict = nil; recorded = [] } }
     func body(_ request: URLRequest) throws -> (Data, Int) {
         try lock.withLock {
             recorded.append(request)
             let parts = request.url!.path.split(separator: "/"), sport = String(parts[3])
             let formatter = ISO8601DateFormatter.labStats
             let resource = parts.dropFirst(6).joined(separator: "/")
+            if let conflict, request.url!.path.hasSuffix(conflict) {
+                let notice: [String: Any] = ["code": "source_conflict", "error": "Career history temporarily unavailable",
+                    "conflictID": String(repeating: "a", count: 64), "sport": sport, "season": 2026,
+                    "player": crossedIdentity ? 99 : Int(parts[7]) ?? 0, "phase": String(parts.last!)]
+                return (try JSONSerialization.data(withJSONObject: notice), 409)
+            }
             var rows: [[String: Any]] = [["sport": sport]]
             if resource.contains("/career/") {
-                rows = [["player": crossedIdentity ? 8 : 7, "phase": String(parts.last!), "latestCheckedSeason": 2026]]
+                let player = Int(parts[7]) ?? 7
+                rows = [["player": crossedIdentity ? player + 1 : player, "phase": String(parts.last!), "latestCheckedSeason": 2026]]
             } else if resource.hasSuffix("/box") {
                 rows = [["gameID": 9, "game": ["id": crossedIdentity ? 10 : 9, "season": 2026]]]
             }
@@ -285,7 +326,7 @@ private nonisolated final class HubTransportStub: URLProtocol, @unchecked Sendab
         do {
             let (body, status) = try Self.state.body(request)
             client?.urlProtocol(self, didReceive: HTTPURLResponse(url: request.url!, statusCode: status, httpVersion: nil,
-                                                               headerFields: ["Content-Type": "application/json"])!, cacheStoragePolicy: .notAllowed)
+                                                               headerFields: ["Content-Type": "application/json", "Cache-Control": "no-store"])!, cacheStoragePolicy: .notAllowed)
             client?.urlProtocol(self, didLoad: body); client?.urlProtocolDidFinishLoading(self)
         } catch { client?.urlProtocol(self, didFailWithError: error) }
     }

@@ -43,6 +43,24 @@ nonisolated struct HubStatsRoute: Sendable {
     var playerIDs: [Int] = []
     var path: String { "api/hub-stats/v1/\(sport.key)/seasons/\(season)/\(resource)" }
 
+    func sourceConflict(_ response: HTTPURLResponse, data: Data) -> (any Error)? {
+        guard response.statusCode == 409, sport == .nhl, resource.contains("/career/") else { return nil }
+        struct Notice: Decodable {
+            let code, error, sport, phase, conflictID: String
+            let player, season: Int
+        }
+        guard data.count <= 1024,
+              response.value(forHTTPHeaderField: "Cache-Control")?.lowercased() == "no-store",
+              response.mimeType == "application/json",
+              let fields = try? JSONSerialization.jsonObject(with: data) as? [String: Any], fields.count == 7,
+              let notice = try? JSONDecoder().decode(Notice.self, from: data),
+              notice.code == "source_conflict", notice.error == "Career history temporarily unavailable",
+              notice.sport == "nhl", notice.season == season, notice.player > 0,
+              notice.conflictID.utf8.count == 64, notice.conflictID.utf8.allSatisfy({ (48...57).contains($0) || (97...102).contains($0) }),
+              resource == "players/\(notice.player)/career/\(notice.phase)" else { return LabStatsError.unavailable }
+        return LabStatsError.sourceConflict
+    }
+
     init(_ route: String, now: Date = .now) throws {
         guard route.first == "/", let url = URLComponents(string: "https://route.invalid" + route),
               url.host == "route.invalid", url.fragment == nil, url.user == nil, url.password == nil else { throw LabStatsError.unavailable }
@@ -282,7 +300,8 @@ actor HubStatsTransport {
            let result = try? receipt(saved.0, route: route) { return result }
         let id = UUID(), url = origin.appending(path: path)
         let task = Task { [api] in
-            let data = try await api.data(.url(url), cachePolicy: force ? .reloadIgnoringLocalCacheData : .reloadRevalidatingCacheData)
+            let data = try await api.data(.url(url), cachePolicy: force ? .reloadIgnoringLocalCacheData : .reloadRevalidatingCacheData,
+                                          responseError: { route.sourceConflict($0, data: $1) })
             guard data.count <= 8 * 1024 * 1024 else { throw LabStatsError.unavailable }
             return try NBAParse.json(data)
         }

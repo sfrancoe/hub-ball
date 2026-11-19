@@ -74,7 +74,8 @@ nonisolated struct APIClient: Sendable {
     @concurrent func data(
         _ endpoint: Endpoint,
         cachePolicy: URLRequest.CachePolicy = .reloadRevalidatingCacheData,
-        headers: [String: String] = [:]
+        headers: [String: String] = [:],
+        responseError: (@Sendable (HTTPURLResponse, Data) -> (any Error)?)? = nil
     ) async throws -> Data {
         do {
             try Task.checkCancellation()
@@ -95,6 +96,7 @@ nonisolated struct APIClient: Sendable {
                 throw URLError(.badServerResponse)
             }
             guard (200..<300).contains(response.statusCode) else {
+                if let error = responseError?(response, data) { throw error }
                 throw APIError.http(status: response.statusCode)
             }
             return data

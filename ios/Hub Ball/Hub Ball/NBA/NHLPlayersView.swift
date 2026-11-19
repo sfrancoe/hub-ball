@@ -166,6 +166,7 @@ private struct NHLCareerContent: View {
     @State private var recent: NHLCareerSnapshot?
     @State private var loading = true
     @State private var error: String?
+    @State private var sourceConflict = false
     @State private var request = 0
     @State private var force = false
     var body: some View {
@@ -190,22 +191,27 @@ private struct NHLCareerContent: View {
             } else if !loading, error == nil, (snapshot ?? recent)?.validity?.isUsable(at: now) != false {
                 Text("No \(phase.title.lowercased()) stats reported for this player.").font(.subheadline).foregroundStyle(AppColor.boneDim)
             }
-            if let message = (snapshot ?? recent)?.validity?.message(at: now) {
+            if !sourceConflict, let message = (snapshot ?? recent)?.validity?.message(at: now) {
                 Label(message, systemImage: "clock").font(.caption).foregroundStyle(AppColor.amber)
                     .accessibilityIdentifier("nhl.players.validity")
             }
             if let error {
-                Label(error, systemImage: "exclamationmark.circle").font(.subheadline).foregroundStyle(AppColor.amber)
-                Button("Retry") { force = false; request += 1 }.foregroundStyle(AppColor.amber)
+                let showingSaved = snapshot.map { $0.validity?.isUsable(at: now) != false && !$0.seasons.isEmpty } ?? false
+                let savedDate = showingSaved ? snapshot?.updated.formatted(date: .abbreviated, time: .shortened) : nil
+                Label(error + (savedDate.map { " Showing the last saved update from \($0)." } ?? ""), systemImage: "exclamationmark.circle").font(.subheadline).foregroundStyle(AppColor.amber)
+                    .accessibilityIdentifier(sourceConflict ? "nhl.players.sourceConflict" : "nhl.players.careerError")
+                if !sourceConflict {
+                    Button("Retry") { force = false; request += 1 }.foregroundStyle(AppColor.amber)
+                }
             }
-            if snapshot != nil {
+            if snapshot != nil, !sourceConflict {
                 Button("Refresh") { force = true; request += 1 }.font(.caption).foregroundStyle(AppColor.amber)
                     .frame(maxWidth: .infinity, minHeight: 36, alignment: .trailing).disabled(loading)
             }
         }
     }
     private func load() async {
-        loading = true; error = nil
+        loading = true; error = nil; sourceConflict = false
         if snapshot == nil { snapshot = await provider.saved(player.id, phase: phase) }
         guard !Task.isCancelled else { return }
         if !force, request == 0, let snapshot, snapshot.validity?.isFresh(at: .now) != false, snapshot.latestCheckedSeason == BDLNHLParse.season(),
@@ -218,7 +224,8 @@ private struct NHLCareerContent: View {
             snapshot = result
         } catch {
             guard !Task.isCancelled, !APIError.isCancellation(error) else { return }
-            self.error = ((error as? BDLError)?.errorDescription ?? "Career stats are unavailable. Please retry.") + (snapshot == nil ? "" : " Showing the last saved update.")
+            sourceConflict = (error as? LabStatsError)?.isSourceConflict == true
+            self.error = ((error as? BDLError)?.errorDescription ?? (error as? LabStatsError)?.errorDescription ?? "Career stats are unavailable. Please retry.")
         }
         loading = false
     }

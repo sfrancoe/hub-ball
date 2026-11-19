@@ -76,6 +76,13 @@ project receives the loopback statistics origin; the source release project is
 unchanged. Missing fixture opt-in skips these specific cases, so check that an
 explicit matrix executes its expected tests without skips.
 
+For the NHL career conflict case, start the shared fixture with
+`--career-conflict-control`, set `HUB_SHARED_CONFLICT_UI_ORIGIN` to the same
+loopback origin as `HUB_UI_API_ROOT`, and select
+`FourSportSharedCoreUITests/testIsolatedNHLCareerWithAndWithoutSavedStats`.
+The case checks the regular-season notice with an empty cache and with a saved
+table. It also opens the playoff table in both states.
+
 The tests use the existing Debug-only onboarding reset and a registered legacy
 Boston preference. Sport selection stays mutable; do not pin `lab.sport` through
 launch arguments. Current-statistics cases explicitly select Offense, Batting or
