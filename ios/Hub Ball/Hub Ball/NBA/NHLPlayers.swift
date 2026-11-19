@@ -301,12 +301,16 @@ actor NHLPlayers {
     }
     func player(_ id: Int, force: Bool = false) async throws -> NHLPlayer {
         guard id > 0 else { throw BDLError.invalidResponse }
-        let response = try await client.pages("/nhl/v1/players?player_ids[]=\(id)&per_page=100", ttl: 86400, force: force, cancelWithCaller: true)
-        guard response.rows.count == 1, let row = response.rows.first else { throw BDLError.invalidResponse }
-        try Task.checkCancellation()
-        let player = try NHLPlayer(row)
-        guard player.id == id else { throw BDLError.invalidResponse }
-        return player
+        do {
+            let response = try await client.pages("/nhl/v1/players?player_ids[]=\(id)&per_page=100", ttl: 86400, force: force, cancelWithCaller: true)
+            guard response.rows.count == 1, let row = response.rows.first else { throw BDLError.invalidResponse }
+            try Task.checkCancellation()
+            let player = try NHLPlayer(row)
+            guard player.id == id else { throw BDLError.invalidResponse }
+            return player
+        } catch APIError.http(status: 503) {
+            throw LabStatsError.biographyUnavailable
+        }
     }
 
     private func rosterRoute(_ team: String) throws -> String {

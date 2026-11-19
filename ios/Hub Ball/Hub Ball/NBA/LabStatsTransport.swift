@@ -84,7 +84,7 @@ nonisolated enum LabStatsConfiguration {
 }
 
 nonisolated enum LabStatsError: Error, LocalizedError {
-    case pending, unavailable, sourceConflict
+    case pending, unavailable, sourceConflict, biographyUnavailable
     var isSourceConflict: Bool {
         if case .sourceConflict = self { return true }
         return false
@@ -93,6 +93,7 @@ nonisolated enum LabStatsError: Error, LocalizedError {
         switch self {
         case .pending: "This profile is being prepared. Try again in a moment."
         case .unavailable: "Statistics are unavailable. Please retry."
+        case .biographyUnavailable: "Stats temporarily unavailable."
         case .sourceConflict: "Career history is temporarily unavailable while conflicting statistics are checked."
         }
     }

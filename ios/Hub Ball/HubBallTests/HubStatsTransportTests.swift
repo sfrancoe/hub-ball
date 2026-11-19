@@ -12,6 +12,24 @@ import Testing
                                  directory: directory ?? FileManager.default.temporaryDirectory.appending(path: UUID().uuidString),
                                  now: { clock?.date ?? date })
     }
+    @Test func missingHockeyBiographyKeepsTheSavedPlayerOrShowsTheProfileMessage() async throws {
+        let clock = HubTransportClock(instant)
+        HubTransportStub.state.reset(at: instant)
+        let players = NHLPlayers(client: BDLClient(credential: { nil }, shared: transport(clock: clock)))
+        let verified = try await players.player(549)
+        #expect(verified.name == "Verified Goalie")
+        clock.date = instant.addingTimeInterval(15)
+        HubTransportStub.state.offline = true
+        #expect(try await players.player(549).name == verified.name)
+        do {
+            _ = try await players.player(2376306)
+            Issue.record("An unavailable biography returned a player")
+        } catch let error as LabStatsError {
+            #expect(error.errorDescription == "Stats temporarily unavailable.")
+        }
+        HubTransportStub.state.offline = false
+        #expect(try await players.player(549, force: true).id == verified.id)
+    }
     @Test func archivedGameWaitsForItsSharedBoxWithoutASecondTap() async throws {
         HubTransportStub.state.reset(at: instant)
         HubTransportStub.state.queueOneBox()
@@ -333,7 +351,9 @@ private nonisolated final class HubTransportState: @unchecked Sendable {
                 return (try JSONSerialization.data(withJSONObject: notice), 409)
             }
             var rows: [[String: Any]] = [["sport": sport]]
-            if sport == "nfl", resource.hasSuffix("/player-totals/regular") {
+            if sport == "nhl", resource == "players/549/bio" {
+                rows = [["id": 549, "full_name": "Verified Goalie", "position_code": "G"]]
+            } else if sport == "nfl", resource.hasSuffix("/player-totals/regular") {
                 rows = [["player": ["id": Int(parts[7])!, "first_name": "Test", "last_name": "Player"],
                          "season": 2026, "postseason": false, "passing_yards": 210]]
             } else if sport == "nfl", resource.hasSuffix("/defense-games/regular"), parts[7] == "1" {
