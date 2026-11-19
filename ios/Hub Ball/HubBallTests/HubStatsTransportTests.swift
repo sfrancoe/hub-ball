@@ -12,6 +12,21 @@ import Testing
                                  directory: directory ?? FileManager.default.temporaryDirectory.appending(path: UUID().uuidString),
                                  now: { clock?.date ?? date })
     }
+    @Test func nflTotalsRemainAvailableWhileDefenseLogsWarm() async throws {
+        HubTransportStub.state.reset(at: instant)
+        let client = BDLClient(credential: { nil }, shared: transport())
+        let provider = BDLNFLProvider(client: client, season: 2026)
+        for team: String? in [LabSport.nfl.defaultTeam.id, nil] {
+            let feed = try await provider.leaders(team: team, force: true)
+            let passing = try #require(feed.categories.first { $0.id == "passingYards" })
+            #expect(passing.leaders.count == (team == nil ? 32 : 1))
+            #expect(passing.leaders.first?.value == 210)
+            #expect(!feed.categories.contains { $0.id == "passesDefended" })
+            let key = team.map { "leaders-" + $0 } ?? "leaders"
+            #expect(await provider.validityAt(key)?.sport == .nfl)
+        }
+    }
+
     @Test func mapsFiniteRoutesForAllFourSportsAndRejectsProviderProxyShapes() throws {
         for sport in LabSport.allCases {
             let route = try HubStatsRoute("/\(sport.key)/v1/games?team_ids[]=2&seasons[]=2026&per_page=100", now: instant)
@@ -303,7 +318,14 @@ private nonisolated final class HubTransportState: @unchecked Sendable {
                 return (try JSONSerialization.data(withJSONObject: notice), 409)
             }
             var rows: [[String: Any]] = [["sport": sport]]
-            if resource.contains("/career/") {
+            if sport == "nfl", resource.hasSuffix("/player-totals/regular") {
+                rows = [["player": ["id": Int(parts[7])!, "first_name": "Test", "last_name": "Player"],
+                         "season": 2026, "postseason": false, "passing_yards": 210]]
+            } else if sport == "nfl", resource.hasSuffix("/defense-games/regular"), parts[7] == "1" {
+                return (Data(), 503)
+            } else if sport == "nfl", resource.hasSuffix("/defense-games/regular") {
+                rows = []
+            } else if resource.contains("/career/") {
                 let player = Int(parts[7]) ?? 7
                 rows = [["player": crossedIdentity ? player + 1 : player, "phase": String(parts.last!), "latestCheckedSeason": 2026]]
             } else if resource.hasSuffix("/box") {

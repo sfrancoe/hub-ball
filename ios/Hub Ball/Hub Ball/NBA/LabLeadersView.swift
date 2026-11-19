@@ -64,6 +64,10 @@ struct LabLeadersView: View {
                 }
                 Text("Tap a column to sort · Swipe for more stats")
                     .font(.caption2).foregroundStyle(AppColor.boneMuted)
+                if session.sport == .nfl, columns.contains(where: { $0.id == "passesDefended" }),
+                   let feed = section.value, !feed.categories.contains(where: { $0.id == "passesDefended" }) {
+                    Text("Passes defended temporarily unavailable.").font(.caption).foregroundStyle(AppColor.boneDim)
+                }
                 Text(statNotes).font(.caption2).foregroundStyle(AppColor.boneDim)
             }
         }

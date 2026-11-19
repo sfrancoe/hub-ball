@@ -127,7 +127,9 @@ actor BDLNFLProvider: NBADataProvider {
         } catch { leagueFlight = nil; throw error }
     }
     nonisolated static func combine(_ feeds: [NBALeaders], season: Int) -> NBALeaders {
-        NBALeaders(season: String(season), categories: LabSport.nfl.allLeaderCategories.map { key, short, label in
+        NBALeaders(season: String(season), categories: LabSport.nfl.allLeaderCategories.compactMap { key, short, label in
+            // A ranking needs coverage from every team for this statistic.
+            guard feeds.allSatisfy({ feed in feed.categories.contains { $0.id == key } }) else { return nil }
             var players: [NBALeader] = []
             for feed in feeds {
                 if let category = feed.categories.first(where: { $0.id == key }) { players += category.leaders }
@@ -145,11 +147,24 @@ actor BDLNFLProvider: NBADataProvider {
         // player's full regular season so a traded player's PD matches that scope.
         let route = "/nfl/v1/stats?seasons[]=\(year)&season_types[]=2&" + ids.map { "player_ids[]=\($0)" }.joined(separator: "&") + "&per_page=100"
         let games: (rows: [NBAJSON], date: Date, validity: LabStatsValidity?)
+        let totals: [String: Double]
         if client.sharedCacheNamespace != nil {
-            games = try await client.sharedTeamDefense(team: BDLNFLParse.providerID(team), season: year, force: force)
-        } else { games = try await client.pages(route, ttl: 3600, force: force) }
+            do {
+                games = try await client.sharedTeamDefense(team: BDLNFLParse.providerID(team), season: year, force: force)
+                totals = try BDLNFLParse.passesDefended(games.rows, playerIDs: Set(ids), season: year)
+            } catch {
+                if APIError.isCancellation(error) { throw error }
+                try Task.checkCancellation()
+                let seasonLeaders = try BDLNFLParse.leaders(response.rows, teamID: team, season: year, passesDefended: [:])
+                let leaders = NBALeaders(season: seasonLeaders.season, categories: seasonLeaders.categories.filter { $0.id != "passesDefended" })
+                validities["leaders-" + team] = response.validity
+                return (leaders, response.date)
+            }
+        } else {
+            games = try await client.pages(route, ttl: 3600, force: force)
+            totals = try BDLNFLParse.passesDefended(games.rows, playerIDs: Set(ids), season: year)
+        }
         validities["leaders-" + team] = response.validity.flatMap { first in games.validity.map { first.intersecting($0) } }
-        let totals = try BDLNFLParse.passesDefended(games.rows, playerIDs: Set(ids), season: year)
         return (try BDLNFLParse.leaders(response.rows, teamID: team, season: year, passesDefended: totals), min(response.date, games.date))
     }
     func seasonThreePointers(team: String, force: Bool) async throws -> NBALeaders { try await leaders(team: team, force: force) }
