@@ -47,6 +47,37 @@ import XCTest
             start.press(forDuration: 0.05, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.1)
         }
     }
+    func testCareerHistoryRefreshesWhileOpen() throws {
+        continueAfterFailure = false
+        let app = makeApp(teams: ["nhl": "10"])
+        app.launchArguments += ["-lab.nhl.pageOrder", "today,stats,standings,players,games,news,social"]
+        launch(app)
+        app.buttons["lab.sport.nhl"].tap()
+        if app.buttons["nhl.pageMenu"].exists {
+            app.buttons["nhl.pageMenu"].tap()
+            app.buttons["nhl.page.stats"].tap()
+        } else { app.buttons["nhl.tab.stats"].tap() }
+        selectCurrentStatistics("nhl", in: app)
+        let player = app.buttons["nhl.leaders.player.10:bdl-nhl-990000001"]
+        XCTAssertTrue(player.waitForExistence(timeout: 20))
+        reveal(player, in: app, sport: "nhl")
+        player.tap()
+        let table = app.descendants(matching: .any)["nhl.players.statsTable"].firstMatch
+        let dated = app.descendants(matching: .any)["nhl.players.validity"].firstMatch
+        XCTAssertTrue(table.waitForExistence(timeout: 10))
+        XCTAssertTrue(dated.waitForExistence(timeout: 5))
+        XCTAssertTrue(dated.label.contains("Career history as of"), dated.label)
+        XCTAssertTrue(dated.waitForNonExistence(timeout: 35))
+        XCTAssertTrue(table.exists)
+        let phase = app.segmentedControls["nhl.players.phase"]
+        for _ in 0..<12 where !phase.isHittable { app.swipeDown() }
+        phase.buttons["Playoffs"].tap()
+        let preparing = app.descendants(matching: .any)["nhl.players.careerError"].firstMatch
+        XCTAssertTrue(preparing.waitForExistence(timeout: 5))
+        XCTAssertTrue(preparing.label.contains("Updating career history"))
+        XCTAssertTrue(table.waitForExistence(timeout: 35))
+        XCTAssertFalse(preparing.exists)
+    }
     func testIsolatedNHLCareerWithAndWithoutSavedStats() async throws {
         guard let raw = ProcessInfo.processInfo.environment["HUB_SHARED_CONFLICT_UI_ORIGIN"],
               raw == ProcessInfo.processInfo.environment["HUB_UI_API_ROOT"],

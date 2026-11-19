@@ -12,6 +12,15 @@ import Testing
                                  directory: directory ?? FileManager.default.temporaryDirectory.appending(path: UUID().uuidString),
                                  now: { clock?.date ?? date })
     }
+    @Test func archivedGameWaitsForItsSharedBoxWithoutASecondTap() async throws {
+        HubTransportStub.state.reset(at: instant)
+        HubTransportStub.state.queueOneBox()
+        let result = try await transport().box(game: 9, sport: .mlb, force: false)
+        #expect(try result.json["data"].array.first?["gameID"].number == 9)
+        let requests = HubTransportStub.state.requests
+        #expect(requests.count == 2)
+        #expect(requests.allSatisfy { $0.url?.path.hasSuffix("mlb/seasons/2026/games/9/box") == true && $0.value(forHTTPHeaderField: "Authorization") == nil })
+    }
     @Test func nflTotalsRemainAvailableWhileDefenseLogsWarm() async throws {
         HubTransportStub.state.reset(at: instant)
         let client = BDLClient(credential: { nil }, shared: transport())
@@ -298,19 +307,25 @@ private nonisolated final class HubTransportState: @unchecked Sendable {
     private var unavailable = false
     private var mismatch = false
     private var crossedIdentity = false
+    private var pendingBox = false
+    func queueOneBox() { lock.withLock { pendingBox = true } }
     private var conflict: String?
     var requests: [URLRequest] { lock.withLock { recorded } }
     var offline: Bool { get { lock.withLock { unavailable } } set { lock.withLock { unavailable = newValue } } }
     var wrongSport: Bool { get { lock.withLock { mismatch } } set { lock.withLock { mismatch = newValue } } }
     var wrongIdentity: Bool { get { lock.withLock { crossedIdentity } } set { lock.withLock { crossedIdentity = newValue } } }
     var conflictPath: String? { get { lock.withLock { conflict } } set { lock.withLock { conflict = newValue } } }
-    func reset(at: Date) { lock.withLock { instant = at; unavailable = false; mismatch = false; crossedIdentity = false; conflict = nil; recorded = [] } }
+    func reset(at: Date) { lock.withLock { instant = at; pendingBox = false; unavailable = false; mismatch = false; crossedIdentity = false; conflict = nil; recorded = [] } }
     func body(_ request: URLRequest) throws -> (Data, Int) {
         try lock.withLock {
             recorded.append(request)
             let parts = request.url!.path.split(separator: "/"), sport = String(parts[3])
             let formatter = ISO8601DateFormatter.labStats
             let resource = parts.dropFirst(6).joined(separator: "/")
+            if pendingBox && resource == "games/9/box" {
+                pendingBox = false
+                return (try JSONSerialization.data(withJSONObject: ["sport": sport, "season": 2026, "gameID": 9, "boxRefreshPending": true]), 503)
+            }
             if let conflict, request.url!.path.hasSuffix(conflict) {
                 let notice: [String: Any] = ["code": "source_conflict", "error": "Career history temporarily unavailable",
                     "conflictID": String(repeating: "a", count: 64), "sport": sport, "season": 2026,
@@ -347,8 +362,12 @@ private nonisolated final class HubTransportStub: URLProtocol, @unchecked Sendab
     override func startLoading() {
         do {
             let (body, status) = try Self.state.body(request)
+            var headers = ["Content-Type": "application/json", "Cache-Control": "no-store"]
+            if status == 503, let notice = try? JSONDecoder().decode(NBAJSON.self, from: body), notice["boxRefreshPending"].bool {
+                headers["X-Hub-Box-Refresh"] = "pending"
+            }
             client?.urlProtocol(self, didReceive: HTTPURLResponse(url: request.url!, statusCode: status, httpVersion: nil,
-                                                               headerFields: ["Content-Type": "application/json", "Cache-Control": "no-store"])!, cacheStoragePolicy: .notAllowed)
+                                                               headerFields: headers)!, cacheStoragePolicy: .notAllowed)
             client?.urlProtocol(self, didLoad: body); client?.urlProtocolDidFinishLoading(self)
         } catch { client?.urlProtocol(self, didFailWithError: error) }
     }

@@ -34,6 +34,8 @@ nonisolated enum HubStatsConfiguration {
     }
 }
 
+private nonisolated struct BoxScorePending: Error {}
+
 nonisolated struct HubStatsRoute: Sendable {
     let sport: LabSport
     let season: Int
@@ -44,6 +46,18 @@ nonisolated struct HubStatsRoute: Sendable {
     var path: String { "api/hub-stats/v1/\(sport.key)/seasons/\(season)/\(resource)" }
 
     func sourceConflict(_ response: HTTPURLResponse, data: Data) -> (any Error)? {
+        if response.statusCode == 503, resource.hasSuffix("/box"),
+           response.value(forHTTPHeaderField: "X-Hub-Box-Refresh") == "pending",
+           data.count <= 1024, let notice = try? NBAParse.json(data),
+           notice["boxRefreshPending"].bool, notice["sport"].string == sport.key,
+           notice["season"].number == Double(season),
+           resource == "games/\(notice["gameID"].string)/box" {
+            return BoxScorePending()
+        }
+        if response.statusCode == 503, resource.contains("/career/"),
+           response.value(forHTTPHeaderField: "X-Hub-History-Refresh") == "pending" {
+            return CareerHistoryPending()
+        }
         guard response.statusCode == 409, sport == .nhl, resource.contains("/career/") else { return nil }
         struct Notice: Decodable {
             let code, error, sport, phase, conflictID: String
@@ -257,7 +271,8 @@ actor HubStatsTransport {
         if route.single, rows.count != 1 { throw LabStatsError.unavailable }
         let body: NBAJSON = .object(["data": route.single ? rows[0] : .array(rows), "meta": .object(["next_cursor": .null])])
         let validity = LabStatsValidity(generation: json["generation"].string, season: route.season, sport: route.sport,
-                                        fetched: fetched, freshUntil: fresh, usableUntil: usable)
+                                        fetched: fetched, freshUntil: fresh, usableUntil: usable,
+                                        historyRefreshPending: route.resource.contains("/career/") && json["historyRefreshPending"].bool ? true : nil)
         return BDLReceipt(data: try JSONEncoder().encode(body), date: fetched, validity: validity)
     }
     func cached(_ raw: String, maxAge: TimeInterval) async -> BDLReceipt? {
@@ -300,10 +315,19 @@ actor HubStatsTransport {
            let result = try? receipt(saved.0, route: route) { return result }
         let id = UUID(), url = origin.appending(path: path)
         let task = Task { [api] in
-            let data = try await api.data(.url(url), cachePolicy: force ? .reloadIgnoringLocalCacheData : .reloadRevalidatingCacheData,
-                                          responseError: { route.sourceConflict($0, data: $1) })
-            guard data.count <= 8 * 1024 * 1024 else { throw LabStatsError.unavailable }
-            return try NBAParse.json(data)
+            // A cold archived game can wait for the next scheduled minute. Keep
+            // concurrent opens on the same flight and stop on cancellation.
+            for delay in [0, 2, 8, 16, 25, 30] {
+                if delay > 0 { try await Task.sleep(for: .seconds(delay)) }
+                try Task.checkCancellation()
+                do {
+                    let data = try await api.data(.url(url), cachePolicy: force || delay > 0 ? .reloadIgnoringLocalCacheData : .reloadRevalidatingCacheData,
+                                                  responseError: { route.sourceConflict($0, data: $1) })
+                    guard data.count <= 8 * 1024 * 1024 else { throw LabStatsError.unavailable }
+                    return try NBAParse.json(data)
+                } catch is BoxScorePending { continue }
+            }
+            throw LabStatsError.unavailable
         }
         flights[path] = Flight(id: id, forced: force, task: task)
         do {
@@ -317,7 +341,7 @@ actor HubStatsTransport {
             try Task.checkCancellation(); return result
         } catch {
             if flights[path]?.id == id { flights[path] = nil }
-            if !force, !APIError.isCancellation(error), !(error is LabStatsError),
+            if !force, !APIError.isCancellation(error), !(error is LabStatsError), !(error is CareerHistoryPending),
                let data = await file(route).read(), let json = try? JSONDecoder().decode(NBAJSON.self, from: data),
                let saved = try? receipt(json, route: route) { return saved }
             throw error

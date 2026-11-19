@@ -170,7 +170,11 @@ private struct NFLCareerContent: View {
     @State private var force = false
     var body: some View {
         TimelineView(.periodic(from: .now, by: 1)) { timeline in content(at: timeline.date) }
-            .task(id: request) { await load() }
+            .task(id: request) {
+                if await CareerHistoryRefresh.run(force: force, load: load) {
+                    error = "Stats temporarily unavailable. Tap Retry to check again."
+                }
+            }
     }
     private func content(at now: Date) -> some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -204,22 +208,30 @@ private struct NFLCareerContent: View {
             }
         }
     }
-    private func load() async {
+    private func load(force: Bool) async -> Bool {
         loading = true; error = nil
         if snapshot == nil { snapshot = await provider.saved(player.id, phase: phase) }
-        guard !Task.isCancelled else { return }
+        guard !Task.isCancelled else { return false }
         if !force, request == 0, let snapshot, snapshot.validity?.isFresh(at: .now) != false, snapshot.latestCheckedSeason == BDLNFLParse.season(),
-           (0..<86400).contains(Date().timeIntervalSince(snapshot.updated)) { loading = false; return }
+           (0..<86400).contains(Date().timeIntervalSince(snapshot.updated)) { loading = false; return false }
         do {
             let result = try await provider.career(player.id, phase: phase, force: force) { update in
                 await MainActor.run { recent = update }
             }
-            guard !Task.isCancelled else { return }
+            guard !Task.isCancelled else { return false }
             snapshot = result
+            loading = false
+            return result.validity?.historyRefreshPending == true
+        } catch is CareerHistoryPending {
+            guard !Task.isCancelled else { return false }
+            self.error = "Updating career history…"
+            loading = false
+            return true
         } catch {
-            guard !Task.isCancelled, !APIError.isCancellation(error) else { return }
+            guard !Task.isCancelled, !APIError.isCancellation(error) else { return false }
             self.error = ((error as? BDLError)?.errorDescription ?? "Career stats are unavailable. Please retry.") + (snapshot == nil ? "" : " Showing the last saved update.")
         }
         loading = false
+        return false
     }
 }
