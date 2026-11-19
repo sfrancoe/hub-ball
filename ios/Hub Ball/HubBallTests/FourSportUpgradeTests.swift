@@ -69,6 +69,31 @@ struct FourSportUpgradeTests {
         }
     }
 
+    @Test func importsAdditionalMLBFavoritesOnceAndKeepsOtherSports() throws {
+        try withDefaults { defaults in
+            let selected = try #require(LabSport.mlb.teams.first { $0.hubTeamID == "new-york" })
+            let second = try #require(LabSport.mlb.teams.first { $0.hubTeamID == "boston" })
+            let third = try #require(LabSport.mlb.teams.first { $0.hubTeamID == "philadelphia" })
+            let hockey = LabSport.nhl.defaultTeam
+            let legacy = "philadelphia,unknown-team,boston,philadelphia"
+            defaults.set(legacy, forKey: "hubFavoriteTeamIDs")
+            defaults.set("new-york", forKey: HubPreferences.selectedTeamKey)
+            defaults.set(LabFavorites.key(hockey), forKey: "lab.favoriteTeams")
+
+            FourSportPreferences.migrate(defaults)
+            let stored = try #require(defaults.string(forKey: "lab.favoriteTeams"))
+            let actual = stored.split(separator: ",").map(String.init).sorted()
+            #expect(actual == [selected, second, third, hockey].map(LabFavorites.key).sorted())
+            #expect(defaults.string(forKey: "hubFavoriteTeamIDs") == legacy)
+            #expect(defaults.string(forKey: "lab.mlb.team") == selected.id)
+
+            let edited = LabFavorites.toggled(second, stored: stored)
+            defaults.set(edited, forKey: "lab.favoriteTeams")
+            FourSportPreferences.migrate(defaults)
+            #expect(defaults.string(forKey: "lab.favoriteTeams") == edited)
+        }
+    }
+
     @Test func completingAnMLBChoiceKeepsTheLegacyTeamBridgeInSync() {
         withDefaults { defaults in
             let team = LabSport.mlb.teams.first { $0.hubTeamID == "new-york" }!

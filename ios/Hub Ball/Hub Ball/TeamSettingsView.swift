@@ -1,6 +1,6 @@
 import SwiftUI
 
-private enum TeamFavoritesStorage {
+enum TeamFavoritesStorage {
     static let key = "hubFavoriteTeamIDs"
 }
 

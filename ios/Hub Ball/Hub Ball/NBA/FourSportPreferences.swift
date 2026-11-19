@@ -8,6 +8,13 @@ import Foundation
 
     static func migrate(_ defaults: UserDefaults) {
         guard defaults.integer(forKey: migrationKey) < 1 else { return }
+        let legacyFavorites = defaults.string(forKey: TeamFavoritesStorage.key) ?? ""
+        let favoriteIDs = Set(legacyFavorites.split(separator: ",").map(String.init))
+        for team in LabSport.mlb.teams {
+            if let id = team.hubTeamID, favoriteIDs.contains(id) {
+                addFavorite(team, defaults: defaults)
+            }
+        }
         let previousID = defaults.string(forKey: HubPreferences.selectedTeamKey)
         if let previousID, let previous = LabSport.mlb.teams.first(where: { $0.hubTeamID == previousID }) {
             if !validSelection(.mlb, defaults: defaults) {
