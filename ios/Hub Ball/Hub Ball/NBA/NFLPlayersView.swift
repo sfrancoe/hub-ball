@@ -191,10 +191,11 @@ private struct NFLCareerContent: View {
                 NFLPlayerStatsTable(rows: display.seasons.map { .init(id: $0.key, name: "\($0.key) · \($0.value.teamLabel)", title: String($0.key), detail: $0.value.teamLabel, line: $0.value) },
                                     group: group, career: true, total: snapshot?.total).id(group)
                 Text("Swipe for more stats").font(.caption2).foregroundStyle(AppColor.boneMuted)
+                    .accessibilityCustomContent(AccessibilityCustomContentKey("Data freshness"), display.validity?.message(at: now).map { Text(verbatim: $0) })
             } else if !loading, error == nil, (snapshot ?? recent)?.validity?.isUsable(at: now) != false {
                 Text("No \(phase.title.lowercased()) stats reported for this player.").font(.subheadline).foregroundStyle(AppColor.boneDim)
             }
-            if let message = (snapshot ?? recent)?.validity?.message(at: now) {
+            if (snapshot ?? recent)?.validity?.sport == nil, let message = (snapshot ?? recent)?.validity?.message(at: now) {
                 Label(message, systemImage: "clock").font(.caption).foregroundStyle(AppColor.amber)
                     .accessibilityIdentifier("nfl.players.validity")
             }

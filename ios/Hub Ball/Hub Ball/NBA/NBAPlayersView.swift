@@ -120,6 +120,7 @@ private struct NBACareerContent: View {
                 NBACareerTable(snapshot: display, showCareer: snapshot != nil)
                     .accessibilityIdentifier("nba.players.career.\(phase.rawValue)")
                 Text("Swipe for more stats").font(.caption2).foregroundStyle(AppColor.boneMuted)
+                    .accessibilityCustomContent(AccessibilityCustomContentKey("Data freshness"), display.validity?.message(at: now).map { Text(verbatim: $0) })
                 Button("Refresh") { force = true; request += 1 }
                     .font(.caption).foregroundStyle(AppColor.amber)
                     .frame(maxWidth: .infinity, minHeight: 36, alignment: .trailing)
@@ -128,7 +129,7 @@ private struct NBACareerContent: View {
                 Text("No \(phase.title.lowercased()) stats reported for this player.")
                     .font(.subheadline).foregroundStyle(AppColor.boneDim)
             }
-            if let message = (snapshot ?? recentSeasons)?.validity?.message(at: now) {
+            if (snapshot ?? recentSeasons)?.validity?.sport == nil, let message = (snapshot ?? recentSeasons)?.validity?.message(at: now) {
                 Label(message, systemImage: "clock").font(.caption).foregroundStyle(AppColor.amber)
                     .accessibilityIdentifier("nba.players.validity")
                 if snapshot?.validity?.isUsable(at: now) == false {

@@ -192,17 +192,17 @@ private struct NHLCareerContent: View {
                 NHLPlayerStatsTable(rows: display.seasons.map { .init(id: $0.key, name: String($0.key), title: String($0.key), line: $0.value) },
                                     group: group, career: true, total: snapshot?.total).id(group)
                 Text("Swipe for more stats").font(.caption2).foregroundStyle(AppColor.boneMuted)
+                    .accessibilityCustomContent(AccessibilityCustomContentKey("Data freshness"), display.validity?.message(at: now).map { Text(verbatim: $0) })
             } else if !loading, error == nil, (snapshot ?? recent)?.validity?.isUsable(at: now) != false {
                 Text("No \(phase.title.lowercased()) stats reported for this player.").font(.subheadline).foregroundStyle(AppColor.boneDim)
             }
-            if !sourceConflict, let message = (snapshot ?? recent)?.validity?.message(at: now) {
+            if !sourceConflict, (snapshot ?? recent)?.validity?.sport == nil, let message = (snapshot ?? recent)?.validity?.message(at: now) {
                 Label(message, systemImage: "clock").font(.caption).foregroundStyle(AppColor.amber)
                     .accessibilityIdentifier("nhl.players.validity")
             }
             if let error {
                 let showingSaved = snapshot.map { $0.validity?.isUsable(at: now) != false && !$0.seasons.isEmpty } ?? false
-                let savedDate = showingSaved ? snapshot?.updated.formatted(date: .abbreviated, time: .shortened) : nil
-                Label(error + (savedDate.map { " Showing the last saved update from \($0)." } ?? ""), systemImage: "exclamationmark.circle").font(.subheadline).foregroundStyle(AppColor.amber)
+                Label(error + (showingSaved ? " Showing the last saved update." : ""), systemImage: "exclamationmark.circle").font(.subheadline).foregroundStyle(AppColor.amber)
                     .accessibilityIdentifier(sourceConflict ? "nhl.players.sourceConflict" : "nhl.players.careerError")
                 if !sourceConflict {
                     Button("Retry") { force = false; request += 1 }.foregroundStyle(AppColor.amber)

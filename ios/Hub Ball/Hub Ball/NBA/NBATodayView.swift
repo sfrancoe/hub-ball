@@ -41,9 +41,9 @@ struct NBATodayView: View {
             }
             VStack(alignment: .leading, spacing: 8) {
                 homeStandings
-                NBASectionStatus(section: session.schedule, title: "Schedule")
-                if LabStatsConfiguration.enabled || HubStatsConfiguration.enabled { NBASectionStatus(section: session.scoreboard, title: "Scores") }
-                NBASectionStatus(section: session.standings, title: "Standings")
+                NBASectionStatus(section: session.schedule)
+                if LabStatsConfiguration.enabled || HubStatsConfiguration.enabled { NBASectionStatus(section: session.scoreboard) }
+                NBASectionStatus(section: session.standings)
             }
             Spacer(minLength: 14)
             if !upcomingGames.isEmpty {
@@ -76,6 +76,9 @@ struct NBATodayView: View {
             .disabled(LabStatsConfiguration.enabled)
             .accessibilityLabel("Switch team")
             .accessibilityValue(session.team.fullName)
+            .accessibilityCustomContent(AccessibilityCustomContentKey("Schedule freshness"), session.schedule.validityMessage.map { Text(verbatim: $0) })
+            .accessibilityCustomContent(AccessibilityCustomContentKey("Score freshness"), session.scoreboard.validityMessage.map { Text(verbatim: $0) })
+            .accessibilityCustomContent(AccessibilityCustomContentKey("Standings freshness"), session.standings.validityMessage.map { Text(verbatim: $0) })
             .accessibilityHint("Opens the team menu")
             .accessibilityIdentifier("\(session.sport.key).chooseTeam")
         }

@@ -265,9 +265,5 @@ struct LabPadSectionStatus<T: Codable & Sendable>: View {
         let palette = LabPadPalette()
         if section.loading && section.value == nil { ProgressView("Getting the latest…").padding(.vertical, 12) }
         if let error = section.error { Label(error, systemImage: "arrow.clockwise.circle").font(.callout).foregroundStyle(palette.accent) }
-        else if section.savedSnapshot, let observed = section.updated {
-            Text("Saved update · \(observed.formatted(date: .abbreviated, time: .shortened))")
-                .font(.caption).foregroundStyle(palette.secondary)
-        }
     }
 }

@@ -546,7 +546,6 @@ struct NBAHomeShell: View {
 
 struct NBASectionStatus<T: Codable & Sendable>: View {
     let section: NBASection<T>
-    var title: String? = nil
     var body: some View {
         if section.loading && section.value == nil {
             HStack { ProgressView(); Text("Getting the latest…").font(.subheadline) }.padding(.vertical, 18)
@@ -554,15 +553,7 @@ struct NBASectionStatus<T: Codable & Sendable>: View {
         if let error = section.error {
             Label(error, systemImage: "arrow.clockwise.circle").font(.caption).foregroundStyle(AppColor.amber)
         }
-        if let validity = section.validity, validity.sport != nil {
-            TimelineView(.periodic(from: .now, by: 60)) { tick in
-                if let message = validity.message(at: tick.date) {
-                    Label((title.map { $0 + " · " } ?? "") + message, systemImage: "clock")
-                        .font(.caption).foregroundStyle(validity.isFresh(at: tick.date) ? AppColor.boneMuted : AppColor.amber)
-                        .accessibilityIdentifier("nba.section.validity")
-                }
-            }
-        } else if let message = section.validityMessage {
+        if section.validity?.sport == nil, let message = section.validityMessage {
             Label(message, systemImage: "clock").font(.caption).foregroundStyle(AppColor.amber)
         }
     }

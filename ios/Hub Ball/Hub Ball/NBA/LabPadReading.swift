@@ -91,7 +91,6 @@ struct LabPadSocial: View {
             }.pickerStyle(.segmented).frame(maxWidth: 600).accessibilityIdentifier("lab.pad.social.mode")
             LabPadSectionStatus(section: session.social)
             if let feed = session.social.value, feed.permitted, feed.teamID == session.team.id {
-                if let date = feed.generatedDate { Text("Updated \(date.formatted(date: .abbreviated, time: .shortened))").font(.caption).foregroundStyle(palette.secondary) }
                 let posts = feed.posts(mode: mode, team: session.team.id)
                 HStack(alignment: .top, spacing: 32) {
                     VStack(alignment: .leading, spacing: 20) {
