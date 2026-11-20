@@ -129,14 +129,14 @@ struct NBATodayView: View {
                         }
                     } else {
                     Button { navigate("standings") } label: {
-                    HStack {
+                    HStack(spacing: 8) {
                         Text("Team").frame(maxWidth: .infinity, alignment: .leading)
                         Text("W").frame(width: 30)
                         Text("L").frame(width: 30)
                         Text(session.sport == .nhl ? "OT" : session.sport.standingsMetric).frame(width: 38)
                         Text(session.sport == .nhl ? "PTS" : "STRK").frame(width: 48)
                     }.font(AppFont.label.weight(.bold))
-                        .padding(.horizontal, 10).padding(.vertical, 4).background(AppColor.nightRaised)
+                        .padding(.leading, 10).padding(.vertical, 4).background(AppColor.nightRaised)
                     }.buttonStyle(.plain)
                         .accessibilityHint("Opens the full standings")
                         .accessibilityIdentifier("\(session.sport.key).homeStandings")
@@ -144,7 +144,7 @@ struct NBATodayView: View {
                     ForEach(displayedRows) { row in
                         if hasGap && row.id == standing.id { standingsGap }
                         LabTeamLink(sport: session.sport, teamID: row.id) {
-                        HStack {
+                        HStack(spacing: 8) {
                             Text("\(row.rank)").foregroundStyle(AppColor.boneMuted).frame(width: 22)
                             Text(session.sport.team(row.id)?.placeName ?? row.id).fontWeight(row.id == session.team.id ? .bold : .regular)
                                 .foregroundStyle(row.id == session.team.id ? AppColor.amber : AppColor.bone)
