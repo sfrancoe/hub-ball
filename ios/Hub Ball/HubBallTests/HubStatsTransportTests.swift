@@ -54,6 +54,29 @@ import Testing
         }
     }
 
+    @Test @MainActor func reopenedHawksStandingsFinishTheirAutomaticCheck() async throws {
+        let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let now = Date()
+        HubTransportStub.state.reset(at: now)
+        let team = try #require(LabSport.nba.team("1"))
+        func openHome() -> NBASession {
+            let service = transport(origin: "https://hawks.fixture.invalid", directory: directory, clock: HubTransportClock(now))
+            let client = BDLClient(directory: directory, credential: { nil }, shared: service)
+            return NBASession(team: team, provider: BDLProvider(client: client), standingsCacheDirectory: directory)
+        }
+        let first = openHome()
+        #expect(await first.load("standings"))
+        let reopened = openHome()
+        await reopened.standings.restore()
+        #expect(reopened.standing != nil && reopened.standings.savedSnapshot)
+        let previous = HubTransportStub.state.requests.count
+        #expect(await reopened.load("standings"))
+        #expect(HubTransportStub.state.requests.count > previous)
+        #expect(reopened.standing != nil && reopened.standings.validityMessage == nil)
+        #expect(reopened.standings.isFresh)
+    }
+
     @Test func mapsFiniteRoutesForAllFourSportsAndRejectsProviderProxyShapes() throws {
         for sport in LabSport.allCases {
             let route = try HubStatsRoute("/\(sport.key)/v1/games?team_ids[]=2&seasons[]=2026&per_page=100", now: instant)
@@ -351,7 +374,14 @@ private nonisolated final class HubTransportState: @unchecked Sendable {
                 return (try JSONSerialization.data(withJSONObject: notice), 409)
             }
             var rows: [[String: Any]] = [["sport": sport]]
-            if sport == "nhl", resource == "players/549/bio" {
+            if request.url?.host == "hawks.fixture.invalid", resource == "standings" {
+                rows = (1...30).map { id in
+                    ["team": ["id": id, "conference": id <= 15 ? "East" : "West"],
+                     "wins": 9, "losses": 6, "conference_rank": (id - 1) % 15 + 1]
+                }
+            } else if request.url?.host == "hawks.fixture.invalid" {
+                rows = []
+            } else if sport == "nhl", resource == "players/549/bio" {
                 rows = [["id": 549, "full_name": "Verified Goalie", "position_code": "G"]]
             } else if sport == "nfl", resource.hasSuffix("/player-totals/regular") {
                 rows = [["player": ["id": Int(parts[7])!, "first_name": "Test", "last_name": "Player"],
@@ -367,7 +397,7 @@ private nonisolated final class HubTransportState: @unchecked Sendable {
                 rows = [["gameID": 9, "game": ["id": crossedIdentity ? 10 : 9, "season": 2026]]]
             }
             let body: [String: Any] = ["schemaVersion": 1, "sport": mismatch ? "other" : sport,
-                "season": 2026, "resource": parts.dropFirst(6).joined(separator: "/"), "complete": true, "generation": "1",
+                "season": Int(parts[5]) ?? 2026, "resource": parts.dropFirst(6).joined(separator: "/"), "complete": true, "generation": "1",
                 "fetchStartedAt": formatter.string(from: instant.addingTimeInterval(-120)),
                 "freshUntil": formatter.string(from: instant.addingTimeInterval(300)),
                 "usableUntil": formatter.string(from: instant.addingTimeInterval(600)), "data": rows]

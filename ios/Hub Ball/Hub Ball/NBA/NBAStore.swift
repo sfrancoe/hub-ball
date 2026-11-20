@@ -358,8 +358,9 @@ import Observation
         if job == "schedule", sharedStats == nil { await restoreSchedule() }
         if job == "standings", sharedStats == nil {
             await restoreStandings()
-            if !force, standings.value != nil, let observed = standings.updated,
-               (0..<300).contains(Date().timeIntervalSince(observed)) { return true }
+            // A restored shared table still needs its first check in this session.
+            if !force, standings.value != nil, standings.validity == nil || standings.isFresh,
+               let observed = standings.updated, (0..<300).contains(Date().timeIntervalSince(observed)) { return true }
         }
         #if HUB_NBA_PROTOTYPE
         if ProcessInfo.processInfo.environment["NBA_UI_OFFLINE"] == "1", !(sport == .nba && ProcessInfo.processInfo.environment["NBA_UI_PLAYERS_FIXTURE"] != nil), !["social", "players", "player-stats", "news"].contains(job), !(sport == .nfl && ProcessInfo.processInfo.environment["NFL_UI_FIXTURE"] != nil), !(sport == .mlb && ProcessInfo.processInfo.environment["MLB_UI_FIXTURE"] != nil), !(sport == .nhl && ProcessInfo.processInfo.environment["NHL_UI_FIXTURE"] != nil) {
