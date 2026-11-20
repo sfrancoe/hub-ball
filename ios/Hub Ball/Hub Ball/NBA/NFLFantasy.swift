@@ -18,6 +18,7 @@ nonisolated struct NFLFantasyWeek: Codable, Equatable, Sendable {
     let teamID: String
     let played: Date
     let points: [String: Double]
+    var provisional: Bool? = nil
     let collected: Date
 }
 
@@ -62,12 +63,65 @@ nonisolated struct NFLFantasySnapshot: Codable, Sendable {
         }
     }
     func display(_ row: NFLFantasyPlayer, column: String, scoring: NFLFantasyScoring) -> String {
-        if let value = row.value(column, scoring: scoring) { return value.formatted(.number.precision(.fractionLength(2))) }
+        if let value = row.value(column, scoring: scoring) {
+            let records = Int(column).map { row.weeks[$0] ?? [] } ?? Array(row.weeks.values.joined())
+            return (records.contains { $0.provisional == true } ? "~" : "") + value.formatted(.number.precision(.fractionLength(2)))
+        }
         guard let week = Int(column) else { return "—" }
         // Only call a bye when a fully downloaded league schedule has no game.
         let teamWeeks = Set(games.filter { $0.teams.contains(row.teamID) }.map(\.week))
         if row.weeks[week] == nil, teamWeeks.count == 17, !teamWeeks.contains(week) { return "BYE" }
         return "—"
+    }
+}
+
+nonisolated struct NFLFantasyLiveGame: Sendable {
+    let game: NFLFantasyGame
+    let finalObserved: Date?
+    let observed: Date
+    let players: [NFLFantasyPlayer]
+
+    static func parse(_ document: NBAJSON, season: Int, now: Date) throws -> [Self] {
+        let part = document["sections"]["fantasy-live"]
+        guard let deadline = NBAParse.date(part["usableUntil"].string), deadline > now else { throw BDLError.invalidResponse }
+        var seen = Set<Int>()
+        return try part["data"].array.map { item in
+            guard let game = try NFLFantasyParse.games([item["game"]], season: season).first,
+                  seen.insert(game.id).inserted, let observed = NBAParse.date(item["observed"].string),
+                  observed <= now.addingTimeInterval(5), case .array = item["rows"] else { throw BDLError.invalidResponse }
+            let final = NBAParse.date(item["finalObservedAt"].string)
+            guard (game.state == "final") == (final != nil) else { throw BDLError.invalidResponse }
+            let players = try NFLFantasyParse.players(item["rows"].array, season: season, week: game.week, games: [game])
+            return Self(game: game, finalObserved: final, observed: observed, players: players)
+        }
+    }
+}
+
+extension NFLFantasySnapshot {
+    nonisolated func including(_ updates: [NFLFantasyLiveGame]) -> Self {
+        guard !updates.isEmpty else { return self }
+        var playersByID = Dictionary(uniqueKeysWithValues: players.map { ($0.id, $0) })
+        var gamesByID = Dictionary(uniqueKeysWithValues: games.map { ($0.id, $0) })
+        for update in updates {
+            let game = update.game
+            if let prior = gamesByID[game.id], prior.week != game.week || prior.teams != game.teams { continue }
+            if gamesByID[game.id]?.state == "final", update.finalObserved == nil { continue }
+            gamesByID[game.id] = game
+            for estimate in update.players {
+                guard var record = estimate.weeks[game.week]?.first else { continue }
+                var player = playersByID[estimate.id] ?? NFLFantasyPlayer(id: estimate.id, name: estimate.name, position: estimate.position, weeks: [:])
+                var week = player.weeks[game.week] ?? []
+                if let official = week.first(where: { $0.gameID == game.id }),
+                   official.collected >= (update.finalObserved ?? update.observed) { continue }
+                record.provisional = true
+                week.removeAll { $0.gameID == game.id }
+                week.append(record)
+                player.weeks[game.week] = week
+                playersByID[player.id] = player
+            }
+        }
+        return Self(season: season, games: Array(gamesByID.values), loadedWeeks: loadedWeeks, expectedWeeks: expectedWeeks,
+                    players: Array(playersByID.values), validity: validity)
     }
 }
 

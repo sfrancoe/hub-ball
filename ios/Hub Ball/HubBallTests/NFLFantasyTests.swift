@@ -46,6 +46,68 @@ import Testing
         let defense = snapshot.rows(team: patriots, scope: 2, position: "DST", search: "", scoring: .ppr, sort: "total", ascending: false)
         #expect(defense.count == 1 && defense[0].value("total", scoring: .ppr) == -3)
     }
+    @Test func estimateReplacesOneGameAndYieldsToAnOfficialCorrection() throws {
+        let original = try snapshot()
+        let old = try #require(original.games.first { $0.week == 2 })
+        let live = NFLFantasyGame(id: old.id, week: old.week, teams: old.teams, date: old.date, state: "in_progress")
+        let waiting = NFLFantasySnapshot(season: season, games: [live], loadedWeeks: original.loadedWeeks,
+                                         expectedWeeks: original.expectedWeeks, players: original.players)
+        let estimated = try NFLFantasyParse.players([json(row(7, week: 2, teamID: 3, ppr: 24))], season: season, week: 2, games: [live])
+        let moving = waiting.including([.init(game: live, finalObserved: nil, observed: now, players: estimated)])
+        let player = try #require(moving.players.first { $0.id == "bdl-nfl-7" })
+        #expect(player.weeks[2]?.count == 1)
+        #expect(player.value("total", scoring: .ppr) == 24)
+        #expect(moving.display(player, column: "2", scoring: .ppr).hasPrefix("~"))
+        let final = original.including([.init(game: old, finalObserved: now.addingTimeInterval(-10800), observed: now, players: estimated)])
+        let corrected = try #require(final.players.first { $0.id == player.id })
+        #expect(corrected.value("total", scoring: .ppr) == 20)
+        #expect(final.display(corrected, column: "2", scoring: .ppr).hasPrefix("20"))
+    }
+
+    @Test @MainActor func visibleFantasyUsesSharedLiveFileAndFallsBackToOfficialResults() async throws {
+        let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let config = URLSessionConfiguration.ephemeral
+        config.protocolClasses = [FantasyStub.self]
+        let origin = URL(string: "https://fantasy.fixture.invalid")!
+        let shared = HubStatsTransport(origin: origin, api: APIClient(session: URLSession(configuration: config)), directory: directory)
+        let provider = NFLFantasyProvider(client: BDLClient(directory: directory, credential: { nil }, shared: shared), season: season, directory: directory)
+        let session = NBASession(team: LabSport.nfl.defaultTeam, leaderCacheDirectory: directory, fantasyProvider: provider, screenService: shared)
+        session.setStatsGroup(roster: false, fantasy: true)
+        #expect(session.jobs("stats").contains("fantasy-live"))
+        let format = ISO8601DateFormatter()
+        format.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        let stamp = format.string(from: .now.addingTimeInterval(-10))
+        let expiry = format.string(from: .now.addingTimeInterval(86400))
+        func screen(_ name: String, _ parts: [String: [Any]], generation: String) -> [String: Any] {
+            let sections = parts.map { key, rows in
+                (key, ["sport": "nfl", "season": season, "schemaVersion": 1, "complete": true, "resource": key,
+                       "generation": generation, "fetchStartedAt": stamp, "freshUntil": expiry, "usableUntil": expiry, "data": rows] as [String: Any])
+            }
+            return ["schemaVersion": 1, "sport": "nfl", "season": season, "screen": name, "generatedAt": stamp,
+                    "sections": Dictionary(uniqueKeysWithValues: sections)]
+        }
+        var matchup = game(1)
+        matchup["status_state"] = "in_progress"
+        let prefix = "/v1/nfl/seasons/2026/"
+        let base = screen("fantasy", ["games": [matchup], "fantasy/weeks/1": [row(7, week: 1, ppr: 4)]], generation: "10")
+        func feed(_ score: Double, version: String) -> [String: Any] {
+            let live = ["game": matchup, "observed": stamp, "rows": [row(7, week: 1, ppr: score)]] as [String: Any]
+            return screen("fantasy-live", ["fantasy-live": [live]], generation: version)
+        }
+        FantasyStub.reset([prefix + "fantasy.json": base, prefix + "fantasy-live.json": feed(10, version: "11")])
+        #expect(await session.load("fantasy-live", force: true))
+        #expect(await session.load("fantasy", force: true))
+        #expect(session.displayedFantasy?.players.first?.value("1", scoring: .ppr) == 10)
+        FantasyStub.reset([prefix + "fantasy-live.json": feed(16, version: "12")])
+        #expect(await session.load("fantasy-live", force: true))
+        #expect(session.displayedFantasy?.players.first?.value("total", scoring: .ppr) == 16)
+        #expect(FantasyStub.count == 1)
+        FantasyStub.reset([prefix + "fantasy-live.json": screen("fantasy-live", ["fantasy-live": []], generation: "13")])
+        #expect(await session.load("fantasy-live", force: true))
+        #expect(session.displayedFantasy?.players.first?.value("1", scoring: .ppr) == 4)
+    }
+
     @Test func sortingRanksBeforeLimitsAndKeepsMissingAfterNegativeNumbers() throws {
         let snapshot = try snapshot(), team = LabSport.nfl.defaultTeam
         let descending = snapshot.rows(team: team, scope: 2, position: "Players", search: "", scoring: .ppr, sort: "2", ascending: false)

@@ -16,7 +16,7 @@ struct NFLFantasyView: View {
     @ScaledMetric(relativeTo: .caption) private var columnWidth: CGFloat = 53
     @ScaledMetric(relativeTo: .caption) private var headerHeight = LabStatTableStyle.headerHeight
     private var columns: [String] {
-        let latestWeek = session.fantasy.value?.players.flatMap { $0.weeks.keys }.max() ?? 0
+        let latestWeek = session.displayedFantasy?.players.flatMap { $0.weeks.keys }.max() ?? 0
         let weeks = latestWeek > 0 ? (1...latestWeek).reversed().map(String.init) : []
         return ["total", "average"] + weeks
     }
@@ -61,14 +61,13 @@ struct NFLFantasyView: View {
                 .autocorrectionDisabled().textInputAutocapitalization(.never)
                 .accessibilityIdentifier("nfl.fantasy.search")
             NBASectionStatus(section: session.fantasy)
-            if let snapshot = session.fantasy.value {
+            if let snapshot = session.displayedFantasy {
                 Text("\(String(snapshot.season)) · Regular season · \(scoring.title)")
                     .font(.caption.weight(.semibold)).foregroundStyle(AppColor.boneMuted)
                     .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
-                if let collected = snapshot.players.flatMap({ $0.weeks.values.flatMap { $0 } }).map(\.collected).max() {
-                    Text("Latest source collection: \(collected, format: .dateTime.month(.abbreviated).day().hour().minute())")
-                        .font(.caption2).foregroundStyle(AppColor.boneDim)
-                        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+                if snapshot.players.contains(where: { $0.weeks.values.joined().contains { $0.provisional == true } }) {
+                    Text("~ Estimated from the game box score")
+                        .font(.caption2).foregroundStyle(AppColor.amber)
                 }
                 if !snapshot.complete {
                     Text("\(snapshot.loadedWeeks.count) of \(snapshot.expectedWeeks.count) weeks loaded. Totals and rankings are partial.")
@@ -90,7 +89,7 @@ struct NFLFantasyView: View {
                     }
                 }
                 DisclosureGroup("Scoring & data notes") {
-                    Text("TOTAL sums reported weeks; AVG is per reported week. BYE means no scheduled game; — means no reported points. Teams follow each player's latest reported fantasy appearance; totals include earlier teams. Updates are periodic and can be corrected after a game. Scores use BALLDONTLIE's rules, which may differ from your league.")
+                    Text("TOTAL sums reported weeks; AVG is per reported week. BYE means no scheduled game; — means no reported points. Teams follow each player's latest reported fantasy appearance; totals include earlier teams. During games, ~ marks estimates, including totals and averages that use them. Some scoring plays and kick distances appear only in official results. Official scores can be corrected after a game. Scores use BALLDONTLIE's rules, which may differ from your league.")
                         .font(.caption2).foregroundStyle(AppColor.boneDim)
                 }
                 .font(.caption).foregroundStyle(AppColor.boneMuted)

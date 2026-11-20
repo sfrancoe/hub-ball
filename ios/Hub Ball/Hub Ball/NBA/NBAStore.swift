@@ -147,6 +147,12 @@ import Observation
     let nflRosterStats: NBASection<[Int: NFLSeasonLine]>
     let nflPlayerProvider: NFLPlayers
     let fantasy: NBASection<NFLFantasySnapshot>
+    private var liveFantasyGames: [NFLFantasyLiveGame] = []
+    private var liveFantasyVersion: String?
+    private var fantasyChecked: Date?
+    private var fantasyVersion: String?
+    private(set) var fantasyWithEstimates: NFLFantasySnapshot?
+    var displayedFantasy: NFLFantasySnapshot? { fantasyWithEstimates ?? fantasy.value }
     private let fantasyProvider: NFLFantasyProvider
     private(set) var fantasyVisible = false
     let teamLeaders: NBASection<NBALeaders>
@@ -233,8 +239,11 @@ import Observation
         conferenceLeaders = NBASection(key: "\(prefix)leaders-table-v2-conference-\(team.conference)", directory: leaderCacheDirectory, requiresValidity: requiresSharedValidity, expectedTeamID: self.sharedStats?.teamID)
         news = NBASection(key: "\(prefix)news-summary-v2-\(team.id)", directory: newsCacheDirectory)
         social = NBASection(key: "\(prefix)social-\(team.id)")
-        for section in ["schedule", "scoreboard", "games-day", "standings", "stats", "leaders", "conference-leaders", "news", "social", "players", "player-stats", "fantasy"] {
+        for section in ["schedule", "scoreboard", "games-day", "standings", "stats", "leaders", "conference-leaders", "news", "social", "players", "player-stats", "fantasy", "fantasy-live"] {
             scheduler.register(section, isLive: { [weak self] in
+                if section == "fantasy-live" {
+                    return self?.liveFantasyGames.contains { $0.game.state == "in_progress" } == true
+                }
                 if section == "games-day" { return self?.gamesDay.value?.contains(where: \.isLive) == true }
                 return self?.scoreboard.value?.contains(where: \.isLive) == true && ["scoreboard", "schedule"].contains(section)
             }) { [weak self] in await self?.load(section) ?? false }
@@ -314,7 +323,7 @@ import Observation
         switch screen {
         case "today": ["schedule", "scoreboard", "standings", "leaders"]
         case "games": leagueCalendarVisible ? ["games-day"] : ["schedule", "scoreboard"]
-        case "stats": fantasyVisible ? ["fantasy"] : fullRosterVisible ? ["leaders", "players"] : ["leaders", "conference-leaders"]
+        case "stats": fantasyVisible ? (screenService == nil ? ["fantasy"] : ["fantasy", "fantasy-live"]) : fullRosterVisible ? ["leaders", "players"] : ["leaders", "conference-leaders"]
         case "social": !NBASocial.opensTeamOnX && team.hasSocialSource ? ["social"] : []
         default: [screen]
         }
@@ -364,6 +373,47 @@ import Observation
     }
     @discardableResult func load(_ job: String, force: Bool = false) async -> Bool {
         guard let service = screenService, let path = screenPath(for: job) else { return await loadSection(job, force: force) }
+        if job == "fantasy-live" {
+            do {
+                let document = try await service.refreshScreen(path, force: force)
+                try Task.checkCancellation()
+                try applyLiveFantasy(document)
+                return true
+            } catch {
+                if !Task.isCancelled, liveFantasyVersion == nil, let saved = await service.savedScreen(path) {
+                    try? applyLiveFantasy(saved)
+                }
+                return false
+            }
+        }
+        if job == "fantasy" {
+            await fantasy.restore()
+            if fantasyWithEstimates == nil, !liveFantasyGames.isEmpty {
+                fantasyWithEstimates = fantasy.value?.including(liveFantasyGames)
+            }
+            if !force, let checked = fantasyChecked, Date().timeIntervalSince(checked) < 120 { return true }
+            do {
+                let document = try await service.refreshScreen(path, force: force)
+                try Task.checkCancellation()
+                let version = document["generatedAt"].string
+                if fantasyVersion == version { fantasyChecked = Date(); return true }
+                let loaded = await HubStatsTransport.$currentScreen.withValue(document) { await loadSection(job, force: true) }
+                if loaded {
+                    fantasyChecked = Date()
+                    fantasyVersion = version
+                    fantasyWithEstimates = liveFantasyGames.isEmpty ? nil : fantasy.value?.including(liveFantasyGames)
+                }
+                return loaded
+            } catch {
+                if fantasy.value != nil || APIError.isCancellation(error) { return fantasy.value != nil }
+                if let saved = await service.savedScreen(path) {
+                    let loaded = await HubStatsTransport.$currentScreen.withValue(saved) { await loadSection(job, force: true) }
+                    if loaded, !liveFantasyGames.isEmpty { fantasyWithEstimates = fantasy.value?.including(liveFantasyGames) }
+                    return loaded
+                }
+                return false
+            }
+        }
         // Restore the rendered projection before any large file decode or network wait.
         switch job {
         case "schedule": await schedule.restore()
@@ -391,6 +441,14 @@ import Observation
         }
     }
 
+    private func applyLiveFantasy(_ document: NBAJSON) throws {
+        let version = document["sections"]["fantasy-live"]["generation"].string
+        guard liveFantasyVersion != version else { return }
+        liveFantasyGames = try NFLFantasyLiveGame.parse(document, season: BDLNFLParse.season(), now: Date())
+        liveFantasyVersion = version
+        fantasyWithEstimates = liveFantasyGames.isEmpty ? nil : fantasy.value?.including(liveFantasyGames)
+    }
+
     private func screenPath(for job: String) -> String? {
         guard let teamID = HubScreenFiles.providerID(team) else { return nil }
         let name: String
@@ -398,7 +456,7 @@ import Observation
         case "standings" where visiblePage == "standings": name = "standings"
         case "games-day": name = "scoreboard/" + BDLNFLParse.day(Calendar.current.startOfDay(for: gamesDate))
         case "players", "player-stats": name = "teams/\(teamID)/players"
-        case "fantasy": name = "fantasy"
+        case "fantasy", "fantasy-live": name = job
         case "leaders" where visiblePage == "stats" && fullRosterVisible: name = "teams/\(teamID)/players"
         case "leaders", "conference-leaders", "stats": name = visiblePage == "stats" ? "stats" : "teams/\(teamID)/home"
         case "standings", "schedule", "scoreboard": name = "teams/\(teamID)/home"
