@@ -3,6 +3,11 @@ import Testing
 @testable import Hub_Ball
 
 @Suite(.serialized) struct LabSocialTests {
+    #if HUB_TESTFLIGHT_X_FEEDS
+    static let expectedHost = "private.hubballfeeds.app"
+    #else
+    static let expectedHost = "raw.githubusercontent.com"
+    #endif
     @Test @MainActor func patriotsDefaultTeamHasPublishedFeedRouteAndLabOnlyBootstrap() throws {
         let team = LabSport.nfl.defaultTeam
         #expect(team.abbreviation == "NE")
@@ -59,14 +64,14 @@ import Testing
             let team = try configured(sport)
             let url = try NBASocialSnapshotProvider.snapshotURL(team: team)
             #expect(url.path.hasSuffix("/data/\(sport.key)/\(team.abbreviation)/x-feed.json"))
-            #expect(url.host == "raw.githubusercontent.com")
+            #expect(url.host == Self.expectedHost)
             #expect(team.hasSocialSource)
             var unmapped = team
             unmapped.x = nil
             #expect(!unmapped.hasSocialSource)
             #expect(throws: (any Error).self) { try NBASocialSnapshotProvider.snapshotURL(team: unmapped) }
         }
-        #expect(try NBASocialSnapshotProvider.snapshotURL(team: .boston).absoluteString == "\(NBASocialSnapshotProvider.baseURL)/BOS/x-feed.json")
+        #expect(try NBASocialSnapshotProvider.snapshotURL(team: .boston).path.hasSuffix("/data/nba/BOS/x-feed.json"))
         #expect(LabXSource(listID: "not-a-number").listURL == nil)
     }
     @Test func rejectsOtherSportAndWrongListEvenWhenTeamIDMatches() throws {
@@ -135,7 +140,7 @@ import Testing
                     let hub = try #require(team.hubTeamID.flatMap(HubTeam.init(rawValue:)))
                     let source = team.hubTeamID == "boston" ? "https://x.com/i/lists/1431748439818346496" : "https://x.com/\(hub.xHandle)"
                     let url = try MLBSocialSnapshotProvider.snapshotURL(team: team)
-                    #expect(url.host == "raw.githubusercontent.com")
+                    #expect(url.host == Self.expectedHost)
                     #expect(url.path.hasSuffix("/data/mlb/\(team.abbreviation)/x-feed.json"))
                     _ = try MLBSocialSnapshotProvider.parse(fixture(team, listURL: source), team: team)
                     #expect(throws: (any Error).self) { try MLBSocialSnapshotProvider.parse(fixture(team, sport: "nba", listURL: source), team: team) }

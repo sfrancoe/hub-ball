@@ -15,6 +15,9 @@ import Testing
                 let session = NBASession(team: team, newsCacheDirectory: directory)
                 let label = "\(sport.key) \(team.abbreviation)"
                 try #require(session.jobs("social") == ["social"], "\(label) has no scheduled feed")
+                let origin = try #require(HubStatsConfiguration.origin)
+                let url = try NBASocialSnapshotProvider.feedURL(team: team)
+                #expect(url == origin.appending(path: "x/data/\(sport.key)/\(team.abbreviation)/x-feed.json"))
                 let loaded = await session.load("social", force: true)
                 try #require(loaded, "\(label) failed to load its published feed")
                 let feed = try #require(session.social.value)

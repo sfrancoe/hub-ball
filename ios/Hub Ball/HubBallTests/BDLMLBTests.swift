@@ -218,7 +218,7 @@ import Testing
     @Test func mlbSocialReadsStaticFeedsAndPreservesOriginalPosts() throws {
         for team in LabSport.mlb.teams {
             let url = try MLBSocialSnapshotProvider.snapshotURL(team: team)
-            #expect(url.path.hasSuffix("/data/mlb/\(team.abbreviation)/x-feed.json") && url.host == "raw.githubusercontent.com")
+            #expect(url.path.hasSuffix("/data/mlb/\(team.abbreviation)/x-feed.json") && url.host == LabSocialTests.expectedHost)
         }
         let now = ISO8601DateFormatter().string(from: Date()), recent = ISO8601DateFormatter().string(from: Date().addingTimeInterval(-3600))
         let post: [String: Any] = ["id": "123", "text": "Original post", "author": "Red Sox", "handle": "RedSox", "url": "https://x.com/RedSox/status/123", "published": recent, "likes": 7]

@@ -6,8 +6,7 @@ nonisolated struct MLBSocialSnapshotProvider: Sendable {
     init(api: APIClient = .shared) { self.api = api }
     static func snapshotURL(team: NBATeam) throws -> URL {
         guard team.sport == .mlb, let id = team.hubTeamID, HubTeam(rawValue: id) != nil else { throw SocialFeedError.invalidSnapshot }
-        let root = NBASocialSnapshotProvider.baseURL.replacingOccurrences(of: "/data/nba", with: "/data/mlb")
-        return URL(string: "\(root)/\(team.abbreviation)/x-feed.json")!
+        return try NBASocialSnapshotProvider.feedURL(team: team)
     }
     static func parse(_ data: Data, team: NBATeam) throws -> NBASocialFeed {
         guard team.sport == .mlb, let expected = team.socialSourceURL, data.count <= 2_097_152 else { throw SocialFeedError.invalidSnapshot }

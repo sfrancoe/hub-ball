@@ -246,8 +246,16 @@ nonisolated struct NBASocialSnapshotProvider: Sendable {
     init(api: APIClient = .shared) { self.api = api }
     static func snapshotURL(team: NBATeam) throws -> URL {
         try NBAParse.require(team.hasSocialSource && team.sport != .mlb)
-        let root = team.sport == .nba ? baseURL : baseURL.replacingOccurrences(of: "/data/nba", with: "/data/\(team.sport.key)")
-        return URL(string: "\(root)/\(team.abbreviation)/x-feed.json")!
+        return try feedURL(team: team)
+    }
+    static func feedURL(team: NBATeam) throws -> URL {
+        #if HUB_TESTFLIGHT_X_FEEDS
+        guard let origin = HubStatsConfiguration.origin else { throw SocialFeedError.invalidSnapshot }
+        let root = origin.appending(path: "x/data/" + team.sport.key)
+        #else
+        let root = URL(string: baseURL)!.deletingLastPathComponent().appending(path: team.sport.key)
+        #endif
+        return root.appending(path: team.abbreviation).appending(path: "x-feed.json")
     }
     static func validate(_ feed: NBASocialFeed, team: NBATeam) throws {
         guard team.hasSocialSource, team.sport != .mlb, feed.teamID == team.id else { throw SocialFeedError.invalidSnapshot }
