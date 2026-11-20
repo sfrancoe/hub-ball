@@ -44,10 +44,19 @@ import XCTest
         let team = app.buttons["hub.onboarding.team.mlb.2"]
         reveal(team, app: app); team.tap()
         app.buttons["hub.onboarding.continue"].tap()
-        for sport in ["mlb", "nba", "nfl", "nhl"] {
-            XCTAssertTrue(app.buttons["lab.sport.\(sport)"].waitForExistence(timeout: 10))
+        let leagues = ["nhl", "mlb", "nba", "nfl"]
+        var previousRightEdge: CGFloat = 0
+        for league in leagues {
+            let button = app.buttons["lab.sport.\(league)"]
+            XCTAssertTrue(button.waitForExistence(timeout: 10))
+            XCTAssertGreaterThanOrEqual(button.frame.minX, previousRightEdge)
+            previousRightEdge = button.frame.maxX
         }
         capture("four-sport-home-after-onboarding")
+        for league in leagues {
+            app.buttons["lab.sport.\(league)"].tap()
+            XCTAssertTrue(app.buttons["\(league).tab.today"].waitForExistence(timeout: 5))
+        }
     }
 
     func testExistingYankeesSelectionIsPreservedAndSettingsAreKeyFree() {
