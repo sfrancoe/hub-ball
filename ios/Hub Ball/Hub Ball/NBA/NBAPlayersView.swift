@@ -175,7 +175,7 @@ private struct NBACareerContent: View {
             return true
         } catch {
             guard !Task.isCancelled else { return false }
-            let message = (error as? LabStatsError)?.errorDescription ?? (error as? BDLError)?.errorDescription ?? "Career stats are unavailable. Please retry."
+            let message = CareerHistoryRefresh.failureMessage(error)
             self.error = message + (snapshot == nil ? "" : " Showing the last saved update.")
         }
         loading = false

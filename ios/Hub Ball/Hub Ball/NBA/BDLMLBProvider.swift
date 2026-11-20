@@ -87,6 +87,14 @@ actor BDLMLBProvider: NBADataProvider {
         return (saved.value, saved.date)
     }
     func leaders(team: String?, force: Bool) async throws -> NBALeaders {
+        if let team, HubStatsTransport.currentScreen?["screen"].string.hasPrefix("teams/") == true {
+            let id = try BDLMLBParse.providerID(team)
+            let response = try await client.pages("/mlb/v1/season_stats?season=\(year)&season_type=regular&team_id=\(id)&per_page=100", ttl: 3600, force: force)
+            guard try response.rows.allSatisfy({ try BDLMLBParse.seasonTeam($0).id == team }) else { throw BDLError.invalidResponse }
+            validities["leaders-" + team] = response.validity
+            observations["leaders-" + team] = response.date
+            return try BDLMLBParse.leaders(response.rows, teamID: team, season: year)
+        }
         if let team, LabSport.mlb.team(team) == nil { throw BDLError.invalidResponse }
         if !force, let team, let saved = await cachedLeaders(team: team, maxAge: 3600) {
             observations["leaders-" + team] = saved.date

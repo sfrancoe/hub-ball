@@ -229,7 +229,7 @@ private struct MLBCareerContent: View {
             return true
         } catch {
             guard !Task.isCancelled, !APIError.isCancellation(error) else { return false }
-            self.error = ((error as? BDLError)?.errorDescription ?? "Career stats are unavailable. Please retry.") + (snapshot == nil ? "" : " Showing the last saved update.")
+            self.error = (CareerHistoryRefresh.failureMessage(error)) + (snapshot == nil ? "" : " Showing the last saved update.")
         }
         loading = false
         return false

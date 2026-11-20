@@ -310,10 +310,11 @@ nonisolated struct BDLPlayers: Sendable {
     }
 
     func saved(_ id: Int, phase: BDLCareerPhase) async -> BDLCareerSnapshot? {
-        if sharedStats != nil || LabStatsConfiguration.enabled || client.sharedCacheNamespace != nil { return nil }
+        if sharedStats != nil || LabStatsConfiguration.enabled { return nil }
         guard let data = await cache(id, phase).read(),
               let saved = try? JSONDecoder().decode(BDLCareerSnapshot.self, from: data),
-              (0..<(30 * 86400)).contains(Date().timeIntervalSince(saved.updated)) else { return nil }
+              client.sharedCacheNamespace == nil || saved.validity?.isUsable(at: .now) == true,
+              (client.sharedCacheNamespace != nil || (0..<(30 * 86400)).contains(Date().timeIntervalSince(saved.updated))) else { return nil }
         return saved
     }
 

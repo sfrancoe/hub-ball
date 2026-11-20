@@ -115,6 +115,11 @@ nonisolated struct APIClient: Sendable {
     }
 
     private func log(_ error: any Error, endpoint: Endpoint) {
+        if endpoint.url.path.hasPrefix("/private/") {
+            Logger(subsystem: Bundle.main.bundleIdentifier ?? "HubBall", category: "Private sports feed")
+                .error("Request failed: \(String(describing: error), privacy: .private)")
+            return
+        }
         Logger(subsystem: Bundle.main.bundleIdentifier ?? "HubBall", category: endpoint.url.path)
             .error("Request failed: \(String(describing: error), privacy: .public)")
     }

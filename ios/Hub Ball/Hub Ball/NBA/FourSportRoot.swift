@@ -13,7 +13,7 @@ struct FourSportRoot: View {
                     completedOnboarding = true
                 }
             } else if HubStatsConfiguration.enabled, HubStatsConfiguration.origin != nil {
-                NBALabLegacyRoot()
+                NBALabLegacyRoot().task { await HubScreenFiles.prefetchFavorites() }
             } else {
                 ContentUnavailableView("Statistics unavailable", systemImage: "sportscourt",
                     description: Text("Sports updates are temporarily unavailable. Please try again later."))

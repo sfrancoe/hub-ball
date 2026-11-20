@@ -337,11 +337,11 @@ actor MLBPlayers {
         return (try parseRoster(response.rows, team: team), response.date, response.validity)
     }
     func cachedStats(team: String) async throws -> (stats: [Int: MLBSeasonLine], date: Date, validity: LabStatsValidity?)? {
-        guard let response = try await client.cachedPages(statsRoute(season: year), maxAge: 7 * 86400) else { return nil }
+        guard let response = try await client.cachedPages(statsRoute(team: HubStatsTransport.currentScreen == nil ? nil : team, season: year), maxAge: 7 * 86400) else { return nil }
         return (try parseStats(response.rows, season: year, phase: .regular, team: team), response.date, response.validity)
     }
     func stats(team: String, force: Bool) async throws -> (stats: [Int: MLBSeasonLine], date: Date, validity: LabStatsValidity?) {
-        let response = try await client.pages(statsRoute(season: year), ttl: 3600, force: force, cancelWithCaller: true)
+        let response = try await client.pages(statsRoute(team: HubStatsTransport.currentScreen == nil ? nil : team, season: year), ttl: 3600, force: force, cancelWithCaller: true)
         return (try parseStats(response.rows, season: year, phase: .regular, team: team), response.date, response.validity)
     }
     private func cache(_ id: Int, _ phase: BDLCareerPhase, progress: Bool = false) -> NBAFileCache {
@@ -350,7 +350,7 @@ actor MLBPlayers {
     func saved(_ id: Int, phase: BDLCareerPhase) async -> MLBCareerSnapshot? {
         guard let data = await cache(id, phase).read(), let saved = try? JSONDecoder().decode(MLBCareerSnapshot.self, from: data),
               saved.complete, client.sharedCacheNamespace == nil || saved.validity?.isUsable(at: .now) == true, saved.latestCheckedSeason <= year,
-              (0..<(30 * 86400)).contains(Date().timeIntervalSince(saved.updated)) else { return nil }
+              (client.sharedCacheNamespace != nil || (0..<(30 * 86400)).contains(Date().timeIntervalSince(saved.updated))) else { return nil }
         return saved
     }
     func career(_ id: Int, phase: BDLCareerPhase, force: Bool,

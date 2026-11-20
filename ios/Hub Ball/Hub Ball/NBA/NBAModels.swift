@@ -208,7 +208,7 @@ nonisolated enum NBAJSON: Decodable, Sendable {
     subscript(_ key: String) -> NBAJSON { if case .object(let v) = self { return v[key] ?? .null }; return .null }
     var array: [NBAJSON] { if case .array(let v) = self { return v }; return [] }
     var string: String {
-        switch self { case .string(let v): v; case .number(let v): v == v.rounded() ? String(Int(v)) : String(v); default: "" }
+        switch self { case .string(let v): v; case .number(let v): Int(exactly: v).map(String.init) ?? String(v); default: "" }
     }
     var number: Double? { if case .number(let v) = self { return v }; return Double(string) }
     var bool: Bool { if case .bool(let v) = self { return v }; return false }

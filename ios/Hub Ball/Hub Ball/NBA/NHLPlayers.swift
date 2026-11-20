@@ -240,6 +240,9 @@ actor NHLPlayers {
         memory = saved; return saved
     }
     func league(force: Bool, progress: (@Sendable (League) async -> Void)? = nil) async throws -> League {
+        if HubStatsTransport.currentScreen?["screen"].string.hasPrefix("teams/") == true {
+            return try await fetchLeague(force: force, teamOnly: true, localProgress: progress)
+        }
         if !force, let saved = await cachedLeague(maxAge: 3600) { return saved }
         let id = UUID()
         observers[id] = progress
@@ -251,7 +254,7 @@ actor NHLPlayers {
         catch { flight = nil; partial = nil; throw error }
     }
     func cancelPending() async { flight?.cancel(); await client.cancelPending(sport: "nhl") }
-    private func fetchLeague(force: Bool) async throws -> League {
+    private func fetchLeague(force: Bool, teamOnly: Bool = false, localProgress: (@Sendable (League) async -> Void)? = nil) async throws -> League {
         var playerMap: [Int: NHLPlayer] = [:]
         var raw: [Int: [String: Double]] = [:], date = Date.distantFuture
         var validity: LabStatsValidity?
@@ -283,14 +286,17 @@ actor NHLPlayers {
             }
             var update = Self.league(players: playerMap, raw: raw, date: date)
             update.validity = validity
-            partial = update
-            for observer in Array(observers.values) { await observer(update) }
+            if teamOnly { await localProgress?(update) }
+            else {
+                partial = update
+                for observer in Array(observers.values) { await observer(update) }
+            }
         }
         if !shared { mergeRoster(try await leagueRoster(force: force)) }
         try Task.checkCancellation()
         var result = Self.league(players: playerMap, raw: raw, date: date)
         result.validity = validity
-        await file.write(try JSONEncoder().encode(result)); memory = result
+        if !teamOnly { await file.write(try JSONEncoder().encode(result)); memory = result }
         return result
     }
     private func leagueRoster(force: Bool) async throws -> (players: [NHLPlayer], date: Date, validity: LabStatsValidity?) {
@@ -353,7 +359,7 @@ actor NHLPlayers {
     func saved(_ id: Int, phase: BDLCareerPhase) async -> NHLCareerSnapshot? {
         guard let data = await cache(id, phase).read(), let saved = try? JSONDecoder().decode(NHLCareerSnapshot.self, from: data), saved.complete,
               client.sharedCacheNamespace == nil || saved.validity?.isUsable(at: .now) == true,
-              saved.latestCheckedSeason <= year, (0..<(30 * 86400)).contains(Date().timeIntervalSince(saved.updated)) else { return nil }
+              saved.latestCheckedSeason <= year, (client.sharedCacheNamespace != nil || (0..<(30 * 86400)).contains(Date().timeIntervalSince(saved.updated))) else { return nil }
         return saved
     }
     func career(_ id: Int, phase: BDLCareerPhase, force: Bool, progress: @Sendable (NHLCareerSnapshot) async -> Void) async throws -> NHLCareerSnapshot {

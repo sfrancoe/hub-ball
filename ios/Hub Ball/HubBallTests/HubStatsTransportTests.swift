@@ -30,14 +30,11 @@ import Testing
         HubTransportStub.state.offline = false
         #expect(try await players.player(549, force: true).id == verified.id)
     }
-    @Test func archivedGameWaitsForItsSharedBoxWithoutASecondTap() async throws {
+    @Test func publishedBoxOpensWithOneStaticRead() async throws {
         HubTransportStub.state.reset(at: instant)
-        HubTransportStub.state.queueOneBox()
         let result = try await transport().box(game: 9, sport: .mlb, force: false)
         #expect(try result.json["data"].array.first?["gameID"].number == 9)
-        let requests = HubTransportStub.state.requests
-        #expect(requests.count == 2)
-        #expect(requests.allSatisfy { $0.url?.path.hasSuffix("mlb/seasons/2026/games/9/box") == true && $0.value(forHTTPHeaderField: "Authorization") == nil })
+        #expect(HubTransportStub.state.requests.map { $0.url!.path } == ["/v1/mlb/seasons/2026/games/9/box.json"])
     }
     @Test func nflTotalsRemainAvailableWhileDefenseLogsWarm() async throws {
         HubTransportStub.state.reset(at: instant)
@@ -70,17 +67,15 @@ import Testing
         let reopened = openHome()
         await reopened.standings.restore()
         #expect(reopened.standing != nil && reopened.standings.savedSnapshot)
-        let previous = HubTransportStub.state.requests.count
         #expect(await reopened.load("standings"))
-        #expect(HubTransportStub.state.requests.count > previous)
-        #expect(reopened.standing != nil && reopened.standings.validityMessage == nil)
+        #expect(reopened.standing != nil && reopened.standings.validityMessage == "Updated 2 min ago")
         #expect(reopened.standings.isFresh)
     }
 
     @Test func mapsFiniteRoutesForAllFourSportsAndRejectsProviderProxyShapes() throws {
         for sport in LabSport.allCases {
             let route = try HubStatsRoute("/\(sport.key)/v1/games?team_ids[]=2&seasons[]=2026&per_page=100", now: instant)
-            #expect(route.path == "api/hub-stats/v1/\(sport.key)/seasons/2026/teams/2/schedule")
+            #expect(route.path == "v1/\(sport.key)/seasons/2026/teams/2/home.json")
             #expect(try HubStatsRoute("/\(sport.key)/v1/standings?season=2026", now: instant).resource == "standings")
         }
         for invalid in [
@@ -104,7 +99,7 @@ import Testing
         }
         let requests = HubTransportStub.state.requests
         #expect(requests.count == 4)
-        #expect(requests.allSatisfy { $0.url?.host == "hub.fixture.invalid" && $0.url?.path.hasPrefix("/api/hub-stats/v1/") == true
+        #expect(requests.allSatisfy { $0.url?.host == "hub.fixture.invalid" && $0.url?.path.hasPrefix("/v1/") == true
             && $0.value(forHTTPHeaderField: "Authorization") == nil && $0.url?.query == nil })
         await #expect(throws: LabStatsError.self) { try await client.request("/nfl/v1/season_stats?season=2026&unsafe=x", ttl: 1, force: false) }
         #expect(HubTransportStub.state.requests.count == 4)
@@ -116,7 +111,8 @@ import Testing
         _ = try await service.request(route, force: false)
         #expect(HubTransportStub.state.requests.count == 1)
         HubTransportStub.state.wrongSport = true
-        await #expect(throws: LabStatsError.self) { try await service.request(route, force: true) }
+        let retained = try await service.request(route, force: true)
+        #expect(retained.validity?.sport == .nba)
         #expect(HubTransportStub.state.requests.count == 2)
     }
     @Test func typedCareersAndBoxesRejectCrossedIdentitiesBeforeCachingAndExpireHonestly() async throws {
@@ -127,13 +123,14 @@ import Testing
             _ = try await service.box(game: 9, sport: sport, force: true)
             HubTransportStub.state.wrongIdentity = true
             await #expect(throws: LabStatsError.self) { try await service.career(player: 7, sport: sport, phase: .playoffs, force: true) }
-            await #expect(throws: LabStatsError.self) { try await service.box(game: 9, sport: sport, force: true) }
+            let retained = try await service.box(game: 9, sport: sport, force: true)
+            #expect(try retained.json["data"].array.first?["game"]["id"].number == 9)
             HubTransportStub.state.wrongIdentity = false
             _ = try await service.box(game: 9, sport: sport, force: false)
         }
         clock.date = instant.addingTimeInterval(601)
-        await #expect(throws: LabStatsError.self) { try await service.career(player: 7, sport: .nfl, phase: .regular, force: false) }
-        await #expect(throws: LabStatsError.self) { try await service.box(game: 9, sport: .nhl, force: false) }
+        #expect(try await service.career(player: 7, sport: .nfl, phase: .regular, force: false).validity?.isFresh(at: clock.date) == false)
+        #expect(try await service.box(game: 9, sport: .nhl, force: false).validity?.isUsable(at: clock.date) == true)
         #expect(HubTransportStub.state.requests.allSatisfy { $0.value(forHTTPHeaderField: "Authorization") == nil })
     }
     @Test func sharedCachesAndDeadlinesAreSpecificToOriginAndSport() {
@@ -182,41 +179,20 @@ import Testing
         #expect(saved.date == instant.addingTimeInterval(-120))
         await #expect(throws: (any Error).self) { try await transport(origin: "https://other.fixture.invalid", directory: directory, clock: clock).request(route, force: false) }
         await #expect(throws: (any Error).self) { try await transport(directory: directory, clock: clock).request("/nhl/v1/standings?season=2026", force: false) }
-        clock.date = instant.addingTimeInterval(601)
-        await #expect(throws: (any Error).self) { try await transport(directory: directory, clock: clock).request(route, force: false) }
+        clock.date = instant.addingTimeInterval(3600)
+        let stale = try await transport(directory: directory, clock: clock).request(route, force: false)
+        #expect(stale.validity?.message(at: clock.date) == "Updated 62 min ago · Stale")
     }
-    @Test func sourceConflictIsSpecificToOneNHLCareerAndDoesNotOverwriteTheSavedObservation() async throws {
+    @Test func aMissingCareerFileDoesNotReplaceAPreviouslyPublishedPhase() async throws {
         HubTransportStub.state.reset(at: instant)
-        let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
-        defer { try? FileManager.default.removeItem(at: directory) }
-        let service = transport(directory: directory)
-        let saved = try await service.career(player: 7, sport: .nhl, phase: .regular, force: false)
-        HubTransportStub.state.conflictPath = "nhl/seasons/2026/players/7/career/regular"
-        do {
-            _ = try await service.career(player: 7, sport: .nhl, phase: .regular, force: true)
-            Issue.record("A quarantined profile was presented as a successful career")
-        } catch let error as LabStatsError {
-            #expect(error.isSourceConflict)
-            #expect(error.errorDescription?.contains("conflicting statistics") == true)
-        }
-        _ = try await service.career(player: 8, sport: .nhl, phase: .regular, force: true)
-        _ = try await service.career(player: 7, sport: .nhl, phase: .playoffs, force: true)
-        _ = try await service.request("/nhl/v1/standings?season=2026", force: true)
-        HubTransportStub.state.wrongIdentity = true
-        do {
-            _ = try await service.career(player: 7, sport: .nhl, phase: .regular, force: true)
-            Issue.record("A mismatched notice was accepted")
-        } catch let error as LabStatsError {
-            #expect(!error.isSourceConflict)
-        }
-        HubTransportStub.state.wrongIdentity = false
-        HubTransportStub.state.conflictPath = nil
+        let store = transport()
+        let first = try await store.career(player: 7, sport: .nhl, phase: .regular, force: true)
         HubTransportStub.state.offline = true
-        let retained = try await transport(directory: directory).career(player: 7, sport: .nhl, phase: .regular, force: false)
-        #expect(retained.date == saved.date)
-        #expect(retained.validity?.freshUntil == saved.validity?.freshUntil)
-        #expect(retained.validity?.usableUntil == saved.validity?.usableUntil)
+        let saved = try await store.career(player: 7, sport: .nhl, phase: .regular, force: true)
+        #expect(saved.date == first.date)
+        await #expect(throws: (any Error).self) { try await store.career(player: 7, sport: .nhl, phase: .playoffs, force: false) }
     }
+
     @Test(.enabled(if: ProcessInfo.processInfo.environment["HUB_SHARED_HTTP_ORIGIN"] != nil))
     @MainActor func realHTTPServiceFeedsAllFourExistingCoreAndCurrentStatisticsParsers() async throws {
         let raw = try #require(ProcessInfo.processInfo.environment["HUB_SHARED_HTTP_ORIGIN"])
@@ -232,102 +208,26 @@ import Testing
             case .mlb: provider = BDLMLBProvider(client: client)
             case .nhl: provider = BDLNHLProvider(client: client)
             }
-            let standings = try await provider.standings(force: true)
-            #expect(standings.count == sport.teamCount)
-            let schedule = try await provider.schedule(team: sport.defaultTeam.id, force: true)
-            #expect(!schedule.games.isEmpty)
-            #expect(schedule.games.allSatisfy { $0.home.teamID == sport.defaultTeam.id || $0.away.teamID == sport.defaultTeam.id })
-            let played = try #require(schedule.games.first { $0.isFinal || $0.isLive })
-            let box = try await provider.box(game: played.id, force: true)
-            #expect(box.game.id == played.id && box.teams.count == 2)
-            #expect(box.teams.allSatisfy { !$0.players.isEmpty })
-            let leaders = try await provider.leaders(team: sport.defaultTeam.id, force: true)
-            #expect(!leaders.categories.isEmpty)
-            #expect(!leaders.categories.flatMap(\.leaders).isEmpty)
-            let leagueLeaders = try await provider.leaders(team: nil, force: false)
-            #expect(!leagueLeaders.categories.flatMap(\.leaders).isEmpty)
-            if sport != .nba { #expect(!(try await provider.stats(team: sport.defaultTeam.id, force: true)).isEmpty) }
             let owner = NBASession(team: sport.defaultTeam, provider: provider,
                                    playerProvider: BDLPlayers(client: client), nflPlayerProvider: NFLPlayers(client: client),
-                                   mlbPlayerProvider: MLBPlayers(client: client), nhlPlayerProvider: NHLPlayers(client: client))
-            #expect(await owner.load("leaders", force: true))
-            #expect(owner.teamLeaders.value != nil && owner.teamLeaders.validity?.sport == sport)
+                                   mlbPlayerProvider: MLBPlayers(client: client), nhlPlayerProvider: NHLPlayers(client: client),
+                                   fantasyProvider: NFLFantasyProvider(client: client), screenService: service)
+            await owner.refresh("today")
+            #expect(owner.standing != nil && owner.standings.value?.count == sport.teamCount)
+            #expect(owner.schedule.value?.games.isEmpty == false && owner.scoreboard.value != nil)
+            #expect(owner.teamLeaders.value?.categories.flatMap(\.leaders).isEmpty == false)
             #expect(await owner.load("players", force: true))
             #expect(owner.rosterAvailable)
             #expect(await owner.load("player-stats", force: true))
+            let played = try #require(owner.schedule.value?.games.first { $0.isFinal || $0.isLive })
             await owner.refreshBox(played.id)
-            #expect(owner.box(played.id).value?.game.id == played.id)
-            #expect(owner.box(played.id).validity?.sport == sport)
-            if sport == .nfl {
-                let fantasy = NFLFantasyProvider(client: client)
-                let result = try await fantasy.fetch(force: true)
-                #expect(result.complete && !result.players.isEmpty && result.validity?.sport == .nfl)
-                let saved = try await fantasy.fetch(force: false)
-                #expect(saved.validity?.fetched == result.validity?.fetched)
-                let owner = NBASession(team: sport.defaultTeam, provider: provider, fantasyProvider: fantasy)
-                #expect(await owner.load("fantasy", force: true))
-                #expect(owner.fantasy.value?.validity?.sport == .nfl)
-            }
-            let team = sport.defaultTeam
-            let providerID = try #require(team.bdlID ?? BDLParse.teamIDs.first(where: { $0.value == team.id })?.key)
-            let playerID = providerID * 10000 + 1
-            switch sport {
-            case .nba:
-                let players = BDLPlayers(client: client)
-                for phase in BDLCareerPhase.allCases {
-                    let history = try await players.career(playerID, phase: phase, saved: nil, force: true) { _ in }
-                    #expect(history.latestCheckedSeason == BDLParse.season())
-                    #expect(history.validity?.sport == sport && history.validity?.isUsable(at: .now) == true)
-                    if phase == .regular { #expect(!history.seasons.isEmpty) }
-                }
-                let totals = try await players.seasonStats(force: true)
-                #expect(!totals.stats.isEmpty && totals.validity?.sport == sport)
-                let roster = try await players.roster(teamID: team.id, force: true)
-                #expect(!roster.players.isEmpty && roster.validity?.sport == sport)
-                #expect(try await players.player(playerID).name.hasPrefix("Fixture"))
-            case .nfl:
-                let players = NFLPlayers(client: client)
-                for phase in BDLCareerPhase.allCases {
-                    let history = try await players.career(playerID, phase: phase, force: true) { _ in }
-                    #expect(history.latestCheckedSeason == BDLParse.season())
-                    #expect(history.validity?.sport == sport && history.validity?.isUsable(at: .now) == true)
-                    #expect(history.complete)
-                    if phase == .regular { #expect(!history.seasons.isEmpty) }
-                }
-                let totals = try await players.stats(team: team.id, force: true)
-                #expect(!totals.stats.isEmpty && totals.validity?.sport == sport)
-                let roster = try await players.roster(team: team.id, force: true)
-                #expect(!roster.players.isEmpty && roster.validity?.sport == sport)
-                #expect(try await players.player(playerID).name.hasPrefix("Fixture"))
-            case .mlb:
-                let players = MLBPlayers(client: client)
-                for phase in BDLCareerPhase.allCases {
-                    let history = try await players.career(playerID, phase: phase, force: true) { _ in }
-                    #expect(history.latestCheckedSeason == BDLParse.season())
-                    #expect(history.validity?.sport == sport && history.validity?.isUsable(at: .now) == true)
-                    #expect(history.complete)
-                    if phase == .regular { #expect(!history.seasons.isEmpty) }
-                }
-                let totals = try await players.stats(team: team.id, force: true)
-                #expect(!totals.stats.isEmpty && totals.validity?.sport == sport)
-                let roster = try await players.roster(team: team.id, force: true)
-                #expect(!roster.players.isEmpty && roster.validity?.sport == sport)
-                #expect(try await players.player(playerID).name.hasPrefix("Fixture"))
-            case .nhl:
-                let players = NHLPlayers(client: client)
-                for phase in BDLCareerPhase.allCases {
-                    let history = try await players.career(playerID, phase: phase, force: true) { _ in }
-                    #expect(history.latestCheckedSeason == BDLParse.season())
-                    #expect(history.validity?.sport == sport && history.validity?.isUsable(at: .now) == true)
-                    #expect(history.complete)
-                    if phase == .regular { #expect(!history.seasons.isEmpty) }
-                }
-                let totals = try await players.stats(team: team.id, force: true)
-                #expect(!totals.stats.isEmpty && totals.validity?.sport == sport)
-                let roster = try await players.roster(team: team.id, force: true)
-                #expect(!roster.players.isEmpty && roster.validity?.sport == sport)
-                #expect(try await players.player(playerID).name.hasPrefix("Fixture"))
-            }
+            #expect(owner.box(played.id).value?.teams.count == 2)
+            if sport == .nfl { #expect(await owner.load("fantasy", force: true)) }
+            owner.scheduler.setBackground(true)
+            owner.visible("stats", true)
+            #expect(await owner.load("conference-leaders", force: true))
+            #expect(owner.leagueLeaders.value?.categories.flatMap(\.leaders).isEmpty == false)
+            owner.visible("stats", false)
         }
     }
 }
@@ -360,47 +260,31 @@ private nonisolated final class HubTransportState: @unchecked Sendable {
     func body(_ request: URLRequest) throws -> (Data, Int) {
         try lock.withLock {
             recorded.append(request)
-            let parts = request.url!.path.split(separator: "/"), sport = String(parts[3])
+            let parts = request.url!.deletingPathExtension().path.split(separator: "/")
+            let sport = String(parts[1]), screen = parts.dropFirst(4).joined(separator: "/")
             let formatter = ISO8601DateFormatter.labStats
-            let resource = parts.dropFirst(6).joined(separator: "/")
-            if pendingBox && resource == "games/9/box" {
-                pendingBox = false
-                return (try JSONSerialization.data(withJSONObject: ["sport": sport, "season": 2026, "gameID": 9, "boxRefreshPending": true]), 503)
+            var sections: [String:Any] = [:]
+            func section(_ name: String, _ rows: [[String:Any]]) {
+                sections[name] = ["schemaVersion":1,"sport":sport,"season":2026,"resource":name,"complete":true,"generation":"1",
+                    "fetchStartedAt":formatter.string(from: instant.addingTimeInterval(-120)),
+                    "freshUntil":formatter.string(from: instant.addingTimeInterval(300)),
+                    "usableUntil":formatter.string(from: instant.addingTimeInterval(600)),"data":rows] as [String:Any]
             }
-            if let conflict, request.url!.path.hasSuffix(conflict) {
-                let notice: [String: Any] = ["code": "source_conflict", "error": "Career history temporarily unavailable",
-                    "conflictID": String(repeating: "a", count: 64), "sport": sport, "season": 2026,
-                    "player": crossedIdentity ? 99 : Int(parts[7]) ?? 0, "phase": String(parts.last!)]
-                return (try JSONSerialization.data(withJSONObject: notice), 409)
-            }
-            var rows: [[String: Any]] = [["sport": sport]]
-            if request.url?.host == "hawks.fixture.invalid", resource == "standings" {
-                rows = (1...30).map { id in
-                    ["team": ["id": id, "conference": id <= 15 ? "East" : "West"],
-                     "wins": 9, "losses": 6, "conference_rank": (id - 1) % 15 + 1]
-                }
-            } else if request.url?.host == "hawks.fixture.invalid" {
-                rows = []
-            } else if sport == "nhl", resource == "players/549/bio" {
-                rows = [["id": 549, "full_name": "Verified Goalie", "position_code": "G"]]
-            } else if sport == "nfl", resource.hasSuffix("/player-totals/regular") {
-                rows = [["player": ["id": Int(parts[7])!, "first_name": "Test", "last_name": "Player"],
-                         "season": 2026, "postseason": false, "passing_yards": 210]]
-            } else if sport == "nfl", resource.hasSuffix("/defense-games/regular"), parts[7] == "1" {
-                return (Data(), 503)
-            } else if sport == "nfl", resource.hasSuffix("/defense-games/regular") {
-                rows = []
-            } else if resource.contains("/career/") {
-                let player = Int(parts[7]) ?? 7
-                rows = [["player": crossedIdentity ? player + 1 : player, "phase": String(parts.last!), "latestCheckedSeason": 2026]]
-            } else if resource.hasSuffix("/box") {
-                rows = [["gameID": 9, "game": ["id": crossedIdentity ? 10 : 9, "season": 2026]]]
-            }
-            let body: [String: Any] = ["schemaVersion": 1, "sport": mismatch ? "other" : sport,
-                "season": Int(parts[5]) ?? 2026, "resource": parts.dropFirst(6).joined(separator: "/"), "complete": true, "generation": "1",
-                "fetchStartedAt": formatter.string(from: instant.addingTimeInterval(-120)),
-                "freshUntil": formatter.string(from: instant.addingTimeInterval(300)),
-                "usableUntil": formatter.string(from: instant.addingTimeInterval(600)), "data": rows]
+            if sport == "nfl", screen.hasSuffix("/home"), let id = Int(parts[5]) {
+                section("teams/\(id)/player-totals/regular", [["player":["id":id,"first_name":"Test","last_name":"Player"],
+                    "season":2026,"postseason":false,"passing_yards":210]])
+                if id != 1 { section("teams/\(id)/defense-games/regular",[]) }
+            } else if request.url?.host == "hawks.fixture.invalid", screen == "standings" {
+                section("standings",(1...30).map { id in ["team":["id":id,"conference":id<=15 ? "East":"West"],"wins":9,"losses":6,"conference_rank":(id-1)%15+1] })
+            } else if screen == "players/549/bio" {
+                section(screen,[["id":549,"full_name":"Verified Goalie","position_code":"G"]])
+            } else if screen.contains("/career/") {
+                section(screen,[["player":crossedIdentity ? 99 : Int(parts[5])!, "phase":String(parts.last!), "latestCheckedSeason":2026]])
+            } else if screen.hasSuffix("/box") {
+                section(screen,[["gameID":9,"game":["id":crossedIdentity ? 10 : 9,"season":2026]]])
+            } else { section(screen,[["sport":sport]]) }
+            let body: [String:Any] = ["schemaVersion":1,"sport":mismatch ? "other":sport,"season":2026,"screen":screen,
+                "generatedAt":formatter.string(from:instant),"sourceFetchedAt":formatter.string(from:instant.addingTimeInterval(-120)),"sections":sections]
             return (try JSONSerialization.data(withJSONObject: body), unavailable ? 503 : 200)
         }
     }

@@ -52,6 +52,9 @@ def main() -> None:
             settings = plistlib.loads(test_run.read_bytes())
             for configuration in settings['TestConfigurations']:
                 for target in configuration['TestTargets']:
+                    if shared := os.environ.get('HUB_SHARED_HTTP_ORIGIN'):
+                        for key in ('EnvironmentVariables', 'TestHostEnvironmentVariables'):
+                            target.setdefault(key, {})['HUB_SHARED_HTTP_ORIGIN'] = shared
                     target.setdefault('EnvironmentVariables', {}).update({
                         'HUB_UNIT_TESTS': '1', 'HUB_HTTP_CACHE_FIXTURE_ORIGIN': origin,
                     })

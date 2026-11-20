@@ -13,6 +13,7 @@ struct HubBallApp: App {
     @State private var model: AppModel?
     init() {
         #if HUB_FOUR_SPORTS
+        HubScreenFiles.registerBackgroundRefresh()
         #if DEBUG
         if ProcessInfo.processInfo.arguments.contains("-reset-four-sport-onboarding"),
            ProcessInfo.processInfo.environment["HUB_FOUR_SPORT_UI_TESTS"] == "1",
@@ -69,7 +70,12 @@ struct HubBallApp: App {
                 else { ProgressView().task { model = AppModel() } }
             }
             .onChange(of: scenePhase) { _, phase in
-                if phase == .background { model?.scheduler.setBackground(true) }
+                if phase == .background {
+                    model?.scheduler.setBackground(true)
+                    #if HUB_FOUR_SPORTS
+                    HubScreenFiles.scheduleRefresh()
+                    #endif
+                }
                 if phase == .active { model?.scheduler.setBackground(false) }
             }
         }

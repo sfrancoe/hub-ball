@@ -72,18 +72,12 @@ struct LabLeadersView: View {
             }
         }
         .sheet(item: $selectedPlayer) { selection in LabPlayerProfileView(selection: selection, session: session) }
-        .onAppear { session.setRosterVisible(allPlayers); session.setFantasyVisible(group == .fantasy) }
-        .onDisappear {
-            session.setRosterVisible(false)
-            // Visibility is cleared by the owning shell; don't restart other jobs.
-            session.scheduler.setVisible(false, observer: "stats", jobs: ["fantasy"])
-        }
+        .onAppear { session.setStatsGroup(roster: allPlayers, fantasy: group == .fantasy) }
         .onChange(of: group) { _, value in
             sort = value.initialSort(for: session.sport)
             ascending = value == .allPlayers
             if allPlayers { scope = 0 }
-            session.setRosterVisible(allPlayers)
-            session.setFantasyVisible(value == .fantasy)
+            session.setStatsGroup(roster: allPlayers, fantasy: value == .fantasy)
         }
     }
     private var statNotes: String {

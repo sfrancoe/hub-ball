@@ -11,7 +11,7 @@ struct NBAGamesView: View {
 
     private var teamGames: [NBAGame] {
         NBASession.mergeSchedule(session.schedule.value?.games ?? [],
-            scoreboard: session.scoreboard.isFresh ? session.scoreboard.value ?? [] : [])
+            scoreboard: session.scoreboard.value ?? [])
     }
     private var games: [NBAGame] {
         if scope == 0 { return teamGames.sorted { $0.date < $1.date } }
@@ -64,7 +64,10 @@ struct NBAGamesView: View {
             }
         }
         .coordinateSpace(name: "\(session.sport.key).games.content")
-        .task(id: session.gamesDate) { _ = await session.load("games-day") }
+        .onChange(of: scope, initial: true) { _, scope in session.setLeagueCalendarVisible(scope != 0) }
+        .onChange(of: session.gamesDate) { _, _ in
+            if scope != 0 { Task { _ = await session.load("games-day") } }
+        }
     }
 
     private var dateNavigation: some View {

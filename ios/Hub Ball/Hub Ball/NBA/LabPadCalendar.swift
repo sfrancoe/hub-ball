@@ -24,7 +24,7 @@ struct LabPadCalendar: View {
     private var palette: LabPadPalette { LabPadPalette() }
     private var isAgenda: Bool { agenda || width < 600 || typeSize.usesExpandedReadingLayout || scope != 0 }
     private var teamGames: [NBAGame] {
-        NBASession.mergeSchedule(session.schedule.value?.games ?? [], scoreboard: session.scoreboard.isFresh ? session.scoreboard.value ?? [] : [])
+        NBASession.mergeSchedule(session.schedule.value?.games ?? [], scoreboard: session.scoreboard.value ?? [])
     }
     private var games: [NBAGame] {
         if scope == 0 { return teamGames }
@@ -60,6 +60,7 @@ struct LabPadCalendar: View {
                 }
             }
         }
+        .onChange(of: scope, initial: true) { _, scope in session.setLeagueCalendarVisible(scope != 0) }
         .task(id: scope == 0 ? "team" : "\(selectedDay.timeIntervalSinceReferenceDate)") {
             if scope != 0 { session.selectGamesDate(selectedDay); _ = await session.load("games-day") }
         }

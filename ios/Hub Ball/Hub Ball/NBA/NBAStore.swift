@@ -72,7 +72,7 @@ import Observation
                     storedValue = saved.value; updated = saved.validity?.fetched ?? saved.date
                     validity = saved.validity; savedSnapshot = true; watchDeadlines()
                 } else if let metadata = saved.validity, expectedTeamID == nil || metadata.teamID == expectedTeamID {
-                    validity = metadata // Preserve the expired state, never its values.
+                    validity = metadata
                 }
             }
         }
@@ -126,6 +126,8 @@ import Observation
     let team: NBATeam
     var sport: LabSport { team.sport }
     let scheduler = RefreshScheduler()
+    private let screenService: HubStatsTransport?
+    private var visiblePage = "today"
     let schedule: NBASection<NBASchedule>
     let scoreboard: NBASection<[NBAGame]>
     var gamesDate = Calendar.current.startOfDay(for: Date())
@@ -173,8 +175,9 @@ import Observation
     private var bdlLeadersLoading = false
     private let sharedStats: LabStatsTransport?
     private var boxes: [String: NBASection<NBABoxScore>] = [:]
-    init(team: NBATeam, provider: (any NBADataProvider)? = nil, newspaperProvider: NBANewspaperProvider = NBANewspaperProvider(), pressProvider: LabPressProvider = LabPressProvider(), newsCacheDirectory: URL? = nil, leaderCacheDirectory: URL? = nil, scheduleCacheDirectory: URL? = nil, standingsCacheDirectory: URL? = nil, playerProvider: BDLPlayers = .forLab, nflPlayerProvider: NFLPlayers = .forLab, mlbPlayerProvider: MLBPlayers = .forLab, nhlPlayerProvider: NHLPlayers = .forLab, sharedStats: LabStatsTransport? = nil, fantasyProvider: NFLFantasyProvider = .shared) {
+    init(team: NBATeam, provider: (any NBADataProvider)? = nil, newspaperProvider: NBANewspaperProvider = NBANewspaperProvider(), pressProvider: LabPressProvider = LabPressProvider(), newsCacheDirectory: URL? = nil, leaderCacheDirectory: URL? = nil, scheduleCacheDirectory: URL? = nil, standingsCacheDirectory: URL? = nil, playerProvider: BDLPlayers = .forLab, nflPlayerProvider: NFLPlayers = .forLab, mlbPlayerProvider: MLBPlayers = .forLab, nhlPlayerProvider: NHLPlayers = .forLab, sharedStats: LabStatsTransport? = nil, fantasyProvider: NFLFantasyProvider = .shared, screenService: HubStatsTransport? = nil) {
         self.sharedStats = sharedStats ?? (LabStatsConfiguration.enabled && team.sport == .nba ? .shared : nil)
+        self.screenService = screenService ?? (provider == nil && HubStatsConfiguration.enabled ? .shared : nil)
         self.team = team
         self.playerProvider = playerProvider
         self.nflPlayerProvider = nflPlayerProvider
@@ -255,7 +258,7 @@ import Observation
     var upcoming: [NBAGame] { schedule.value?.games.filter { !$0.completed && ($0.isLive || $0.date > Date().addingTimeInterval(-6 * 3600)) } ?? [] }
     var homeUpcomingGames: [NBAGame] {
         let games = schedule.value?.games ?? []
-        let currentScores = scoreboard.isFresh ? (scoreboard.value ?? []) : []
+        let currentScores = scoreboard.value ?? []
         return Self.homeUpcoming(Self.mergeSchedule(games, scoreboard: currentScores))
     }
     static func mergeSchedule(_ games: [NBAGame], scoreboard: [NBAGame]) -> [NBAGame] {
@@ -310,25 +313,30 @@ import Observation
     func jobs(_ screen: String) -> [String] {
         switch screen {
         case "today": ["schedule", "scoreboard", "standings", "leaders"]
-        case "games": ["schedule", "scoreboard", "games-day"]
-        case "stats": fantasyVisible ? ["fantasy"] : ["leaders", "conference-leaders"]
+        case "games": leagueCalendarVisible ? ["games-day"] : ["schedule", "scoreboard"]
+        case "stats": fantasyVisible ? ["fantasy"] : fullRosterVisible ? ["leaders", "players"] : ["leaders", "conference-leaders"]
         case "social": !NBASocial.opensTeamOnX && team.hasSocialSource ? ["social"] : []
         default: [screen]
         }
     }
-    func visible(_ screen: String, _ value: Bool) { scheduler.setVisible(value, observer: screen, jobs: jobs(screen)) }
-    private(set) var fullRosterVisible = false
-    func setRosterVisible(_ visible: Bool) {
-        fullRosterVisible = visible
-        self.visible("players", visible)
+    func visible(_ screen: String, _ value: Bool) {
+        if value && ["today", "games", "standings", "stats"].contains(screen) { visiblePage = screen }
+        scheduler.setVisible(value, observer: screen, jobs: jobs(screen))
     }
-    func setFantasyVisible(_ visible: Bool) {
-        guard sport == .nfl, fantasyVisible != visible else { return }
-        fantasyVisible = visible
-        // The shell owns the ordinary stats jobs. Switch the same observer so
-        // Fantasy never downloads all the unrelated season-leader tables.
-        scheduler.setVisible(false, observer: "stats", jobs: ["leaders", "conference-leaders", "fantasy"])
-        scheduler.setVisible(true, observer: "stats", jobs: jobs("stats"))
+    private(set) var leagueCalendarVisible = false
+    func setLeagueCalendarVisible(_ visible: Bool) {
+        guard visible != leagueCalendarVisible else { return }
+        scheduler.setVisible(false, observer: "games", jobs: jobs("games"))
+        leagueCalendarVisible = visible
+        if visiblePage == "games" { scheduler.setVisible(true, observer: "games", jobs: jobs("games")) }
+    }
+    private(set) var fullRosterVisible = false
+    func setStatsGroup(roster: Bool, fantasy: Bool) {
+        guard fullRosterVisible != roster || fantasyVisible != fantasy else { return }
+        scheduler.setVisible(false, observer: "stats", jobs: jobs("stats"))
+        fullRosterVisible = roster
+        fantasyVisible = fantasy
+        if visiblePage == "stats" { scheduler.setVisible(true, observer: "stats", jobs: jobs("stats")) }
     }
     func refresh(_ screen: String) async {
         let sharedHome = sharedStats != nil && sport == .nba && screen == "today"
@@ -350,11 +358,56 @@ import Observation
             }
         }
         await withTaskGroup(of: Void.self) { group in
-            let refreshJobs = jobs(screen) + (screen == "stats" && fullRosterVisible ? ["players"] : [])
+            let refreshJobs = jobs(screen)
             for job in refreshJobs { group.addTask { _ = await self.load(job, force: !sharedHome) } }
         }
     }
     @discardableResult func load(_ job: String, force: Bool = false) async -> Bool {
+        guard let service = screenService, let path = screenPath(for: job) else { return await loadSection(job, force: force) }
+        // Restore the rendered projection before any large file decode or network wait.
+        switch job {
+        case "schedule": await schedule.restore()
+        case "scoreboard": await scoreboard.restore()
+        case "games-day": await gamesDay.restore()
+        case "standings": await standings.restore()
+        case "stats": await stats.restore()
+        case "leaders": await teamLeaders.restore()
+        case "conference-leaders": await conferenceLeaders.restore(); await leagueLeaders.restore()
+        default: break
+        }
+        let saved = await service.savedScreen(path)
+        var displayed = false
+        if let saved {
+            displayed = await HubStatsTransport.$currentScreen.withValue(saved) { await loadSection(job, force: true) }
+        }
+        do {
+            let current = try await service.refreshScreen(path, force: force)
+            try Task.checkCancellation()
+            if displayed, saved?["generatedAt"].string == current["generatedAt"].string { return true }
+            return await HubStatsTransport.$currentScreen.withValue(current) { await loadSection(job, force: true) }
+        } catch {
+            if displayed || APIError.isCancellation(error) { return displayed }
+            return await HubStatsTransport.$currentScreen.withValue(.null) { await loadSection(job, force: false) }
+        }
+    }
+
+    private func screenPath(for job: String) -> String? {
+        guard let teamID = HubScreenFiles.providerID(team) else { return nil }
+        let name: String
+        switch job {
+        case "standings" where visiblePage == "standings": name = "standings"
+        case "games-day": name = "scoreboard/" + BDLNFLParse.day(Calendar.current.startOfDay(for: gamesDate))
+        case "players", "player-stats": name = "teams/\(teamID)/players"
+        case "fantasy": name = "fantasy"
+        case "leaders" where visiblePage == "stats" && fullRosterVisible: name = "teams/\(teamID)/players"
+        case "leaders", "conference-leaders", "stats": name = visiblePage == "stats" ? "stats" : "teams/\(teamID)/home"
+        case "standings", "schedule", "scoreboard": name = "teams/\(teamID)/home"
+        default: return nil
+        }
+        return HubScreenFiles.path(sport: sport, screen: name)
+    }
+
+    private func loadSection(_ job: String, force: Bool) async -> Bool {
         if job == "schedule", sharedStats == nil { await restoreSchedule() }
         if job == "standings", sharedStats == nil {
             await restoreStandings()

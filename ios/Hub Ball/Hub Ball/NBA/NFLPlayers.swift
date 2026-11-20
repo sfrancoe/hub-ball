@@ -318,7 +318,7 @@ actor NFLPlayers {
     func saved(_ id: Int, phase: BDLCareerPhase) async -> NFLCareerSnapshot? {
         guard let data = await cache(id, phase).read(), let saved = try? JSONDecoder().decode(NFLCareerSnapshot.self, from: data),
               saved.complete, client.sharedCacheNamespace == nil || saved.validity?.isUsable(at: .now) == true, saved.latestCheckedSeason <= year,
-              (0..<(30 * 86400)).contains(Date().timeIntervalSince(saved.updated)) else { return nil }
+              (client.sharedCacheNamespace != nil || (0..<(30 * 86400)).contains(Date().timeIntervalSince(saved.updated))) else { return nil }
         return saved
     }
     func career(_ id: Int, phase: BDLCareerPhase, force: Bool,

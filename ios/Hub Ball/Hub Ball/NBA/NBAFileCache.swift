@@ -42,8 +42,9 @@ actor NBAFileCache {
             for (index, file) in files.enumerated() {
                 total += file.1
                 let name = file.0.lastPathComponent
-                let maxAge: TimeInterval = name.hasPrefix("nba-bdl-career-v1-") || name.hasPrefix("nba-nfl-bdl-career-v1-") || name.hasPrefix("nba-mlb-bdl-career-v1-") || name.hasPrefix("nba-nhl-bdl-career-v1-") ? 30 * 86400 : 7 * 86400
-                if index >= 128 || total > 8_388_608 || Date().timeIntervalSince(file.2) > maxAge {
+                let maximumAge: TimeInterval = name.contains("-career-") ? 30 * 86400 : 7 * 86400
+                let expired = !name.contains("hub-shared-v1-") && Date().timeIntervalSince(file.2) > maximumAge
+                if index >= 128 || total > 8_388_608 || expired {
                     try? FileManager.default.removeItem(at: file.0)
                 }
             }

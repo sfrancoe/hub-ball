@@ -53,7 +53,9 @@ nonisolated struct BDLReceipt: Codable, Sendable {
     let data: Data
     let date: Date
     var validity: LabStatsValidity? = nil
-    var json: NBAJSON { get throws { try NBAParse.json(data) } }
+    var parsed: NBAJSON? = nil
+    private enum CodingKeys: String, CodingKey { case data, date, validity }
+    var json: NBAJSON { get throws { if let parsed { return parsed }; return try NBAParse.json(data) } }
 }
 
 /// One account gate for all four sports, with route-isolated caches. No ESPN fallback and no bundled key.

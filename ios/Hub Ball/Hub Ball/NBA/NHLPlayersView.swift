@@ -236,7 +236,7 @@ private struct NHLCareerContent: View {
         } catch {
             guard !Task.isCancelled, !APIError.isCancellation(error) else { return false }
             sourceConflict = (error as? LabStatsError)?.isSourceConflict == true
-            self.error = ((error as? BDLError)?.errorDescription ?? (error as? LabStatsError)?.errorDescription ?? "Career stats are unavailable. Please retry.")
+            self.error = (CareerHistoryRefresh.failureMessage(error))
         }
         loading = false
         return false
