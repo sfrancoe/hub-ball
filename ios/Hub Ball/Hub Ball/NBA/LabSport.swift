@@ -149,7 +149,7 @@ nonisolated enum LabSport: String, CaseIterable, Codable, Sendable {
     }
     func result(_ game: NBAGame, team: String, abbreviated: Bool = true) -> String {
         if game.home.score == game.away.score { return "T" }
-        if game.won(team) == true { return abbreviated ? "W" : "Win" }
+        if game.won(team) == true { return abbreviated ? "W" : "Won" }
         if self == .nhl && (game.home.quarters.count > 3 || game.status.contains("OT") || game.status.contains("SO")) { return "OTL" }
         return abbreviated ? "L" : "Lost"
     }
