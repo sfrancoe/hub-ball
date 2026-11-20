@@ -147,9 +147,10 @@ nonisolated enum LabSport: String, CaseIterable, Codable, Sendable {
         }
         return index < 4 ? "Q\(index + 1)" : "OT\(index - 3)"
     }
-    func result(_ game: NBAGame, team: String) -> String {
+    func result(_ game: NBAGame, team: String, abbreviated: Bool = true) -> String {
         if game.home.score == game.away.score { return "T" }
-        if game.won(team) == true { return "W" }
-        return self == .nhl && (game.home.quarters.count > 3 || game.status.contains("OT") || game.status.contains("SO")) ? "OTL" : "L"
+        if game.won(team) == true { return abbreviated ? "W" : "Win" }
+        if self == .nhl && (game.home.quarters.count > 3 || game.status.contains("OT") || game.status.contains("SO")) { return "OTL" }
+        return abbreviated ? "L" : "Lost"
     }
 }

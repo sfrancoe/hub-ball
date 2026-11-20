@@ -183,7 +183,7 @@ struct NBATodayView: View {
 
     private func scheduleRow(_ game: NBAGame, isResult: Bool) -> some View {
         let opponent = game.opponent(session.team.id)
-        let location = isResult ? session.sport.result(game, team: session.team.id) : (game.home.teamID == session.team.id ? "vs" : "@")
+        let location = isResult ? session.sport.result(game, team: session.team.id, abbreviated: false) : (game.home.teamID == session.team.id ? "vs" : "@")
         let showScore = isResult || game.isLive
         let detail = showScore ? "\(game.side(session.team.id).score.map(String.init) ?? "–")–\(opponent.score.map(String.init) ?? "–")" : scheduleTime(game.date)
         let details = Button { open(game) } label: {
@@ -209,7 +209,8 @@ struct NBATodayView: View {
         return VStack(alignment: .leading, spacing: 6) {
             HStack(alignment: .firstTextBaseline, spacing: 10) {
                 Text(location).fontWeight(isResult ? .bold : .regular)
-                    .frame(width: scheduleLocationWidth, alignment: .leading)
+                    .fixedSize(horizontal: true, vertical: false)
+                    .frame(minWidth: scheduleLocationWidth, alignment: .leading)
                 LabTeamLink(sport: session.sport, teamID: opponent.teamID, identifier: "\(session.sport.key).homeOpponent.\(game.id)") {
                     Text(scheduleOpponent(opponent))
                         .fixedSize(horizontal: false, vertical: true)

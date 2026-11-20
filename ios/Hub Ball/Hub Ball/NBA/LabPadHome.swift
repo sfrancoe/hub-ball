@@ -135,7 +135,7 @@ struct LabPadHome: View {
     private func latestResult(_ game: NBAGame) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             Text("LAST GAME · FINAL").font(.caption.weight(.semibold)).foregroundStyle(palette.secondary)
-            Text("\(session.sport.result(game, team: session.team.id)) · \(game.opponent(session.team.id).name)").font(.subheadline)
+            Text("\(session.sport.result(game, team: session.team.id, abbreviated: false)) · \(game.opponent(session.team.id).name)").font(.subheadline)
         }
     }
     private func score(_ game: NBAGame) -> String { "\(game.side(session.team.id).score.map(String.init) ?? "—")–\(game.opponent(session.team.id).score.map(String.init) ?? "—")" }
