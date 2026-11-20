@@ -226,7 +226,7 @@ import Testing
         #if HUB_FOUR_SPORTS
         // Public Hub Ball rejects prototype-only snapshots. Use an explicitly
         // licensed synthetic fixture to check permitted post preservation.
-        #expect(throws: BDLError.self) {
+        #expect(throws: SocialFeedError.unsupportedSource) {
             try MLBSocialSnapshotProvider.parse(JSONSerialization.data(withJSONObject: value), team: LabSport.mlb.defaultTeam)
         }
         value["source_kind"] = "licensed"
