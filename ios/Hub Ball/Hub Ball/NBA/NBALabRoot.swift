@@ -469,13 +469,10 @@ struct NBAHomeShell: View {
                     .padding(.bottom, 8)
                     .frame(maxWidth: 900).frame(maxWidth: .infinity)
             } else if page == "social" && !NBASocial.opensTeamOnX {
-                VStack(alignment: .leading, spacing: 14) {
-                    LabTeamScopePicker(team: session.team, teamID: $teamID, scope: .constant(0), identifier: "social", showsScopes: false)
-                    NBASocialView(session: session)
-                }
-                .padding(.horizontal, 12)
-                .padding(.vertical, 8)
-                .frame(maxWidth: 900).frame(maxWidth: .infinity)
+                NBASocialView(session: session, teamID: $teamID)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 8)
+                    .frame(maxWidth: 900).frame(maxWidth: .infinity)
             } else {
             ScrollView {
                 VStack(alignment: .leading, spacing: page == "today" ? 8 : ["standings", "games", "stats"].contains(page) ? 10 : 22) {

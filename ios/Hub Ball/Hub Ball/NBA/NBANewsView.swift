@@ -167,53 +167,34 @@ struct TeamXLink: View {
 
 struct NBASocialView: View {
     let session: NBASession
-    @Environment(\.hubContentWidth) private var contentWidth
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Binding var teamID: String
+    @SceneStorage("hub.social.postOrder") private var mode = NBASocial.Mode.recent
+    @Environment(\.dynamicTypeSize) private var typeSize
 
-    private var expanded: Bool { dynamicTypeSize.usesExpandedReadingLayout }
-
+    private var expanded: Bool { typeSize.usesExpandedReadingLayout }
     private var feed: NBASocialFeed? {
         guard let value = session.social.value, value.teamID == session.team.id, value.permitted else { return nil }
         return value
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        let posts = feed?.posts(mode: mode, team: session.team.id) ?? []
+        VStack(alignment: .leading, spacing: 6) {
+            LabTeamScopePicker(team: session.team, teamID: $teamID, scope: .constant(0), identifier: "social", showsScopes: false) {
+                Picker("Post order", selection: $mode) {
+                    Text("Recent").tag(NBASocial.Mode.recent)
+                    Text("Most liked").tag(NBASocial.Mode.popular)
+                }
+                .pickerStyle(.segmented)
+                .accessibilityHint("Most liked shows posts from the past 24 hours")
+                .accessibilityIdentifier("lab.social.order")
+            }
             if session.social.loading && feed == nil { ProgressView("Loading posts…") }
             if let error = session.social.error {
                 Text(error).font(.caption).foregroundStyle(AppColor.amber)
             }
-            GeometryReader { geometry in
-                if dynamicTypeSize.isAccessibilitySize {
-                    ScrollView(.horizontal) {
-                        columns.frame(width: max(geometry.size.width, 660), height: geometry.size.height)
-                    }
-                } else {
-                    columns
-                }
-            }
-        }
-    }
-
-    private var columns: some View {
-        HStack(alignment: .top, spacing: 8) {
-            column(.recent)
-            Rectangle().fill(AppColor.separator).frame(width: 1)
-            column(.popular)
-        }
-    }
-
-    private func column(_ mode: NBASocial.Mode) -> some View {
-        let posts = feed?.posts(mode: mode, team: session.team.id) ?? []
-        let key = mode == .recent ? "recent" : "popular"
-        return VStack(spacing: 8) {
-            Text(mode.rawValue)
-                .font(.subheadline.bold()).foregroundStyle(AppColor.bone)
-                .frame(maxWidth: .infinity).accessibilityAddTraits(.isHeader)
-                .accessibilityIdentifier("lab.social.heading.\(key)")
-            Rectangle().fill(AppColor.amber).frame(height: 2)
             ScrollView {
-                LazyVStack(alignment: .leading, spacing: 8) {
+                LazyVStack(alignment: .leading, spacing: 3) {
                     ForEach(posts) { post in postCard(post, likesDate: feed?.likesDate) }
                     if posts.isEmpty && !session.social.loading && session.social.error == nil {
                         Text(mode == .recent ? "No posts available." : "No posts with verified likes in the past 24 hours.")
@@ -226,92 +207,85 @@ struct NBASocialView: View {
                     }
                 }.frame(maxWidth: .infinity, alignment: .leading)
             }
-            .accessibilityIdentifier("lab.social.scroll.\(key)")
+            .accessibilityIdentifier("lab.social.scroll.\(mode.rawValue)")
             .refreshable { await session.refresh("social") }
-        }.frame(maxWidth: .infinity, alignment: .topLeading)
+            .id(mode)
+        }
     }
 
     private func postCard(_ post: NBASocialPost, likesDate: Date?) -> some View {
         Link(destination: post.url) {
-            VStack(alignment: .leading, spacing: 5) {
-                HStack(spacing: 6) {
+            VStack(alignment: .leading, spacing: 4) {
+                HStack(spacing: 5) {
                     authorAvatar(post)
-                    VStack(alignment: .leading, spacing: 1) {
-                        Text(post.author).font(.caption.bold()).foregroundStyle(AppColor.bone)
+                    Text(post.author).font(.caption.bold()).foregroundStyle(AppColor.bone)
+                        .lineLimit(expanded ? nil : 1).layoutPriority(1)
+                    if !post.handle.isEmpty {
                         Text("@\(post.handle)").font(.caption2).foregroundStyle(AppColor.boneDim)
+                            .lineLimit(expanded ? nil : 1)
                     }
                 }
-                Text(post.published, format: .dateTime.month(.abbreviated).day().year().hour().minute())
-                    .font(expanded ? .caption : .caption2)
-                    .foregroundStyle(AppColor.ink.opacity(0.58))
-                    .accessibilityIdentifier("lab.social.postDate.\(post.id)")
-                Text(post.text)
-                    .font(expanded ? .body : .subheadline)
-                    .lineSpacing(expanded ? 2 : 1)
-                    .fixedSize(horizontal: false, vertical: true)
-                if let quote = post.quotedText, !quote.isEmpty {
-                    quotedPost(post, text: quote)
-                }
-                if let media = post.media, let url = URL.safeWeb(media) {
-                    GeometryReader { geometry in
+                HStack(alignment: .top, spacing: 8) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(post.text)
+                            .font(expanded ? .body : .subheadline)
+                            .lineLimit(expanded ? nil : 3)
+                            .fixedSize(horizontal: false, vertical: true)
+                        if let quote = post.quotedText, !quote.isEmpty {
+                            quotedPost(post, text: quote)
+                        }
+                    }.frame(maxWidth: .infinity, alignment: .leading)
+                    if let media = post.media, let url = URL.safeWeb(media) {
                         AsyncImage(url: url) { image in
                             image.resizable().scaledToFill()
-                        } placeholder: {
-                            ZStack { AppColor.nightRaised; ProgressView().tint(AppColor.red) }
-                        }
-                        .frame(width: geometry.size.width, height: geometry.size.height)
+                        } placeholder: { AppColor.nightCell }
+                        .frame(width: 52, height: 52)
                         .clipped()
+                        .accessibilityHidden(true)
                     }
-                    .frame(height: expanded ? (contentWidth >= 650 ? 210 : 125) : (contentWidth >= 650 ? 160 : 100))
-                    .clipShape(Rectangle())
                 }
-                likesLabel(post, date: likesDate)
+                HStack(spacing: 10) {
+                    Text(post.published, format: .dateTime.month(.abbreviated).day().year().hour().minute())
+                        .foregroundStyle(AppColor.boneDim)
+                        .accessibilityIdentifier("lab.social.postDate.\(post.id)")
+                    if let likes = post.likes, likesDate != nil {
+                        Label(likes == 1 ? "1 like" : "\(likes.formatted()) likes", systemImage: "heart.fill")
+                            .foregroundStyle(AppColor.red)
+                    }
+                }.font(.caption2)
             }
             .foregroundStyle(AppColor.ink)
-            .padding(expanded ? 10 : 8)
+            .padding(.horizontal, 8).padding(.vertical, 6)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(AppColor.nightRaised)
-            .clipShape(Rectangle())
-            .overlay(alignment: .bottom) {
-                if contentWidth < 650 { Rectangle().fill(AppColor.separator).frame(height: 1) }
-            }
-            .panelElevation()
+            .contentShape(Rectangle())
         }
         .buttonStyle(SwipeSafeLinkStyle())
         .accessibilityIdentifier("lab.social.post.\(post.id)")
-    }
-
-    @ViewBuilder private func likesLabel(_ post: NBASocialPost, date: Date?) -> some View {
-        if let likes = post.likes, date != nil {
-            Label("\(likes.formatted()) likes", systemImage: "heart.fill")
-                .font(expanded ? .subheadline.weight(.bold) : .caption.weight(.semibold))
-                .foregroundStyle(AppColor.red)
-        }
     }
 
     private func authorAvatar(_ post: NBASocialPost) -> some View {
         AsyncImage(url: URL.safeWeb(post.avatar ?? "")) { image in
             image.resizable().scaledToFill()
         } placeholder: {
-            ZStack { AppColor.nightRaised; Image(systemName: "person.fill").foregroundStyle(AppColor.navy.opacity(0.55)) }
+            Image(systemName: "person.fill").foregroundStyle(AppColor.boneMuted)
         }
-        .frame(width: expanded ? 34 : 28, height: expanded ? 34 : 28)
+        .frame(width: expanded ? 28 : 20, height: expanded ? 28 : 20)
         .clipShape(Circle())
         .accessibilityHidden(true)
     }
 
     private func quotedPost(_ post: NBASocialPost, text: String) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: 2) {
             if let author = post.quotedAuthor, !author.isEmpty {
                 Text(author + (post.quotedHandle.flatMap { $0.isEmpty ? nil : "  @\($0)" } ?? ""))
-                    .font(.system(size: contentWidth >= 650 ? 12 : 10, weight: .bold))
-                    .foregroundStyle(AppColor.navy)
+                    .font(.caption2.bold()).foregroundStyle(AppColor.boneDim)
             }
-            Text(text).font(expanded ? .subheadline : .caption).lineSpacing(expanded ? 2 : 1)
+            Text(text).font(expanded ? .subheadline : .caption)
+                .lineLimit(expanded ? nil : 2)
         }
-        .padding(expanded ? 8 : 6)
+        .padding(.horizontal, 6).padding(.vertical, 3)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(AppColor.nightCell)
-        .clipShape(Rectangle())
     }
 }

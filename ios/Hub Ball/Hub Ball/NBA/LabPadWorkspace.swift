@@ -39,7 +39,7 @@ struct LabPadWorkspace: View {
                             if page == "social" && !NBASocial.opensTeamOnX {
                                 VStack(alignment: .leading, spacing: 16) {
                                     compactNavigation
-                                    NBASocialView(session: session)
+                                    NBASocialView(session: session, teamID: $teamID)
                                 }.padding(inset)
                             } else {
                                 ScrollView {

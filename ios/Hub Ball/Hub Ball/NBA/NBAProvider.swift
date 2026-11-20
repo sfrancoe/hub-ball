@@ -140,7 +140,7 @@ nonisolated enum NBASocial {
     static let opensTeamOnX = false
     #endif
 
-    enum Mode: String, CaseIterable { case recent = "Most recent", popular = "Most liked · 24h" }
+    enum Mode: String { case recent, popular }
     /// A future approved adapter supplies posts. Missing metrics never become zero
     /// likes, and future-dated / out-of-window posts cannot enter the 24h ranking.
     static func select(_ posts: [NBASocialPost], team: String, mode: Mode, now: Date = .now) -> [NBASocialPost] {

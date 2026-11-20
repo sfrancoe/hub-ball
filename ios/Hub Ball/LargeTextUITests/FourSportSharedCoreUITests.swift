@@ -180,7 +180,7 @@ import XCTest
         }
         app.terminate()
     }
-    func testPrivateXColumnsShowPublishedTeamPostsAcrossSports() throws {
+    func testXFeedSwitchesOrderBesideTeamPickerAcrossSports() throws {
         guard ProcessInfo.processInfo.environment["HUB_FOUR_SPORT_SHARED_UI"] == "1" else {
             throw XCTSkip("Requires the private four-sport build and published team snapshots")
         }
@@ -191,20 +191,35 @@ import XCTest
         for sport in ["nhl", "mlb", "nba", "nfl"] {
             app.buttons["lab.sport.\(sport)"].tap()
             app.buttons["\(sport).tab.social"].tap()
-            let left = app.scrollViews["lab.social.scroll.recent"]
-            let right = app.scrollViews["lab.social.scroll.popular"]
-            XCTAssertTrue(left.waitForExistence(timeout: 8))
-            XCTAssertTrue(right.exists)
-            XCTAssertLessThanOrEqual(left.frame.maxX, right.frame.minX)
+            let order = app.segmentedControls["lab.social.order"]
+            XCTAssertTrue(order.waitForExistence(timeout: 8))
+            let team = app.buttons["\(sport).social.chooseTeam"]
+            XCTAssertLessThanOrEqual(team.frame.maxX, order.frame.minX + 1)
+            XCTAssertLessThan(abs(team.frame.midY - order.frame.midY), 5)
+            order.buttons["Recent"].tap()
+            let recent = app.scrollViews["lab.social.scroll.recent"]
+            let popular = app.scrollViews["lab.social.scroll.popular"]
             let posts = NSPredicate(format: "identifier BEGINSWITH %@", "lab.social.post.")
-            XCTAssertTrue(left.descendants(matching: .any).matching(posts).firstMatch.waitForExistence(timeout: 20))
-            if sport == "nhl" {
-                XCTAssertTrue(right.descendants(matching: .any).matching(posts).firstMatch.waitForExistence(timeout: 10))
-            }
+            let first = recent.descendants(matching: .any).matching(posts).firstMatch
+            XCTAssertTrue(first.waitForExistence(timeout: 20))
+            XCTAssertFalse(popular.exists)
+            XCTAssertGreaterThan(first.frame.width, app.frame.width * 0.8)
             let image = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
-            image.name = "\(sport)-private-x-columns"
+            image.name = "\(sport)-x-recent"
             image.lifetime = .keepAlways
             add(image)
+            order.buttons["Most liked"].tap()
+            XCTAssertTrue(popular.waitForExistence(timeout: 8))
+            XCTAssertFalse(recent.exists)
+            let top = popular.descendants(matching: .any).matching(posts).firstMatch
+            let empty = popular.staticTexts["No posts with verified likes in the past 24 hours."]
+            XCTAssertTrue(top.exists || empty.exists)
+            if sport == "nba" {
+                let ranked = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+                ranked.name = "nba-x-most-liked"
+                ranked.lifetime = .keepAlways
+                add(ranked)
+            }
         }
     }
     func testFourSportStandingsAndKeyFreeSettings() throws { try verify(large: false) }
