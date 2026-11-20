@@ -180,44 +180,32 @@ import XCTest
         }
         app.terminate()
     }
-    func testXTabOffersSelectedTeamLinksAcrossSports() throws {
+    func testPrivateXColumnsShowPublishedTeamPostsAcrossSports() throws {
         guard ProcessInfo.processInfo.environment["HUB_FOUR_SPORT_SHARED_UI"] == "1" else {
-            throw XCTSkip("Requires the four-sport beta configuration")
+            throw XCTSkip("Requires the private four-sport build and published team snapshots")
         }
         continueAfterFailure = false
         let app = makeApp()
         app.launchArguments = ["-hubFourSportMigrationVersion", "1", "-hubFourSportCompletedOnboarding", "YES"]
         launch(app)
-        for (sport, team, fullName) in [("mlb", "Cubs", "Chicago Cubs"), ("nba", "Knicks", "New York Knicks"), ("nfl", "Bills", "Buffalo Bills"), ("nhl", "Bruins", "Boston Bruins")] {
-            let selector = app.buttons["lab.sport.\(sport)"]
-            XCTAssertTrue(selector.waitForExistence(timeout: 10))
-            selector.tap()
+        for sport in ["nhl", "mlb", "nba", "nfl"] {
+            app.buttons["lab.sport.\(sport)"].tap()
             app.buttons["\(sport).tab.social"].tap()
-            app.buttons["\(sport).social.chooseTeam"].tap()
-            let choice = app.buttons[fullName]
-            for _ in 0..<4 where !choice.isHittable {
-                app.swipeUp()
+            let left = app.scrollViews["lab.social.scroll.recent"]
+            let right = app.scrollViews["lab.social.scroll.popular"]
+            XCTAssertTrue(left.waitForExistence(timeout: 8))
+            XCTAssertTrue(right.exists)
+            XCTAssertLessThanOrEqual(left.frame.maxX, right.frame.minX)
+            let posts = NSPredicate(format: "identifier BEGINSWITH %@", "lab.social.post.")
+            XCTAssertTrue(left.descendants(matching: .any).matching(posts).firstMatch.waitForExistence(timeout: 20))
+            if sport == "nhl" {
+                XCTAssertTrue(right.descendants(matching: .any).matching(posts).firstMatch.waitForExistence(timeout: 10))
             }
-            XCTAssertTrue(choice.isHittable)
-            choice.tap()
-            let link = app.descendants(matching: .any)["\(sport).social.teamLink"]
-            XCTAssertTrue(link.waitForExistence(timeout: 5))
-            XCTAssertTrue(link.isHittable)
-            XCTAssertEqual(link.label, "Open \(team) on X")
-            XCTAssertFalse(app.segmentedControls["\(sport).social.mode"].exists)
             let image = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
-            image.name = "\(sport)-team-x-link"
+            image.name = "\(sport)-private-x-columns"
             image.lifetime = .keepAlways
             add(image)
-            if sport == "nfl" {
-                app.buttons["nfl.social.chooseTeam"].tap()
-                app.buttons["Chicago Bears"].tap()
-                XCTAssertEqual(link.label, "Open Bears on X")
-            }
         }
-        app.links["nhl.social.teamLink"].tap()
-        let browser = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
-        XCTAssertTrue(browser.wait(for: .runningForeground, timeout: 10))
     }
     func testFourSportStandingsAndKeyFreeSettings() throws { try verify(large: false) }
     func testFourSportStandingsAndKeyFreeSettingsAtLargestText() throws { try verify(large: true) }

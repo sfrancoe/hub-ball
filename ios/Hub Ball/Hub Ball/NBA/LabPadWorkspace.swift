@@ -35,13 +35,22 @@ struct LabPadWorkspace: View {
                 NavigationStack {
                     GeometryReader { geometry in
                         let inset: CGFloat = geometry.size.width < 600 ? 16 : 28
-                        ScrollView {
-                            VStack(alignment: .leading, spacing: 24) {
-                                compactNavigation
-                                pageContent(width: max(0, geometry.size.width - inset * 2))
+                        Group {
+                            if page == "social" && !NBASocial.opensTeamOnX {
+                                VStack(alignment: .leading, spacing: 16) {
+                                    compactNavigation
+                                    NBASocialView(session: session)
+                                }.padding(inset)
+                            } else {
+                                ScrollView {
+                                    VStack(alignment: .leading, spacing: 24) {
+                                        compactNavigation
+                                        pageContent(width: max(0, geometry.size.width - inset * 2))
+                                    }
+                                    .padding(inset)
+                                    .frame(maxWidth: .infinity, alignment: .topLeading)
+                                }
                             }
-                            .padding(inset)
-                            .frame(maxWidth: .infinity, alignment: .topLeading)
                         }
                         .background(palette.background)
                         .refreshable { await session.refresh(page) }
@@ -210,11 +219,7 @@ struct LabPadWorkspace: View {
         case "games": LabPadCalendar(session: session, width: width, open: { selectedGame = $0 })
         case "news": LabPadNews(session: session, width: width)
         default:
-            if NBASocial.opensTeamOnX {
-                TeamXLink(team: session.team)
-            } else {
-                LabPadSocial(session: session, width: width)
-            }
+            TeamXLink(team: session.team)
         }
     }
     private func selectTeam(_ sport: LabSport, _ id: String) {

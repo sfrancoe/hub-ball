@@ -468,6 +468,14 @@ struct NBAHomeShell: View {
                     .padding(.top, topInset)
                     .padding(.bottom, 8)
                     .frame(maxWidth: 900).frame(maxWidth: .infinity)
+            } else if page == "social" && !NBASocial.opensTeamOnX {
+                VStack(alignment: .leading, spacing: 14) {
+                    LabTeamScopePicker(team: session.team, teamID: $teamID, scope: .constant(0), identifier: "social", showsScopes: false)
+                    NBASocialView(session: session)
+                }
+                .padding(.horizontal, 12)
+                .padding(.vertical, 8)
+                .frame(maxWidth: 900).frame(maxWidth: .infinity)
             } else {
             ScrollView {
                 VStack(alignment: .leading, spacing: page == "today" ? 8 : ["standings", "games", "stats"].contains(page) ? 10 : 22) {
@@ -478,12 +486,8 @@ struct NBAHomeShell: View {
                     case "stats":
                         LabLeadersView(session: session, teamID: $teamID)
                     default:
-                        if NBASocial.opensTeamOnX {
-                            LabTeamScopePicker(team: session.team, teamID: $teamID, scope: .constant(0), identifier: "social", showsScopes: false)
-                            TeamXLink(team: session.team)
-                        } else {
-                            NBASocialView(session: session, teamID: $teamID)
-                        }
+                        LabTeamScopePicker(team: session.team, teamID: $teamID, scope: .constant(0), identifier: "social", showsScopes: false)
+                        TeamXLink(team: session.team)
                     }
                     if !(page == "social" && NBASocial.opensTeamOnX) && page != "games" && !(page == "standings" && session.sport == .nfl) && (page != "today" || session.usesBDL) {
                         Text(["news", "social"].contains(page) ? "News and social · separate sources" : session.usesBDL ? "\(session.sport.rawValue) data · BALLDONTLIE" : "\(session.sport.rawValue) data · ESPN")
@@ -507,6 +511,7 @@ struct NBAHomeShell: View {
                     guard !(page == "today" && topFiveFrame.contains(value.startLocation)),
                           page != "stats",
                           page != "news",
+                          !(page == "social" && typeSize.isAccessibilitySize),
                           !(page == "games" && typeSize.isAccessibilitySize),
                           abs(value.translation.width) >= 64,
                           abs(value.translation.width) > abs(value.translation.height) * 1.35,

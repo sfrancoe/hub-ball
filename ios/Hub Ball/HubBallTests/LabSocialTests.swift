@@ -12,7 +12,7 @@ import Testing
         #expect(!NBASocialFeed.permits("browser-lab", labBuild: false))
     }
     #if HUB_FOUR_SPORTS
-    @Test @MainActor func releaseReportsUnavailableSocialSourceAcrossSports() async throws {
+    @Test @MainActor func enforcesBuildSourcePolicyAcrossSports() async throws {
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: directory) }
         let samples: [(LabSport, String)] = [(.mlb, "CHC"), (.nfl, "CHI"), (.nba, "NY"), (.nfl, "BUF"), (.nhl, "BOS")]
@@ -32,9 +32,15 @@ import Testing
                 try NBASocialSnapshotProvider.validate(feed, team: team)
                 return feed
             }
+            #if DEBUG && HUB_PRIVATE_X_FEEDS
+            #expect(loaded)
+            #expect(section.value?.teamID == team.id)
+            #expect(section.error == nil)
+            #else
             #expect(!loaded)
             #expect(section.value == nil)
             #expect(section.error == "In-app X posts are unavailable for this team in this build.")
+            #endif
         }
     }
     #endif
@@ -99,7 +105,7 @@ import Testing
                 #expect(url.scheme == "https" && url.host == "x.com")
                 #expect(url.path.count > 1 && url.query == nil)
                 #expect(urls.insert(url).inserted)
-                #if HUB_FOUR_SPORTS
+                #if HUB_X_TEAM_LINKS
                 #expect(NBASession(team: team).jobs("social").isEmpty)
                 #else
                 #expect(NBASession(team: team).jobs("social") == ["social"])

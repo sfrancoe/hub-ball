@@ -223,7 +223,7 @@ import Testing
         let now = ISO8601DateFormatter().string(from: Date()), recent = ISO8601DateFormatter().string(from: Date().addingTimeInterval(-3600))
         let post: [String: Any] = ["id": "123", "text": "Original post", "author": "Red Sox", "handle": "RedSox", "url": "https://x.com/RedSox/status/123", "published": recent, "likes": 7]
         var value: [String: Any] = ["generated_at": now, "likes_as_of": now, "sport": "mlb", "team_id": "2", "source_kind": "syndication-lab", "source_url": "https://x.com/i/lists/1431748439818346496", "recent": [post], "popular": [post]]
-        #if HUB_FOUR_SPORTS
+        #if HUB_X_TEAM_LINKS
         // Public Hub Ball rejects prototype-only snapshots. Use an explicitly
         // licensed synthetic fixture to check permitted post preservation.
         #expect(throws: SocialFeedError.unsupportedSource) {
