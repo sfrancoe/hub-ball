@@ -219,7 +219,7 @@ nonisolated struct NBASocialFeed: Codable, Sendable {
         !["syndication-lab", "browser-lab"].contains(kind) || labBuild
     }
     var permitted: Bool {
-        #if HUB_NBA_PROTOTYPE || (DEBUG && HUB_PRIVATE_X_FEEDS)
+        #if HUB_TESTFLIGHT_X_FEEDS || HUB_NBA_PROTOTYPE || (DEBUG && HUB_PRIVATE_X_FEEDS)
         Self.permits(sourceKind, labBuild: true)
         #else
         Self.permits(sourceKind, labBuild: false)

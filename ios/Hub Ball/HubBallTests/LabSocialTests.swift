@@ -32,7 +32,7 @@ import Testing
                 try NBASocialSnapshotProvider.validate(feed, team: team)
                 return feed
             }
-            #if DEBUG && HUB_PRIVATE_X_FEEDS
+            #if HUB_TESTFLIGHT_X_FEEDS || (DEBUG && HUB_PRIVATE_X_FEEDS)
             #expect(loaded)
             #expect(section.value?.teamID == team.id)
             #expect(section.error == nil)

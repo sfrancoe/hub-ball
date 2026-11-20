@@ -245,7 +245,7 @@ import Testing
         #expect(NBASocialFeed.permits("syndication-lab", labBuild: true))
         #expect(!NBASocialFeed.permits("syndication-lab", labBuild: false))
         #expect(NBASocialFeed.permits("licensed", labBuild: false))
-        #if HUB_NBA_PROTOTYPE || (DEBUG && HUB_PRIVATE_X_FEEDS)
+        #if HUB_TESTFLIGHT_X_FEEDS || HUB_NBA_PROTOTYPE || (DEBUG && HUB_PRIVATE_X_FEEDS)
         #expect(feed.permitted)
         let post = try #require(feed.posts(mode: .recent, team: "2").first)
         #expect(post.quotedHandle == "quoted")

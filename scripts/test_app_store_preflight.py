@@ -59,6 +59,14 @@ class EndpointTests(unittest.TestCase):
         self.assertEqual(allowed.status, 'PASS')
         self.assertEqual(allowed.name, 'X snapshot source')
 
+    @patch.object(preflight, 'release_configurations', return_value=[{
+        'CONFIGURATION': 'Release', 'SWIFT_ACTIVE_COMPILATION_CONDITIONS': 'HUB_FOUR_SPORTS HUB_TESTFLIGHT_X_FEEDS'
+    }])
+    def test_testflight_feed_build_checks_snapshot_source(self, _configs):
+        url = 'https://raw.githubusercontent.com/sfrancoe/hub-ball/lab-data/nba-x/data/nba'
+        self.assertEqual(self.check(url, b'{"source_kind":"syndication-lab"}').status, 'PASS')
+        self.assertEqual(self.check(url, b'{}').status, 'FAIL')
+
     def test_team_link_beta_does_not_request_lab_snapshots(self):
         url = 'https://raw.githubusercontent.com/sfrancoe/hub-ball/lab-data/nba-x/data/nba'
         with patch.object(preflight, 'discovered_urls', return_value=[url]), patch.object(preflight, 'fetch_url') as fetch:

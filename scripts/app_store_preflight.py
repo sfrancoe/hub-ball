@@ -387,6 +387,7 @@ def fetch_url(url: str, fallback: bool = False) -> tuple[int, bytes]:
 def check_live_endpoints() -> list[Check]:
     configs = release_configurations()
     team_links = any(settings.get("CONFIGURATION") == "Release" and "HUB_X_TEAM_LINKS" in compilation_flags(settings) for settings in configs)
+    beta_feeds = any(settings.get("CONFIGURATION") == "Release" and "HUB_TESTFLIGHT_X_FEEDS" in compilation_flags(settings) for settings in configs)
     checks: list[Check] = []
     for url in discovered_urls():
         if url in PAID_OR_METERED_ENDPOINTS:
@@ -446,7 +447,7 @@ def check_live_endpoints() -> list[Check]:
             kind = parsed.get("source_kind") if isinstance(parsed, dict) else None
             if not isinstance(kind, str) or not kind.strip():
                 checks.append(result("FAIL", "X snapshot source", f"{probe_url} has no source kind"))
-            elif kind in {"syndication-lab", "browser-lab"}:
+            elif kind in {"syndication-lab", "browser-lab"} and not beta_feeds:
                 checks.append(result("FAIL", "X snapshot source", f"{probe_url} uses {kind}, which the release app rejects"))
             else:
                 checks.append(result("PASS", "X snapshot source", f"{probe_url} declares {kind}"))
