@@ -188,6 +188,13 @@ class FourSportConfigurationTests(unittest.TestCase):
         configurations[0]["SWIFT_ACTIVE_COMPILATION_CONDITIONS"] = ["$(inherited)", "HUB_FOUR_SPORTS"]
         self.assertEqual(self.check(configurations).status, "PASS")
 
+    def test_scoped_beta_feed_matches_the_native_route_contract(self):
+        host = "https://private.hubballfeeds.app/private/"
+        self.assertEqual(self.check(self.configurations(host + "a" * 48)).status, "PASS")
+        for origin in (host + "a" * 47, host + "a" * 48 + "/", host + "x" * 48,
+                       "https://other.example.org/private/" + "a" * 48):
+            self.assertEqual(self.check(self.configurations(origin)).status, "FAIL")
+
     def test_missing_inconsistent_or_private_configuration_fails(self):
         configurations = self.configurations()
         del configurations[1]["HUB_SHARED_STATS_ORIGIN"]

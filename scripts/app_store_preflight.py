@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import json
 import ipaddress
+import os
 import plistlib
 import re
 import subprocess
@@ -119,12 +120,27 @@ def application_configurations(project_file: Path) -> list[dict]:
     if len(apps) != 1:
         raise ValueError('Expected exactly one application target')
     configurations = objects[apps[0]['buildConfigurationList']]['buildConfigurations']
-    return [objects[configuration]['buildSettings'] for configuration in configurations]
+    return [dict(objects[key]['buildSettings'], CONFIGURATION=objects[key].get('name')) for key in configurations]
 
 
 def application_settings_text(project_file: Path) -> str:
     return '\n'.join(f'{key} = {value};' for settings in application_configurations(project_file)
                      for key, value in settings.items())
+
+
+def release_configurations() -> list[dict]:
+    """Use Xcode's effective values when the archive supplies an xcconfig."""
+    if not os.environ.get("XCODE_XCCONFIG_FILE"):
+        return application_configurations(PBXPROJ)
+    configs = []
+    for name in ("Debug", "Release"):
+        output = subprocess.check_output([
+            "xcodebuild", "-project", str(PROJECT), "-target", "Hub Ball",
+            "-configuration", name, "-sdk", "iphoneos", "-showBuildSettings", "-json",
+        ])
+        target, = [row for row in json.loads(output) if row["target"] == "Hub Ball"]
+        configs.append(target["buildSettings"])
+    return configs
 
 
 def compilation_flags(settings: dict) -> set[str]:
@@ -145,7 +161,8 @@ def check_four_sport_configuration(configurations: list[dict], info_plist: Path)
             raise ValueError('Missing or inconsistent service origin')
         parts = urllib.parse.urlsplit(origins[0])
         host = parts.hostname or ''
-        if parts.scheme != 'https' or not host or parts.username is not None or parts.password is not None or '?' in origins[0] or '#' in origins[0] or parts.path not in ('', '/'):
+        scoped_feed = host == 'private.hubballfeeds.app' and re.fullmatch(r'/private/[0-9a-f]{48}', parts.path)
+        if parts.scheme != 'https' or not host or parts.username is not None or parts.password is not None or '?' in origins[0] or '#' in origins[0] or (parts.path not in ('', '/') and not scoped_feed):
             raise ValueError('Plain HTTPS service origin required')
         _ = parts.port  # Reject malformed ports before archiving.
         if host == 'localhost' or host.endswith(('.localhost', '.local', '.invalid', '.test', '.example')):
@@ -368,8 +385,8 @@ def fetch_url(url: str, fallback: bool = False) -> tuple[int, bytes]:
 
 
 def check_live_endpoints() -> list[Check]:
-    configs = application_configurations(PBXPROJ)
-    team_links = bool(configs) and all("HUB_X_TEAM_LINKS" in compilation_flags(settings) for settings in configs)
+    configs = release_configurations()
+    team_links = any(settings.get("CONFIGURATION") == "Release" and "HUB_X_TEAM_LINKS" in compilation_flags(settings) for settings in configs)
     checks: list[Check] = []
     for url in discovered_urls():
         if url in PAID_OR_METERED_ENDPOINTS:
@@ -543,7 +560,7 @@ def main() -> int:
     project_text = application_settings_text(PBXPROJ)
     checks = [result("PASS", "Xcode project", str(PROJECT.relative_to(ROOT)))]
     checks.extend(check_project_settings(project_text))
-    checks.append(check_four_sport_configuration(application_configurations(PBXPROJ), SOURCE_ROOT / 'Info.plist'))
+    checks.append(check_four_sport_configuration(release_configurations(), SOURCE_ROOT / 'Info.plist'))
     checks.append(check_app_icon())
     checks.append(check_privacy_manifest())
     checks.extend(check_metadata())
