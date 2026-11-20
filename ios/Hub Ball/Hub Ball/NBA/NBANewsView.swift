@@ -165,6 +165,12 @@ struct TeamXLink: View {
     }
 }
 
+private enum XPostColor {
+    static let card = Color(hubHex: "#E0E3E6")
+    static let inset = Color(hubHex: "#CCD1D6")
+    static let metadata = Color(hubHex: "#394149")
+}
+
 struct NBASocialView: View {
     let session: NBASession
     @Binding var teamID: String
@@ -218,10 +224,10 @@ struct NBASocialView: View {
             VStack(alignment: .leading, spacing: 4) {
                 HStack(spacing: 5) {
                     authorAvatar(post)
-                    Text(post.author).font(.caption.bold()).foregroundStyle(AppColor.bone)
+                    Text(post.author).font(.caption.bold()).foregroundStyle(.black)
                         .lineLimit(expanded ? nil : 1).layoutPriority(1)
                     if !post.handle.isEmpty {
-                        Text("@\(post.handle)").font(.caption2).foregroundStyle(AppColor.boneDim)
+                        Text("@\(post.handle)").font(.caption2).foregroundStyle(XPostColor.metadata)
                             .lineLimit(expanded ? nil : 1)
                     }
                 }
@@ -238,7 +244,7 @@ struct NBASocialView: View {
                     if let media = post.media, let url = URL.safeWeb(media) {
                         AsyncImage(url: url) { image in
                             image.resizable().scaledToFill()
-                        } placeholder: { AppColor.nightCell }
+                        } placeholder: { XPostColor.inset }
                         .frame(width: 52, height: 52)
                         .clipped()
                         .accessibilityHidden(true)
@@ -246,18 +252,18 @@ struct NBASocialView: View {
                 }
                 HStack(spacing: 10) {
                     Text(post.published, format: .dateTime.month(.abbreviated).day().year().hour().minute())
-                        .foregroundStyle(AppColor.boneDim)
+                        .foregroundStyle(XPostColor.metadata)
                         .accessibilityIdentifier("lab.social.postDate.\(post.id)")
                     if let likes = post.likes, likesDate != nil {
                         Label(likes == 1 ? "1 like" : "\(likes.formatted()) likes", systemImage: "heart.fill")
-                            .foregroundStyle(AppColor.red)
+                            .foregroundStyle(XPostColor.metadata)
                     }
                 }.font(.caption2)
             }
-            .foregroundStyle(AppColor.ink)
+            .foregroundStyle(.black)
             .padding(.horizontal, 8).padding(.vertical, 6)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(AppColor.nightRaised)
+            .background(XPostColor.card, in: RoundedRectangle(cornerRadius: 7))
             .contentShape(Rectangle())
         }
         .buttonStyle(SwipeSafeLinkStyle())
@@ -268,7 +274,7 @@ struct NBASocialView: View {
         AsyncImage(url: URL.safeWeb(post.avatar ?? "")) { image in
             image.resizable().scaledToFill()
         } placeholder: {
-            Image(systemName: "person.fill").foregroundStyle(AppColor.boneMuted)
+            Image(systemName: "person.fill").foregroundStyle(XPostColor.metadata)
         }
         .frame(width: expanded ? 28 : 20, height: expanded ? 28 : 20)
         .clipShape(Circle())
@@ -279,13 +285,13 @@ struct NBASocialView: View {
         VStack(alignment: .leading, spacing: 2) {
             if let author = post.quotedAuthor, !author.isEmpty {
                 Text(author + (post.quotedHandle.flatMap { $0.isEmpty ? nil : "  @\($0)" } ?? ""))
-                    .font(.caption2.bold()).foregroundStyle(AppColor.boneDim)
+                    .font(.caption2.bold()).foregroundStyle(XPostColor.metadata)
             }
             Text(text).font(expanded ? .subheadline : .caption)
                 .lineLimit(expanded ? nil : 2)
         }
         .padding(.horizontal, 6).padding(.vertical, 3)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(AppColor.nightCell)
+        .background(XPostColor.inset, in: RoundedRectangle(cornerRadius: 4))
     }
 }
