@@ -92,7 +92,7 @@ struct NBALabLegacyRoot: View {
     private var phoneContent: some View {
         VStack(spacing: 0) {
             HStack(spacing: 10) {
-                ForEach([LabSport.nhl, .mlb, .nba, .nfl], id: \.self) { item in
+                ForEach([LabSport.mlb, .nhl, .nba, .nfl], id: \.self) { item in
                     Button {
                         if sport != item.rawValue { page = "today"; sport = item.rawValue }
                     } label: {
