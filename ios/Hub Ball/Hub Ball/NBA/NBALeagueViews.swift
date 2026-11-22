@@ -24,7 +24,9 @@ struct NBAGamesView: View {
     private var teamRecords: [String: String] {
         guard session.sport == .nfl else { return [:] }
         return (session.standings.value ?? []).reduce(into: [:]) { records, standing in
-            records[standing.id] = session.sport.record(standing)
+            records[standing.id] = standing.ties == "0"
+                ? "\(standing.wins)–\(standing.losses)"
+                : session.sport.record(standing)
         }
     }
 
