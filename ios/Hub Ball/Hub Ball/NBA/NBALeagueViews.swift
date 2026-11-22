@@ -21,8 +21,15 @@ struct NBAGamesView: View {
         }
     }
     private var groups: [LabGameDay] { LabGameDay.group(games) }
+    private var teamRecords: [String: String] {
+        guard session.sport == .nfl else { return [:] }
+        return (session.standings.value ?? []).reduce(into: [:]) { records, standing in
+            records[standing.id] = session.sport.record(standing)
+        }
+    }
 
     var body: some View {
+        let records = teamRecords
         VStack(alignment: .leading, spacing: 10) {
             LabTeamScopePicker(team: session.team, teamID: $teamID, scope: $scope, identifier: "games")
             if scope == 0 {
@@ -36,7 +43,8 @@ struct NBAGamesView: View {
                 }
             }
             if scope == 0 {
-                LabTeamCalendar(games: games, sport: session.sport, teamID: session.team.id, open: open, availableHeight: availableHeight.map { max(0, $0 - calendarOffset) })
+                LabTeamCalendar(games: games, sport: session.sport, teamID: session.team.id, open: open,
+                                availableHeight: availableHeight.map { max(0, $0 - calendarOffset) }, teamRecords: records)
                     .id("\(session.sport.key):\(session.team.id)")
                     .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named("\(session.sport.key).games.content")).minY } action: { calendarOffset = $0 }
             } else {
@@ -48,7 +56,8 @@ struct NBAGamesView: View {
                             .accessibilityAddTraits(.isHeader)
                         VStack(spacing: 0) {
                             ForEach(group.games) { game in
-                                LabCompactGameRow(game: game, favorite: session.team.id, sport: session.sport, open: { open(game) })
+                                LabCompactGameRow(game: game, favorite: session.team.id, sport: session.sport,
+                                                  teamRecords: records, open: { open(game) })
                                     .accessibilityIdentifier("\(session.sport.key).games.row.\(game.id)")
                                 Divider().overlay(AppColor.rule)
                             }
@@ -109,6 +118,7 @@ private struct LabCompactGameRow: View {
     let game: NBAGame
     let favorite: String
     let sport: LabSport
+    let teamRecords: [String: String]
     let open: () -> Void
     @Environment(\.dynamicTypeSize) private var typeSize
     private var status: String {
@@ -143,10 +153,10 @@ private struct LabCompactGameRow: View {
             ForEach([game.away, game.home], id: \.teamID) { side in
                 HStack(spacing: 8) {
                     LabTeamLink(sport: sport, teamID: side.teamID) {
-                        Text(sport.team(side.teamID)?.name ?? side.name)
+                        teamLabel(side)
                             .font(.subheadline.weight(side.teamID == favorite ? .bold : .regular))
                             .foregroundStyle(side.teamID == favorite ? AppColor.amber : AppColor.bone)
-                            .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
+                            .lineLimit(typeSize.isAccessibilitySize ? nil : sport == .nfl ? 2 : 1)
                             .frame(maxWidth: .infinity, alignment: .leading)
                     }
                     Button(action: open) {
@@ -161,6 +171,26 @@ private struct LabCompactGameRow: View {
                         .accessibilityLabel("Game details: \(side.name), \(side.score.map(String.init) ?? "no score")")
                 }
             }
+        }
+    }
+    @ViewBuilder private func teamLabel(_ side: NBASide) -> some View {
+        let name = sport.team(side.teamID)?.name ?? side.name
+        if let record = teamRecords[side.teamID] {
+            let recordLabel = Text("(\(record))").font(.caption).foregroundStyle(AppColor.boneDim).monospacedDigit()
+            ViewThatFits(in: .horizontal) {
+                HStack(alignment: .firstTextBaseline, spacing: 4) {
+                    Text(name)
+                    recordLabel
+                }
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(name)
+                    recordLabel
+                }
+            }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("\(name) (\(record))")
+        } else {
+            Text(name)
         }
     }
     private var gameDetails: some View {

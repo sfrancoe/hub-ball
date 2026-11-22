@@ -72,6 +72,31 @@ import Testing
         #expect(reopened.standings.isFresh)
     }
 
+    @Test @MainActor func nflGamesRefreshLoadsLeagueRecordsInBothScheduleLayouts() async throws {
+        let now = Date()
+        HubTransportStub.state.reset(at: now)
+        let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let service = transport(origin: "https://nfl-games.fixture.invalid", directory: directory, clock: HubTransportClock(now))
+        let client = BDLClient(directory: directory, credential: { nil }, shared: service)
+        let session = NBASession(team: LabSport.nfl.defaultTeam, provider: BDLNFLProvider(client: client),
+                                 standingsCacheDirectory: directory, screenService: service)
+        session.scheduler.setBackground(true)
+        session.visible("games", true)
+        defer { session.visible("games", false) }
+
+        await session.refresh("games")
+        #expect(session.standings.value?.count == 32)
+        #expect(session.standing.map(LabSport.nfl.record) == "5–4–1")
+        #expect(HubTransportStub.state.requests.contains { $0.url?.path.hasSuffix("/teams/1/home.json") == true })
+
+        session.setLeagueCalendarVisible(true)
+        await session.refresh("games")
+        #expect(HubTransportStub.state.requests.contains { $0.url?.path.hasSuffix("/standings.json") == true })
+        let opponent = try #require(session.standings.value?.first { $0.id != session.team.id && $0.conference == "NFC" })
+        #expect(LabSport.nfl.record(opponent) == "6–4–1")
+    }
+
     @Test func mapsFiniteRoutesForAllFourSportsAndRejectsProviderProxyShapes() throws {
         for sport in LabSport.allCases {
             let route = try HubStatsRoute("/\(sport.key)/v1/games?team_ids[]=2&seasons[]=2026&per_page=100", now: instant)
@@ -262,15 +287,22 @@ private nonisolated final class HubTransportState: @unchecked Sendable {
             recorded.append(request)
             let parts = request.url!.deletingPathExtension().path.split(separator: "/")
             let sport = String(parts[1]), screen = parts.dropFirst(4).joined(separator: "/")
+            let season = Int(parts[3]) ?? 2026
             let formatter = ISO8601DateFormatter.labStats
             var sections: [String:Any] = [:]
             func section(_ name: String, _ rows: [[String:Any]]) {
-                sections[name] = ["schemaVersion":1,"sport":sport,"season":2026,"resource":name,"complete":true,"generation":"1",
+                sections[name] = ["schemaVersion":1,"sport":sport,"season":season,"resource":name,"complete":true,"generation":"1",
                     "fetchStartedAt":formatter.string(from: instant.addingTimeInterval(-120)),
                     "freshUntil":formatter.string(from: instant.addingTimeInterval(300)),
                     "usableUntil":formatter.string(from: instant.addingTimeInterval(600)),"data":rows] as [String:Any]
             }
-            if sport == "nfl", screen.hasSuffix("/home"), let id = Int(parts[5]) {
+            if request.url?.host == "nfl-games.fixture.invalid", screen == "standings" || screen.hasSuffix("/home") {
+                let rows: [[String: Any]] = LabSport.nfl.teams.map { team in
+                    ["team": ["id": team.bdlID!, "name": team.name, "conference": team.conference],
+                     "wins": screen == "standings" ? 6 : 5, "losses": 4, "ties": 1, "season": season]
+                }
+                section("standings", rows)
+            } else if sport == "nfl", screen.hasSuffix("/home"), let id = Int(parts[5]) {
                 section("teams/\(id)/player-totals/regular", [["player":["id":id,"first_name":"Test","last_name":"Player"],
                     "season":2026,"postseason":false,"passing_yards":210]])
                 if id != 1 { section("teams/\(id)/defense-games/regular",[]) }
@@ -283,7 +315,7 @@ private nonisolated final class HubTransportState: @unchecked Sendable {
             } else if screen.hasSuffix("/box") {
                 section(screen,[["gameID":9,"game":["id":crossedIdentity ? 10 : 9,"season":2026]]])
             } else { section(screen,[["sport":sport]]) }
-            let body: [String:Any] = ["schemaVersion":1,"sport":mismatch ? "other":sport,"season":2026,"screen":screen,
+            let body: [String:Any] = ["schemaVersion":1,"sport":mismatch ? "other":sport,"season":season,"screen":screen,
                 "generatedAt":formatter.string(from:instant),"sourceFetchedAt":formatter.string(from:instant.addingTimeInterval(-120)),"sections":sections]
             return (try JSONSerialization.data(withJSONObject: body), unavailable ? 503 : 200)
         }

@@ -54,6 +54,7 @@ struct LabTeamCalendar: View {
     let teamID: String
     let open: (NBAGame) -> Void
     var availableHeight: CGFloat? = nil
+    var teamRecords: [String: String] = [:]
     @State private var anchor = Date.now
     @State private var browsed = false
     @State private var availableWidth: CGFloat = 350
@@ -212,10 +213,19 @@ struct LabTeamCalendar: View {
                 VStack(alignment: .center, spacing: typeSize.isAccessibilitySize ? 5 : 3) {
                     let opponent = game.opponent(teamID)
                     LabTeamLink(sport: sport, teamID: opponent.teamID) {
-                        Text((game.away.teamID == teamID ? "@ " : "") + (sport.team(opponent.teamID)?.name ?? opponent.name))
-                            .font(typeSize.isAccessibilitySize ? .body.weight(.semibold) : .system(size: 14, weight: .semibold))
-                            .lineLimit(2).minimumScaleFactor(0.7).allowsTightening(true)
-                            .frame(maxWidth: .infinity)
+                        VStack(spacing: 1) {
+                            Text((game.away.teamID == teamID ? "@ " : "") + (sport.team(opponent.teamID)?.name ?? opponent.name))
+                                .font(typeSize.isAccessibilitySize ? .body.weight(.semibold) : .system(size: 14, weight: .semibold))
+                                .lineLimit(2).minimumScaleFactor(0.7).allowsTightening(true)
+                            if let record = teamRecords[opponent.teamID] {
+                                Text(record).monospacedDigit()
+                                    .font(typeSize.isAccessibilitySize ? .caption : .system(size: 11))
+                                    .foregroundStyle(AppColor.boneDim)
+                                    .lineLimit(1).minimumScaleFactor(0.75)
+                            }
+                        }
+                        .frame(maxWidth: .infinity)
+                        .accessibilityElement(children: .combine)
                     }
                     Button { open(game) } label: {
                         Text(detail(game))

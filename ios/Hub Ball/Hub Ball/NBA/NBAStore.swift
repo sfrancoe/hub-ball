@@ -322,7 +322,8 @@ import Observation
     func jobs(_ screen: String) -> [String] {
         switch screen {
         case "today": ["schedule", "scoreboard", "standings", "leaders"]
-        case "games": leagueCalendarVisible ? ["games-day"] : ["schedule", "scoreboard"]
+        case "games":
+            (leagueCalendarVisible ? ["games-day"] : ["schedule", "scoreboard"]) + (sport == .nfl ? ["standings"] : [])
         case "stats": fantasyVisible ? (screenService == nil ? ["fantasy"] : ["fantasy", "fantasy-live"]) : fullRosterVisible ? ["leaders", "players"] : ["leaders", "conference-leaders"]
         case "social": !NBASocial.opensTeamOnX && team.hasSocialSource ? ["social"] : []
         default: [screen]
@@ -453,7 +454,7 @@ import Observation
         guard let teamID = HubScreenFiles.providerID(team) else { return nil }
         let name: String
         switch job {
-        case "standings" where visiblePage == "standings": name = "standings"
+        case "standings" where visiblePage == "standings" || (visiblePage == "games" && leagueCalendarVisible): name = "standings"
         case "games-day": name = "scoreboard/" + BDLNFLParse.day(Calendar.current.startOfDay(for: gamesDate))
         case "players", "player-stats": name = "teams/\(teamID)/players"
         case "fantasy", "fantasy-live": name = job
