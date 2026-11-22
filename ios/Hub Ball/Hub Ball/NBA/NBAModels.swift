@@ -76,6 +76,10 @@ nonisolated struct NBAGame: Codable, Identifiable, Sendable {
     let broadcast: String
     var isLive: Bool { state == "in" }
     var isFinal: Bool { completed && state == "post" && home.score != nil && away.score != nil }
+    func scheduleBroadcast(for sport: LabSport) -> String {
+        guard sport == .nfl, broadcast.isEmpty else { return broadcast }
+        return completed || isLive ? "TV unavailable" : "TV TBD"
+    }
     func side(_ team: String) -> NBASide { home.teamID == team ? home : away }
     func opponent(_ team: String) -> NBASide { home.teamID == team ? away : home }
     func won(_ team: String) -> Bool? {

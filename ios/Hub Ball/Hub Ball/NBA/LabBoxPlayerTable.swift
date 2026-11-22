@@ -45,12 +45,20 @@ struct LabBoxPlayerTable: View {
     let players: [NBAPlayerLine]
     let columns: [(String, String)]
     let sport: String
-    @State private var sort = "name"
-    @State private var ascending = true
+    @State private var sort: String
+    @State private var ascending: Bool
     @ScaledMetric(relativeTo: .subheadline) private var rowHeight = LabStatTableStyle.rowHeight
     @ScaledMetric(relativeTo: .subheadline) private var fontSize = LabStatTableStyle.fontSize
     @ScaledMetric(relativeTo: .caption) private var columnWidth = LabStatTableStyle.columnWidth
     @ScaledMetric(relativeTo: .caption) private var headerHeight = LabStatTableStyle.headerHeight
+
+    init(players: [NBAPlayerLine], columns: [(String, String)], sport: String) {
+        self.players = players
+        self.columns = columns
+        self.sport = sport
+        _sort = State(initialValue: sport == "nba" ? "PTS" : "name")
+        _ascending = State(initialValue: sport != "nba")
+    }
 
     var body: some View {
         let rows = LabBoxSort.rows(players, key: sort, ascending: ascending)

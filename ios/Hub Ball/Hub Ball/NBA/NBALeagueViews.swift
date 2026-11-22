@@ -123,6 +123,7 @@ private struct LabCompactGameRow: View {
     let teamRecords: [String: String]
     let open: () -> Void
     @Environment(\.dynamicTypeSize) private var typeSize
+    private var broadcast: String { game.scheduleBroadcast(for: sport) }
     private var status: String {
         if game.isFinal && (game.home.teamID == favorite || game.away.teamID == favorite) {
             let result = game.won(favorite).map { $0 ? "W" : "L" } ?? "T"
@@ -198,15 +199,16 @@ private struct LabCompactGameRow: View {
     private var gameDetails: some View {
         Button(action: open) { detail.frame(minHeight: 44).contentShape(Rectangle()) }
             .buttonStyle(.plain)
-            .accessibilityLabel("Game details: \(game.away.name) at \(game.home.name), \(status), \(game.broadcast)")
+            .accessibilityLabel("Game details: \(game.away.name) at \(game.home.name), \(status)\(broadcast.isEmpty ? "" : ", \(broadcast)")")
             .accessibilityIdentifier("\(sport.key).gameDetails.\(game.id)")
     }
     private var detail: some View {
         VStack(alignment: typeSize.isAccessibilitySize ? .leading : .trailing, spacing: 4) {
             Text(status).font(.caption.weight(.semibold)).foregroundStyle(game.isLive ? AppColor.amber : AppColor.boneDim)
-            if !game.broadcast.isEmpty {
-                Text(game.broadcast).font(.caption2).foregroundStyle(AppColor.boneMuted)
-                    .lineLimit(typeSize.isAccessibilitySize ? nil : 2)
+            if !broadcast.isEmpty {
+                Text(broadcast).font(.caption2).foregroundStyle(sport == .nfl ? AppColor.boneDim : AppColor.boneMuted)
+                    .lineLimit(typeSize.isAccessibilitySize || sport == .nfl ? nil : 2)
+                    .multilineTextAlignment(typeSize.isAccessibilitySize ? .leading : .trailing)
             }
         }
     }

@@ -156,11 +156,12 @@ struct LabTeamCalendar: View {
     }
 
     private var weekSpacing: CGFloat { typeSize.isAccessibilitySize ? 12 : 18 }
+    private var compactNFL: Bool { sport == .nfl && !typeSize.isAccessibilitySize }
     private var dayHeight: CGFloat {
         guard !typeSize.isAccessibilitySize, let availableHeight else { return 82 }
         let headers = CGFloat(weeks.count) * (weekdayHeaderHeight + 2)
         let gaps = CGFloat(weeks.count - 1) * weekSpacing
-        return max(60, (availableHeight - gridOffset - headers - gaps) / CGFloat(weeks.count))
+        return max(compactNFL ? 86 : 60, (availableHeight - gridOffset - headers - gaps) / CGFloat(weeks.count))
     }
 
     private func weekRows(width: CGFloat) -> some View {
@@ -201,7 +202,7 @@ struct LabTeamCalendar: View {
         let entries = LabCalendarWeek.games(on: day, in: games)
         let isToday = calendar.isDateInToday(day)
         let hasHomeGame = entries.contains { $0.home.teamID == teamID }
-        let content = VStack(alignment: .center, spacing: typeSize.isAccessibilitySize ? 6 : 4) {
+        let content = VStack(alignment: .center, spacing: typeSize.isAccessibilitySize ? 6 : compactNFL ? 2 : 4) {
             Text(dateLabel(day, includeMonth: !entries.isEmpty))
                 .font(typeSize.isAccessibilitySize ? .caption.weight(.bold) : .system(size: 13, weight: .bold))
                 .lineLimit(1).minimumScaleFactor(entries.isEmpty ? 0.35 : 0.5)
@@ -210,13 +211,14 @@ struct LabTeamCalendar: View {
                 .accessibilityLabel(day.formatted(date: .complete, time: .omitted))
                 .accessibilityIdentifier("\(sport.key).calendar.day.\(day.timeIntervalSinceReferenceDate)")
             ForEach(entries) { game in
-                VStack(alignment: .center, spacing: typeSize.isAccessibilitySize ? 5 : 3) {
+                let broadcast = sport == .nfl ? game.scheduleBroadcast(for: sport) : ""
+                VStack(alignment: .center, spacing: typeSize.isAccessibilitySize ? 5 : sport == .nfl ? 1 : 3) {
                     let opponent = game.opponent(teamID)
                     LabTeamLink(sport: sport, teamID: opponent.teamID) {
                         VStack(spacing: 1) {
                             Text((game.away.teamID == teamID ? "@ " : "") + (sport.team(opponent.teamID)?.name ?? opponent.name))
                                 .font(typeSize.isAccessibilitySize ? .body.weight(.semibold) : .system(size: 14, weight: .semibold))
-                                .lineLimit(2).minimumScaleFactor(0.7).allowsTightening(true)
+                                .lineLimit(compactNFL ? 1 : 2).minimumScaleFactor(0.7).allowsTightening(true)
                             if let record = teamRecords[opponent.teamID] {
                                 Text(record).monospacedDigit()
                                     .font(typeSize.isAccessibilitySize ? .caption : .system(size: 11))
@@ -228,14 +230,22 @@ struct LabTeamCalendar: View {
                         .accessibilityElement(children: .combine)
                     }
                     Button { open(game) } label: {
-                        Text(detail(game))
-                            .font(typeSize.isAccessibilitySize ? .body : .system(size: 11))
-                            .lineLimit(game.isLive ? nil : 1).minimumScaleFactor(0.75)
-                            .foregroundStyle(game.isLive ? AppColor.amber : AppColor.boneDim)
-                            .frame(maxWidth: .infinity, minHeight: 24)
-                            .contentShape(Rectangle())
+                        VStack(spacing: 1) {
+                            Text(detail(game))
+                                .font(typeSize.isAccessibilitySize ? .body : .system(size: 11))
+                                .lineLimit(game.isLive ? nil : 1).minimumScaleFactor(0.75)
+                                .foregroundStyle(game.isLive ? AppColor.amber : AppColor.boneDim)
+                            if !broadcast.isEmpty {
+                                Text(broadcast)
+                                    .font(typeSize.isAccessibilitySize ? .caption : .system(size: 11, weight: .semibold))
+                                    .foregroundStyle(AppColor.bone)
+                                    .lineLimit(typeSize.isAccessibilitySize ? nil : 2).minimumScaleFactor(0.75)
+                            }
+                        }
+                        .frame(maxWidth: .infinity, minHeight: 24)
+                        .contentShape(Rectangle())
                     }.buttonStyle(.plain)
-                        .accessibilityLabel("Game details: \(game.away.teamID == teamID ? "Away at" : "Home against") \(opponent.name), \(game.date.formatted(date: .complete, time: .omitted)), \(detail(game))")
+                        .accessibilityLabel("Game details: \(game.away.teamID == teamID ? "Away at" : "Home against") \(opponent.name), \(game.date.formatted(date: .complete, time: .omitted)), \(detail(game))\(broadcast.isEmpty ? "" : ", \(broadcast)")")
                         .accessibilityIdentifier("\(sport.key).games.row.\(game.id)")
                 }
                 .fixedSize(horizontal: false, vertical: true)
@@ -243,7 +253,7 @@ struct LabTeamCalendar: View {
             }
         }
         .multilineTextAlignment(.center)
-        .padding(.vertical, typeSize.isAccessibilitySize ? 7 : 5).padding(.horizontal, entries.isEmpty ? 1 : 4)
+        .padding(.vertical, typeSize.isAccessibilitySize ? 7 : compactNFL ? 4 : 5).padding(.horizontal, entries.isEmpty ? 1 : 4)
         .fixedSize(horizontal: false, vertical: true)
         .frame(minWidth: 0, maxWidth: .infinity, minHeight: typeSize.isAccessibilitySize ? 170 : dayHeight, alignment: .top)
         return Group {
