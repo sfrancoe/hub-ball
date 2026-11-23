@@ -47,6 +47,71 @@ import XCTest
             start.press(forDuration: 0.05, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.1)
         }
     }
+    func testIPadViewSizeScalesThePhoneLayout() throws {
+        try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .pad)
+        continueAfterFailure = false
+        let app = makeApp()
+        app.launchArguments += ["-lab.nfl.pageOrder", "today,standings,stats,news,social,games,players"]
+        app.launch()
+
+        let sport = app.buttons["lab.sport.nfl"]
+        let menu = app.buttons["lab.pad.phoneSize"]
+        XCTAssertTrue(menu.waitForExistence(timeout: 15))
+        sport.tap()
+        let standings = app.buttons["nfl.tab.standings"]
+        XCTAssertTrue(standings.waitForExistence(timeout: 10))
+        standings.tap()
+        let row = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "identifier BEGINSWITH %@", "nfl.standing.")).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 15), "NFL standings fixture did not load")
+
+        var widths: [CGFloat] = []
+        for size in ["standard", "larger", "largest"] {
+            XCTAssertTrue(menu.isHittable)
+            menu.tap()
+            let choice = app.buttons["lab.pad.phoneSize.\(size)"]
+            XCTAssertTrue(choice.waitForExistence(timeout: 5))
+            if size == "largest" {
+                let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+                shot.name = "hub-ball-ipad-view-size-menu"
+                shot.lifetime = .keepAlways
+                add(shot)
+            }
+            choice.tap()
+            XCTAssertEqual(menu.value as? String, size.capitalized)
+            XCTAssertTrue(standings.isSelected)
+            XCTAssertTrue(row.exists)
+            widths.append(sport.frame.width)
+        }
+        XCTAssertGreaterThan(widths[1], widths[0] * 1.2)
+        XCTAssertGreaterThan(widths[2], widths[1] * 1.15)
+
+        XCUIDevice.shared.orientation = .landscapeLeft
+        let landscape = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in app.frame.width > app.frame.height }, object: nil)
+        XCTAssertEqual(XCTWaiter.wait(for: [landscape], timeout: 10), .completed)
+        XCTAssertTrue(standings.isSelected)
+        XCTAssertEqual(menu.value as? String, "Largest")
+        XCTAssertTrue(app.buttons["nfl.settings"].isHittable)
+
+        XCUIDevice.shared.orientation = .portrait
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(menu.waitForExistence(timeout: 15))
+        XCTAssertEqual(menu.value as? String, "Largest")
+    }
+
+    func testIPhoneUsesItsFullWidthWithoutViewSize() throws {
+        try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .phone)
+        let app = makeApp()
+        app.launch()
+        let firstSport = app.buttons["lab.sport.mlb"]
+        let lastSport = app.buttons["lab.sport.nfl"]
+        XCTAssertTrue(firstSport.waitForExistence(timeout: 15))
+        XCTAssertTrue(lastSport.isHittable)
+        XCTAssertGreaterThan(lastSport.frame.maxX - firstSport.frame.minX, app.frame.width * 0.9)
+        XCTAssertFalse(app.buttons["lab.pad.phoneSize"].exists)
+    }
+
     func testCareerHistoryRefreshesWhileOpen() throws {
         continueAfterFailure = false
         let app = makeApp(teams: ["nhl": "10"])

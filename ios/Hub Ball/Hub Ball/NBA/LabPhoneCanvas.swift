@@ -89,7 +89,7 @@ struct LabPhoneCanvas<Content: View>: View {
                 .accessibilityIdentifier("lab.pad.phoneSize.\(choice.rawValue)")
             }
         } label: {
-            Label(size.title, systemImage: "textformat.size")
+            Label("View Size", systemImage: "textformat.size")
                 .font(.subheadline.weight(.medium))
                 .padding(.horizontal, 12).frame(minHeight: 44)
                 .background(AppColor.nightRaised, in: Capsule())

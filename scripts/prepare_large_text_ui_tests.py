@@ -8,11 +8,15 @@ from pathlib import Path
 import xml.etree.ElementTree as ET
 from urllib.parse import urlsplit
 
+from check_hub_ball_release import project_device_families
+
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'ios/Hub Ball'
 OUTPUT = ROOT / 'dist/large-text-ui/Hub Ball.xcodeproj'
 OUTPUT.mkdir(parents=True, exist_ok=True)
-p = json.loads(subprocess.check_output(['plutil', '-convert', 'json', '-o', '-', str(SOURCE / 'Hub Ball.xcodeproj/project.pbxproj')]))
+source_project = SOURCE / 'Hub Ball.xcodeproj/project.pbxproj'
+family_setting = ','.join(map(str, project_device_families(source_project)))
+p = json.loads(subprocess.check_output(['plutil', '-convert', 'json', '-o', '-', str(source_project)]))
 o = p['objects']
 project = o[p['rootObject']]
 project['projectDirPath'] = ''
@@ -45,7 +49,7 @@ for n, name in [(6,'Debug'),(7,'Release')]:
         'PRODUCT_BUNDLE_IDENTIFIER':'com.sfrancoe.HubBall.LargeTextUITests',
         'PRODUCT_NAME':'$(TARGET_NAME)', 'GENERATE_INFOPLIST_FILE':'YES',
         'SWIFT_VERSION':'5.0', 'IPHONEOS_DEPLOYMENT_TARGET':'17.0',
-        'TARGETED_DEVICE_FAMILY':'1', 'TEST_TARGET_NAME':'Hub Ball',
+        'TARGETED_DEVICE_FAMILY':family_setting, 'TEST_TARGET_NAME':'Hub Ball',
         'CODE_SIGNING_ALLOWED':'NO', 'SWIFT_STRICT_CONCURRENCY':'minimal',
     }))
 config = obj(8, isa='XCConfigurationList', buildConfigurations=configs, defaultConfigurationIsVisible=0, defaultConfigurationName='Debug')

@@ -7,6 +7,7 @@
   "project": "ios/Hub Ball/Hub Ball.xcodeproj",
   "scheme": "Hub Ball",
   "device_families": [
-    1
+    1,
+    2
   ]
 }
