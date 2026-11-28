@@ -1,13 +1,49 @@
 {
   "schemaVersion": 1,
   "season": 2026,
-  "generatedAt": "2026-11-28T14:19:16.700730+00:00",
+  "generatedAt": "2026-11-28T21:54:43.650043+00:00",
   "windowHours": 12,
   "source": "Configured team newspapers and The Athletic via Bing News RSS",
   "sourceURL": "https://www.bing.com/news/search",
   "teamCount": 12,
-  "coveredTeamCount": 5,
+  "coveredTeamCount": 6,
   "articles": [
+    {
+      "title": "Nick Martinez agrees to 2-year, $44 million deal with White Sox: Source",
+      "description": "In his first year with the Rays in 2026 and at age 35, Martinez had a career year with a 15-6 record and a 3.10 ERA.",
+      "url": "https://www.nytimes.com/athletic/7739505/2026/11/28/white-sox-nick-martinez-free-agent-contract/",
+      "published": "",
+      "source": "The Athletic",
+      "teamId": 139,
+      "teamName": "Tampa Bay Rays",
+      "teamAbbreviation": "TB",
+      "league": "AL",
+      "publishedSource": "unverified"
+    },
+    {
+      "title": "Braves sign starting pitcher to a two-year contract",
+      "description": "The Braves have given Tyler Mahle a two-year, $40-million contract, with 1% of his salary being donated to the Atlanta Braves Foundation.",
+      "url": "https://www.ajc.com/sports/2026/11/atlanta-braves-tyler-mahle-contract/",
+      "published": "2026-11-28T19:00:31.638000+00:00",
+      "source": "AJC",
+      "teamId": 144,
+      "teamName": "Atlanta Braves",
+      "teamAbbreviation": "ATL",
+      "league": "NL",
+      "publishedSource": "publisher"
+    },
+    {
+      "title": "Prospects look poor for Jan. 15 international signings, leaving young players to pay price in MLB lockout",
+      "description": "The anticipated windfall of turning professional will instead create amplified financial vulnerability for the teenagers, particularly Latin America.",
+      "url": "https://www.bostonglobe.com/2026/11/28/sports/sunday-baseball-notes-lockout-international-signings/",
+      "published": "2026-11-28T14:32:05.933000+00:00",
+      "source": "The Boston Globe",
+      "teamId": 111,
+      "teamName": "Boston Red Sox",
+      "teamAbbreviation": "BOS",
+      "league": "AL",
+      "publishedSource": "publisher"
+    },
     {
       "title": "Cubs signing Ryan Yarbrough after 2 years with Yankees: source",
       "description": "A career swingman, Yarbrough pitched for the Yankees the last two years.",
@@ -65,18 +101,6 @@
       "teamId": 143,
       "teamName": "Philadelphia Phillies",
       "teamAbbreviation": "PHI",
-      "league": "NL",
-      "publishedSource": "publisher"
-    },
-    {
-      "title": "Chicago Cubs reach a deal with Japanese right-hander Hiromi Itoh: source",
-      "description": "Following Seiya Suzuki’s and Shota Imanaga’s departures to free agency, the Chicago Cubs are maintaining their presence in Japan by agreeing to deals with Hiromi Itoh and Teruaki Sato.",
-      "url": "https://www.chicagotribune.com/2026/11/27/chicago-cubs-japanese-pitcher-hiromi-itoh/",
-      "published": "2026-11-28T03:44:47+00:00",
-      "source": "Chicago Tribune",
-      "teamId": 112,
-      "teamName": "Chicago Cubs",
-      "teamAbbreviation": "CHC",
       "league": "NL",
       "publishedSource": "publisher"
     }
