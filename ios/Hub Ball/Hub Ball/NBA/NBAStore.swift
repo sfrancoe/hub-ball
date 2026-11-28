@@ -239,7 +239,7 @@ import Observation
         conferenceLeaders = NBASection(key: "\(prefix)leaders-table-v2-conference-\(team.conference)", directory: leaderCacheDirectory, requiresValidity: requiresSharedValidity, expectedTeamID: self.sharedStats?.teamID)
         news = NBASection(key: "\(prefix)news-summary-v2-\(team.id)", directory: newsCacheDirectory)
         social = NBASection(key: "\(prefix)social-\(team.id)")
-        for section in ["schedule", "scoreboard", "games-day", "standings", "stats", "leaders", "conference-leaders", "news", "social", "players", "player-stats", "fantasy", "fantasy-live"] {
+        for section in ["schedule", "scoreboard", "games-day", "standings", "stats", "leaders", "conference-leaders", "news", "social", "home-social", "players", "player-stats", "fantasy", "fantasy-live"] {
             scheduler.register(section, isLive: { [weak self] in
                 if section == "fantasy-live" {
                     return self?.liveFantasyGames.contains { $0.game.state == "in_progress" } == true
@@ -265,10 +265,15 @@ import Observation
         ?? schedule.value?.games.last(where: \.isFinal)
     }
     var upcoming: [NBAGame] { schedule.value?.games.filter { !$0.completed && ($0.isLive || $0.date > Date().addingTimeInterval(-6 * 3600)) } ?? [] }
-    var homeUpcomingGames: [NBAGame] {
-        let games = schedule.value?.games ?? []
-        let currentScores = scoreboard.value ?? []
-        return Self.homeUpcoming(Self.mergeSchedule(games, scoreboard: currentScores))
+    var homeUpcomingGames: [NBAGame] { homeUpcomingGames(limit: 3) }
+    func homeUpcomingGames(limit: Int) -> [NBAGame] {
+        Self.homeUpcoming(homeScheduleGames, limit: limit)
+    }
+    var homeFinalGames: [NBAGame] {
+        homeScheduleGames.filter(\.isFinal).sorted { $0.date < $1.date }
+    }
+    private var homeScheduleGames: [NBAGame] {
+        Self.mergeSchedule(schedule.value?.games ?? [], scoreboard: scoreboard.value ?? [])
     }
     static func mergeSchedule(_ games: [NBAGame], scoreboard: [NBAGame]) -> [NBAGame] {
         let current = Dictionary(scoreboard.map { ($0.id, $0) }, uniquingKeysWith: { _, latest in latest })
@@ -284,12 +289,12 @@ import Observation
         if scoreboard.isFresh, scoreboard.value?.contains(where: { $0.id == game.id && $0.isLive }) == true { return true }
         return schedule.isFresh
     }
-    static func homeUpcoming(_ games: [NBAGame], now: Date = .now) -> [NBAGame] {
+    static func homeUpcoming(_ games: [NBAGame], now: Date = .now, limit: Int = 3) -> [NBAGame] {
         Array(games.filter { !$0.completed && ($0.isLive || $0.date >= now) }
             .sorted { lhs, rhs in
                 if lhs.isLive != rhs.isLive { return lhs.isLive }
                 return lhs.date < rhs.date
-            }.prefix(3))
+            }.prefix(max(0, limit)))
     }
     /// Publish saved team games before refresh scheduling or provider request pacing.
     private func restoreSchedule() async {
@@ -325,6 +330,12 @@ import Observation
         case "games":
             (leagueCalendarVisible ? ["games-day"] : ["schedule", "scoreboard"]) + (sport == .nfl ? ["standings"] : [])
         case "stats": fantasyVisible ? (screenService == nil ? ["fantasy"] : ["fantasy", "fantasy-live"]) : fullRosterVisible ? ["leaders", "players"] : ["leaders", "conference-leaders"]
+        case "home-reading":
+            #if HUB_TESTFLIGHT_X_FEEDS
+            team.hasSocialSource ? ["news", "home-social"] : ["news"]
+            #else
+            ["news"]
+            #endif
         case "social": !NBASocial.opensTeamOnX && team.hasSocialSource ? ["social"] : []
         default: [screen]
         }
@@ -518,8 +529,8 @@ import Observation
             return await section.load { try await provider.scoreboard(on: date, force: force) }
         case "standings": return await standings.load { try await provider.standings(force: force) }
         case "stats": return await stats.load { try await provider.stats(team: team.id, force: force) }
-        case "social":
-            guard !NBASocial.opensTeamOnX else { return true }
+        case "social", "home-social":
+            guard job == "home-social" || !NBASocial.opensTeamOnX else { return true }
             if sport == .mlb {
                 var observed: Date?
                 return await social.load(observedAt: { observed }) {
@@ -1051,5 +1062,16 @@ import Observation
         }
         scheduler.setVisible(visible, observer: "box-\(id)", jobs: ["box-\(id)"])
     }
-    func refreshBox(_ id: String) async { _ = await box(id).load(observedAt: { await self.boxObservation(self.provider, id: id) }, validityAt: { await self.boxValidity(self.provider, id: id) }) { try await provider.box(game: id, force: true) } }
+    func loadHomeBox(_ id: String) async {
+        let section = box(id)
+        await section.restore()
+        guard section.value == nil, !Task.isCancelled else { return }
+        await refreshBox(id, force: false)
+    }
+    func refreshBox(_ id: String, force: Bool = true) async {
+        _ = await box(id).load(observedAt: { await self.boxObservation(self.provider, id: id) },
+                               validityAt: { await self.boxValidity(self.provider, id: id) }) {
+            try await provider.box(game: id, force: force)
+        }
+    }
 }

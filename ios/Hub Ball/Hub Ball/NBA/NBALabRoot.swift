@@ -35,7 +35,8 @@ struct NBALabLegacyRoot: View {
     var body: some View {
         Group {
             if UIDevice.current.userInterfaceIdiom == .pad {
-                LabPhoneCanvas { phoneContent }
+                LabPadWorkspace(session: activeSession, sport: $sport, teamID: activeTeamID, page: $page,
+                                showSettings: { showingNBASettings = true }, selectFavorite: selectFavorite)
             } else {
                 phoneContent
             }

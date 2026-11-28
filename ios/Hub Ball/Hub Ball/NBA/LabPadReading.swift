@@ -1,29 +1,147 @@
 import SwiftUI
 
+private extension NBASession {
+    var localHeadlines: [NBANewsItem] { LabNewsContent.curate(localPress.flatMap { $0.section.value ?? [] }) }
+
+    var nationalHeadlines: [NBANewsItem] {
+        let localURLs = Set(localHeadlines.map { LabNewsContent.identity($0.url) })
+        return LabNewsContent.curate(news.value ?? []).filter { item in
+            !localURLs.contains(LabNewsContent.identity(item.url)) && !localPress.contains { LabNewsContent.belongs(item.url, to: $0.source.key) }
+        }
+    }
+}
+
+struct LabPadHomeReading: View {
+    let session: NBASession
+    let width: CGFloat
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @State private var showsLocal = true
+    @State private var postMode = NBASocial.Mode.recent
+    private let palette = LabPadPalette()
+
+    var body: some View {
+        let sideBySide = width >= 640 && !typeSize.usesExpandedReadingLayout
+        let spacing: CGFloat = 18
+        let columnWidth = sideBySide ? (width - spacing) / 2 : width
+        let layout = sideBySide
+            ? AnyLayout(LabPadReadingColumns(columnWidth: columnWidth, spacing: spacing))
+            : AnyLayout(VStackLayout(alignment: .leading, spacing: spacing))
+        layout {
+            headlines
+                .frame(maxHeight: sideBySide ? .infinity : nil, alignment: .topLeading)
+                .labPadPanel(padding: 14)
+                .frame(width: columnWidth)
+                .accessibilityElement(children: .contain)
+                .accessibilityIdentifier("lab.pad.home.headlines")
+            posts
+                .frame(maxHeight: sideBySide ? .infinity : nil, alignment: .topLeading)
+                .labPadPanel(padding: 14)
+                .frame(width: columnWidth)
+                .accessibilityElement(children: .contain)
+                .accessibilityIdentifier("lab.pad.home.posts")
+        }
+    }
+
+    private var headlines: some View {
+        let articles = showsLocal ? session.localHeadlines : session.nationalHeadlines
+        let loading = showsLocal ? session.localPress.contains { $0.section.loading } : session.news.loading
+        return VStack(alignment: .leading, spacing: 10) {
+            Text("Headlines").font(.title3.bold()).accessibilityAddTraits(.isHeader)
+            Picker("Headlines", selection: $showsLocal) {
+                Text("Local").tag(true)
+                Text("National").tag(false)
+            }
+            .pickerStyle(.segmented)
+            .accessibilityIdentifier("lab.pad.home.headlines.mode")
+            if articles.isEmpty {
+                if loading { ProgressView("Loading headlines…") }
+                else { Text("No \(showsLocal ? "local" : "national") headlines available.").font(.subheadline).foregroundStyle(palette.secondary) }
+            }
+            ForEach(articles.prefix(3)) { article in
+                readingLink(article.headline, detail: article.source, url: article.url, lineLimit: nil)
+                    .accessibilityIdentifier("lab.pad.home.headlines.\(article.id)")
+            }
+        }
+    }
+
+    private var posts: some View {
+        let feed = session.social.value
+        let posts = feed?.posts(mode: postMode, team: session.team.id) ?? []
+        return VStack(alignment: .leading, spacing: 10) {
+            Text("X Posts").font(.title3.bold()).accessibilityAddTraits(.isHeader)
+            Picker("X Posts", selection: $postMode) {
+                Text("Recent").tag(NBASocial.Mode.recent)
+                Text("Most Liked").tag(NBASocial.Mode.popular)
+            }
+            .pickerStyle(.segmented)
+            .accessibilityIdentifier("lab.pad.home.posts.mode")
+            if posts.isEmpty {
+                if session.social.loading { ProgressView("Loading posts…") }
+                else {
+                    Text(postMode == .recent ? "No recent posts available." : "No verified likes from the last 24 hours.")
+                        .font(.subheadline).foregroundStyle(palette.secondary)
+                }
+            }
+            ForEach(posts.prefix(3)) { post in
+                let likes = feed?.likesDate == nil ? nil : post.likes
+                let detail = likes.map { "\(post.author) · \($0.formatted()) likes" } ?? post.author
+                readingLink(post.text, detail: detail, url: post.url, lineLimit: 3)
+                    .accessibilityIdentifier("lab.pad.home.posts.\(post.id)")
+            }
+        }
+    }
+
+    private func readingLink(_ title: String, detail: String, url: URL, lineLimit: Int?) -> some View {
+        Link(destination: url) {
+            HStack(alignment: .top, spacing: 8) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(detail).font(.caption.weight(.semibold)).foregroundStyle(palette.secondary)
+                    Text(title).font(.subheadline.weight(.medium)).foregroundStyle(palette.ink)
+                        .lineLimit(lineLimit).fixedSize(horizontal: false, vertical: true)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                Image(systemName: "arrow.up.right").font(.caption).foregroundStyle(palette.accent)
+            }
+            .padding(.vertical, 6)
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
+}
+
+private struct LabPadReadingColumns: Layout {
+    let columnWidth: CGFloat
+    let spacing: CGFloat
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout Void) -> CGSize {
+        let column = ProposedViewSize(width: columnWidth, height: nil)
+        let height = subviews.map { $0.sizeThatFits(column).height }.max() ?? 0
+        return CGSize(width: 2 * columnWidth + spacing, height: height)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout Void) {
+        let column = ProposedViewSize(width: columnWidth, height: bounds.height)
+        for (index, subview) in subviews.enumerated() {
+            let x = bounds.minX + CGFloat(index) * (columnWidth + spacing)
+            subview.place(at: CGPoint(x: x, y: bounds.minY), anchor: .topLeading, proposal: column)
+        }
+    }
+}
+
 struct LabPadNews: View {
     let session: NBASession
     let width: CGFloat
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var articleURL: URL?
     private var palette: LabPadPalette { LabPadPalette() }
-    private var local: [NBANewsItem] { LabNewsContent.curate(session.localPress.flatMap { $0.section.value ?? [] }) }
-    private var league: [NBANewsItem] {
-        let localURLs = Set(local.map { LabNewsContent.identity($0.url) })
-        return LabNewsContent.curate(session.news.value ?? []).filter { item in
-            !localURLs.contains(LabNewsContent.identity(item.url)) && !session.localPress.contains { LabNewsContent.belongs(item.url, to: $0.source.key) }
-        }
-    }
+    private var local: [NBANewsItem] { session.localHeadlines }
+    private var league: [NBANewsItem] { session.nationalHeadlines }
     var body: some View {
         VStack(alignment: .leading, spacing: 24) {
-            HStack {
-                VStack(alignment: .leading, spacing: 6) {
-                    Text("The \(session.team.name) briefing").font(.title2.bold())
-                    Text("Your local press and the wider league").font(.subheadline).foregroundStyle(palette.secondary)
-                }
-                Spacer(minLength: 8)
-                Menu {
-                    ForEach(session.localPress) { Link($0.source.name, destination: $0.source.url) }
-                } label: { Label("Sources", systemImage: "newspaper") }.accessibilityIdentifier("lab.pad.news.sources")
+            ViewThatFits(in: .horizontal) {
+                HStack { briefing; Spacer(minLength: 12); sources }
+                VStack(alignment: .leading, spacing: 8) { briefing; sources }
             }
             let layout = width >= 760 && !typeSize.usesExpandedReadingLayout
                 ? AnyLayout(HStackLayout(alignment: .top, spacing: 32))
@@ -50,6 +168,16 @@ struct LabPadNews: View {
         }
         .accessibilityElement(children: .contain).accessibilityIdentifier("lab.pad.news")
     }
+    private var briefing: some View {
+        Text("The \(session.team.name) briefing").font(.system(.largeTitle, design: .serif).weight(.medium))
+            .accessibilityAddTraits(.isHeader)
+    }
+    private var sources: some View {
+        Menu {
+            ForEach(session.localPress) { Link($0.source.name, destination: $0.source.url) }
+        } label: { Label("Sources", systemImage: "newspaper").frame(minHeight: 44) }
+            .accessibilityIdentifier("lab.pad.news.sources")
+    }
     private func heading(_ title: String) -> some View {
         Text(title.uppercased()).font(.caption.weight(.semibold)).tracking(1.5).foregroundStyle(palette.secondary).accessibilityAddTraits(.isHeader)
     }
@@ -75,5 +203,84 @@ struct LabPadNews: View {
             .overlay(alignment: .bottom) { if !featured { palette.line.frame(height: 1) } }
         }.buttonStyle(.plain).accessibilityAddTraits(.isLink)
             .accessibilityIdentifier("lab.pad.news.article.\(item.id)")
+    }
+}
+
+struct LabPadSocial: View {
+    let session: NBASession
+    let width: CGFloat
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @State private var mode = NBASocial.Mode.recent
+    private var palette: LabPadPalette { LabPadPalette() }
+    var body: some View {
+        VStack(alignment: .leading, spacing: 24) {
+            Picker("X posts", selection: $mode) {
+                Text("Recent").tag(NBASocial.Mode.recent)
+                Text("Most Liked").tag(NBASocial.Mode.popular)
+            }.pickerStyle(.segmented).frame(maxWidth: 600).accessibilityIdentifier("lab.pad.social.mode")
+            LabPadSectionStatus(section: session.social)
+            if let feed = session.social.value, feed.permitted, feed.teamID == session.team.id {
+                let posts = feed.posts(mode: mode, team: session.team.id)
+                HStack(alignment: .top, spacing: 32) {
+                    VStack(alignment: .leading, spacing: 20) {
+                        if posts.isEmpty {
+                            Text(mode == .recent ? "No recent posts are available in this snapshot." : "No verified 24-hour like data is available in this snapshot.")
+                                .foregroundStyle(palette.secondary).labPadPanel()
+                        }
+                        ForEach(posts) { post($0, likesDate: feed.likesDate) }
+                    }.frame(maxWidth: 640, alignment: .leading)
+                    if width >= 980 && !typeSize.usesExpandedReadingLayout {
+                        VStack(alignment: .leading, spacing: 16) {
+                            Text("Sources in this feed").font(.headline)
+                            ForEach(Array(Set(posts.map(\.author))).sorted(), id: \.self) { name in
+                                Text(name).font(.subheadline).padding(.vertical, 8)
+                                Divider()
+                            }
+                        }.frame(maxWidth: .infinity, alignment: .topLeading).foregroundStyle(palette.secondary)
+                    }
+                }
+            } else if !session.social.loading {
+                ContentUnavailableView("\(session.team.name) on X", systemImage: "bubble.left.and.bubble.right",
+                                       description: Text(session.team.hasSocialSource ? "No posts are available in the snapshot yet." : "Your team’s X list is not connected yet."))
+            }
+            Link(destination: session.team.x?.listURL ?? (session.sport == .mlb ? session.social.value?.sourceURL.flatMap(URL.init(string:)) : nil) ?? NBASocial.searchURL(team: session.team, recent: mode == .recent)) {
+                Label("More on X", systemImage: "arrow.up.right").font(.headline)
+            }
+        }.accessibilityElement(children: .contain).accessibilityIdentifier("lab.pad.social")
+    }
+    private func post(_ post: NBASocialPost, likesDate: Date?) -> some View {
+        Link(destination: post.url) {
+            VStack(alignment: .leading, spacing: 16) {
+                HStack(spacing: 12) {
+                    AsyncImage(url: URL.safeWeb(post.avatar ?? "")) { image in image.resizable().scaledToFill() } placeholder: {
+                        Image(systemName: "person.crop.circle.fill").resizable().foregroundStyle(palette.secondary)
+                    }.frame(width: 40, height: 40).clipShape(Circle()).accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(post.author).font(.headline)
+                        Text("@\(post.handle)").font(.caption).foregroundStyle(palette.secondary)
+                    }
+                }
+                Text(post.text).font(.body).lineSpacing(3).fixedSize(horizontal: false, vertical: true)
+                if let quote = post.quotedText, !quote.isEmpty {
+                    VStack(alignment: .leading, spacing: 8) {
+                        if let author = post.quotedAuthor { Text(author).font(.subheadline.weight(.semibold)) }
+                        Text(quote).font(.subheadline).fixedSize(horizontal: false, vertical: true)
+                    }.padding(16).frame(maxWidth: .infinity, alignment: .leading)
+                        .background(palette.raised, in: RoundedRectangle(cornerRadius: 10))
+                }
+                if let media = post.media, let url = URL.safeWeb(media) {
+                    AsyncImage(url: url) { image in
+                        image.resizable().scaledToFit()
+                    } placeholder: {
+                        ProgressView().frame(maxWidth: .infinity, minHeight: 160)
+                    }.clipShape(RoundedRectangle(cornerRadius: 10))
+                }
+                HStack {
+                    if let likes = post.likes, likesDate != nil { Label("\(likes.formatted()) likes", systemImage: "heart").font(.caption) }
+                    Spacer(minLength: 8)
+                    Label("Open on X", systemImage: "arrow.up.right").font(.caption.weight(.semibold))
+                }.foregroundStyle(palette.secondary)
+            }.foregroundStyle(palette.ink).labPadPanel()
+        }.buttonStyle(.plain).accessibilityIdentifier("lab.pad.social.post.\(post.id)")
     }
 }

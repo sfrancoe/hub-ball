@@ -126,7 +126,10 @@ nonisolated enum BDLNFLParse {
             let team = try team(row["team"]), p = row["player"], id = p["id"].string
             guard row["game"]["id"].string == expected, [game.home.teamID, game.away.teamID].contains(team.id), !id.isEmpty,
                   seen.insert(team.id + ":" + id).inserted else { throw BDLError.invalidResponse }
-            let stats = Dictionary(uniqueKeysWithValues: boxColumns.compactMap { short, _, field in row[field].number.map { (short, display($0)) } })
+            var stats = Dictionary(uniqueKeysWithValues: boxColumns.compactMap { short, _, field in row[field].number.map { (short, display($0)) } })
+            if let completions = row["passing_completions"].number, let attempts = row["passing_attempts"].number, attempts > 0 {
+                stats["C/ATT"] = "\(display(completions))/\(display(attempts))"
+            }
             lines[team.id, default: []].append(NBAPlayerLine(id: "bdl-nfl-" + id,
                 name: p["first_name"].string + " " + p["last_name"].string, position: p["position_abbreviation"].string,
                 starter: false, didNotPlay: false, stats: stats, participationKnown: false))

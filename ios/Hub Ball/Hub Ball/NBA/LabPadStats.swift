@@ -6,64 +6,86 @@ struct LabPadStats: View {
     let openPlayer: (LabPlayerSelection) -> Void
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var scope = 0
-    @State private var side = LabLeaderSide.offense
-    @State private var mlbGroup = MLBPlayerGroup.batting
+    @State private var selection: LabStatsGroup?
     @State private var search = ""
     @State private var sort = ""
     @State private var ascending = false
     private var palette: LabPadPalette { LabPadPalette() }
-    private var columns: [LabLeaderColumn] {
-        session.sport == .mlb ? mlbGroup.columns.map(\.leaderColumn) : session.sport.tableLeaderColumns(side)
+    private var group: LabStatsGroup {
+        selection ?? (session.sport == .mlb ? .batting : .offense)
     }
-    private var sortKey: String { sort.isEmpty ? defaultSort : sort }
-    private var defaultSort: String {
-        if session.sport == .nhl { return side == .offense ? NHLPlayerStat.points.rawValue : NHLPlayerStat.wins.rawValue }
-        if session.sport == .mlb { return mlbGroup == .batting ? MLBPlayerStat.homeRuns.rawValue : mlbGroup == .pitching ? MLBPlayerStat.pitchStrikeouts.rawValue : MLBPlayerStat.putouts.rawValue }
-        return session.sport.leaderColumns(side)[0].id
+    private var groupPicker: Binding<LabStatsGroup> {
+        Binding(get: { group }, set: { selection = $0 })
     }
+    private var columns: [LabLeaderColumn] { group.columns(for: session.sport) }
+    private var sortKey: String { sort.isEmpty ? group.initialSort(for: session.sport) : sort }
     private var section: NBASection<NBALeaders> { scope == 0 ? session.teamLeaders : scope == 1 ? session.conferenceLeaders : session.leagueLeaders }
     private var rows: [LabLeaderRow] {
-        LabLeaderTable.rows(section.value, columns: columns, sort: sortKey, ascending: ascending, limit: scope == 0 ? nil : 20)
-            .filter { search.isEmpty || $0.name.localizedCaseInsensitiveContains(search) }
+        let source = group == .allPlayers
+            ? LabLeaderTable.allPlayerRows(section.value, roster: session.rosterEntries, columns: columns, sort: sortKey, ascending: ascending)
+            : LabLeaderTable.rows(section.value, columns: columns, sort: sortKey, ascending: ascending, limit: search.isEmpty && scope != 0 ? 20 : nil)
+        return source.filter { search.isEmpty || $0.name.localizedCaseInsensitiveContains(search) }
     }
     var body: some View {
-        VStack(alignment: .leading, spacing: 24) {
-            if typeSize.usesExpandedReadingLayout || width < 760 {
-                VStack(alignment: .leading, spacing: 16) { scopePicker; searchField }
-            } else { HStack(spacing: 24) { scopePicker; searchField } }
-            HStack {
-                VStack(alignment: .leading, spacing: 5) {
-                    Text(scope == 0 ? "\(session.team.name) statistics" : scope == 1 ? "\(session.team.conference) statistics" : "\(session.sport.rawValue) statistics")
-                        .font(.title2.bold()).accessibilityAddTraits(.isHeader)
-                    if let season = section.value?.season { Text(season).font(.subheadline).foregroundStyle(palette.secondary) }
+        VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(group == .fantasy ? "Fantasy football" : scope == 0 ? "\(session.team.name) statistics" : scope == 1 ? "\(session.team.conference) statistics" : "\(session.sport.rawValue) statistics")
+                    .font(.largeTitle.bold()).accessibilityAddTraits(.isHeader)
+                if group != .fantasy, let season = section.value?.season {
+                    Text(season).font(.subheadline).foregroundStyle(palette.secondary)
                 }
-                Spacer(minLength: 8)
             }
-            if session.sport == .mlb {
-                Picker("Stat group", selection: $mlbGroup) {
-                    ForEach(MLBPlayerGroup.allCases) { Text($0.rawValue).tag($0) }
-                }.pickerStyle(.segmented)
-            } else if session.sport != .nba {
-                Picker("Stat group", selection: $side) {
-                    ForEach(LabLeaderSide.allCases, id: \.self) {
-                        Text(session.sport == .nhl ? ($0 == .offense ? "Skaters" : "Goalies") : $0.rawValue).tag($0)
+            if width < 500 || typeSize.usesExpandedReadingLayout {
+                categories.pickerStyle(.menu).frame(minHeight: 44)
+            } else {
+                categories.pickerStyle(.segmented).frame(maxWidth: 480)
+            }
+            if group == .fantasy {
+                scopePicker
+                NFLFantasyView(session: session, scope: scope)
+            } else {
+                if typeSize.usesExpandedReadingLayout || width < 670 {
+                    VStack(alignment: .leading, spacing: 12) { if group != .allPlayers { scopePicker }; searchField }
+                } else {
+                    HStack(spacing: 16) { if group != .allPlayers { scopePicker }; Spacer(minLength: 0); searchField }
+                }
+                LabPadSectionStatus(section: section)
+                if group == .allPlayers { LabRosterStatus(session: session) }
+                if group == .allPlayers ? session.rosterAvailable : section.value != nil {
+                    let players = rows
+                    if players.isEmpty {
+                        if search.isEmpty { ContentUnavailableView("No players available", systemImage: "person.2") }
+                        else { ContentUnavailableView.search(text: search) }
+                    } else {
+                        LabPadStatTable(rows: players, columns: columns, width: width, sort: sortKey, ascending: ascending,
+                                        sport: session.sport, prefix: "leaders", visibleRows: nil,
+                                        onSort: changeSort, openPlayer: openPlayer, showsTeams: scope != 0, showsJerseys: group == .allPlayers)
                     }
-                }.pickerStyle(.segmented)
-            }
-            LabPadSectionStatus(section: section)
-            if section.value != nil {
-                if rows.isEmpty { ContentUnavailableView.search(text: search) }
-                else {
-                    LabPadStatTable(rows: rows, columns: columns, width: width, sort: sortKey, ascending: ascending,
-                                    sport: session.sport, prefix: "leaders", visibleRows: nil,
-                                    onSort: changeSort, openPlayer: openPlayer, showsTeams: scope != 0)
                 }
+                Text(notes).font(.footnote).foregroundStyle(palette.secondary)
             }
-            Text(notes).font(.footnote).foregroundStyle(palette.secondary)
         }
-        .onChange(of: side) { _, _ in sort = ""; ascending = false }
-        .onChange(of: mlbGroup) { _, _ in sort = ""; ascending = false }
+        .onAppear { updateVisibility() }
+        .onDisappear {
+            session.setStatsGroup(roster: false, fantasy: false)
+        }
+        .onChange(of: group) { _, newGroup in
+            sort = ""
+            ascending = newGroup == .allPlayers
+            if newGroup == .allPlayers { scope = 0 }
+            updateVisibility()
+        }
         .accessibilityElement(children: .contain).accessibilityIdentifier("lab.pad.stats")
+    }
+    private func updateVisibility() {
+        session.setStatsGroup(roster: group == .allPlayers, fantasy: group == .fantasy)
+    }
+    private var categories: some View {
+        Picker("Stat group", selection: groupPicker) {
+            ForEach(LabStatsGroup.groups(for: session.sport), id: \.self) { option in
+                Text(option.title(for: session.sport)).tag(option)
+            }
+        }.accessibilityIdentifier("lab.pad.stats.group")
     }
     private var scopePicker: some View {
         Picker("Statistics scope", selection: $scope) {
@@ -73,11 +95,11 @@ struct LabPadStats: View {
     }
     private var searchField: some View {
         TextField("Find a player", text: $search).textFieldStyle(.roundedBorder)
-            .frame(maxWidth: typeSize.usesExpandedReadingLayout || width < 760 ? .infinity : 300)
+            .frame(maxWidth: typeSize.usesExpandedReadingLayout || width < 670 ? .infinity : 300)
             .accessibilityIdentifier("lab.pad.stats.search")
     }
     private func changeSort(_ key: String) {
-        if sortKey == key { ascending.toggle() } else { sort = key; ascending = key == "name" }
+        if sortKey == key { ascending.toggle() } else { sort = key; ascending = ["name", "jersey"].contains(key) }
     }
     private var notes: String {
         let context: String
@@ -87,7 +109,7 @@ struct LabPadStats: View {
         case .nfl: context = "Regular-season totals, including all teams played for. Team labels follow current provider assignments."
         case .nhl: context = "Season totals across all teams. Rate sorts have no minimum-games qualification."
         }
-        return context + " A dash means unavailable." + (scope == 0 ? "" : " Showing the first 20 in the selected sort order.")
+        return context + " A dash means unavailable." + (scope == 0 || !search.isEmpty ? "" : " Showing the first 20 in the selected sort order.")
     }
 }
 
@@ -105,12 +127,20 @@ struct LabPadStatTable: View {
     let onSort: (String) -> Void
     let openPlayer: (LabPlayerSelection) -> Void
     var showsTeams = false
+    var showsJerseys = false
     @Environment(\.dynamicTypeSize) private var typeSize
-    @ScaledMetric(relativeTo: .body) private var rowHeight: CGFloat = 48
-    @ScaledMetric(relativeTo: .body) private var statWidth: CGFloat = 82
-    @ScaledMetric(relativeTo: .caption) private var headingHeight: CGFloat = 44
+    @ScaledMetric(relativeTo: .body) private var scaledRowHeight: CGFloat = 48
+    @ScaledMetric(relativeTo: .body) private var scaledStatWidth: CGFloat = 82
+    @ScaledMetric(relativeTo: .caption) private var scaledHeadingHeight: CGFloat = 44
     private var palette: LabPadPalette { LabPadPalette() }
-    private var nameWidth: CGFloat { typeSize.usesExpandedReadingLayout ? min(max(150, width * 0.5), 460) : min(max(150, width * 0.31), 260) }
+    private var expanded: Bool { typeSize.usesExpandedReadingLayout }
+    private var rowHeight: CGFloat { expanded ? scaledRowHeight : scaledRowHeight * 0.75 }
+    private var statWidth: CGFloat { expanded ? scaledStatWidth : scaledStatWidth * 52 / 82 }
+    private var headingHeight: CGFloat { expanded ? scaledHeadingHeight : scaledHeadingHeight * 0.75 }
+    private var nameWidth: CGFloat { expanded ? min(max(150, width * 0.5), 460) : min(max(124, width * 0.24), 176) }
+    private var namePadding: CGFloat { expanded ? 12 : 8 }
+    private var jerseyWidth: CGFloat { expanded ? 36 : 24 }
+    private var statFont: Font { expanded ? .body : .subheadline }
     private var columnWidth: CGFloat { max(statWidth, (width - nameWidth) / CGFloat(max(1, columns.count))) }
     private var tableWidth: CGFloat { nameWidth + columnWidth * CGFloat(columns.count) }
     private var displayedHeight: CGFloat { rowHeight * CGFloat(visibleRows.map { min(max(rows.count, 1), $0) } ?? rows.count) }
@@ -119,8 +149,13 @@ struct LabPadStatTable: View {
         ScrollView(.horizontal) {
             VStack(spacing: 0) {
                 HStack(spacing: 0) {
-                    sortHeader("name", short: "PLAYER", label: "Player name")
-                        .frame(width: nameWidth, height: headingHeight, alignment: .leading)
+                    HStack(spacing: 0) {
+                        if showsJerseys {
+                            sortHeader("jersey", short: "#", label: "Jersey number").frame(width: jerseyWidth + namePadding)
+                        }
+                        sortHeader("name", short: "PLAYER", label: "Player name")
+                    }
+                        .frame(width: nameWidth, height: headingHeight)
                         .background(palette.raised)
                         .visualEffect { view, geometry in view.offset(x: -geometry.frame(in: .scrollView(axis: .horizontal)).minX) }
                         .zIndex(1)
@@ -149,23 +184,30 @@ struct LabPadStatTable: View {
             ForEach(rows) { row in
                 HStack(spacing: 0) {
                     Button { openPlayer(LabPlayerSelection(row: row, sport: sport)) } label: {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(row.name).font(.body.weight(.medium)).lineLimit(typeSize.usesExpandedReadingLayout ? 2 : 1)
-                            if showsTeams {
-                                Text(sport.team(row.teamID)?.abbreviation ?? row.teamID).font(.caption).foregroundStyle(palette.secondary)
+                        HStack(spacing: namePadding) {
+                            if showsJerseys {
+                                Text(row.jersey ?? "—").font(.caption.monospacedDigit()).foregroundStyle(palette.secondary).frame(width: jerseyWidth)
+                            }
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(row.name).font(statFont.weight(.medium)).lineLimit(expanded ? 2 : 1)
+                                if showsTeams {
+                                    Text(sport.team(row.teamID)?.abbreviation ?? row.teamID).font(.caption).foregroundStyle(palette.secondary)
+                                }
                             }
                         }
-                            .frame(width: max(0, nameWidth - 24), height: rowHeight, alignment: .leading).padding(.horizontal, 12)
+                            .frame(width: max(0, nameWidth - namePadding * 2), height: rowHeight, alignment: .leading).padding(.horizontal, namePadding)
                             .background(palette.panel)
                     }
                     .buttonStyle(.plain).foregroundStyle(palette.ink)
                     .accessibilityHint("Open player profile")
-                    .accessibilityLabel(row.name + (showsTeams ? ", " + (sport.team(row.teamID)?.fullName ?? row.teamID) : ""))
+                    .accessibilityLabel(row.name + (showsTeams ? ", " + (sport.team(row.teamID)?.fullName ?? row.teamID) : "")
+                                        + (showsJerseys ? ", jersey \(row.jersey ?? "unavailable")" : ""))
                     .accessibilityIdentifier("\(sport.key).pad.\(prefix).player.\(showsTeams ? row.id : row.athleteID)")
                     .visualEffect { view, geometry in view.offset(x: -geometry.frame(in: .scrollView(axis: .horizontal)).minX) }
                     .zIndex(1)
                     ForEach(columns) { column in
-                        Text(LabLeaderTable.display(row.stats[column.id])).font(.body.monospacedDigit())
+                        Text(LabLeaderTable.display(row.stats[column.id])).font(statFont.monospacedDigit())
+                            .lineLimit(1).minimumScaleFactor(expanded ? 1 : 0.8)
                             .foregroundStyle(sort == column.id ? palette.ink : palette.secondary)
                             .frame(width: columnWidth, height: rowHeight)
                             .background(sort == column.id ? palette.accent.opacity(0.05) : .clear)
@@ -179,9 +221,10 @@ struct LabPadStatTable: View {
     private func sortHeader(_ key: String, short: String, label: String) -> some View {
         Button { onSort(key) } label: {
             HStack(spacing: 3) {
-                Text(short)
+                Text(short).lineLimit(1).minimumScaleFactor(expanded ? 1 : 0.7)
                 if sort == key { Image(systemName: ascending ? "arrow.up" : "arrow.down") }
-            }.font(.caption.weight(.semibold)).padding(.horizontal, 12)
+            }.font((expanded ? Font.caption : .caption2).weight(.semibold))
+                .padding(.horizontal, key == "name" ? namePadding : 4)
                 .frame(maxWidth: .infinity, minHeight: headingHeight, alignment: key == "name" ? .leading : .center)
                 .foregroundStyle(sort == key ? palette.accent : palette.secondary)
         }.buttonStyle(.plain)

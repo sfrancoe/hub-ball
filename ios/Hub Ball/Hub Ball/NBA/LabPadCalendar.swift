@@ -14,6 +14,7 @@ nonisolated enum LabPadMonth {
 struct LabPadCalendar: View {
     let session: NBASession
     let width: CGFloat
+    let height: CGFloat
     let open: (NBAGame) -> Void
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var anchor = Date.now
@@ -23,8 +24,11 @@ struct LabPadCalendar: View {
     private let calendar = Calendar.current
     private var palette: LabPadPalette { LabPadPalette() }
     private var isAgenda: Bool { agenda || width < 600 || typeSize.usesExpandedReadingLayout || scope != 0 }
+    private var showsDayBesideMonth: Bool { !isAgenda && width >= 850 && height <= width }
+    private var days: [Date] { LabPadMonth.days(containing: anchor, calendar: calendar) }
+    private var dayHeight: CGFloat { min(114, max(82, (height - 200) / CGFloat(max(1, days.count / 7)))) }
     private var teamGames: [NBAGame] {
-        NBASession.mergeSchedule(session.schedule.value?.games ?? [], scoreboard: session.scoreboard.value ?? [])
+        NBASession.mergeSchedule(session.schedule.value?.games ?? [], scoreboard: session.scoreboard.isFresh ? session.scoreboard.value ?? [] : [])
     }
     private var games: [NBAGame] {
         if scope == 0 { return teamGames }
@@ -42,7 +46,7 @@ struct LabPadCalendar: View {
             if scope == 0 { LabPadSectionStatus(section: session.schedule) }
             else { LabPadSectionStatus(section: session.gamesDay) }
             dateNavigation
-            let layout = width >= 900 && !isAgenda ? AnyLayout(HStackLayout(alignment: .top, spacing: 24)) : AnyLayout(VStackLayout(alignment: .leading, spacing: 24))
+            let layout = showsDayBesideMonth ? AnyLayout(HStackLayout(alignment: .top, spacing: 18)) : AnyLayout(VStackLayout(alignment: .leading, spacing: 18))
             layout {
                 VStack(alignment: .leading, spacing: 16) {
                     if !isAgenda { monthGrid }
@@ -52,15 +56,19 @@ struct LabPadCalendar: View {
                     VStack(alignment: .leading, spacing: 18) {
                         Text(selectedDay, format: .dateTime.weekday(.wide).month(.abbreviated).day()).font(.headline)
                         if let first = selectedGames.first {
-                            LabPadGameCard(game: first, session: session, title: first.isFinal ? "Final" : first.isLive ? "Live" : "Game day", open: { open(first) })
+                            let live = first.isLive && session.homeGameIsFresh(first)
+                            LabPadGameCard(game: first, session: session, title: first.isFinal ? "Final" : live ? "Live" : "Game day",
+                                           verifiedLive: live, open: { open(first) })
                             ForEach(Array(selectedGames.dropFirst())) { game in LabPadGameRow(game: game, session: session, open: { open(game) }) }
-                        } else { Text("No game scheduled").foregroundStyle(palette.secondary) }
-                    }.frame(maxWidth: width >= 900 ? 290 : .infinity, alignment: .topLeading)
+                        } else { Text("No game scheduled").foregroundStyle(palette.secondary).labPadPanel(padding: 16) }
+                    }.frame(maxWidth: showsDayBesideMonth ? 272 : .infinity, alignment: .topLeading)
                         .accessibilityElement(children: .contain).accessibilityIdentifier("lab.pad.calendar.selection")
                 }
             }
         }
-        .onChange(of: scope, initial: true) { _, scope in session.setLeagueCalendarVisible(scope != 0) }
+        .onChange(of: scope, initial: true) { _, scope in
+            session.setLeagueCalendarVisible(scope != 0)
+        }
         .task(id: scope == 0 ? "team" : "\(selectedDay.timeIntervalSinceReferenceDate)") {
             if scope != 0 { session.selectGamesDate(selectedDay); _ = await session.load("games-day") }
         }
@@ -101,9 +109,9 @@ struct LabPadCalendar: View {
         return LazyVGrid(columns: Array(repeating: GridItem(.flexible(minimum: 0), spacing: 1), count: 7), spacing: 1) {
             ForEach(0..<7, id: \.self) { index in
                 Text(symbols[(index + calendar.firstWeekday - 1) % 7]).font(.caption.weight(.semibold))
-                    .foregroundStyle(palette.secondary).frame(maxWidth: .infinity, minHeight: 42).background(palette.raised)
+                    .foregroundStyle(palette.secondary).frame(maxWidth: .infinity, minHeight: 34).background(palette.raised)
             }
-            ForEach(LabPadMonth.days(containing: anchor, calendar: calendar), id: \.self) { day in dayCell(day) }
+            ForEach(days, id: \.self) { day in dayCell(day) }
         }
         .background(palette.line).clipShape(RoundedRectangle(cornerRadius: 14))
         .overlay { RoundedRectangle(cornerRadius: 14).stroke(palette.line, lineWidth: 1) }
@@ -114,7 +122,7 @@ struct LabPadCalendar: View {
         let selected = calendar.isDate(day, inSameDayAs: selectedDay)
         let inMonth = calendar.isDate(day, equalTo: anchor, toGranularity: .month)
         return Button { selectedDay = day } label: {
-            VStack(alignment: .leading, spacing: 7) {
+            VStack(alignment: .leading, spacing: 3) {
                 Text(day, format: .dateTime.day()).font(.subheadline.weight(calendar.isDateInToday(day) ? .bold : .regular))
                     .frame(width: 28, height: 28)
                     .foregroundStyle(calendar.isDateInToday(day) ? palette.background : inMonth ? palette.ink : palette.secondary)
@@ -129,9 +137,9 @@ struct LabPadCalendar: View {
                 }
                 if entries.count > 1 { Text("+\(entries.count - 1) more").font(.caption2) }
                 Spacer(minLength: 0)
-            }.padding(7).frame(maxWidth: .infinity, minHeight: 142, maxHeight: 142, alignment: .topLeading)
+            }.padding(5).frame(maxWidth: .infinity, minHeight: dayHeight, maxHeight: dayHeight, alignment: .topLeading)
                 .background(inMonth ? palette.panel : palette.background)
-                .overlay { if selected { Rectangle().stroke(palette.accent, lineWidth: 2) } }
+                .overlay { if selected { Rectangle().strokeBorder(palette.accent, lineWidth: 2) } }
         }.buttonStyle(.plain).foregroundStyle(palette.ink)
             .accessibilityLabel("\(day.formatted(date: .complete, time: .omitted)), \(entries.count) \(entries.count == 1 ? "game" : "games")")
             .accessibilityAddTraits(selected ? .isSelected : [])

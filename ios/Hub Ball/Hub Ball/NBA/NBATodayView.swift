@@ -457,7 +457,7 @@ struct NBAGameRow: View {
     }
 }
 
-nonisolated private struct StandingsGapLine: Shape {
+nonisolated struct StandingsGapLine: Shape {
     func path(in rect: CGRect) -> Path {
         var path = Path()
         path.move(to: CGPoint(x: 0, y: rect.midY))

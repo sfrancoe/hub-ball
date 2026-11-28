@@ -3,6 +3,7 @@ import Foundation
 /// Shared presentation configuration for the private four-sport Lab.
 /// Team IDs are provider-local: always pair them with a sport.
 nonisolated enum LabSport: String, CaseIterable, Codable, Sendable {
+    static let leagueBarOrder: [Self] = [.mlb, .nhl, .nba, .nfl]
     case mlb = "MLB", nba = "NBA", nfl = "NFL", nhl = "NHL"
     var key: String { rawValue.lowercased() }
     var emoji: String {
