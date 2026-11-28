@@ -2,6 +2,13 @@
   "articles": [
     {
       "category": "Rays",
+      "description": "In his first year with the Rays in 2026 and at age 35, Martinez had a career year with a 15-6 record and a 3.10 ERA.",
+      "published": "2026-11-28T20:48:06+00:00",
+      "title": "Nick Martinez agrees to 2-year, $44 million deal with White Sox: Source",
+      "url": "https://www.nytimes.com/athletic/7739505/2026/11/28/white-sox-nick-martinez-free-agent-contract/"
+    },
+    {
+      "category": "Rays",
       "description": "Fortes, 30, hit .258 with a .680 OPS, 17 doubles and six homers in 109 games for the Rays last season.",
       "published": "2026-11-18T20:05:15+00:00",
       "title": "Red Sox acquire veteran catcher Nick Fortes from Rays, DFA Connor Wong",
@@ -132,16 +139,9 @@
       "published": "2026-10-27T03:10:51+00:00",
       "title": "An 8-run inning, a roaring road crowd and 1 win to go: The Brewers are almost there",
       "url": "https://www.nytimes.com/athletic/7725282/2026/10/26/brewers-rays-world-series-game-3-mlb-playoffs-blowout/"
-    },
-    {
-      "category": "Rays",
-      "description": "In the spirit of the Rally Monkey, the feline phenom became a fan favorite who inspired Rays fans.",
-      "published": "2026-10-26T11:00:38+00:00",
-      "title": "Rays trail in World Series, but maybe DJ Kitty can help them claw back",
-      "url": "https://www.nytimes.com/athletic/7725808/2026/10/26/rays-world-series-dj-kitty/"
     }
   ],
-  "generated_at": "2026-11-18T20:55:31.484768+00:00",
+  "generated_at": "2026-11-28T22:55:44.463125+00:00",
   "source": "The Athletic",
   "source_url": "https://www.nytimes.com/athletic/mlb/team/rays/"
 }

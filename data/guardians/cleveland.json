@@ -2,6 +2,13 @@
   "articles": [
     {
       "category": "Guardians",
+      "description": "Did the Guardians do enough in November to improve their roster before the game potentially goes dark because of a December lockout.",
+      "published": "2026-11-28T03:10:00+00:00",
+      "title": "Guardians have been busy trying to stay ahead of the approaching lockout",
+      "url": "https://www.cleveland.com/guardians/2026/11/guardians-have-been-busy-trying-to-stay-ahead-of-the-lockout-deadline.html"
+    },
+    {
+      "category": "Guardians",
       "description": "Hey, Hoynsie: I’m glad to see Guardians ownership spending money, but I think the distribution was questionable. They should have given Foster Griffin’s three-year deal to Jo Adell. Kris Bubic threw ...",
       "published": "2026-11-27T21:29:00+00:00",
       "title": "Did Guardians make best use of their surprising spending spree? Hey, Hoynsie!",
@@ -16,24 +23,10 @@
     },
     {
       "category": "Guardians",
-      "description": "Did the Guardians do enough in November to improve their roster before the game potentially goes dark because of a December lockout> ...",
-      "published": "2026-11-28T03:12:00+00:00",
-      "title": "Guardians have been busy trying to stay ahead of the approaching lockout",
-      "url": "https://www.cleveland.com/guardians/2026/11/guardians-have-been-busy-trying-to-stay-ahead-of-the-lockout-deadline.html"
-    },
-    {
-      "category": "Guardians",
       "description": "The agreement with Griffin and the addition of Bubic serve as Cleveland’s answer to their rivals in the AL Central. The Guardians have won the Central for the last three years and four of the last ...",
       "published": "2026-11-25T12:32:00+00:00",
       "title": "Could the Guardians be planning one more addition before the lockout? Paul Hoynes",
       "url": "https://www.cleveland.com/guardians/2026/11/could-guardians-be-planning-one-more-addition-before-the-lockout-paul-hoynes.html"
-    },
-    {
-      "category": "Guardians",
-      "description": "Left-hander Foster Griffin has agreed to a three-year contract with Cleveland worth $48 million, according to multiple reports Wednesday. Robert Murray of FanSided was first to report the agreement.",
-      "published": "2026-11-25T10:44:00+00:00",
-      "title": "Guardians bringing back left-hander Foster Griffin on three-year, $48 million deal: Report",
-      "url": "https://www.cleveland.com/guardians/2026/11/guardians-bringing-back-left-hander-foster-griffin-on-three-year-48-million-deal-reports.html"
     },
     {
       "category": "Guardians",
@@ -48,6 +41,13 @@
       "published": "2026-11-25T23:54:00+00:00",
       "title": "For Guardians making the minimum, a postseason run isn’t just glory — it’s a financial windfall",
       "url": "https://www.cleveland.com/guardians/2026/11/for-guardians-making-the-minimum-a-postseason-run-isnt-just-glory-its-a-financial-windfall.html"
+    },
+    {
+      "category": "Guardians",
+      "description": "Left-hander Foster Griffin has agreed to a three-year contract with Cleveland worth $48 million, according to multiple reports Wednesday. Robert Murray of FanSided was first to report the agreement.",
+      "published": "2026-11-25T10:44:00+00:00",
+      "title": "Guardians bringing back left-hander Foster Griffin on three-year, $48 million deal: Report",
+      "url": "https://www.cleveland.com/guardians/2026/11/guardians-bringing-back-left-hander-foster-griffin-on-three-year-48-million-deal-reports.html"
     },
     {
       "category": "Guardians",
@@ -85,7 +85,7 @@
       "url": "https://www.cleveland.com/guardians/2026/11/just-how-good-is-guardians-current-class-of-rookies-hey-hoynsie.html"
     }
   ],
-  "generated_at": "2026-11-28T17:34:58.728894+00:00",
+  "generated_at": "2026-11-28T22:55:47.228776+00:00",
   "source": "Cleveland.com",
   "source_url": "https://www.cleveland.com/guardians/"
 }

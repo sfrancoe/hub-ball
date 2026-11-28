@@ -2,6 +2,13 @@
   "articles": [
     {
       "category": "Diamondbacks",
+      "description": "The Diamondbacks announced the signing of Japanese right-hander Kona Takahashi to a one-year deal on Saturday, Nov. 28.",
+      "published": "2026-11-28T07:22:00+00:00",
+      "title": "Diamondbacks announce signing of Japanese pitcher to one-year deal",
+      "url": "https://www.azcentral.com/story/sports/mlb/diamondbacks/2026/11/28/diamondbacks-land-japanese-starting-pitcher-on-one-year-deal/92997972007/"
+    },
+    {
+      "category": "Diamondbacks",
       "description": "Arizona traded utility player Tim Tawa to the Pittsburgh Pirates in exchange for catcher Henry Davis, giving the team depth rising star Gabriel Moreno.",
       "published": "2026-11-27T08:34:00+00:00",
       "title": "Arizona Diamondbacks trade Tim Tawa to Pirates for catcher",
@@ -22,7 +29,7 @@
       "url": "https://www.azcentral.com/story/sports/mlb/diamondbacks/2026/11/23/diamondbacks-radio-broadcast-chris-garagiola-replacement/92926836007/"
     }
   ],
-  "generated_at": "2026-11-28T17:35:05.448313+00:00",
+  "generated_at": "2026-11-28T22:55:55.336545+00:00",
   "source": "Arizona Republic",
   "source_url": "https://www.azcentral.com/sports/diamondbacks/"
 }
