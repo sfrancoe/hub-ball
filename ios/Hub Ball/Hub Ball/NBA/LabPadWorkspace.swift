@@ -367,10 +367,28 @@ struct LabPadWorkspace: View {
     }
 }
 
+struct LabPadHomePanelHeader: View {
+    let title: String
+    let identifier: String
+    static let minimumHeight: CGFloat = 33
+
+    var body: some View {
+        VStack(spacing: 0) {
+            Text(title)
+                .multilineTextAlignment(.center)
+                .labPadHomeHeader()
+                .accessibilityAddTraits(.isHeader)
+                .accessibilityIdentifier(identifier)
+            Rectangle().fill(LabPadPalette().line).frame(height: 1).accessibilityHidden(true)
+        }
+    }
+}
+
 struct LabPadPalette {
     let background = Color(hubHex: "#0D1723")
     let sidebar = Color(hubHex: "#101C2A")
     let panel = Color(hubHex: "#152333")
+    let panelHeader = Color(hubHex: "#304961")
     let raised = Color(hubHex: "#1D3043")
     let ink = AppColor.bone
     let secondary = AppColor.boneDim
@@ -389,6 +407,22 @@ private struct LabPadPanel: ViewModifier {
 }
 extension View {
     func labPadPanel(padding: CGFloat = 20) -> some View { modifier(LabPadPanel(padding: padding)) }
+
+    func labPadHomeHeader() -> some View {
+        let palette = LabPadPalette()
+        return font(.headline).foregroundStyle(palette.ink)
+            .padding(.horizontal, 12).padding(.vertical, 4)
+            .frame(maxWidth: .infinity, minHeight: LabPadHomePanelHeader.minimumHeight - 1)
+            .background(palette.panelHeader)
+    }
+
+    func labPadHomePanel() -> some View {
+        let palette = LabPadPalette()
+        let border = RoundedRectangle(cornerRadius: 10)
+        return background(palette.panel)
+            .clipShape(border)
+            .overlay { border.strokeBorder(palette.line).allowsHitTesting(false) }
+    }
 }
 
 struct LabPadSectionStatus<T: Codable & Sendable>: View {

@@ -136,8 +136,13 @@ nonisolated enum LabSport: String, CaseIterable, Codable, Sendable {
     func metric(_ row: NBAStanding) -> String {
         self == .nhl ? row.points ?? "—" : row.displayedGamesBehind
     }
-    func record(_ row: NBAStanding) -> String {
-        "\(row.wins)–\(row.losses)" + (self == .nhl ? "–\(row.overtimeLosses ?? "—")" : self == .nfl ? "–\(row.ties ?? "—")" : "")
+    func record(_ row: NBAStanding, omitZeroTies: Bool = false) -> String {
+        let winsAndLosses = "\(row.wins)–\(row.losses)"
+        switch self {
+        case .nhl: return "\(winsAndLosses)–\(row.overtimeLosses ?? "—")"
+        case .nfl where !omitZeroTies || row.ties != "0": return "\(winsAndLosses)–\(row.ties ?? "—")"
+        default: return winsAndLosses
+        }
     }
     func periodLabel(_ index: Int, status: String) -> String {
         if self == .mlb { return String(index + 1) }

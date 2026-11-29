@@ -27,26 +27,29 @@ struct LabPadHomeReading: View {
             ? AnyLayout(LabPadReadingColumns(columnWidth: columnWidth, spacing: spacing))
             : AnyLayout(VStackLayout(alignment: .leading, spacing: spacing))
         layout {
-            headlines
-                .frame(maxHeight: sideBySide ? .infinity : nil, alignment: .topLeading)
-                .labPadPanel(padding: 14)
+            readingPanel("Headlines", key: "headlines", fillsHeight: sideBySide) { headlines }
                 .frame(width: columnWidth)
-                .accessibilityElement(children: .contain)
-                .accessibilityIdentifier("lab.pad.home.headlines")
-            posts
-                .frame(maxHeight: sideBySide ? .infinity : nil, alignment: .topLeading)
-                .labPadPanel(padding: 14)
+            readingPanel("X Posts", key: "posts", fillsHeight: sideBySide) { posts }
                 .frame(width: columnWidth)
-                .accessibilityElement(children: .contain)
-                .accessibilityIdentifier("lab.pad.home.posts")
         }
+    }
+
+    private func readingPanel<Content: View>(_ title: String, key: String, fillsHeight: Bool,
+                                             @ViewBuilder content: () -> Content) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            LabPadHomePanelHeader(title: title, identifier: "lab.pad.home.\(key).header")
+            content().padding(14)
+                .frame(maxWidth: .infinity, maxHeight: fillsHeight ? .infinity : nil, alignment: .topLeading)
+        }
+        .labPadHomePanel()
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("lab.pad.home.\(key)")
     }
 
     private var headlines: some View {
         let articles = showsLocal ? session.localHeadlines : session.nationalHeadlines
         let loading = showsLocal ? session.localPress.contains { $0.section.loading } : session.news.loading
         return VStack(alignment: .leading, spacing: 10) {
-            Text("Headlines").font(.title3.bold()).accessibilityAddTraits(.isHeader)
             Picker("Headlines", selection: $showsLocal) {
                 Text("Local").tag(true)
                 Text("National").tag(false)
@@ -68,7 +71,6 @@ struct LabPadHomeReading: View {
         let feed = session.social.value
         let posts = feed?.posts(mode: postMode, team: session.team.id) ?? []
         return VStack(alignment: .leading, spacing: 10) {
-            Text("X Posts").font(.title3.bold()).accessibilityAddTraits(.isHeader)
             Picker("X Posts", selection: $postMode) {
                 Text("Recent").tag(NBASocial.Mode.recent)
                 Text("Most Liked").tag(NBASocial.Mode.popular)

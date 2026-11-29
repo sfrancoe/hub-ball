@@ -128,6 +128,7 @@ struct LabPadStatTable: View {
     let openPlayer: (LabPlayerSelection) -> Void
     var showsTeams = false
     var showsJerseys = false
+    var drawsPanel = true
     @Environment(\.dynamicTypeSize) private var typeSize
     @ScaledMetric(relativeTo: .body) private var scaledRowHeight: CGFloat = 48
     @ScaledMetric(relativeTo: .body) private var scaledStatWidth: CGFloat = 82
@@ -174,8 +175,8 @@ struct LabPadStatTable: View {
         }
         .frame(height: headingHeight + displayedHeight)
         .background(palette.panel)
-        .clipShape(RoundedRectangle(cornerRadius: 12))
-        .overlay { RoundedRectangle(cornerRadius: 12).stroke(palette.line, lineWidth: 1) }
+        .clipShape(RoundedRectangle(cornerRadius: drawsPanel ? 12 : 0))
+        .overlay { if drawsPanel { RoundedRectangle(cornerRadius: 12).stroke(palette.line, lineWidth: 1) } }
         .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
         .accessibilityIdentifier("\(sport.key).pad.\(prefix).table")
     }

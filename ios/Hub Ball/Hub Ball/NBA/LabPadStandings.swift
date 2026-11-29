@@ -8,16 +8,23 @@ struct LabPadHomeStandings: View {
     let minimumHeight: CGFloat
     let showFullStandings: () -> Void
     @Environment(\.dynamicTypeSize) private var typeSize
-    @ScaledMetric(relativeTo: .caption) private var rankWidth: CGFloat = 20
+    @ScaledMetric(relativeTo: .caption) private var rankWidth: CGFloat = 16
+    @ScaledMetric(relativeTo: .caption) private var recordWidth: CGFloat = 52
+    @ScaledMetric(relativeTo: .caption) private var threePartRecordWidth: CGFloat = 64
+    @ScaledMetric(relativeTo: .caption) private var gamesBehindWidth: CGFloat = 34
+    @ScaledMetric(relativeTo: .caption) private var streakWidth: CGFloat = 28
+    @ScaledMetric(relativeTo: .caption) private var columnHeaderHeight: CGFloat = 24
     private let palette = LabPadPalette()
-    private let headerBackground = Color(hubHex: "#304961")
-    private let headerHeight: CGFloat = 32
     private let gapHeight: CGFloat = 11
+    private let columnSpacing: CGFloat = 5
+    private let rowInset: CGFloat = 8
 
     private struct Entry: Identifiable {
         let id: String
         let rank: Int
         let record: String
+        let gamesBehind: String
+        let streak: String
     }
 
     private var divisionName: String {
@@ -29,19 +36,28 @@ struct LabPadHomeStandings: View {
         let groupName = sport == .nfl ? divisionName : selected.division
         let division = LabStandingsDivision.groups(rows, sport: sport, conference: selected.conference)
             .first { $0.name == groupName }
-        return (division?.rows ?? []).enumerated().map { index, row in
-            Entry(id: row.id, rank: index + 1, record: sport.record(row))
+        guard let division, let leader = division.rows.first else { return [] }
+        return division.rows.enumerated().map { index, row in
+            entry(row, rank: index + 1, leader: leader)
         }
     }
 
     private var conferenceEntries: [Entry] {
-        rows.filter { $0.conference == selected.conference }
+        let conference = rows.filter { $0.conference == selected.conference }
             .sorted { $0.rank < $1.rank }
-            .map { Entry(id: $0.id, rank: $0.rank, record: sport.record($0)) }
+        guard let leader = conference.first else { return [] }
+        return conference.map { entry($0, rank: $0.rank, leader: leader) }
+    }
+
+    private func entry(_ row: NBAStanding, rank: Int, leader: NBAStanding) -> Entry {
+        let streak = row.streak.trimmingCharacters(in: .whitespacesAndNewlines)
+        // NFL ties and NHL overtime losses carry half credit, so they cancel in wins minus losses.
+        return Entry(id: row.id, rank: rank, record: sport.record(row, omitZeroTies: true),
+                     gamesBehind: row.gamesBehindDivisionLeader(leader), streak: streak.isEmpty ? "—" : streak)
     }
 
     var body: some View {
-        let sideBySide = width >= 420 && !typeSize.usesExpandedReadingLayout
+        let sideBySide = width >= 490 && !typeSize.usesExpandedReadingLayout
         let columnWidth = sideBySide ? (width - 1) / 2 : width
         let layout = sideBySide
             ? AnyLayout(HStackLayout(alignment: .top, spacing: 1))
@@ -89,7 +105,7 @@ struct LabPadHomeStandings: View {
     private func column(_ title: String, scope: String, entries: [Entry], height: CGFloat = 0) -> some View {
         let defaultLimit = sport == .nfl ? 4 : 5
         let defaultRowHeight: CGFloat = typeSize.usesExpandedReadingLayout ? 44 : 32
-        let rowSpace = max(0, height - headerHeight - 1)
+        let rowSpace = max(0, height - LabPadHomePanelHeader.minimumHeight - columnHeaderHeight)
         let compactRowHeight: CGFloat = 30
         let rowsWithoutGap = Int(rowSpace / compactRowHeight)
         let selectedIndex = entries.firstIndex { $0.id == selected.id }
@@ -105,17 +121,12 @@ struct LabPadHomeStandings: View {
         let fittedRowHeight = (rowSpace - (hasGap ? gapHeight : 0)) / CGFloat(max(1, rowCount))
         let rowHeight = max(minimumRowHeight, min(36, fittedRowHeight))
         return VStack(spacing: 0) {
-            Text(title).font(.headline)
-                .multilineTextAlignment(.center)
-                .padding(.horizontal, 12).padding(.vertical, 4)
-                .frame(maxWidth: .infinity, minHeight: headerHeight)
-                .background(headerBackground)
-                .accessibilityAddTraits(.isHeader)
-                .accessibilityIdentifier("lab.pad.homeStandings.\(scope)")
-            Rectangle().fill(palette.line).frame(height: 1).accessibilityHidden(true)
+            LabPadHomePanelHeader(title: title, identifier: "lab.pad.homeStandings.\(scope)")
             if entries.isEmpty {
                 Text("Standings unavailable").font(.callout).foregroundStyle(palette.secondary)
                     .padding(12)
+            } else {
+                columnHeadings(scope: scope)
             }
             ForEach(leaders) { entry in
                 row(entry, scope: scope, height: rowHeight)
@@ -133,26 +144,63 @@ struct LabPadHomeStandings: View {
         }
     }
 
+    private func columnHeadings(scope: String) -> some View {
+        HStack(spacing: columnSpacing) {
+            Text("Team")
+                .padding(.leading, rankWidth + columnSpacing)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            statColumns(record: "Record", gamesBehind: "GB", streak: "Strk")
+        }
+        .font(.caption.weight(.semibold))
+        .foregroundStyle(palette.secondary)
+        .padding(.horizontal, rowInset)
+        .frame(minHeight: columnHeaderHeight)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("Team, Record, Games behind, Streak")
+        .accessibilityAddTraits(.isHeader)
+        .accessibilityIdentifier("lab.pad.homeStandings.\(scope).columns")
+    }
+
+    private func statColumns(record: String, gamesBehind: String, streak: String) -> some View {
+        HStack(spacing: columnSpacing) {
+            Text(record).frame(width: sport == .nhl || sport == .nfl ? threePartRecordWidth : recordWidth,
+                               alignment: .trailing)
+            Text(gamesBehind).frame(width: gamesBehindWidth, alignment: .trailing)
+            Text(streak).frame(width: streakWidth, alignment: .trailing)
+        }
+        .lineLimit(1)
+        .minimumScaleFactor(0.75)
+    }
+
     private func row(_ entry: Entry, scope: String, height: CGFloat) -> some View {
-        let team = sport.team(entry.id)
+        let teamName = sport.team(entry.id)?.fullName ?? entry.id
         let isSelected = entry.id == selected.id
         return LabTeamLink(sport: sport, teamID: entry.id, identifier: "\(sport.key).pad.homeStanding.\(scope).\(entry.id)") {
-            HStack(spacing: 8) {
+            HStack(spacing: columnSpacing) {
                 Text(entry.rank, format: .number).font(.caption.monospacedDigit())
                     .foregroundStyle(palette.secondary).frame(width: rankWidth, alignment: .trailing)
-                Text(team?.name ?? entry.id)
+                Group {
+                    if typeSize.usesExpandedReadingLayout {
+                        Text(teamName).fixedSize(horizontal: false, vertical: true)
+                    } else {
+                        ViewThatFits(in: .horizontal) {
+                            Text(teamName).fixedSize(horizontal: true, vertical: false)
+                            Text(teamName).font(.caption).fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
+                }
                     .fontWeight(isSelected ? .semibold : .medium)
                     .foregroundStyle(isSelected ? palette.accent : palette.ink)
-                    .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                Text(entry.record).monospacedDigit().fixedSize()
+                statColumns(record: entry.record, gamesBehind: entry.gamesBehind, streak: entry.streak)
+                    .monospacedDigit()
             }
             .font(.subheadline)
-            .padding(.horizontal, 12).padding(.vertical, 3)
+            .padding(.horizontal, rowInset).padding(.vertical, 3)
             .frame(minHeight: height)
             .background(isSelected ? palette.accent.opacity(0.11) : .clear)
         }
-        .accessibilityLabel("\(entry.rank), \(team?.fullName ?? entry.id), Record \(entry.record)")
+        .accessibilityLabel("\(entry.rank), \(teamName), Record \(entry.record), Games behind \(entry.gamesBehind), Streak \(entry.streak)")
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }
