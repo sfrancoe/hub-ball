@@ -3,6 +3,13 @@
     "articles": [
       {
         "category": "Boston Celtics",
+        "description": "Random thoughts about (mostly) sports topics.",
+        "published": "2026-11-29T10:00:00+00:00",
+        "title": "Some Things I Think I Think: As division rivals make improvements, Red Sox are idle",
+        "url": "https://www.masslive.com/redsox/2026/11/some-things-i-think-i-think-as-division-rivals-make-improvements-red-sox-are-idle.html"
+      },
+      {
+        "category": "Boston Celtics",
         "description": "The Celtics offense had their worst night of the season against the Hawks in Friday's loss.",
         "published": "2026-11-28T11:15:00+00:00",
         "title": "Joe Mazzulla makes eye opening declaration after Celtics lose to Hawks",
@@ -105,16 +112,9 @@
         "published": "2026-11-25T05:12:12+00:00",
         "title": "Did Celtics fix offense’s problems? What we learned from win over Wizards",
         "url": "https://www.masslive.com/celtics/2026/11/did-celtics-fix-offenses-problems-what-we-learned-from-win-over-wizards.html"
-      },
-      {
-        "category": "Boston Celtics",
-        "description": "The Celtics are in a strong spot to clinch the knockout stages of the NBA Cup following their win over the Wizards.",
-        "published": "2026-11-25T03:59:11+00:00",
-        "title": "Celtics flirting with NBA Cup history after win over Wizards",
-        "url": "https://www.masslive.com/celtics/2026/11/celtics-flirting-with-nba-cup-history-after-win-over-wizards.html"
       }
     ],
-    "generated_at": "2026-11-28T11:16:33.885365+00:00",
+    "generated_at": "2026-11-29T10:13:20.492001+00:00",
     "source": "MassLive",
     "source_url": "https://www.masslive.com/celtics/"
   },
