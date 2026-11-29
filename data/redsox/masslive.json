@@ -2,6 +2,20 @@
   "articles": [
     {
       "category": "Red Sox",
+      "description": "If the 2027 season begins on time — and that's a big \"if\" — the Red Sox will have primetime billing on Opening Day.",
+      "published": "2026-11-29T11:25:00+00:00",
+      "title": "Red Sox land MLB's Opening Night spotlight for 2027 (if the season starts on time)",
+      "url": "https://www.masslive.com/redsox/2026/11/red-sox-get-opening-day-primetime-nod-if-the-season-starts-on-time-of-course.html"
+    },
+    {
+      "category": "Red Sox",
+      "description": "Random thoughts about (mostly) sports topics.",
+      "published": "2026-11-29T10:00:00+00:00",
+      "title": "Some Things I Think I Think: As division rivals make improvements, Red Sox are idle",
+      "url": "https://www.masslive.com/redsox/2026/11/some-things-i-think-i-think-as-division-rivals-make-improvements-red-sox-are-idle.html"
+    },
+    {
+      "category": "Red Sox",
       "description": "Appearing in a real game for the first time in nearly 19 months, Red Sox first baseman Triston Casas immediately made his presence felt Friday night in his winter ball debut in the Dominican Republic.",
       "published": "2026-11-28T10:20:00+00:00",
       "title": "Triston Casas homers in first winter ball game after 19-month injury absence",
@@ -27,16 +41,9 @@
       "published": "2026-11-24T22:26:38+00:00",
       "title": "Fenway Rundown: Will Red Sox join MLB's free agent frenzy?",
       "url": "https://www.masslive.com/redsox/2026/11/will-the-red-sox-enter-mlbs-free-agent-frenzy-after-tarik-skubal-other-moves-the-fenway-rundown.html"
-    },
-    {
-      "category": "Red Sox",
-      "description": "Random thoughts about (mostly) sports topics.",
-      "published": "2026-11-22T10:00:00+00:00",
-      "title": "Some Things I Think I Think: With lineup improved, time for Red Sox to add rotation depth",
-      "url": "https://www.masslive.com/redsox/2026/11/some-things-i-think-i-think-with-lineup-improved-time-for-red-sox-to-add-rotation-depth.html"
     }
   ],
-  "generated_at": "2026-11-28T17:34:47.340275+00:00",
+  "generated_at": "2026-11-29T12:20:58.570766+00:00",
   "source": "MassLive",
   "source_url": "https://www.masslive.com/redsox/"
 }

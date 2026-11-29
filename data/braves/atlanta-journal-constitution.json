@@ -2,17 +2,17 @@
   "articles": [
     {
       "category": "Braves",
-      "description": "Mauricio Dubón is staying in Atlanta after signing a three-year contract, the team announced Saturday, giving the Braves a Gold Glove winner and likely everyday shortstop.",
-      "published": "2026-11-28T14:38:00+00:00",
-      "title": "Braves bring back Dubón with three-year deal",
-      "url": "https://www.ajc.com/sports/2026/11/braves-mauricio-dubon-3-year-contract/"
-    },
-    {
-      "category": "Braves",
       "description": "The Braves have given Tyler Mahle a two-year, $40-million contract, with 1% of his salary being donated to the Atlanta Braves Foundation.",
       "published": "2026-11-28T11:00:00+00:00",
       "title": "Braves sign starting pitcher to a two-year contract",
       "url": "https://www.ajc.com/sports/2026/11/atlanta-braves-tyler-mahle-contract/"
+    },
+    {
+      "category": "Braves",
+      "description": "Mauricio Dubón is staying in Atlanta after signing a three-year contract, the team announced Saturday, giving the Braves a Gold Glove winner and likely everyday shortstop.",
+      "published": "2026-11-28T14:38:00+00:00",
+      "title": "Braves bring back Dubón with three-year deal",
+      "url": "https://www.ajc.com/sports/2026/11/braves-mauricio-dubon-3-year-contract/"
     },
     {
       "category": "Braves",
@@ -58,13 +58,20 @@
     },
     {
       "category": "Braves",
-      "description": "The return of Hurston Waldrep is expected to come sooner rather than later. The 24-year-old right-handed pitcher, who has already made two outings in the Florida Complex League, will take a ...",
-      "published": "2026-06-09T17:01:00+00:00",
-      "title": "Hurston Waldrep taking another step toward returning to Braves",
-      "url": "https://www.ajc.com/sports/2026/06/hurston-waldrep-taking-another-step-toward-returning-to-braves/"
+      "description": "Billye Aaron stood on the newly minted infield Wednesday at Booker T. Washington High School, heartened by the Braves’ ‘Hank Aaron Diamonds’ initiative that’s continued her and her late husband’s ...",
+      "published": "2026-02-05T09:25:00+00:00",
+      "title": "Braves’ Hank Aaron Diamonds initiative produces fields across Atlanta",
+      "url": "https://www.ajc.com/sports/2026/02/braves-hank-aaron-diamonds-initiative-produces-fields-across-atlanta/"
+    },
+    {
+      "category": "Braves",
+      "description": "After 13 games in 13 days, we’re letting beat writer Chad Bishop off the Braves Report hook this week. He’s earned a little breather. And like Walt Weiss, we can handle ourselves just fine, thank you.",
+      "published": "2026-04-09T17:00:00+00:00",
+      "title": "Braves Report: My manager could beat up your manager",
+      "url": "https://www.ajc.com/sports/2026/04/braves-report-my-manager-could-beat-up-your-manager/"
     }
   ],
-  "generated_at": "2026-11-29T03:26:43.112889+00:00",
+  "generated_at": "2026-11-29T12:21:17.320357+00:00",
   "source": "AJC",
   "source_url": "https://www.ajc.com/sports/atlanta-braves/"
 }

@@ -2,6 +2,13 @@
   "articles": [
     {
       "category": "Twins",
+      "description": "Last week, the Twins began the offseason unlike any other in their recent history, striking early in free agency with the additions of veteran starting pitcher Sonny Gray and catcher Ryan Jeffers.",
+      "published": "2026-11-22T16:00:00+00:00",
+      "title": "The Twins, bolstered by Sonny Gray’s return, aren’t done yet. Here are 3 names to watch",
+      "url": "https://www.nytimes.com/athletic/7807735/2026/11/23/twins-sonny-gray-free-agent-names/"
+    },
+    {
+      "category": "Twins",
       "description": "The Southern California native is excited to head home, while recognizing his connection to the Twins, who picked him No. 1 in 2017.",
       "published": "2026-11-25T04:00:00+00:00",
       "title": "Royce Lewis wrestles with emotions after trade to Dodgers: ‘A bittersweet goodbye’",
@@ -48,16 +55,9 @@
       "published": "2026-11-19T16:00:00+00:00",
       "title": "Dodgers get Royce Lewis in swap with Twins that’s all about upside: MLB trade grades",
       "url": "https://www.nytimes.com/athletic/7799388/2026/11/20/dodgers-twins-royce-lewis-mlb-trade-grade/"
-    },
-    {
-      "category": "Twins",
-      "description": "Jeffers returns to the Twins on a one-year deal instead of pursuing a longer-term contract in free agency as was expected.",
-      "published": "2026-11-17T13:21:00+00:00",
-      "title": "Ryan Jeffers re-signs with Twins after ownership’s promises to improve",
-      "url": "https://www.nytimes.com/athletic/7790204/2026/11/17/ryan-jeffers-accepts-twins-qualifying-offer/"
     }
   ],
-  "generated_at": "2026-11-29T03:26:41.023007+00:00",
+  "generated_at": "2026-11-29T12:21:15.052592+00:00",
   "source": "The Athletic",
   "source_url": "https://www.nytimes.com/athletic/mlb/team/twins/"
 }

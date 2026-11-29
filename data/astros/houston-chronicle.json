@@ -2,6 +2,13 @@
   "articles": [
     {
       "category": "Astros",
+      "description": "A contentious battle between MLB owners and players appears headed for a lockout. What you need to know about the coming work stoppage that affects the Astros and 29 other teams.",
+      "published": "2026-11-29T04:00:00+00:00",
+      "title": "What you need to know about MLB's looming lockout, labor strife that threatens 2027 season",
+      "url": "https://www.houstonchronicle.com/sports/astros/article/mlb-lockout-primer-2027-season-22552258.php"
+    },
+    {
+      "category": "Astros",
       "description": "The Astros' coaching staff makeover under new manager Brad Ausmus continues with two additions from the Braves and Dodgers.",
       "published": "2026-11-23T13:59:00+00:00",
       "title": "Houston Astros adding J.P. Martinez, Aaron Bates to coaching staff",
@@ -48,16 +55,9 @@
       "published": "2026-11-17T16:00:00+00:00",
       "title": "Houston Astros hiring St. Louis Cardinals executive Matt Bayer as assistant general manager",
       "url": "https://www.houstonchronicle.com/sports/astros/article/matt-bayer-hiring-assistant-gm-22538991.php"
-    },
-    {
-      "category": "Astros",
-      "description": "In his first year as St. Louis Cardinals scouting director, Randy Flores was watching a pitcher who threw a four-seam fastball and a curveball. The mix can be the backbone of a north-south pitching ...",
-      "published": "2026-11-22T04:00:00+00:00",
-      "title": "Randy Flores brings a former player’s perspective to Houston Astros GM job — and knows its limits",
-      "url": "https://www.houstonchronicle.com/sports/astros/article/randy-flores-gm-playing-experience-22542920.php"
     }
   ],
-  "generated_at": "2026-11-29T03:26:41.185278+00:00",
+  "generated_at": "2026-11-29T12:21:15.222946+00:00",
   "source": "Houston Chronicle",
   "source_url": "https://www.houstonchronicle.com/sports/astros/"
 }

@@ -2,6 +2,13 @@
   "articles": [
     {
       "category": "Boston Red Sox",
+      "description": "Do the Red Sox still have one more big move up their sleeve before the lockout begins? That and other reader questions answered in this week’s Herald mailbag.",
+      "published": "2026-11-29T10:30:18Z",
+      "title": "Red Sox mailbag: Do Sox have big move up their sleeves before lockout?",
+      "url": "https://www.bostonherald.com/2026/11/29/red-sox-mailbag-do-sox-have-big-move-up-their-sleeves-before-lockout/"
+    },
+    {
+      "category": "Boston Red Sox",
       "description": "With MLB already filing a lawsuit against the MLB Players Association, how bad is this upcoming labor fight going to get? The Herald’s Red Sox writers discuss.",
       "published": "2026-11-28T10:30:57Z",
       "title": "Red Sox point-counterpoint: How bad is the impending lockout going to be?",
@@ -104,16 +111,9 @@
       "published": "2026-11-18T00:24:12Z",
       "title": "Red Sox boss details ‘aggressive’ Jake Bauers signing, next offseason steps",
       "url": "https://www.bostonherald.com/2026/11/17/red-sox-jake-bauers-press-conference-craig-breslow-mlb-offseason-news/"
-    },
-    {
-      "category": "Boston Red Sox",
-      "description": "The Red Sox traded a potential Rule 5 candidate for a minor league infielder hours before Tuesday’s protection deadline.",
-      "published": "2026-11-17T19:59:37Z",
-      "title": "Red Sox trade hard-throwing reliever to Royals ahead of Rule 5 deadline",
-      "url": "https://www.bostonherald.com/2026/11/17/red-sox-trade-hard-throwing-reliever-to-royals-ahead-of-rule-5-deadline/"
     }
   ],
-  "generated_at": "2026-11-28T17:34:46.260699+00:00",
+  "generated_at": "2026-11-29T12:20:57.198693+00:00",
   "source": "The Boston Herald",
   "source_url": "https://www.bostonherald.com/sports/mlb/boston-red-sox/"
 }
