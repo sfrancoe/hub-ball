@@ -3,6 +3,13 @@
     "articles": [
       {
         "category": "Boston Celtics",
+        "description": "The Celtics had no answer for Victor Wembanyama as they suffered their sixth loss in seven games.",
+        "published": "2026-11-29T23:30:25Z",
+        "title": "Victor Wembanyama dominates Celtics as Boston’s swoon continues",
+        "url": "https://www.bostonherald.com/2026/11/29/victor-wembanyama-dominates-celtics-as-bostons-swoon-continues/"
+      },
+      {
+        "category": "Boston Celtics",
         "description": "The Celtics backed their way into the NBA Cup knockout rounds Friday night.",
         "published": "2026-11-28T03:27:30Z",
         "title": "Celtics punch ticket to NBA Cup quarterfinals despite loss to Hawks",
@@ -105,16 +112,9 @@
         "published": "2026-11-16T22:16:30Z",
         "title": "Celtics rest ‘under-the-radar’ starter vs. Magic on back-to-back",
         "url": "https://www.bostonherald.com/2026/11/16/celtics-rest-under-the-radar-starter-vs-magic-on-back-to-back/"
-      },
-      {
-        "category": "Boston Celtics",
-        "description": "Chris Cenac Jr. has yet to play a meaningful NBA minute, but Jayson Tatum believes the Celtics’ first-round draft pick “is really, really going to be good.”",
-        "published": "2026-11-16T10:00:57Z",
-        "title": "Jayson Tatum sees star potential in Celtics’ first-round rookie",
-        "url": "https://www.bostonherald.com/2026/11/16/jayson-tatum-sees-star-potential-in-celtics-first-round-rookie/"
       }
     ],
-    "generated_at": "2026-11-28T03:33:57.042590+00:00",
+    "generated_at": "2026-11-29T23:37:25.931322+00:00",
     "source": "The Boston Herald",
     "source_url": "https://www.bostonherald.com/sports/nba/boston-celtics/"
   },
