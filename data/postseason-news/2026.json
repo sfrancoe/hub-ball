@@ -1,13 +1,49 @@
 {
   "schemaVersion": 1,
   "season": 2026,
-  "generatedAt": "2026-11-29T12:10:39.053163+00:00",
+  "generatedAt": "2026-11-29T20:41:17.053368+00:00",
   "windowHours": 12,
   "source": "Configured team newspapers and The Athletic via Bing News RSS",
   "sourceURL": "https://www.bing.com/news/search",
   "teamCount": 12,
   "coveredTeamCount": 4,
   "articles": [
+    {
+      "title": "Rangers sign former Rays outfielder Cedric Mullins",
+      "description": "Mullins, a standout defender in centerfield, fills a pressing need for Texas given the uncertainty surrounding Evan Carter.",
+      "url": "https://www.tampabay.com/sports/rays/2026/11/29/cedric-mullins-texas-rangers-evan-carter-luke-raley/",
+      "published": "2026-11-29T20:28:35.857000+00:00",
+      "source": "Tampa Bay Times",
+      "teamId": 139,
+      "teamName": "Tampa Bay Rays",
+      "teamAbbreviation": "TB",
+      "league": "AL",
+      "publishedSource": "publisher"
+    },
+    {
+      "title": "Three ways Yankees can pivot after losing $115 million pitcher to rival",
+      "description": "",
+      "url": "https://nypost.com/2026/11/29/sports/three-ways-yankees-can-pivot-after-losing-adrian-morejon-to-blue-jays/",
+      "published": "2026-11-29T20:26:23+00:00",
+      "source": "New York Post",
+      "teamId": 147,
+      "teamName": "New York Yankees",
+      "teamAbbreviation": "NYY",
+      "league": "AL",
+      "publishedSource": "publisher"
+    },
+    {
+      "title": "Ex-Red Sox reliever Zack Kelly signs with Dodgers",
+      "description": "Weeks after being cut loose by the Red Sox, reliever Zack Kelly has found a new home out west with one of baseball's best organizations.",
+      "url": "https://www.masslive.com/redsox/2026/11/ex-red-sox-reliever-signs-with-dodgers-will-compete-for-roster-spot-after-5-seasons-in-boston.html",
+      "published": "",
+      "source": "MassLive",
+      "teamId": 111,
+      "teamName": "Boston Red Sox",
+      "teamAbbreviation": "BOS",
+      "league": "AL",
+      "publishedSource": "unverified"
+    },
     {
       "title": "Column: A beautiful friendship between a Chicago Bears player and the legendary writer who covered him",
       "description": "Chicago Bears guard Revie Sorey’s friendship with late Chicago Tribune writer Fred Mitchell, and other takeaways from Thanksgiving week.",
@@ -55,54 +91,6 @@
       "teamAbbreviation": "BOS",
       "league": "AL",
       "publishedSource": "unverified"
-    },
-    {
-      "title": "What you need to know about MLB's looming lockout, labor strife that threatens 2027 season",
-      "description": "A contentious battle between MLB owners and players appears headed for a lockout. What you need to know about the coming work stoppage that affects the Astros and 29 other teams.",
-      "url": "https://www.houstonchronicle.com/sports/astros/article/mlb-lockout-primer-2027-season-22552258.php",
-      "published": "",
-      "source": "Houston Chronicle",
-      "teamId": 117,
-      "teamName": "Houston Astros",
-      "teamAbbreviation": "HOU",
-      "league": "AL",
-      "publishedSource": "unverified"
-    },
-    {
-      "title": "Cubs, on a spending spree as they chase the Brewers, know ‘we have to get better’",
-      "description": "The Cubs have announced deals with Teruaki Sato and Trevor Rogers, and reached agreements with Hiromi Itoh and Ryan Yarbrough.",
-      "url": "https://www.nytimes.com/athletic/7817232/2026/11/29/cubs-brewers-mlb-offseason/",
-      "published": "",
-      "source": "The Athletic",
-      "teamId": 112,
-      "teamName": "Chicago Cubs",
-      "teamAbbreviation": "CHC",
-      "league": "NL",
-      "publishedSource": "unverified"
-    },
-    {
-      "title": "Blue Jays agree to record-setting five-year, $115 million deal with lefthanded reliever Adrian Morejon",
-      "description": "Morejon’s deal is for the most dollars given to a relief pitcher, topping Edwin Díaz’s $102 million, five-year contract with the Mets.",
-      "url": "https://www.bostonglobe.com/2026/11/28/sports/adrian-morejon-blue-jays-al-east/",
-      "published": "2026-11-29T00:49:50.952000+00:00",
-      "source": "The Boston Globe",
-      "teamId": 111,
-      "teamName": "Boston Red Sox",
-      "teamAbbreviation": "BOS",
-      "league": "AL",
-      "publishedSource": "publisher"
-    },
-    {
-      "title": "Yankees’ financial brakes with star reliever could come back to haunt them",
-      "description": "",
-      "url": "https://nypost.com/2026/11/28/sports/yankees-financial-brakes-with-adrian-morejon-could-haunt-them/",
-      "published": "2026-11-29T00:25:16+00:00",
-      "source": "New York Post",
-      "teamId": 147,
-      "teamName": "New York Yankees",
-      "teamAbbreviation": "NYY",
-      "league": "AL",
-      "publishedSource": "publisher"
     }
   ]
 }
