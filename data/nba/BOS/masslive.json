@@ -3,6 +3,13 @@
     "articles": [
       {
         "category": "Boston Celtics",
+        "description": "There's a chance the Celtics and Sixers meet five times this season because of the NBA Cup scheduling.",
+        "published": "2026-11-29T17:48:23+00:00",
+        "title": "Celtics could face Jaylen Brown with new schedule, but won’t be in Boston",
+        "url": "https://www.masslive.com/celtics/2026/11/celtics-could-face-jaylen-brown-with-new-schedule-but-wont-be-in-boston.html"
+      },
+      {
+        "category": "Boston Celtics",
         "description": "Mitchell Robinson has a chance to return after a four-game absence on Sunday against the Magic.",
         "published": "2026-11-29T17:15:53+00:00",
         "title": "Celtics injury report: Center upgraded for Sunday’s game vs. Spurs",
@@ -105,16 +112,9 @@
         "published": "2026-11-27T10:00:00+00:00",
         "title": "Patriots face a defining moment against the Chargers | Matt Vautour",
         "url": "https://www.masslive.com/sports/2026/11/sunday-will-reveal-a-lot-about-these-patriots.html"
-      },
-      {
-        "category": "Boston Celtics",
-        "description": "The Celtics snapped a four-game losing streak on Tuesday night in part thanks to a simple adjustment.",
-        "published": "2026-11-25T10:45:00+00:00",
-        "title": "Joe Mazzulla makes savvy tweak to spark Celtics win over Wizards",
-        "url": "https://www.masslive.com/celtics/2026/11/joe-mazzulla-makes-savvy-tweak-to-spark-celtics-win-over-wizards.html"
       }
     ],
-    "generated_at": "2026-11-29T17:25:18.415495+00:00",
+    "generated_at": "2026-11-29T17:55:28.914863+00:00",
     "source": "MassLive",
     "source_url": "https://www.masslive.com/celtics/"
   },
