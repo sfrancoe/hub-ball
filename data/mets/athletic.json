@@ -2,9 +2,16 @@
   "articles": [
     {
       "category": "Mets",
+      "description": "Benge finished second in the National League Rookie of the Year voting.",
+      "published": "2026-11-28T23:12:19+00:00",
+      "title": "Mets sign outfielder Carson Benge to 8-year, $130 million extension: Sources",
+      "url": "https://www.nytimes.com/athletic/7819673/2026/11/28/mets-carson-benge-contract-extension/"
+    },
+    {
+      "category": "Mets",
       "description": "Vesia, who spent the past six seasons with the Dodgers, had a 2.64 ERA over 58 innings in 2026.",
       "published": "2026-11-28T22:23:44+00:00",
-      "title": "Mets in agreement with Alex Vesia on 3-year, $39 million deal: Source",
+      "title": "Mets in agreement with Alex Vesia on 3-year, $39 million deal: Sources",
       "url": "https://www.nytimes.com/athletic/7731453/2026/11/28/mets-alex-vesia-free-agent-contract/"
     },
     {
@@ -132,16 +139,9 @@
       "published": "2026-11-20T23:25:37+00:00",
       "title": "Why the Mets tendered Mark Vientos a contract despite his murky outlook",
       "url": "https://www.nytimes.com/athletic/7799100/2026/11/20/mets-mark-vientos-contract-mlb-free-agency/"
-    },
-    {
-      "category": "Mets",
-      "description": "Tarik Skubal, Ty France and Clay Holmes are among the players who could help the Mets get back to their winning ways.",
-      "published": "2026-11-20T11:01:55+00:00",
-      "title": "Signing Tarik Skubal and other moves that would get the Mets back into contention",
-      "url": "https://www.nytimes.com/athletic/7794003/2026/11/20/mets-mlb-free-agency-2027-blueprint/"
     }
   ],
-  "generated_at": "2026-11-28T22:55:43.800377+00:00",
+  "generated_at": "2026-11-29T03:26:36.869430+00:00",
   "source": "The Athletic",
   "source_url": "https://www.nytimes.com/athletic/mlb/team/mets/"
 }

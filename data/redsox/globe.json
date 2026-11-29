@@ -1,6 +1,13 @@
 {
   "articles": [
     {
+      "category": "MLB",
+      "description": "Morejon’s deal is for the most dollars given to a relief pitcher, topping Edwin Díaz’s $102 million, five-year contract with the Mets.",
+      "published": "2026-11-29T00:49:43.527Z",
+      "title": "Blue Jays agree to record-setting five-year, $115 million deal with lefthanded reliever Adrian Morejon",
+      "url": "https://www.bostonglobe.com/2026/11/28/sports/adrian-morejon-blue-jays-al-east/"
+    },
+    {
       "category": "Sunday baseball notes",
       "description": "The anticipated windfall of turning professional will instead create amplified financial vulnerability for the teenagers, particularly Latin America.",
       "published": "2026-11-28T14:32:05.933Z",
@@ -104,16 +111,9 @@
       "published": "2026-11-18T02:07:40.45Z",
       "title": "Red Sox’ interest in Jake Bauers began long before free agency: ‘Hopefully this doesn’t get out of reach’",
       "url": "https://www.bostonglobe.com/2026/11/17/sports/jake-bauers-red-sox/"
-    },
-    {
-      "category": "Baseball",
-      "description": "The most notable — and historically interesting — addition is former Giants catcher Buster Posey.",
-      "published": "2026-11-16T21:31:56.902Z",
-      "title": "Red Sox World Series hero Jon Lester among 14 newcomers on Baseball Hall of Fame ballot",
-      "url": "https://www.bostonglobe.com/2026/11/16/sports/jon-lester-hall-of-fame-ballot/"
     }
   ],
-  "generated_at": "2026-11-28T17:34:44.111659+00:00",
+  "generated_at": "2026-11-29T03:26:24.338345+00:00",
   "source": "The Boston Globe",
   "source_url": "https://www.bostonglobe.com/sports/red-sox/"
 }

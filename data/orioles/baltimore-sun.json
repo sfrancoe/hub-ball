@@ -2,13 +2,6 @@
   "articles": [
     {
       "category": "Orioles",
-      "description": "The unknown future of the former B&O Railroad headquarters is in the mix of the Baltimore Orioles’ redevelopment plans at Camden Yards.",
-      "published": "2026-11-27T02:35:00+00:00",
-      "title": "170 years later, Camden Station is not a protected landmark. Should it be?",
-      "url": "https://www.baltimoresun.com/2026/11/27/camden-station-historic-property-orioles/"
-    },
-    {
-      "category": "Orioles",
       "description": "Despite signing Freddy Peralta for $125 million, the Orioles are still projected to have the AL East’s worst rotation in 2027.",
       "published": "2026-11-25T13:11:00+00:00",
       "title": "Orioles rotation analysis: Does Freddy Peralta move the needle?",
@@ -16,10 +9,10 @@
     },
     {
       "category": "Orioles",
-      "description": "The Orioles are finalizing a contract to re-sign Luis Robert Jr., adding a right-handed bat and good defender to the outfield mix.",
-      "published": "2026-11-25T16:50:00+00:00",
-      "title": "Orioles, OF Luis Robert Jr. reunite in free agency after 2026 rental",
-      "url": "https://www.baltimoresun.com/2026/11/25/orioles-luis-robert-jr-returns/"
+      "description": "The unknown future of the former B&O Railroad headquarters is in the mix of the Baltimore Orioles’ redevelopment plans at Camden Yards.",
+      "published": "2026-11-27T02:35:00+00:00",
+      "title": "170 years later, Camden Station is not a protected landmark. Should it be?",
+      "url": "https://www.baltimoresun.com/2026/11/27/camden-station-historic-property-orioles/"
     },
     {
       "category": "Orioles",
@@ -51,6 +44,13 @@
     },
     {
       "category": "Orioles",
+      "description": "The Orioles are finalizing a contract to re-sign Luis Robert Jr., adding a right-handed bat and good defender to the outfield mix.",
+      "published": "2026-11-25T16:50:00+00:00",
+      "title": "Orioles, OF Luis Robert Jr. reunite in free agency after 2026 rental",
+      "url": "https://www.baltimoresun.com/2026/11/25/orioles-luis-robert-jr-returns/"
+    },
+    {
+      "category": "Orioles",
       "description": "The Orioles reportedly reached an agreement on a five-year, $125 million deal with free agent starter Freddy Peralta on Tuesday.",
       "published": "2026-11-24T15:16:00+00:00",
       "title": "Orioles to sign Freddy Peralta for 5 years, $125M in franchise-record deal",
@@ -71,7 +71,7 @@
       "url": "https://www.baltimoresun.com/2026/11/25/former-orioles-manager-brandon-hyde-yankees-bench-coach/"
     }
   ],
-  "generated_at": "2026-11-28T22:55:45.077410+00:00",
+  "generated_at": "2026-11-29T03:26:38.773520+00:00",
   "source": "Baltimore Sun",
   "source_url": "https://www.baltimoresun.com/sports/orioles/"
 }

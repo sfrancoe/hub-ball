@@ -2,6 +2,13 @@
   "articles": [
     {
       "category": "Rangers",
+      "description": "The Rangers are racing to become the first team in baseball’s worst division to sign a major league free agent this winter.",
+      "published": "2026-11-28T14:50:00+00:00",
+      "title": "Texas Rangers aggressively pursuing ex-Mariners outfielder amid search for new DH",
+      "url": "https://www.dallasnews.com/sports/rangers/article/texas-rangers-luke-raley-free-agency-pursuit-mlb-22554224.php"
+    },
+    {
+      "category": "Rangers",
       "description": "On Monday the Texas Rangers released their list of theme and specialty nights for the 2027 MLB season. Specialty nights are select nights in which the Rangers will offer fans limited-edition items and ...",
       "published": "2026-11-22T16:00:00+00:00",
       "title": "Texas Rangers release theme and specialty night schedule for 2027 season",
@@ -64,7 +71,7 @@
       "url": "https://www.dallasnews.com/sports/rangers/article/texas-rangers-center-field-free-agents-evan-carter-22533950.php"
     }
   ],
-  "generated_at": "2026-11-28T17:35:01.783160+00:00",
+  "generated_at": "2026-11-29T03:26:42.804321+00:00",
   "source": "Dallas Morning News",
   "source_url": "https://www.dallasnews.com/sports/rangers/"
 }

@@ -2,6 +2,13 @@
   "articles": [
     {
       "category": "Dodgers",
+      "description": "Former Dodgers reliever Alex Vesia agrees to a three-year deal with the New York Mets, joining Tarik Skubal, another former Dodger, in the Big Apple.",
+      "published": "2026-11-28T15:34:00+00:00",
+      "title": "Former Dodgers reliever Alex Vesia agrees to three-year deal with Mets",
+      "url": "https://www.latimes.com/sports/dodgers/story/2026-11-28/former-dodgers-reliever-alex-vesia-agrees-to-three-year-deal-with-mets"
+    },
+    {
+      "category": "Dodgers",
       "description": "Readers of the Los Angeles Times Sports section give their thoughts on the Dodgers and Tarik Skubal, UCLA football, Puka Nacua, the Rams and more.",
       "published": "2026-11-28T04:00:00+00:00",
       "title": "Letters to Sports: Dodgers were wise to let Tarik Skubal go",
@@ -50,7 +57,7 @@
       "url": "https://www.latimes.com/sports/sparks/story/2026-11-19/sparks-reportedly-near-sale-padres-owners-record-valuation"
     }
   ],
-  "generated_at": "2026-11-28T22:55:56.068704+00:00",
+  "generated_at": "2026-11-29T03:26:47.296726+00:00",
   "source": "LA Times",
   "source_url": "https://www.latimes.com/sports/dodgers"
 }

@@ -2,6 +2,13 @@
   "articles": [
     {
       "category": "Reds",
+      "description": "Starter Frankie Montas, who spent four months with the Cincinnati Reds in 2024, marks the team's second signing in a week, just ahead of a lockout.",
+      "published": "2026-11-28T16:17:00+00:00",
+      "title": "Frankie Montas to return to Cincinnati Reds on $5 million deal",
+      "url": "https://www.cincinnati.com/story/sports/mlb/reds/2026/11/28/rhp-frankie-montas-back-with-cincinnati-reds-on-5-million-deal/92999248007/"
+    },
+    {
+      "category": "Reds",
       "description": "The Reds reached a 3-year, $30 million deal with Tyler Stephenson to bring the free agent back to the team that drafted him 11th overall in 2015.",
       "published": "2026-11-24T20:27:00+00:00",
       "title": "Cincinnati Reds, Tyler Stephenson reunited on 3-year free agent deal",
@@ -27,23 +34,9 @@
       "published": "2026-11-23T12:36:00+00:00",
       "title": "Brent Suter, former Reds LHP from Moeller, reaches deal with Yankees",
       "url": "https://www.cincinnati.com/story/sports/high-school/ohio-high-school/2026/11/23/brent-suter-former-moeller-pitcher-signs-with-yankees/92930804007/"
-    },
-    {
-      "category": "Reds",
-      "description": "Former Reds outfielder Deion Sanders returns to Cincinnati as a football coach in a town where he found religion and wanted to stay.",
-      "published": "2026-11-18T15:34:00+00:00",
-      "title": "Deion Sanders returns to Cincinnati with baseball memories: 'I wanted to stay'",
-      "url": "https://www.cincinnati.com/story/sports/ncaaf/2026/11/18/deion-sanders-colorado-football-cincinnati-reds-baseball-marge-schott/92851113007/"
-    },
-    {
-      "category": "Reds",
-      "description": "President Donald Trump posted on social media he'd pardoned Reds Hall of Famer Pete Rose, but it has no bearing on Baseball Hall of Fame voting.",
-      "published": "2026-11-20T09:52:00+00:00",
-      "title": "What Trump pardon means for Pete Rose's Hall of Fame case",
-      "url": "https://www.cincinnati.com/story/sports/mlb/reds/2026/11/20/pete-rose-hall-of-fame-after-president-trump-pardon/92878162007/"
     }
   ],
-  "generated_at": "2026-11-28T22:55:53.926576+00:00",
+  "generated_at": "2026-11-29T03:26:45.253173+00:00",
   "source": "Enquirer",
   "source_url": "https://www.cincinnati.com/sports/reds/"
 }
