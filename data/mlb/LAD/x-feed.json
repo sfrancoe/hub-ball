@@ -1,26 +1,41 @@
 {
-  "generated_at": "2026-11-28T07:50:02.728436+00:00",
+  "generated_at": "2026-11-29T07:55:06.844227+00:00",
   "source": "X",
   "source_kind": "syndication-lab",
   "source_url": "https://x.com/Dodgers",
   "team_id": "19",
   "sport": "mlb",
-  "likes_as_of": "2026-11-28T07:50:02.728436+00:00",
+  "likes_as_of": "2026-11-29T07:55:06.844227+00:00",
   "recent": [
     {
-      "id": "2126013601140109724",
-      "text": "Happy Thanksgiving! https://t.co/19KpLciP25",
-      "url": "https://x.com/Dodgers/status/2126013601140109724",
-      "published": "2026-11-26T18:01:56+00:00",
-      "likes": 2740,
+      "id": "2126748362556985778",
+      "text": "Happy birthday, Will! https://t.co/YoPf0NeK2B",
+      "url": "https://x.com/Dodgers/status/2126748362556985778",
+      "published": "2026-11-28T18:41:37+00:00",
+      "likes": 2966,
       "author": "Los Angeles Dodgers",
       "handle": "Dodgers",
       "avatar": "https://pbs.twimg.com/profile_images/2114813215645532161/Rjun4izs_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HYEdsLlaMAAvK_s.jpg",
+      "media": "https://pbs.twimg.com/media/HYO6DtwbwAA67uU.jpg",
       "quoted_text": "",
       "quoted_author": "",
       "quoted_handle": ""
     }
   ],
-  "popular": []
+  "popular": [
+    {
+      "id": "2126748362556985778",
+      "text": "Happy birthday, Will! https://t.co/YoPf0NeK2B",
+      "url": "https://x.com/Dodgers/status/2126748362556985778",
+      "published": "2026-11-28T18:41:37+00:00",
+      "likes": 2966,
+      "author": "Los Angeles Dodgers",
+      "handle": "Dodgers",
+      "avatar": "https://pbs.twimg.com/profile_images/2114813215645532161/Rjun4izs_normal.jpg",
+      "media": "https://pbs.twimg.com/media/HYO6DtwbwAA67uU.jpg",
+      "quoted_text": "",
+      "quoted_author": "",
+      "quoted_handle": ""
+    }
+  ]
 }

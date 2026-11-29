@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-11-28T07:50:02.728436+00:00",
+  "generated_at": "2026-11-29T07:55:06.844227+00:00",
   "source": "X",
   "source_kind": "syndication-lab",
   "source_url": "https://x.com/tigers",
   "team_id": "6",
   "sport": "mlb",
-  "likes_as_of": "2026-11-28T07:50:02.728436+00:00",
+  "likes_as_of": "2026-11-29T07:55:06.844227+00:00",
   "recent": [
     {
       "id": "2126434534178861060",
       "text": "We have agreed to terms with INF Ha-Seong Kim on a one-year contract for the 2027 season. Welcome to Detroit, Ha-Seong! https://t.co/03HJQWR02H",
       "url": "https://x.com/tigers/status/2126434534178861060",
       "published": "2026-11-27T21:54:34+00:00",
-      "likes": 1194,
+      "likes": 1385,
       "author": "Detroit Tigers",
       "handle": "tigers",
       "avatar": "https://pbs.twimg.com/profile_images/2018701021682290689/hIc08pGt_normal.jpg",
@@ -26,7 +26,7 @@
       "text": "We have agreed to terms with RHP Luis Gil on a one-year contract for the 2027 season. Welcome to Detroit, Luis! https://t.co/g1XvBiib3R",
       "url": "https://x.com/tigers/status/2126434424078090356",
       "published": "2026-11-27T21:54:08+00:00",
-      "likes": 989,
+      "likes": 1224,
       "author": "Detroit Tigers",
       "handle": "tigers",
       "avatar": "https://pbs.twimg.com/profile_images/2018701021682290689/hIc08pGt_normal.jpg",
@@ -40,7 +40,7 @@
       "text": "Join us in sunny Lakeland! Tigers Spring Training tickets are on sale now 😎 https://t.co/WOMfKA45z5 https://t.co/dK5HeJCejy",
       "url": "https://x.com/tigers/status/2126336057964744872",
       "published": "2026-11-27T15:23:16+00:00",
-      "likes": 96,
+      "likes": 100,
       "author": "Detroit Tigers",
       "handle": "tigers",
       "avatar": "https://pbs.twimg.com/profile_images/2018701021682290689/hIc08pGt_normal.jpg",
@@ -50,48 +50,5 @@
       "quoted_handle": ""
     }
   ],
-  "popular": [
-    {
-      "id": "2126434534178861060",
-      "text": "We have agreed to terms with INF Ha-Seong Kim on a one-year contract for the 2027 season. Welcome to Detroit, Ha-Seong! https://t.co/03HJQWR02H",
-      "url": "https://x.com/tigers/status/2126434534178861060",
-      "published": "2026-11-27T21:54:34+00:00",
-      "likes": 1194,
-      "author": "Detroit Tigers",
-      "handle": "tigers",
-      "avatar": "https://pbs.twimg.com/profile_images/2018701021682290689/hIc08pGt_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HYKc4I9XAAAoQ6d.jpg",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
-    },
-    {
-      "id": "2126434424078090356",
-      "text": "We have agreed to terms with RHP Luis Gil on a one-year contract for the 2027 season. Welcome to Detroit, Luis! https://t.co/g1XvBiib3R",
-      "url": "https://x.com/tigers/status/2126434424078090356",
-      "published": "2026-11-27T21:54:08+00:00",
-      "likes": 989,
-      "author": "Detroit Tigers",
-      "handle": "tigers",
-      "avatar": "https://pbs.twimg.com/profile_images/2018701021682290689/hIc08pGt_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HYKcwK4XMAAFBhP.jpg",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
-    },
-    {
-      "id": "2126336057964744872",
-      "text": "Join us in sunny Lakeland! Tigers Spring Training tickets are on sale now 😎 https://t.co/WOMfKA45z5 https://t.co/dK5HeJCejy",
-      "url": "https://x.com/tigers/status/2126336057964744872",
-      "published": "2026-11-27T15:23:16+00:00",
-      "likes": 96,
-      "author": "Detroit Tigers",
-      "handle": "tigers",
-      "avatar": "https://pbs.twimg.com/profile_images/2018701021682290689/hIc08pGt_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HYJDX6NXIAAcE63.jpg",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
-    }
-  ]
+  "popular": []
 }
