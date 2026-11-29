@@ -1,12 +1,54 @@
 {
-  "generated_at": "2026-11-29T15:50:02.536606+00:00",
+  "generated_at": "2026-11-29T20:50:02.484600+00:00",
   "source": "X",
   "source_kind": "syndication-lab",
   "source_url": "https://x.com/i/lists/2119450516421841029",
   "team_id": "5",
   "sport": "nba",
-  "likes_as_of": "2026-11-29T15:50:02.536606+00:00",
+  "likes_as_of": "2026-11-29T20:50:02.484600+00:00",
   "recent": [
+    {
+      "id": "2127137931727081890",
+      "text": "RT @CavsCare: Meet Samuel “Wheelz” Johnson Jr. and Anthony “Tone” Robinson! 🇺🇸 In honor of Salute to Service, we’re proud to recognize the…",
+      "url": "https://x.com/cavs/status/2127137931727081890",
+      "published": "2026-11-29T20:29:37+00:00",
+      "likes": 0,
+      "author": "Cleveland Cavaliers",
+      "handle": "cavs",
+      "avatar": "https://pbs.twimg.com/profile_images/2094420137319284736/fxZglZef_normal.jpg",
+      "media": "",
+      "quoted_text": "",
+      "quoted_author": "",
+      "quoted_handle": ""
+    },
+    {
+      "id": "2127137918154338459",
+      "text": "RT @CavsCare: Today’s 50|50 Beneficiary, presented by Oswald Companies, is the Mu Beta Phi Military Fraternity! 🎟️ WIN BIG NOW! https://t.…",
+      "url": "https://x.com/cavs/status/2127137918154338459",
+      "published": "2026-11-29T20:29:34+00:00",
+      "likes": 0,
+      "author": "Cleveland Cavaliers",
+      "handle": "cavs",
+      "avatar": "https://pbs.twimg.com/profile_images/2094420137319284736/fxZglZef_normal.jpg",
+      "media": "",
+      "quoted_text": "",
+      "quoted_author": "",
+      "quoted_handle": ""
+    },
+    {
+      "id": "2127131861407453497",
+      "text": "About an hour after reaffirming his belief in #Cavs Jaylon Tyson, Kenny Atkinson moves Tyson into the starting lineup.",
+      "url": "https://x.com/ChrisFedor/status/2127131861407453497",
+      "published": "2026-11-29T20:05:30+00:00",
+      "likes": 38,
+      "author": "Chris Fedor",
+      "handle": "ChrisFedor",
+      "avatar": "https://pbs.twimg.com/profile_images/1119012155800600579/gBDA4wf7_normal.png",
+      "media": "",
+      "quoted_text": "",
+      "quoted_author": "",
+      "quoted_handle": ""
+    },
     {
       "id": "2125812092553048175",
       "text": "Diving deeper into Cavs 121-102 loss to Knicks: Even when the stars are at their best, this team isn’t https://t.co/GFr1QjKiCS",
@@ -204,5 +246,48 @@
       "quoted_handle": ""
     }
   ],
-  "popular": []
+  "popular": [
+    {
+      "id": "2127131861407453497",
+      "text": "About an hour after reaffirming his belief in #Cavs Jaylon Tyson, Kenny Atkinson moves Tyson into the starting lineup.",
+      "url": "https://x.com/ChrisFedor/status/2127131861407453497",
+      "published": "2026-11-29T20:05:30+00:00",
+      "likes": 38,
+      "author": "Chris Fedor",
+      "handle": "ChrisFedor",
+      "avatar": "https://pbs.twimg.com/profile_images/1119012155800600579/gBDA4wf7_normal.png",
+      "media": "",
+      "quoted_text": "",
+      "quoted_author": "",
+      "quoted_handle": ""
+    },
+    {
+      "id": "2127137931727081890",
+      "text": "RT @CavsCare: Meet Samuel “Wheelz” Johnson Jr. and Anthony “Tone” Robinson! 🇺🇸 In honor of Salute to Service, we’re proud to recognize the…",
+      "url": "https://x.com/cavs/status/2127137931727081890",
+      "published": "2026-11-29T20:29:37+00:00",
+      "likes": 0,
+      "author": "Cleveland Cavaliers",
+      "handle": "cavs",
+      "avatar": "https://pbs.twimg.com/profile_images/2094420137319284736/fxZglZef_normal.jpg",
+      "media": "",
+      "quoted_text": "",
+      "quoted_author": "",
+      "quoted_handle": ""
+    },
+    {
+      "id": "2127137918154338459",
+      "text": "RT @CavsCare: Today’s 50|50 Beneficiary, presented by Oswald Companies, is the Mu Beta Phi Military Fraternity! 🎟️ WIN BIG NOW! https://t.…",
+      "url": "https://x.com/cavs/status/2127137918154338459",
+      "published": "2026-11-29T20:29:34+00:00",
+      "likes": 0,
+      "author": "Cleveland Cavaliers",
+      "handle": "cavs",
+      "avatar": "https://pbs.twimg.com/profile_images/2094420137319284736/fxZglZef_normal.jpg",
+      "media": "",
+      "quoted_text": "",
+      "quoted_author": "",
+      "quoted_handle": ""
+    }
+  ]
 }
