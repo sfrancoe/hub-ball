@@ -2,6 +2,13 @@
   "feed": {
     "articles": [
       {
+        "category": "Gary Washburn | On basketball",
+        "description": "Before the season, the Celtics envisioned a deep, productive bench, but the reality has been anything but that.",
+        "published": "2026-11-29T00:24:05.209Z",
+        "title": "Nothing in reserve: Celtics bench struggling",
+        "url": "https://www.bostonglobe.com/2026/11/28/sports/celtics-bench-not-productive/"
+      },
+      {
         "category": "Sunday basketball notes",
         "description": "Jayson Tatum's second-half numbers drop, as do the Celtics' overall. The supporting cast, considered a strength entering the season, has work to do to help their fully healthy star.",
         "published": "2026-11-28T20:24:04.589Z",
@@ -105,16 +112,9 @@
         "published": "2026-11-22T08:40:45.059Z",
         "title": "Looking set for an easy road win, Celtics crumble in third quarter in stunning loss to NBA-worst Kings",
         "url": "https://www.bostonglobe.com/2026/11/22/sports/nba-celtics-kings-game-score-mike-conley/"
-      },
-      {
-        "category": "CELTICS",
-        "description": "The Celtics president of basketball operations took a measured approach to the team's first 15 games.“I think whatever the 10,000-foot view means, it’s not 15 games,” Stevens said.",
-        "published": "2026-11-21T22:58:57.007Z",
-        "title": "It’s a small sample, but Brad Stevens likes what he has seen in Celtics’ first 15 games",
-        "url": "https://www.bostonglobe.com/2026/11/21/sports/celtics-brad-stevens-nba-basketball/"
       }
     ],
-    "generated_at": "2026-11-28T20:39:20.607178+00:00",
+    "generated_at": "2026-11-29T00:30:32.869830+00:00",
     "source": "The Boston Globe",
     "source_url": "https://www.bostonglobe.com/sports/basketball/celtics/"
   },
