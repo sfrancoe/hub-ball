@@ -3,6 +3,13 @@
     "articles": [
       {
         "category": "Boston Celtics",
+        "description": "The Celtics will play at least one more game next week that was not originally on their regular season schedule.",
+        "published": "2026-11-29T16:53:08+00:00",
+        "title": "NBA announces new Celtics schedule scenarios for NBA Cup after Hawks loss",
+        "url": "https://www.masslive.com/celtics/2026/11/nba-announces-new-celtics-schedule-scenarios-for-nba-cup-after-hawks-loss.html"
+      },
+      {
+        "category": "Boston Celtics",
         "description": "Random thoughts about (mostly) sports topics.",
         "published": "2026-11-29T10:00:00+00:00",
         "title": "Some Things I Think I Think: As division rivals make improvements, Red Sox are idle",
@@ -105,16 +112,9 @@
         "published": "2026-11-25T10:00:00+00:00",
         "title": "Neemias Queta emergence altering Celtics’ potential this season",
         "url": "https://www.masslive.com/celtics/2026/11/neemias-queta-emergence-altering-celtics-potential-this-season.html"
-      },
-      {
-        "category": "Boston Celtics",
-        "description": "The Celtics fended off the Wizards to pick up the NBA Cup victory, though it wasn't as smooth as once expected.",
-        "published": "2026-11-25T05:12:12+00:00",
-        "title": "Did Celtics fix offense’s problems? What we learned from win over Wizards",
-        "url": "https://www.masslive.com/celtics/2026/11/did-celtics-fix-offenses-problems-what-we-learned-from-win-over-wizards.html"
       }
     ],
-    "generated_at": "2026-11-29T10:13:20.492001+00:00",
+    "generated_at": "2026-11-29T17:05:11.847908+00:00",
     "source": "MassLive",
     "source_url": "https://www.masslive.com/celtics/"
   },
