@@ -4,7 +4,7 @@ import Testing
 
 @Suite(.serialized) struct LabSocialTests {
     #if HUB_TESTFLIGHT_X_FEEDS
-    static let expectedHost = "private.hubballfeeds.app"
+    static var expectedHost: String? { HubStatsConfiguration.origin?.host }
     #else
     static let expectedHost = "raw.githubusercontent.com"
     #endif
@@ -17,21 +17,39 @@ import Testing
         let team = LabSport.nfl.defaultTeam
         let provider = NBASocialSnapshotProvider(api: APIClient(session: urlSession))
         let fixtureBytes = try fixture(team)
-        let privateRoute = URL(string: "https://example.invalid/x/data/nfl/NE/x-feed.json")!
-        LabSocialProbe.reset(fixtureBytes, initialStatus: 404)
-        let data = try await provider.snapshotData(at: privateRoute, team: team, force: false)
-        let feed = try JSONDecoder().decode(NBASocialFeed.self, from: data)
-        try NBASocialSnapshotProvider.validate(feed, team: team)
-        #expect(LabSocialProbe.requests.compactMap(\.url) == [privateRoute, NBASocialSnapshotProvider.mirrorURL(team: team)])
-
-        LabSocialProbe.reset(fixtureBytes, initialStatus: 403)
-        do {
-            _ = try await provider.snapshotData(at: privateRoute, team: team, force: false)
-            Issue.record("Expected private route access denial")
-        } catch APIError.http(let status) {
-            #expect(status == 403)
+        let privateRoute = try NBASocialSnapshotProvider.snapshotURL(team: team)
+        for status in [404, 500, 503] {
+            LabSocialProbe.reset(fixtureBytes, initialStatus: status)
+            _ = try await provider.feed(team: team, force: true)
+            #expect(LabSocialProbe.requests.compactMap(\.url) == [privateRoute, NBASocialSnapshotProvider.mirrorURL(team: team)])
         }
+        for status in [401, 403, 429] {
+            LabSocialProbe.reset(fixtureBytes, initialStatus: status)
+            do {
+                _ = try await provider.feed(team: team, force: true)
+                Issue.record("Expected HTTP failure")
+            } catch APIError.http(let returned) { #expect(returned == status) }
+            #expect(LabSocialProbe.requests.compactMap(\.url) == [privateRoute])
+        }
+        LabSocialProbe.reset(fixtureBytes, initialStatus: URLError.cancelled.rawValue)
+        do {
+            _ = try await provider.feed(team: team, force: true)
+            Issue.record("Expected cancellation")
+        } catch { #expect(APIError.isCancellation(error)) }
         #expect(LabSocialProbe.requests.compactMap(\.url) == [privateRoute])
+
+        var wrongTeam = try #require(JSONSerialization.jsonObject(with: fixtureBytes) as? [String: Any])
+        wrongTeam["team_id"] = "24"
+        let invalid = [Data("malformed".utf8), try JSONSerialization.data(withJSONObject: wrongTeam),
+                       try fixture(team, sport: "nba"), try fixture(team, listURL: "https://x.com/i/lists/1")]
+        for bytes in invalid {
+            for status in [200, 503] {
+                LabSocialProbe.reset(bytes, initialStatus: status)
+                await #expect(throws: (any Error).self) { try await provider.feed(team: team, force: true) }
+                let expected = status == 200 ? [privateRoute] : [privateRoute, NBASocialSnapshotProvider.mirrorURL(team: team)]
+                #expect(LabSocialProbe.requests.compactMap(\.url) == expected)
+            }
+        }
     }
     #endif
 
@@ -246,6 +264,10 @@ private final class LabSocialProbe: URLProtocol, @unchecked Sendable {
         let (data, status) = Self.lock.withLock {
             Self.seen.append(request)
             return (Self.bytes, Self.seen.count == 1 ? Self.firstStatus : 200)
+        }
+        if status == URLError.cancelled.rawValue {
+            client?.urlProtocol(self, didFailWithError: URLError(.cancelled))
+            return
         }
         client?.urlProtocol(self, didReceive: HTTPURLResponse(url: request.url!, statusCode: status, httpVersion: nil, headerFields: nil)!, cacheStoragePolicy: .notAllowed)
         client?.urlProtocol(self, didLoad: data)
