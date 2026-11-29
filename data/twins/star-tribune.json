@@ -2,17 +2,17 @@
   "articles": [
     {
       "category": "Twins",
+      "description": "Edmundo Sosa, a 30-year-old utilityman, agreed to a two-year, $17.5 million contract after spending the past four seasons with the Phillies.",
+      "published": "2026-11-28T21:28:00+00:00",
+      "title": "Twins continue busy offseason, signing free agent Edmundo Sosa to a two-year deal",
+      "url": "https://www.startribune.com/minnesota-twins-edmundo-sosa-free-agent-infielder-phillies-signing-contract-payroll/601931890"
+    },
+    {
+      "category": "Twins",
       "description": "Ryan Fitzgerald, a utility infielder, spent the entire 2026 season in Class AAA with the Los Angeles Dodgers. He hit .315 with 16 homers and 102 RBI in the minors.",
       "published": "2026-11-27T17:27:00+00:00",
       "title": "Backup infielder Ryan Fitzgerald returning to Twins on a one-year contract",
       "url": "https://www.startribune.com/minnesota-twins-roster-moves-mlb-free-agency-offseason-lockout-los-angeles-dodgers-ryan-fitzgerald/601931044"
-    },
-    {
-      "category": "Twins",
-      "description": "Kevin Ginkel, who had a 4.12 ERA in 74 games for the Diamondbacks last season, is joining the Twins on a two-year, $18 million contract.",
-      "published": "2026-11-25T19:53:00+00:00",
-      "title": "Twins bolster bullpen, signing Kevin Ginkel to a two-year contract",
-      "url": "https://www.startribune.com/kevin-ginkel-contract-minnesota-twins-roster-2027-mlb-free-agency-news-payroll-sonny-gray-offseason/601929948"
     },
     {
       "category": "Twins",
@@ -23,10 +23,10 @@
     },
     {
       "category": "Twins",
-      "description": "The former No. 1 overall pick struggled through injuries and inconsistency in Minnesota, but at 27, he still has the potential to make the Twins regret moving on.",
-      "published": "2026-11-21T19:45:00+00:00",
-      "title": "Neal: Twins better have a plan to replace Royce Lewis’ bat after trading him",
-      "url": "https://www.startribune.com/royce-lewis-trade-los-angeles-dodgers-minnesota-twins-2027-roster-mlb-free-agent-hitters-2026/601926171"
+      "description": "Kevin Ginkel, who had a 4.12 ERA in 74 games for the Diamondbacks last season, is joining the Twins on a two-year, $18 million contract.",
+      "published": "2026-11-25T19:53:00+00:00",
+      "title": "Twins bolster bullpen, signing Kevin Ginkel to a two-year contract",
+      "url": "https://www.startribune.com/kevin-ginkel-contract-minnesota-twins-roster-2027-mlb-free-agency-news-payroll-sonny-gray-offseason/601929948"
     },
     {
       "category": "Twins",
@@ -34,6 +34,13 @@
       "published": "2026-11-22T19:30:00+00:00",
       "title": "RandBall: Twins have one more reason to regret the Louis Varland trade",
       "url": "https://www.startribune.com/minnesota-twins-louis-varland-trade-blue-jays-al-reliever-year-award-2026-mlb-offseason/601926779"
+    },
+    {
+      "category": "Twins",
+      "description": "The former No. 1 overall pick struggled through injuries and inconsistency in Minnesota, but at 27, he still has the potential to make the Twins regret moving on.",
+      "published": "2026-11-21T19:45:00+00:00",
+      "title": "Neal: Twins better have a plan to replace Royce Lewis’ bat after trading him",
+      "url": "https://www.startribune.com/royce-lewis-trade-los-angeles-dodgers-minnesota-twins-2027-roster-mlb-free-agent-hitters-2026/601926171"
     },
     {
       "category": "Twins",
@@ -58,17 +65,17 @@
     },
     {
       "category": "Twins",
-      "description": "A familiar face on Twins broadcasts since 2015, Martin said she had hoped to continue covering the team, but the decision to move on was not hers.",
-      "published": "2026-11-19T04:40:00+00:00",
-      "title": "Twins TV parts ways with longtime sideline reporter Audra Martin after 11 seasons",
-      "url": "https://www.startribune.com/minnesota-twins-tv-broadcasts-2027-mlb-season-sideline-reporter-audra-martin-contract-mn-wild-team/601924535"
-    },
-    {
-      "category": "Twins",
       "description": "Jeffers’ surprising return on a $23.15 million deal gives the Twins a chance to contend in 2027, but ownership must invest in the roster around him rather than squander another opportunity to win.",
       "published": "2026-11-18T05:31:00+00:00",
       "title": "Neal: Ryan Jeffers gave the Twins a gift — and now the Pohlads need to capitalize",
       "url": "https://www.startribune.com/minnesota-twins-roster-2027-ryan-jeffers-qualifying-offer-tom-pohlad-payroll-mlb-free-agency-moves/601921516"
+    },
+    {
+      "category": "Twins",
+      "description": "A familiar face on Twins broadcasts since 2015, Martin said she had hoped to continue covering the team, but the decision to move on was not hers.",
+      "published": "2026-11-19T04:40:00+00:00",
+      "title": "Twins TV parts ways with longtime sideline reporter Audra Martin after 11 seasons",
+      "url": "https://www.startribune.com/minnesota-twins-tv-broadcasts-2027-mlb-season-sideline-reporter-audra-martin-contract-mn-wild-team/601924535"
     },
     {
       "category": "Twins",
@@ -78,7 +85,7 @@
       "url": "https://www.startribune.com/minnesota-twins-roster-salary-2027-ryan-jeffers-contract-qualifying-offer-mlb-free-agency-news/601921231"
     }
   ],
-  "generated_at": "2026-11-29T12:21:14.804503+00:00",
+  "generated_at": "2026-11-29T20:45:50.644456+00:00",
   "source": "Star Tribune",
   "source_url": "https://www.startribune.com/sports/twins/"
 }

@@ -2,6 +2,13 @@
   "articles": [
     {
       "category": "Mets",
+      "description": "McLean could be in line for a massive extension like similar young starters around the league, but should he wait for a free-agent deal?",
+      "published": "2026-11-29T15:49:20+00:00",
+      "title": "With a lockout looming, will Nolan McLean be the next young Met to get a contract extension?",
+      "url": "https://www.nytimes.com/athletic/7820944/2026/11/29/nolan-mclean-mets-contract-pitcher/"
+    },
+    {
+      "category": "Mets",
       "description": "Benge finished second in the National League Rookie of the Year voting.",
       "published": "2026-11-28T23:12:19+00:00",
       "title": "Mets sign outfielder Carson Benge to 8-year, $130 million extension: Sources",
@@ -132,16 +139,9 @@
       "published": "2026-11-21T18:37:19+00:00",
       "title": "Mets sign A.J. Ewing to 8-year, $95 million extension: Sources",
       "url": "https://www.nytimes.com/athletic/7800767/2026/11/21/mets-aj-ewing-contract-extension/"
-    },
-    {
-      "category": "Mets",
-      "description": "The Mets have received trade interest in Vientos, sources say, but no deal appears imminent.",
-      "published": "2026-11-20T23:25:37+00:00",
-      "title": "Why the Mets tendered Mark Vientos a contract despite his murky outlook",
-      "url": "https://www.nytimes.com/athletic/7799100/2026/11/20/mets-mark-vientos-contract-mlb-free-agency/"
     }
   ],
-  "generated_at": "2026-11-29T03:26:36.869430+00:00",
+  "generated_at": "2026-11-29T20:45:46.274602+00:00",
   "source": "The Athletic",
   "source_url": "https://www.nytimes.com/athletic/mlb/team/mets/"
 }

@@ -2,6 +2,13 @@
   "articles": [
     {
       "category": "Red Sox",
+      "description": "Weeks after being cut loose by the Red Sox, reliever Zack Kelly has found a new home out west with one of baseball's best organizations.",
+      "published": "2026-11-29T19:49:42+00:00",
+      "title": "Ex-Red Sox reliever Zack Kelly signs with Dodgers",
+      "url": "https://www.masslive.com/redsox/2026/11/ex-red-sox-reliever-signs-with-dodgers-will-compete-for-roster-spot-after-5-seasons-in-boston.html"
+    },
+    {
+      "category": "Red Sox",
       "description": "If the 2027 season begins on time — and that's a big \"if\" — the Red Sox will have primetime billing on Opening Day.",
       "published": "2026-11-29T11:25:00+00:00",
       "title": "Red Sox land MLB's Opening Night spotlight for 2027 (if the season starts on time)",
@@ -43,7 +50,7 @@
       "url": "https://www.masslive.com/redsox/2026/11/will-the-red-sox-enter-mlbs-free-agent-frenzy-after-tarik-skubal-other-moves-the-fenway-rundown.html"
     }
   ],
-  "generated_at": "2026-11-29T12:20:58.570766+00:00",
+  "generated_at": "2026-11-29T20:45:36.358050+00:00",
   "source": "MassLive",
   "source_url": "https://www.masslive.com/redsox/"
 }
