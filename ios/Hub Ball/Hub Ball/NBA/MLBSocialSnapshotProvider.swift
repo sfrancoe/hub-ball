@@ -23,7 +23,8 @@ nonisolated struct MLBSocialSnapshotProvider: Sendable {
             return try Self.parse(Data(fixture.utf8), team: team)
         }
         #endif
-        let data = try await api.data(.url(Self.snapshotURL(team: team)), cachePolicy: force ? .reloadIgnoringLocalCacheData : .reloadRevalidatingCacheData)
+        let url = try Self.snapshotURL(team: team)
+        let data = try await NBASocialSnapshotProvider(api: api).snapshotData(at: url, team: team, force: force)
         return try Self.parse(data, team: team)
     }
 }

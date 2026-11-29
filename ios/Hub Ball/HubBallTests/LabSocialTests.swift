@@ -8,6 +8,61 @@ import Testing
     #else
     static let expectedHost = "raw.githubusercontent.com"
     #endif
+    #if HUB_TESTFLIGHT_X_FEEDS
+    @Test func retriesMissingPatriotsSnapshotThroughTheExistingMirror() async throws {
+        let config = URLSessionConfiguration.ephemeral
+        config.protocolClasses = [LabSocialProbe.self]
+        let urlSession = URLSession(configuration: config)
+        defer { urlSession.invalidateAndCancel() }
+        let team = LabSport.nfl.defaultTeam
+        let provider = NBASocialSnapshotProvider(api: APIClient(session: urlSession))
+        let fixtureBytes = try fixture(team)
+        let privateRoute = URL(string: "https://example.invalid/x/data/nfl/NE/x-feed.json")!
+        LabSocialProbe.reset(fixtureBytes, initialStatus: 404)
+        let data = try await provider.snapshotData(at: privateRoute, team: team, force: false)
+        let feed = try JSONDecoder().decode(NBASocialFeed.self, from: data)
+        try NBASocialSnapshotProvider.validate(feed, team: team)
+        #expect(LabSocialProbe.requests.compactMap(\.url) == [privateRoute, NBASocialSnapshotProvider.mirrorURL(team: team)])
+
+        LabSocialProbe.reset(fixtureBytes, initialStatus: 403)
+        do {
+            _ = try await provider.snapshotData(at: privateRoute, team: team, force: false)
+            Issue.record("Expected private route access denial")
+        } catch APIError.http(let status) {
+            #expect(status == 403)
+        }
+        #expect(LabSocialProbe.requests.compactMap(\.url) == [privateRoute])
+    }
+    #endif
+
+    @Test func mirrorDoesNotBypassAccessControlsOrRateLimits() {
+        for status in [404, 410, 500, 502, 503] {
+            #expect(NBASocialSnapshotProvider.canUseMirror(after: APIError.http(status: status)))
+        }
+        for status in [400, 401, 403, 429] {
+            #expect(!NBASocialSnapshotProvider.canUseMirror(after: APIError.http(status: status)))
+        }
+        #expect(!NBASocialSnapshotProvider.canUseMirror(after: SocialFeedError.invalidSnapshot))
+        #expect(!NBASocialSnapshotProvider.canUseMirror(after: APIError.cancelled))
+    }
+
+    @Test @MainActor func liveXCadenceFollowsTheSelectedTeamAndStopsAtFinal() {
+        func game(_ id: String, _ homeID: String, _ awayID: String, state: String) -> NBAGame {
+            NBAGame(id: id, date: .now,
+                    home: NBASide(teamID: homeID, abbreviation: "HOME", name: "Home", score: 30, quarters: []),
+                    away: NBASide(teamID: awayID, abbreviation: "AWAY", name: "Away", score: 34, quarters: []),
+                    state: state, status: "", completed: state == "post", venue: "", broadcast: "")
+        }
+        let live = game("giants-colts", "11", "19", state: "in")
+        let final = game("giants-colts", "11", "19", state: "post")
+        let other = game("other-game", "1", "2", state: "in")
+        #expect(NBASession.selectedTeamHasLiveGame(teamID: "19", scoreboard: [live, other], schedule: nil))
+        #expect(NBASession.selectedTeamHasLiveGame(teamID: "11", scoreboard: nil, schedule: [live]))
+        #expect(!NBASession.selectedTeamHasLiveGame(teamID: "19", scoreboard: [other], schedule: nil))
+        #expect(!NBASession.selectedTeamHasLiveGame(teamID: "19", scoreboard: [final, other], schedule: [live]))
+        #expect(!NBASession.selectedTeamHasLiveGame(teamID: "19", scoreboard: nil, schedule: nil))
+    }
+
     @Test @MainActor func patriotsDefaultTeamHasPublishedFeedRouteAndLabOnlyBootstrap() throws {
         let team = LabSport.nfl.defaultTeam
         #expect(team.abbreviation == "NE")
@@ -110,7 +165,11 @@ import Testing
                 #expect(url.scheme == "https" && url.host == "x.com")
                 #expect(url.path.count > 1 && url.query == nil)
                 #expect(urls.insert(url).inserted)
-                #if HUB_X_TEAM_LINKS
+                #if HUB_TESTFLIGHT_X_FEEDS
+                let session = NBASession(team: team)
+                #expect(session.jobs("social") == ["social", "scoreboard"])
+                #expect(session.jobs("home-reading") == ["news", "social"])
+                #elseif HUB_X_TEAM_LINKS
                 #expect(NBASession(team: team).jobs("social").isEmpty)
                 #else
                 #expect(NBASession(team: team).jobs("social") == ["social"])
@@ -176,13 +235,19 @@ private final class LabSocialProbe: URLProtocol, @unchecked Sendable {
     nonisolated(unsafe) private static var bytes = Data()
     nonisolated(unsafe) private static var seen: [URLRequest] = []
     static var requests: [URLRequest] { lock.withLock { seen } }
-    static func reset(_ data: Data) { lock.withLock { bytes = data; seen = [] } }
+    nonisolated(unsafe) private static var firstStatus = 200
+    static func reset(_ data: Data, initialStatus: Int = 200) {
+        lock.withLock { bytes = data; seen = []; firstStatus = initialStatus }
+    }
     override class func canInit(with request: URLRequest) -> Bool { true }
     override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
     override func stopLoading() {}
     override func startLoading() {
-        let data = Self.lock.withLock { Self.seen.append(request); return Self.bytes }
-        client?.urlProtocol(self, didReceive: HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: nil)!, cacheStoragePolicy: .notAllowed)
+        let (data, status) = Self.lock.withLock {
+            Self.seen.append(request)
+            return (Self.bytes, Self.seen.count == 1 ? Self.firstStatus : 200)
+        }
+        client?.urlProtocol(self, didReceive: HTTPURLResponse(url: request.url!, statusCode: status, httpVersion: nil, headerFields: nil)!, cacheStoragePolicy: .notAllowed)
         client?.urlProtocol(self, didLoad: data)
         client?.urlProtocolDidFinishLoading(self)
     }

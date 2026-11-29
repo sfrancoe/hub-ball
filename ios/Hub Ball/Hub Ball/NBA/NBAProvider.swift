@@ -134,7 +134,9 @@ nonisolated struct NBASocialPost: Codable, Identifiable, Sendable {
     var media: String? = nil
 }
 nonisolated enum NBASocial {
-    #if HUB_X_TEAM_LINKS
+    // Link-only builds keep the external-X behavior; the existing beta
+    // snapshot flag also enables the inline X tab.
+    #if HUB_X_TEAM_LINKS && !HUB_TESTFLIGHT_X_FEEDS
     static let opensTeamOnX = true
     #else
     static let opensTeamOnX = false
@@ -252,10 +254,34 @@ nonisolated struct NBASocialSnapshotProvider: Sendable {
         #if HUB_TESTFLIGHT_X_FEEDS
         guard let origin = HubStatsConfiguration.origin else { throw SocialFeedError.invalidSnapshot }
         let root = origin.appending(path: "x/data/" + team.sport.key)
-        #else
-        let root = URL(string: baseURL)!.deletingLastPathComponent().appending(path: team.sport.key)
-        #endif
         return root.appending(path: team.abbreviation).appending(path: "x-feed.json")
+        #else
+        return mirrorURL(team: team)
+        #endif
+    }
+    static func mirrorURL(team: NBATeam) -> URL {
+        URL(string: baseURL)!.deletingLastPathComponent().appending(path: team.sport.key)
+            .appending(path: team.abbreviation).appending(path: "x-feed.json")
+    }
+    static func canUseMirror(after error: any Error) -> Bool {
+        guard let error = error as? APIError, case let .http(status) = error else { return false }
+        // Never fall back on access denial, throttling, cancellation or validation failure.
+        return status == 404 || status == 410 || (500...599).contains(status)
+    }
+    @concurrent func snapshotData(at url: URL, team: NBATeam, force: Bool) async throws -> Data {
+        let policy: URLRequest.CachePolicy = force ? .reloadIgnoringLocalCacheData : .reloadRevalidatingCacheData
+        do {
+            return try await api.data(.url(url), cachePolicy: policy)
+        } catch {
+            #if HUB_TESTFLIGHT_X_FEEDS
+            guard Self.canUseMirror(after: error) else { throw error }
+            let mirror = Self.mirrorURL(team: team)
+            guard url != mirror else { throw error }
+            return try await api.data(.url(mirror), cachePolicy: .reloadRevalidatingCacheData)
+            #else
+            throw error
+            #endif
+        }
     }
     static func validate(_ feed: NBASocialFeed, team: NBATeam) throws {
         guard team.hasSocialSource, team.sport != .mlb, feed.teamID == team.id else { throw SocialFeedError.invalidSnapshot }
@@ -272,7 +298,7 @@ nonisolated struct NBASocialSnapshotProvider: Sendable {
         }
         #endif
         let url = try Self.snapshotURL(team: team)
-        let data = try await api.data(.url(url), cachePolicy: force ? .reloadIgnoringLocalCacheData : .reloadRevalidatingCacheData)
+        let data = try await snapshotData(at: url, team: team, force: force)
         let feed = try JSONDecoder().decode(NBASocialFeed.self, from: data)
         try Self.validate(feed, team: team)
         return feed

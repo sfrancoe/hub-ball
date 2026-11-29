@@ -11,7 +11,7 @@ struct LabPadHome: View {
     @State private var side = LabLeaderSide.offense
     @State private var sort = ""
     @State private var ascending = false
-    @State private var scheduleHeight: CGFloat = 0
+    @ScaledMetric(relativeTo: .body) private var standardGamesHeight: CGFloat = 405
     @ScaledMetric(relativeTo: .headline) private var resultHeight: CGFloat = 46
     @ScaledMetric(relativeTo: .caption2) private var minimumResultWidth: CGFloat = 82.8
     @ScaledMetric(relativeTo: .subheadline) private var teamRecordSize: CGFloat = 22.5
@@ -35,22 +35,27 @@ struct LabPadHome: View {
     private var showsScheduleBesideStandings: Bool { width >= 870 && !typeSize.usesExpandedReadingLayout }
     private var scheduleWidth: CGFloat { (width - panelSpacing) * 0.40 }
     private var standingsWidth: CGFloat { showsScheduleBesideStandings ? width - scheduleWidth - panelSpacing : width }
+    private var gamesHeight: CGFloat {
+        // Narrow side-by-side cards can wrap the team totals into a second table.
+        let narrowCard = showsScheduleBesideStandings && scheduleWidth < 400
+        return standardGamesHeight + (narrowCard ? resultHeight + 8 : 0)
+    }
     private var standingsHeight: CGFloat {
-        showsScheduleBesideStandings && typeSize <= .large && upcoming.count > 1 ? scheduleHeight : 0
+        standingsWidth >= 490 && !typeSize.usesExpandedReadingLayout ? gamesHeight : gamesHeight * 1.55
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 22) {
             VStack(alignment: .leading, spacing: 8) {
                 masthead
-                if !finalGames.isEmpty { recentResults }
+                recentResults.frame(minHeight: resultHeight)
+                    .accessibilityHidden(finalGames.isEmpty)
             }
             let layout = showsScheduleBesideStandings
                 ? AnyLayout(HStackLayout(alignment: .top, spacing: panelSpacing))
                 : AnyLayout(VStackLayout(alignment: .leading, spacing: panelSpacing))
             layout {
                 schedule.frame(width: showsScheduleBesideStandings ? scheduleWidth : nil)
-                    .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { scheduleHeight = $0 }
                 standings
             }
             leaders
@@ -62,26 +67,19 @@ struct LabPadHome: View {
     }
 
     private var masthead: some View {
-        Group {
-            if let standing = session.standing {
-                let record = Text("\(session.sport.record(standing, omitZeroTies: true))  #\(standing.rank) in \(competitionName)")
-                    .font(.system(size: teamRecordSize, weight: .semibold).monospacedDigit())
-                    .foregroundStyle(.white)
-                    .accessibilityIdentifier("lab.pad.teamRecord")
-                ViewThatFits(in: .horizontal) {
-                    HStack(spacing: 14) {
-                        teamPicker.fixedSize(horizontal: true, vertical: false)
-                        record.fixedSize(horizontal: true, vertical: false)
-                    }
-                    VStack(alignment: .leading, spacing: 5) {
-                        teamPicker
-                        record.fixedSize(horizontal: false, vertical: true)
-                            .padding(.leading, teamLogoSize + teamNameSpacing)
-                    }
-                }
-            } else {
-                teamPicker
-            }
+        let stacked = width < 730 || typeSize.usesExpandedReadingLayout
+        let layout = stacked ? AnyLayout(VStackLayout(alignment: .leading, spacing: 5))
+                             : AnyLayout(HStackLayout(spacing: 14))
+        return layout {
+            teamPicker
+            Text(session.standing.map { "\(session.sport.record($0, omitZeroTies: true))  #\($0.rank) in \(competitionName)" } ?? " ")
+                .font(.system(size: teamRecordSize, weight: .semibold).monospacedDigit())
+                .foregroundStyle(.white)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+                .padding(.leading, stacked ? teamLogoSize + teamNameSpacing : 0)
+                .accessibilityHidden(session.standing == nil)
+                .accessibilityIdentifier("lab.pad.teamRecord")
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -93,7 +91,8 @@ struct LabPadHome: View {
                     .frame(width: teamLogoSize, height: teamLogoSize).accessibilityHidden(true)
                 Text(session.team.fullName)
                     .font(.custom("BarlowCondensed-SemiBold", size: 38, relativeTo: .title))
-                    .fixedSize(horizontal: false, vertical: true)
+                    .lineLimit(typeSize.usesExpandedReadingLayout ? 2 : 1, reservesSpace: true)
+                    .minimumScaleFactor(0.8)
                 Image(systemName: "chevron.down").font(.subheadline.weight(.semibold)).foregroundStyle(palette.accent)
             }
             .frame(minHeight: 44)
@@ -118,23 +117,30 @@ struct LabPadHome: View {
         let latest = finalGames.last
         let games = upcoming
         return VStack(alignment: .leading, spacing: 0) {
-            LabPadHomePanelHeader(title: "Schedule", identifier: "lab.pad.homeSchedule.header")
-            if let latest { lastGame(latest) }
-            if let next = games.first {
-                if latest != nil { scheduleDivider }
-                LabPadGameCard(game: next, session: session,
-                               verifiedLive: session.homeGameIsFresh(next), compact: true, open: { openGame(next) })
-            } else if session.schedule.value != nil {
-                if latest != nil { scheduleDivider }
-                Text("No upcoming games").font(.headline).padding(12)
+            LabPadHomePanelHeader(title: "Games", identifier: "lab.pad.homeSchedule.header")
+            ScrollView(.vertical) {
+                VStack(alignment: .leading, spacing: 0) {
+                    if let latest { lastGame(latest) }
+                    if let next = games.first {
+                        if latest != nil { scheduleDivider }
+                        LabPadGameCard(game: next, session: session,
+                                       verifiedLive: session.homeGameIsFresh(next), compact: true, open: { openGame(next) })
+                    } else if session.schedule.value != nil {
+                        if latest != nil { scheduleDivider }
+                        Text("No upcoming games").font(.headline).padding(12)
+                    }
+                    if games.count > 1 {
+                        scheduleDivider
+                        upcomingStrip(games.dropFirst())
+                    }
+                    LabPadSectionStatus(section: session.schedule).padding(.horizontal, 12)
+                }
+                .frame(maxWidth: .infinity, alignment: .topLeading)
             }
-            if games.count > 1 {
-                scheduleDivider
-                upcomingStrip(games.dropFirst())
-            }
-            LabPadSectionStatus(section: session.schedule).padding(.horizontal, 12)
+            .scrollBounceBehavior(.basedOnSize)
         }
         .frame(maxWidth: .infinity, alignment: .topLeading)
+        .frame(height: gamesHeight, alignment: .top)
         .labPadHomePanel()
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("lab.pad.homeSchedule")
@@ -183,16 +189,14 @@ struct LabPadHome: View {
     }
 
     private var standings: some View {
-        VStack(alignment: .leading, spacing: 9) {
-            if let rows = session.standings.value {
-                LabPadHomeStandings(sport: session.sport, selected: session.team, rows: rows,
-                                    width: standingsWidth, minimumHeight: standingsHeight) {
-                    navigate("standings")
-                }
+        ScrollView(.vertical) {
+            LabPadHomeStandings(sport: session.sport, selected: session.team, section: session.standings,
+                                width: standingsWidth, minimumHeight: standingsHeight) {
+                navigate("standings")
             }
-            LabPadSectionStatus(section: session.standings)
         }
-        .frame(maxWidth: .infinity, alignment: .topLeading)
+        .scrollBounceBehavior(.basedOnSize)
+        .frame(height: standingsHeight, alignment: .top)
     }
 
     private var recentResults: some View {
@@ -259,17 +263,22 @@ struct LabPadHome: View {
     private var leaders: some View {
         VStack(alignment: .leading, spacing: 0) {
             leadersHeader
-            if session.sport == .mlb {
-                leaderGroupPicker.frame(maxWidth: 440).padding(.horizontal, 12).padding(.vertical, 8)
-            }
-            LabPadSectionStatus(section: session.teamLeaders).padding(.horizontal, 12)
-            if !rows.isEmpty {
-                LabPadStatTable(rows: rows, columns: columns, width: width, sort: sortKey, ascending: ascending,
-                                sport: session.sport, prefix: "homeLeaders", visibleRows: 5, onSort: { key in
-                    if sortKey == key { ascending.toggle() } else { sort = key; ascending = key == "name" }
-                }, openPlayer: openPlayer, drawsPanel: false)
-            } else if session.teamLeaders.value != nil {
-                Text("No player statistics available.").foregroundStyle(palette.secondary).padding(12)
+            let players = rows
+            LabPadStatTable(rows: players, columns: columns, width: width, sort: sortKey, ascending: ascending,
+                            sport: session.sport, prefix: "homeLeaders", onSort: { key in
+                if sortKey == key { ascending.toggle() } else { sort = key; ascending = key == "name" }
+            }, openPlayer: openPlayer, isHomePreview: true)
+            .opacity(players.isEmpty ? 0 : 1)
+            .accessibilityHidden(players.isEmpty)
+            .overlay(alignment: players.isEmpty ? .topLeading : .bottomLeading) {
+                VStack(alignment: .leading) {
+                    LabPadSectionStatus(section: session.teamLeaders)
+                    if players.isEmpty && session.teamLeaders.value != nil {
+                        Text("No player statistics available.").foregroundStyle(palette.secondary).padding(.vertical, 12)
+                    }
+                }
+                .padding(.horizontal, 12)
+                .background(palette.panel)
             }
         }
         .labPadHomePanel()
@@ -277,7 +286,10 @@ struct LabPadHome: View {
     }
 
     private var leadersHeader: some View {
-        let showsInlinePicker = session.sport == .nfl || session.sport == .nhl
+        let picker = leaderGroupPicker
+            .opacity(session.sport == .nba ? 0 : 1)
+            .allowsHitTesting(session.sport != .nba)
+            .accessibilityHidden(session.sport == .nba)
         let title = Text("Team Leaders").accessibilityAddTraits(.isHeader)
             .accessibilityIdentifier("lab.pad.home.leaders.header")
         let link = Button("All players & stats", systemImage: "arrow.right") { navigate("stats") }
@@ -287,15 +299,13 @@ struct LabPadHome: View {
             HStack(spacing: 12) {
                 title.fixedSize()
                 Spacer(minLength: 0)
-                if showsInlinePicker {
-                    leaderGroupPicker.frame(minWidth: 180, maxWidth: 280)
-                    Spacer(minLength: 0)
-                }
+                picker.frame(minWidth: 180, maxWidth: 280)
+                Spacer(minLength: 0)
                 link.fixedSize()
             }
             VStack(alignment: .leading, spacing: 8) {
                 title
-                if showsInlinePicker { leaderGroupPicker }
+                picker
                 link
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -320,7 +330,8 @@ struct LabPadHome: View {
     private func lastGame(_ game: NBAGame) -> some View {
         let isNFL = session.sport == .nfl
         let monthAndDay = Date.FormatStyle.dateTime.month(.abbreviated).day()
-        let dateFormat = isNFL ? monthAndDay : monthAndDay.weekday(.abbreviated)
+        let monthDay = game.date.formatted(monthAndDay)
+        let dateLabel = isNFL ? monthDay : "\(game.date.formatted(.dateTime.weekday(.abbreviated))) \(monthDay)"
         let outcome = switch session.sport.result(game, team: session.team.id) {
         case "W": "Won"
         case "T": "Tied"
@@ -329,7 +340,7 @@ struct LabPadHome: View {
         }
         let opponent = game.opponent(session.team.id)
         let city = session.sport.team(opponent.teamID)?.city ?? opponent.abbreviation
-        let heading = Text(game.date, format: dateFormat).font(.headline)
+        let heading = Text(dateLabel).font(.headline)
         let result = Text(city.isEmpty ? outcome : "\(outcome) · \(city)").font(.subheadline)
         let summary = Text("\(heading) · \(result)").accessibilityAddTraits(.isHeader)
         let finalScore = Text(score(game)).font(.headline.monospacedDigit())
@@ -339,7 +350,7 @@ struct LabPadHome: View {
             Spacer(minLength: 0)
             finalScore.fixedSize()
         }
-        let highlights = lastGameStats(game)
+        let tables = LabLastGameTable.summary(game: game, box: session.box(game.id).value, team: session.team)
         return Button { openGame(game) } label: {
             VStack(alignment: .leading, spacing: 5) {
                 if typeSize.usesExpandedReadingLayout {
@@ -356,11 +367,16 @@ struct LabPadHome: View {
                 if !isNFL, !game.broadcast.isEmpty {
                     Text(game.broadcast).font(.caption).foregroundStyle(palette.secondary)
                 }
-                ForEach(highlights.indices, id: \.self) { index in
-                    let line = highlights[index]
-                    Text(line).font(.subheadline).foregroundStyle(palette.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
+                let tableWidth = (showsScheduleBesideStandings ? scheduleWidth : width) - 24
+                let tableLayout = tableWidth >= (session.sport == .nba || isNFL ? 940 : 640) && tables.count == 2 && !typeSize.usesExpandedReadingLayout
+                    ? AnyLayout(HStackLayout(alignment: .top, spacing: 8))
+                    : AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
+                tableLayout {
+                    ForEach(tables, id: \.title) { table in
+                        LabLastGameTableView(table: table)
+                    }
                 }
+                .frame(width: isNFL ? max(0, tableWidth) : nil, alignment: .leading)
             }
             .padding(12)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -369,78 +385,6 @@ struct LabPadHome: View {
         .buttonStyle(.plain)
         .accessibilityIdentifier("lab.pad.latestGame")
         .task(id: "\(session.team.id):\(game.id)") { await session.loadHomeBox(game.id) }
-    }
-
-    private func lastGameStats(_ game: NBAGame) -> [String] {
-        guard let box = session.box(game.id).value, box.game.id == game.id, box.game.isFinal,
-              let team = box.teams.first(where: { $0.id == session.team.id }) else { return [] }
-        let groups: [PlayerStatGroup]
-        let teamKeys: [String]
-        switch session.sport {
-        case .nfl:
-            groups = [(["PASS"], [("C/ATT", ""), ("PASS", " pass yds"), ("P TD", " pass TD")], 1),
-                      (["RUSH"], [("RUSH", " rush yds"), ("R TD", " rush TD")], 1),
-                      (["REC"], [("CATCH", " rec"), ("REC", " rec yds"), ("C TD", " rec TD")], 1),
-                      (["TKL", "SACK", "INT"], [("TKL", " tkl"), ("SACK", " sacks"), ("INT", " int")], 3)]
-            teamKeys = ["rushing_yards", "turnovers"]
-        case .nba:
-            groups = [(["PTS", "REB", "AST"], [("PTS", " pts"), ("REB", " reb"), ("AST", " ast")], 3)]
-            teamKeys = []
-        case .mlb:
-            let batting: PlayerStatGroup = (["bat-H", "bat-HR", "bat-RBI", "bat-BB"],
-                                            [("bat-H", " H"), ("bat-HR", " HR"), ("bat-RBI", " RBI"), ("bat-BB", " BB")], 2)
-            groups = [batting, (["pitch-IP"], [("pitch-IP", " IP"), ("pitch-SO", " K"), ("pitch-ER", " ER")], 1), batting]
-            teamKeys = ["hits", "errors"]
-        case .nhl:
-            groups = [(["PTS", "G", "A", "SOG"], [("G", " G"), ("A", " A"), ("SOG", " SOG")], 3),
-                      (["SV"], [("SV", " saves"), ("GA", " GA")], 1)]
-            teamKeys = ["shots"]
-        }
-        var highlights = playerHighlights(team.players, groups: groups)
-        if let summary = teamHighlights(team, keys: teamKeys) { highlights.append(summary) }
-        return highlights
-    }
-
-    private typealias PlayerStatGroup = (rankBy: [String], fields: [(String, String)], count: Int)
-
-    private func playerHighlights(_ players: [NBAPlayerLine], groups: [PlayerStatGroup]) -> [String] {
-        var selected = Set<String>()
-        var lines: [String] = []
-        for group in groups {
-            let count = min(group.count, 3 - lines.count)
-            guard count > 0 else { break }
-            let ranked = players.compactMap { player -> (line: String, id: String, values: [Double])? in
-                guard !player.didNotPlay, !selected.contains(player.id) else { return nil }
-                let values = group.rankBy.map { key in
-                    let raw = player.stats[key]?.replacingOccurrences(of: ",", with: "") ?? ""
-                    let number = Double(raw) ?? 0
-                    return number.isFinite ? number : 0
-                }
-                guard values.contains(where: { $0 > 0 }) else { return nil }
-                let fields = group.fields.compactMap { key, suffix -> String? in
-                    guard let value = player.stats[key], !value.isEmpty, value != "—" else { return nil }
-                    return value + suffix
-                }
-                guard !fields.isEmpty else { return nil }
-                return (([player.name] + fields).joined(separator: " · "), player.id, values)
-            }.sorted { lhs, rhs in
-                if lhs.values == rhs.values { return lhs.line < rhs.line }
-                return rhs.values.lexicographicallyPrecedes(lhs.values)
-            }
-            for player in ranked.prefix(count) {
-                selected.insert(player.id)
-                lines.append(player.line)
-            }
-        }
-        return lines
-    }
-
-    private func teamHighlights(_ team: NBABoxTeam, keys: [String]) -> String? {
-        let values = keys.compactMap { key -> String? in
-            guard let stat = team.stats.first(where: { $0.id == key }), !stat.display.isEmpty, stat.display != "—" else { return nil }
-            return "\(stat.label) \(stat.display)"
-        }
-        return values.isEmpty ? nil : values.joined(separator: " · ")
     }
 
     private func score(_ game: NBAGame) -> String { "\(game.side(session.team.id).score.map(String.init) ?? "—")–\(game.opponent(session.team.id).score.map(String.init) ?? "—")" }
@@ -514,11 +458,32 @@ struct LabPadGameCard: View {
             Text(game.date, format: dateFormat)
                 .font(.headline)
                 .accessibilityAddTraits(.isHeader)
-            ViewThatFits(in: .horizontal) {
-                HStack(spacing: 8) { matchupWithNetwork.fixedSize(horizontal: true, vertical: false); Spacer(minLength: 0); compactDetails }
-                VStack(alignment: .leading, spacing: 4) { matchupWithNetwork; compactDetails }
+            if session.sport == .nfl {
+                ViewThatFits(in: .horizontal) {
+                    footballRow(abbreviated: false)
+                    footballRow(abbreviated: true)
+                    ScrollView(.horizontal) { footballRow(abbreviated: true) }
+                        .scrollBounceBehavior(.basedOnSize)
+                }
+                let location = [game.venue, game.broadcast].filter { !$0.isEmpty }.joined(separator: " · ")
+                if !location.isEmpty { compactLocation(location) }
+            } else {
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 8) { matchupWithNetwork.fixedSize(horizontal: true, vertical: false); Spacer(minLength: 0); compactDetails }
+                    VStack(alignment: .leading, spacing: 4) { matchupWithNetwork; compactDetails }
+                }
+                if !game.venue.isEmpty { compactLocation(game.venue) }
             }
-            if !game.venue.isEmpty { compactLocation(game.venue) }
+        }
+    }
+
+    private func footballRow(abbreviated: Bool) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 5) {
+            side(game.away, compact: true, abbreviated: abbreviated)
+            Text("at").font(.caption).foregroundStyle(palette.secondary)
+            side(game.home, compact: true, abbreviated: abbreviated)
+            Spacer(minLength: 0)
+            compactDetails.fixedSize(horizontal: true, vertical: false)
         }
     }
 
@@ -559,11 +524,18 @@ struct LabPadGameCard: View {
         Button(action: open) {
             HStack(spacing: 7) {
                 VStack(alignment: .trailing, spacing: 1) {
-                    if showsScore {
-                        Text(scoreline).font(.headline.monospacedDigit())
+                    if game.isLive {
+                        HStack(spacing: 5) {
+                            if verifiedLive { HomeLiveLabel().font(.caption.bold()) }
+                            else { Text("Saved score").font(.caption) }
+                            Text(scoreline).font(.headline.monospacedDigit())
+                        }
                         Text(game.status).font(.caption).foregroundStyle(palette.secondary)
                     } else {
                         Text(game.date, style: .time).font(.headline.monospacedDigit())
+                        if game.awaitsScore(at: .now) {
+                            Text("Awaiting update").font(.caption).foregroundStyle(palette.secondary)
+                        }
                     }
                 }
                 Image(systemName: "chevron.right").font(.footnote.weight(.semibold))
@@ -585,15 +557,19 @@ struct LabPadGameCard: View {
             .font(.subheadline).foregroundStyle(palette.secondary)
     }
 
-    private func side(_ side: NBASide, compact: Bool = false) -> some View {
+    private func side(_ side: NBASide, compact: Bool = false, abbreviated: Bool = false) -> some View {
+        let team = session.sport.team(side.teamID)
+        let name = team?.name ?? side.name
+        let abbreviation = team?.abbreviation ?? side.abbreviation
         let logo: CGFloat = compact ? 26 : 48
         let layout = compact ? AnyLayout(HStackLayout(spacing: 4)) : AnyLayout(VStackLayout(spacing: 6))
         return LabTeamLink(sport: session.sport, teamID: side.teamID) {
             layout {
-                if let team = session.sport.team(side.teamID) {
+                if let team {
                     Image(team.logoAssetName).resizable().scaledToFit().frame(width: logo, height: logo).accessibilityHidden(true)
                 }
-                Text(session.sport.team(side.teamID)?.name ?? side.name)
+                Text(abbreviated && !abbreviation.isEmpty ? abbreviation : name)
+                    .accessibilityLabel(name)
                     .font(.subheadline.weight(.semibold)).multilineTextAlignment(.center)
             }.frame(maxWidth: compact ? nil : .infinity, minHeight: 44).contentShape(Rectangle())
         }

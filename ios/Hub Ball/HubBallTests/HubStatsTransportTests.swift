@@ -87,7 +87,7 @@ import Testing
 
         await session.refresh("games")
         #expect(session.standings.value?.count == 32)
-        #expect(session.standing.map(LabSport.nfl.record) == "5–4–1")
+        #expect(session.standing.map { LabSport.nfl.record($0) } == "5–4–1")
         #expect(HubTransportStub.state.requests.contains { $0.url?.path.hasSuffix("/teams/1/home.json") == true })
 
         session.setLeagueCalendarVisible(true)

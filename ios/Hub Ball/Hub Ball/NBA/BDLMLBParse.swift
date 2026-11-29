@@ -27,7 +27,8 @@ nonisolated enum BDLMLBParse {
             if final && runs == nil { throw BDLError.invalidResponse }
             return NBASide(teamID: team.id, abbreviation: team.abbreviation, name: team.fullName,
                            score: final || live || state == "suspended" ? runs : nil,
-                           quarters: data["inning_scores"].array.map { $0.number.map(Int.init) ?? -1 })
+                           quarters: data["inning_scores"].array.map { $0.number.map(Int.init) ?? -1 },
+                           hits: data["hits"].number.flatMap(Int.init(exactly:)), errors: data["errors"].number.flatMap(Int.init(exactly:)))
         }
         let home = try side("home"), away = try side("away")
         guard home.teamID != away.teamID else { throw BDLError.invalidResponse }

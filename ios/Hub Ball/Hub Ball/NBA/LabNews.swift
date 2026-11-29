@@ -59,7 +59,7 @@ nonisolated struct LabPressProvider: Sendable {
             return []
         }
         #endif
-        let url = URL(string: "https://site.api.espn.com/apis/site/v2/sports/\(team.sport.path)/news?team=\(team.id)&limit=30")!
+        let url = URL(string: "https://site.api.espn.com/apis/site/v2/sports/\(team.sport.path)/news?team=\(team.id)&limit=50")!
         let data = try await api.data(.url(url), cachePolicy: force ? .reloadIgnoringLocalCacheData : .reloadRevalidatingCacheData)
         return try NBAParse.news(NBAParse.json(data), team: team.id)
     }
@@ -80,18 +80,22 @@ nonisolated struct LabPressProvider: Sendable {
             return try Self.parse(Data(xml.utf8), configuration: configuration, source: source)
         }
         #endif
-        // Bing supplies excerpts; Google provides a headline-only fallback when indexing is sparse.
+        // Keep direct links and supplement a sparse index with verified headlines from the same publisher.
+        var stories: [NBANewsItem] = []
         for google in [false, true] {
             do {
                 let data = try await api.data(.url(Self.searchURL(configuration: configuration, source: source, google: google)),
                     cachePolicy: force ? .reloadIgnoringLocalCacheData : .reloadRevalidatingCacheData)
                 let articles = try Self.parse(data, configuration: configuration, source: source)
-                if !articles.isEmpty { return articles }
+                let existingTitles = Set(stories.map { $0.headline.lowercased() })
+                stories = LabNewsContent.curate(stories + articles.filter { !existingTitles.contains($0.headline.lowercased()) })
+                if stories.count >= 10 { return stories }
             } catch {
                 if APIError.isCancellation(error) { throw APIError.cancelled }
-                if google { throw error }
+                if google && stories.isEmpty { throw error }
             }
         }
+        if !stories.isEmpty { return stories }
         // Do not replace previously verified stories with an empty search-index response.
         throw URLError(.resourceUnavailable)
     }

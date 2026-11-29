@@ -83,7 +83,8 @@ struct LabBoxPlayerTable: View {
                     VStack(spacing: 0) {
                         HStack(spacing: 0) {
                             ForEach(columns, id: \.0) { key, label in
-                                header(key, label: label, title: key).frame(width: columnWidth, height: headerHeight)
+                                let title = sport == "nfl" && key == "REC" ? "REC YDS" : key
+                                header(key, label: label, title: title).frame(width: width(for: key), height: headerHeight)
                             }
                         }
                         ForEach(rows) { player in
@@ -93,7 +94,7 @@ struct LabBoxPlayerTable: View {
                                     Text(value).font(.system(size: fontSize).monospacedDigit())
                                         .lineLimit(1).minimumScaleFactor(0.6)
                                         .foregroundStyle(sort == key ? AppColor.bone : AppColor.boneDim)
-                                        .frame(width: columnWidth, height: rowHeight)
+                                        .frame(width: width(for: key), height: rowHeight)
                                         .accessibilityLabel("\(player.name), \(label), \(value)")
                                         .accessibilityIdentifier("\(sport).box.cell.\(player.id).\(key)")
                                 }
@@ -103,6 +104,10 @@ struct LabBoxPlayerTable: View {
                 }.accessibilityIdentifier("\(sport).box.statistics")
             }
         }.frame(height: headerHeight + rowHeight * CGFloat(rows.count))
+    }
+
+    private func width(for key: String) -> CGFloat {
+        sport == "nfl" && key == "REC" ? columnWidth * 1.6 : columnWidth
     }
 
     private func header(_ key: String, label: String, title: String) -> some View {

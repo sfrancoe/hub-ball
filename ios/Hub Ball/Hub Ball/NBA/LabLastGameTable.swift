@@ -1,0 +1,343 @@
+import SwiftUI
+
+struct LabLastGameTable {
+    let title: String
+    let columns: [String]
+    var rows: [Row]
+    var centersStats = false
+    var fullColumnLabels: [String]? = nil
+
+    func statLabel(_ index: Int) -> String {
+        fullColumnLabels?[index] ?? (columns[index] == "Pl TO" ? "Player turnovers" : columns[index])
+    }
+
+    struct Row {
+        let name: String
+        let values: [String]
+    }
+
+    static func summary(game: NBAGame, box: NBABoxScore?, team: NBATeam) -> [Self] {
+        guard game.isFinal else { return [] }
+        let finalBox = box.flatMap { $0.game.id == game.id && $0.game.isFinal ? $0 : nil }
+        let boxTeams = finalBox?.teams ?? []
+        let players = boxTeams.first { $0.id == team.id }?.players ?? []
+        var tables = playerTables(players, sport: team.sport)
+        let result = finalBox?.game ?? game
+        let sides = [result.side(team.id), result.opponent(team.id)]
+        let teams = sides.map { side in boxTeams.first { $0.id == side.teamID } }
+        if let comparison = teamTable(sides, teams: teams, sport: team.sport) { tables.append(comparison) }
+        return tables
+    }
+
+    private static func playerTables(_ players: [NBAPlayerLine], sport: LabSport) -> [Self] {
+        var selected = Set<String>()
+        var tables: [Self] = []
+        func add(_ title: String, columns: [String], keys: [String], rank: [String], count: Int) {
+            let remaining = min(count, 3 - selected.count)
+            guard remaining > 0 else { return }
+            let playersWithStats = players.compactMap { player -> (NBAPlayerLine, [Double])? in
+                guard !player.didNotPlay, !selected.contains(player.id) else { return nil }
+                let values = rank.map { LabBoxSort.value(player.stats[$0], key: $0)?.first ?? 0 }
+                return values.contains { $0 > 0 } ? (player, values) : nil
+            }.sorted { lhs, rhs in
+                lhs.1 == rhs.1 ? lhs.0.name < rhs.0.name : rhs.1.lexicographicallyPrecedes(lhs.1)
+            }
+            var rows: [Row] = []
+            for (player, _) in playersWithStats.prefix(remaining) {
+                selected.insert(player.id)
+                let values = keys.map { sport == .nba ? nbaPlayerValue($0, player: player) : player.stats[$0] ?? "—" }
+                rows.append(Row(name: player.name, values: values))
+            }
+            guard !rows.isEmpty else { return }
+            if let index = tables.firstIndex(where: { $0.title == title }) { tables[index].rows += rows }
+            else { tables.append(Self(title: title, columns: columns, rows: rows)) }
+        }
+
+        switch sport {
+        case .nba:
+            let keys = ["MIN", "PTS", "REB", "AST", "FG%", "3PM", "3P%"]
+            add("Player", columns: keys, keys: keys, rank: ["PTS", "REB", "AST"], count: 3)
+        case .nfl:
+            if let table = nflPlayers(players) { tables.append(table) }
+        case .mlb:
+            let batting = ["bat-H", "bat-HR", "bat-RBI", "bat-BB"]
+            add("Batter", columns: ["H", "HR", "RBI", "BB"], keys: batting, rank: batting, count: 2)
+            add("Pitcher", columns: ["IP", "K", "ER"], keys: ["pitch-IP", "pitch-SO", "pitch-ER"], rank: ["pitch-IP"], count: 1)
+            add("Batter", columns: ["H", "HR", "RBI", "BB"], keys: batting, rank: batting, count: 1)
+        case .nhl:
+            add("Skater", columns: ["G", "A", "SOG"], keys: ["G", "A", "SOG"], rank: ["PTS", "G", "A", "SOG"], count: 3)
+            add("Goalie", columns: ["SV", "GA"], keys: ["SV", "GA"], rank: ["SV"], count: 1)
+        }
+        return tables
+    }
+
+    private static func nflStat(_ value: String?) -> String {
+        guard let value, !["-", "–", "—"].contains(value) else { return "" }
+        return value
+    }
+
+    private static func nflPlayers(_ players: [NBAPlayerLine]) -> Self? {
+        let active = players.filter { !$0.didNotPlay }
+        var selected: [NBAPlayerLine] = []
+        func choose(upTo limit: Int = 1, _ metric: (NBAPlayerLine) -> Int?) {
+            guard selected.count < 3 else { return }
+            let ranked = active.compactMap { player -> (NBAPlayerLine, Int)? in
+                guard !selected.contains(where: { $0.id == player.id }), let value = metric(player) else { return nil }
+                return (player, value)
+            }.sorted { $0.1 == $1.1 ? $0.0.name < $1.0.name : $0.1 > $1.1 }
+            selected.append(contentsOf: ranked.prefix(min(limit, 3 - selected.count)).map { $0.0 })
+        }
+        func scrimmageYards(_ player: NBAPlayerLine) -> Int? {
+            let yards = ["RUSH", "REC"].compactMap { Int(player.stats[$0] ?? "") }
+            return yards.isEmpty ? nil : yards.reduce(0, +)
+        }
+        choose { $0.stats["C/ATT"]?.split(separator: "/").last.flatMap { Int($0) } }
+        choose { Int($0.stats["RUSH"] ?? "") }
+        choose { Int($0.stats["REC"] ?? "") }
+        // A game can have only one ball carrier, or one player can lead multiple categories.
+        choose(upTo: 3, scrimmageYards)
+        guard !selected.isEmpty else { return nil }
+        let rows = selected.map { player in
+            let s = player.stats
+            let touchdowns = ["P TD", "R TD", "C TD"].compactMap { Int(s[$0] ?? "") }
+            let td = touchdowns.isEmpty ? nil : String(touchdowns.reduce(0, +))
+            let values = [s["C/ATT"], s["PASS"], s["CATCH"], s["REC"], s["RUSH"], td, s["P INT"]]
+            return Row(name: player.name, values: values.map(nflStat))
+        }
+        return Self(title: "Player", columns: ["C/A", "Pass Yd", "Rec", "Rec Yd", "Rush Yd", "TD", "INT"], rows: rows, centersStats: true,
+                    fullColumnLabels: ["Completions/attempts", "Passing yards", "Receptions", "Receiving yards", "Rushing yards", "Touchdowns", "Interceptions thrown"])
+    }
+
+    private static func teamTable(_ sides: [NBASide], teams: [NBABoxTeam?], sport: LabSport) -> Self? {
+        var headers: [String] = []
+        var values = Array(repeating: [String](), count: sides.count)
+        func column(_ header: String, _ cells: [String?]) {
+            let displays = cells.map { sport == .nfl ? nflStat($0) : ($0.flatMap { $0.isEmpty ? nil : $0 } ?? "—") }
+            guard displays.contains(where: { !$0.isEmpty && $0 != "—" }) else { return }
+            headers.append(header)
+            for i in sides.indices { values[i].append(displays[i]) }
+        }
+        func reported(_ key: String) -> [String?] {
+            teams.map { $0?.stats.first { $0.id == key }?.display }
+        }
+        func periods(_ prefix: String, count: Int) {
+            for i in 0..<count {
+                column("\(prefix)\(i + 1)", sides.map {
+                    $0.quarters.indices.contains(i) && $0.quarters[i] >= 0 ? String($0.quarters[i]) : nil
+                })
+            }
+        }
+
+        switch sport {
+        case .nba:
+            let totals = zip(sides, teams).map { nbaTotals(side: $0, players: $1?.players ?? []) }
+            let teamStats = ["FG%": "fieldGoalPct", "3P%": "threePointFieldGoalPct", "FT%": "freeThrowPct",
+                             "AST": "assists", "STL": "steals", "BLK": "blocks"]
+            for key in ["FGM", "FG%", "3PM", "3P%", "FTM", "FT%", "AST", "STL", "BLK"] {
+                let official = teamStats[key].map(reported)
+                column(key, totals.indices.map { official?[$0] ?? totals[$0][key] })
+            }
+            let turnovers = reported("totalTurnovers")
+            column("TO", turnovers)
+            column("Pl TO", totals.indices.map { turnovers[$0] == nil ? totals[$0]["TO"] : nil })
+            if headers.isEmpty { periods("Q", count: 4) }
+        case .nfl:
+            for (key, short) in [("total_yards", "Yds"), ("net_passing_yards", "Pass"), ("rushing_yards", "Rush"),
+                                 ("first_downs", "1st"), ("possession_time", "TOP"), ("turnovers", "TO")] {
+                column(short, reported(key))
+            }
+            let penalties = zip(reported("penalties"), reported("penalty_yards")).map { count, yards -> String? in
+                let count = nflStat(count), yards = nflStat(yards)
+                guard !count.isEmpty || !yards.isEmpty else { return nil }
+                return "\(count)/\(yards)"
+            }
+            column("Pen/Yds", penalties)
+            if headers.isEmpty { periods("Q", count: 4) }
+        case .mlb:
+            column("R", sides.map { $0.score.map(String.init) })
+            column("H", zip(sides, reported("hits")).map { $0.hits.map(String.init) ?? $1 })
+            column("E", zip(sides, reported("errors")).map { $0.errors.map(String.init) ?? $1 })
+        case .nhl:
+            column("SOG", reported("shots"))
+            periods("P", count: 3)
+        }
+        guard !headers.isEmpty else { return nil }
+        return Self(title: "Team", columns: headers, rows: zip(sides, values).map { Row(name: $0.abbreviation, values: $1) },
+                    centersStats: sport == .nfl)
+    }
+
+    private struct ShootingLine {
+        var made = 0
+        var attempted = 0
+        var percentage: String? {
+            attempted > 0 ? String(format: "%.1f", 100 * Double(made) / Double(attempted)) : nil
+        }
+
+        init() {}
+        init?(_ text: String?) {
+            guard let text else { return nil }
+            let parts = text.split(omittingEmptySubsequences: false, whereSeparator: { $0 == "-" || $0 == "/" })
+            guard parts.count == 2, let made = Int(parts[0]), let attempts = Int(parts[1]),
+                  made >= 0, attempts >= made else { return nil }
+            self.made = made
+            self.attempted = attempts
+        }
+    }
+
+    private static func nbaPlayerValue(_ column: String, player: NBAPlayerLine) -> String {
+        switch column {
+        case "FG%": ShootingLine(player.stats["FG"])?.percentage ?? "—"
+        case "3P%": ShootingLine(player.stats["3PT"])?.percentage ?? "—"
+        case "3PM": ShootingLine(player.stats["3PT"]).map { String($0.made) } ?? "—"
+        default: player.stats[column] ?? "—"
+        }
+    }
+
+    private static func nbaTotals(side: NBASide, players: [NBAPlayerLine]) -> [String: String] {
+        let lines = players.filter { !$0.didNotPlay }
+        guard !lines.isEmpty, Set(lines.map(\.id)).count == lines.count else { return [:] }
+        func shooting(_ key: String) -> ShootingLine? {
+            var total = ShootingLine()
+            for player in lines {
+                guard let line = ShootingLine(player.stats[key]) else { return nil }
+                total.made += line.made
+                total.attempted += line.attempted
+            }
+            return total
+        }
+        guard let fg = shooting("FG"), let three = shooting("3PT"), let ft = shooting("FT"),
+              three.made <= fg.made, three.attempted <= fg.attempted,
+              2 * fg.made + three.made + ft.made == side.score else { return [:] }
+        var totals = ["FGM": String(fg.made), "3PM": String(three.made), "FTM": String(ft.made)]
+
+        // A missing scoreless player can still change attempts and counting stats.
+        // BDL records whole seconds; allow one second of rounding per player.
+        let seconds = lines.compactMap { LabBoxSort.value($0.stats["MIN"], key: "MIN")?.first }
+        let expected = Double(5 * (48 + 5 * max(0, side.quarters.count - 4)) * 60)
+        guard seconds.count == lines.count, abs(seconds.reduce(0, +) - expected) <= Double(lines.count) else { return totals }
+        totals["FG%"] = fg.percentage
+        totals["3P%"] = three.percentage
+        totals["FT%"] = ft.percentage
+        for key in ["AST", "STL", "BLK", "TO"] {
+            let counts = lines.compactMap { Int($0.stats[key] ?? "") }
+            if counts.count == lines.count && counts.allSatisfy({ $0 >= 0 }) {
+                totals[key] = String(counts.reduce(0, +))
+            }
+        }
+        return totals
+    }
+}
+
+struct LabLastGameTableView: View {
+    let table: LabLastGameTable
+    @Environment(\.dynamicTypeSize) private var typeSize
+    private let palette = LabPadPalette()
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            if typeSize.usesExpandedReadingLayout {
+                Text(table.title).font(.caption.bold()).foregroundStyle(palette.secondary)
+                ForEach(table.rows.indices, id: \.self) { i in
+                    let row = table.rows[i]
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(row.name).fontWeight(.semibold)
+                        ForEach(table.columns.indices, id: \.self) { j in
+                            LabeledContent(table.statLabel(j), value: row.values[j])
+                        }
+                    }.padding(.vertical, 4)
+                }
+            } else if table.fullColumnLabels != nil {
+                nflPlayerGrid
+            } else if table.columns.count >= 7 {
+                let mid = (table.columns.count + 1) / 2
+                ViewThatFits(in: .horizontal) {
+                    grid(table.columns.indices, compact: true, spread: table.centersStats)
+                    VStack(spacing: 3) {
+                        grid(0..<mid, compact: true, spread: table.centersStats)
+                        Divider()
+                        grid(mid..<table.columns.count, compact: true, spread: table.centersStats)
+                    }
+                }
+            } else {
+                grid(table.columns.indices, compact: false)
+            }
+        }
+        .font(.subheadline)
+        .padding(.horizontal, 6).padding(.vertical, 2)
+        .background(palette.raised.opacity(0.55), in: RoundedRectangle(cornerRadius: 5))
+    }
+
+    private var nflPlayerGrid: some View {
+        HStack(alignment: .top, spacing: 2) {
+            VStack(alignment: .leading, spacing: 1) {
+                Text(table.title).font(.caption.bold()).foregroundStyle(palette.secondary)
+                ForEach(table.rows.indices, id: \.self) { i in
+                    let name = table.rows[i].name
+                    ViewThatFits(in: .horizontal) {
+                        Text(name).fixedSize()
+                        Text(LabLeaderTable.shortName(name)).lineLimit(1).minimumScaleFactor(0.8)
+                    }
+                }
+            }
+            .frame(minWidth: 64, maxWidth: .infinity, alignment: .leading)
+            ForEach(table.columns.indices, id: \.self) { j in
+                Spacer(minLength: 0)
+                VStack(spacing: 1) {
+                    Text(table.columns[j]).font(.caption.bold()).foregroundStyle(palette.secondary)
+                    ForEach(table.rows.indices, id: \.self) { i in
+                        let value = table.rows[i].values[j]
+                        Text(value.isEmpty ? " " : value).monospacedDigit()
+                    }
+                }
+                .fixedSize()
+            }
+        }
+        .font(.caption)
+        .fixedSize(horizontal: false, vertical: true)
+        .accessibilityRepresentation {
+            VStack {
+                ForEach(table.rows.indices, id: \.self) { i in
+                    let row = table.rows[i]
+                    Text(([row.name] + table.columns.indices.filter { !row.values[$0].isEmpty }.map { "\(table.statLabel($0)) \(row.values[$0])" }).joined(separator: ", "))
+                }
+            }
+        }
+    }
+
+    private func grid(_ indices: Range<Int>, compact: Bool, spread: Bool = false) -> some View {
+        Grid(alignment: .trailing, horizontalSpacing: 6, verticalSpacing: 0) {
+            GridRow {
+                Text(table.title).frame(maxWidth: .infinity, alignment: .leading)
+                ForEach(indices, id: \.self) { j in
+                    let centered = table.centersStats || table.columns[j] == "MIN"
+                    Text(table.columns[j]).lineLimit(1).fixedSize()
+                        .frame(minWidth: compact ? 23 : 32, maxWidth: spread ? .infinity : nil,
+                               alignment: centered ? .center : .trailing)
+                        .gridColumnAlignment(centered ? .center : .trailing)
+                }
+            }
+            .font(.caption.bold()).foregroundStyle(palette.secondary)
+            .padding(.vertical, 3)
+            ForEach(table.rows.indices, id: \.self) { i in
+                let row = table.rows[i]
+                GridRow {
+                    ViewThatFits(in: .horizontal) {
+                        Text(row.name).fixedSize()
+                        Text(LabLeaderTable.shortName(row.name)).fixedSize()
+                        Text(row.name).fixedSize(horizontal: false, vertical: true)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    ForEach(indices, id: \.self) { j in
+                        Text(row.values[j]).monospacedDigit().fixedSize()
+                    }
+                }
+                .font(compact ? .caption : .subheadline)
+                .padding(.vertical, 2)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(([row.name] + indices.filter { !row.values[$0].isEmpty }.map { j in
+                    "\(table.statLabel(j)) \(row.values[j])"
+                }).joined(separator: ", "))
+            }
+        }
+    }
+}

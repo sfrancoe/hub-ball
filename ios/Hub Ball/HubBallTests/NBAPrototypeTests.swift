@@ -80,8 +80,41 @@ import Testing
         }
         let games = [game("future2", 200, "pre"), game("final", -100, "post", completed: true),
                      game("live", -8 * 3600, "in"), game("future1", 100, "pre"),
-                     game("past", -1, "pre"), game("future3", 300, "pre")]
+                     game("past", -86400, "pre"), game("future3", 300, "pre")]
         #expect(NBASession.homeUpcoming(games, now: now).map(\.id) == ["live", "future1", "future2"])
+    }
+    @Test @MainActor func homeKeepsTodaysGameFromTipoffThroughFinal() throws {
+        let start = try #require(NBAParse.date("2026-11-29T21:00:00Z"))
+        let now = start.addingTimeInterval(4 * 60)
+        func game(_ id: String, _ opponent: String, _ date: Date, _ state: String,
+                  home: String = "2", score: Int? = nil) -> NBAGame {
+            NBAGame(id: id, date: date,
+                    home: NBASide(teamID: home, abbreviation: "", name: "", score: score, quarters: []),
+                    away: NBASide(teamID: opponent, abbreviation: "", name: "", score: score, quarters: []),
+                    state: state, status: state, completed: state == "post", venue: "", broadcast: "")
+        }
+        let atlanta = game("atlanta", "1", start.addingTimeInterval(-2 * 86400), "post", score: 87)
+        let pending = game("today", "24", start, "pre")
+        let dallas = game("dallas", "6", start.addingTimeInterval(86400), "pre")
+        let live = game("today", "24", start, "in", score: 20)
+        let final = game("today", "24", start, "post", score: 92)
+        let unrelated = game("other", "24", start, "in", home: "3", score: 72)
+        let schedule = [atlanta, pending, dallas]
+        #expect(NBASession.homeUpcoming(schedule, now: now).map(\.id) == ["today", "dallas"])
+        #expect(!pending.isLive && pending.awaitsScore(at: now))
+        for games in [schedule, [atlanta, dallas], []] {
+            let merged = NBASession.mergeSchedule(games, scoreboard: [unrelated, live, live], teamID: "2")
+            let first = try #require(NBASession.homeUpcoming(merged, now: now).first)
+            #expect(first.id == live.id && first.isLive && first.home.score == 20)
+            #expect(merged.filter { $0.id == live.id }.count == 1)
+            #expect(!merged.contains { $0.id == unrelated.id })
+        }
+        let finished = NBASession.mergeSchedule(schedule, scoreboard: [final], teamID: "2")
+        #expect(NBASession.homeUpcoming(finished, now: now).map(\.id) == ["dallas"])
+        #expect(finished.filter(\.isFinal).max { $0.date < $1.date }?.id == final.id)
+        let postponed = game("today", "24", start, "postponed")
+        let updated = NBASession.mergeSchedule(schedule, scoreboard: [postponed], teamID: "2")
+        #expect(NBASession.homeUpcoming(updated, now: now).map(\.id) == ["dallas"])
     }
     @Test @MainActor func homeScheduleUsesMatchingScoreboardGame() throws {
         let raw = #"{"id":"1","date":"2026-11-08T14:30Z","status":{"type":{"state":"in","completed":false}},"competitions":[{"competitors":[{"homeAway":"home","score":"10","team":{"id":"1"}},{"homeAway":"away","score":"14","team":{"id":"4"}}]}]}"#

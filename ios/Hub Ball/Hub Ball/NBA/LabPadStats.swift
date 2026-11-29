@@ -58,7 +58,7 @@ struct LabPadStats: View {
                         else { ContentUnavailableView.search(text: search) }
                     } else {
                         LabPadStatTable(rows: players, columns: columns, width: width, sort: sortKey, ascending: ascending,
-                                        sport: session.sport, prefix: "leaders", visibleRows: nil,
+                                        sport: session.sport, prefix: "leaders",
                                         onSort: changeSort, openPlayer: openPlayer, showsTeams: scope != 0, showsJerseys: group == .allPlayers)
                     }
                 }
@@ -123,28 +123,40 @@ struct LabPadStatTable: View {
     let ascending: Bool
     let sport: LabSport
     let prefix: String
-    let visibleRows: Int?
     let onSort: (String) -> Void
     let openPlayer: (LabPlayerSelection) -> Void
     var showsTeams = false
     var showsJerseys = false
-    var drawsPanel = true
+    var isHomePreview = false
     @Environment(\.dynamicTypeSize) private var typeSize
     @ScaledMetric(relativeTo: .body) private var scaledRowHeight: CGFloat = 48
     @ScaledMetric(relativeTo: .body) private var scaledStatWidth: CGFloat = 82
     @ScaledMetric(relativeTo: .caption) private var scaledHeadingHeight: CGFloat = 44
     private var palette: LabPadPalette { LabPadPalette() }
     private var expanded: Bool { typeSize.usesExpandedReadingLayout }
-    private var rowHeight: CGFloat { expanded ? scaledRowHeight : scaledRowHeight * 0.75 }
-    private var statWidth: CGFloat { expanded ? scaledStatWidth : scaledStatWidth * 52 / 82 }
-    private var headingHeight: CGFloat { expanded ? scaledHeadingHeight : scaledHeadingHeight * 0.75 }
+    private var compactHome: Bool { isHomePreview && !expanded }
+    private var rowHeight: CGFloat {
+        if expanded { return scaledRowHeight }
+        return scaledRowHeight * (compactHome ? 0.5 : 0.75)
+    }
+    private var statWidth: CGFloat {
+        if expanded { return scaledStatWidth }
+        return scaledStatWidth * (compactHome ? 44 : 52) / 82
+    }
+    private var headingHeight: CGFloat {
+        if expanded { return scaledHeadingHeight }
+        return scaledHeadingHeight * (compactHome ? 24 : 33) / 44
+    }
     private var nameWidth: CGFloat { expanded ? min(max(150, width * 0.5), 460) : min(max(124, width * 0.24), 176) }
     private var namePadding: CGFloat { expanded ? 12 : 8 }
     private var jerseyWidth: CGFloat { expanded ? 36 : 24 }
     private var statFont: Font { expanded ? .body : .subheadline }
     private var columnWidth: CGFloat { max(statWidth, (width - nameWidth) / CGFloat(max(1, columns.count))) }
     private var tableWidth: CGFloat { nameWidth + columnWidth * CGFloat(columns.count) }
-    private var displayedHeight: CGFloat { rowHeight * CGFloat(visibleRows.map { min(max(rows.count, 1), $0) } ?? rows.count) }
+    private var displayedHeight: CGFloat {
+        let visibleRows = isHomePreview ? (expanded ? 5 : 8) : rows.count
+        return rowHeight * CGFloat(visibleRows)
+    }
 
     var body: some View {
         ScrollView(.horizontal) {
@@ -165,7 +177,7 @@ struct LabPadStatTable: View {
                             .frame(width: columnWidth, height: headingHeight)
                     }
                 }.background(palette.raised)
-                if visibleRows != nil {
+                if isHomePreview {
                     ScrollView(.vertical) { tableRows }
                         .frame(height: displayedHeight)
                         .scrollBounceBehavior(.basedOnSize)
@@ -175,8 +187,8 @@ struct LabPadStatTable: View {
         }
         .frame(height: headingHeight + displayedHeight)
         .background(palette.panel)
-        .clipShape(RoundedRectangle(cornerRadius: drawsPanel ? 12 : 0))
-        .overlay { if drawsPanel { RoundedRectangle(cornerRadius: 12).stroke(palette.line, lineWidth: 1) } }
+        .clipShape(RoundedRectangle(cornerRadius: isHomePreview ? 0 : 12))
+        .overlay { if !isHomePreview { RoundedRectangle(cornerRadius: 12).stroke(palette.line, lineWidth: 1) } }
         .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
         .accessibilityIdentifier("\(sport.key).pad.\(prefix).table")
     }

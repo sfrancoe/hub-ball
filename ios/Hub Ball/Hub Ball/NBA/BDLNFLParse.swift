@@ -135,12 +135,34 @@ nonisolated enum BDLNFLParse {
                 starter: false, didNotPlay: false, stats: stats, participationKnown: false))
         }
         let comparisons = [("total_yards", "Total yards"), ("net_passing_yards", "Net passing yards"), ("rushing_yards", "Rushing yards"),
-                           ("first_downs", "First downs"), ("turnovers", "Turnovers"), ("penalty_yards", "Penalty yards"), ("possession_time", "Possession")]
+                           ("first_downs", "First downs"), ("turnovers", "Turnovers"), ("penalties", "Penalties"),
+                           ("penalty_yards", "Penalty yards"), ("possession_time", "Possession"),
+                           ("interceptions_thrown", "Interceptions thrown"), ("defensive_touchdowns", "Defensive touchdowns")]
         var summaries: [String: [NBAStat]] = [:]
         for row in teamStats {
             let team = try team(row["team"])
             guard row["game"]["id"].string == expected, [game.home.teamID, game.away.teamID].contains(team.id), summaries[team.id] == nil else { throw BDLError.invalidResponse }
             summaries[team.id] = comparisons.map { key, label in NBAStat(id: key, label: label, display: row[key].exists ? row[key].string : "—", value: row[key].number) }
+            let playerRows = rows.filter { $0["team"]["id"].string == row["team"]["id"].string }
+            // Count passing TDs once, even though the receiver also gets credit. Check
+            // attempts against the team box so a missing passer or rusher cannot lower the total.
+            func touchdowns(_ kind: String) -> Int? {
+                let attemptsKey = kind + "_attempts"
+                guard let expected = Int(row[attemptsKey].string) else { return nil }
+                var attempts = 0, touchdowns = 0
+                for player in playerRows {
+                    if let volume = Int(player[attemptsKey].string) {
+                        attempts += volume
+                        if volume > 0 && !player[kind + "_touchdowns"].exists { return nil }
+                    }
+                    touchdowns += Int(player[kind + "_touchdowns"].string) ?? 0
+                }
+                return attempts == expected ? touchdowns : nil
+            }
+            if let pass = touchdowns("passing"), let rush = touchdowns("rushing") {
+                summaries[team.id]?.append(NBAStat(id: "offensive_touchdowns", label: "Passing and rushing touchdowns",
+                                                   display: String(pass + rush), value: Double(pass + rush)))
+            }
         }
         return NBABoxScore(game: game, teams: [game.away, game.home].map { side in
             NBABoxTeam(id: side.teamID, stats: summaries[side.teamID] ?? [], players: (lines[side.teamID] ?? []).sorted { $0.name < $1.name })

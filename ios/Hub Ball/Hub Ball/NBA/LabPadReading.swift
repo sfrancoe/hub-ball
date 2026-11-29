@@ -16,7 +16,8 @@ struct LabPadHomeReading: View {
     let width: CGFloat
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var showsLocal = true
-    @State private var postMode = NBASocial.Mode.recent
+    @State private var showsRecent = true
+    @ScaledMetric(relativeTo: .subheadline) private var headlineListHeight: CGFloat = 216
     private let palette = LabPadPalette()
 
     var body: some View {
@@ -27,18 +28,61 @@ struct LabPadHomeReading: View {
             ? AnyLayout(LabPadReadingColumns(columnWidth: columnWidth, spacing: spacing))
             : AnyLayout(VStackLayout(alignment: .leading, spacing: spacing))
         layout {
-            readingPanel("Headlines", key: "headlines", fillsHeight: sideBySide) { headlines }
+            readingPanel("Headlines", key: "headlines", choices: ("Local", "National"), first: $showsLocal,
+                         fillsHeight: sideBySide) { headlines.frame(height: headlineListHeight, alignment: .topLeading) }
                 .frame(width: columnWidth)
-            readingPanel("X Posts", key: "posts", fillsHeight: sideBySide) { posts }
+            readingPanel("X Posts", key: "posts", choices: ("Recent", "Most Liked"), first: $showsRecent,
+                         fillsHeight: sideBySide) {
+                ScrollView { posts.padding(12).frame(maxWidth: .infinity, alignment: .leading) }
+                    .scrollBounceBehavior(.basedOnSize)
+                    .frame(height: headlineListHeight)
+            }
                 .frame(width: columnWidth)
         }
     }
 
-    private func readingPanel<Content: View>(_ title: String, key: String, fillsHeight: Bool,
+    private func readingPanel<Content: View>(_ title: String, key: String, choices: (String, String),
+                                             first: Binding<Bool>, fillsHeight: Bool,
                                              @ViewBuilder content: () -> Content) -> some View {
-        VStack(alignment: .leading, spacing: 0) {
-            LabPadHomePanelHeader(title: title, identifier: "lab.pad.home.\(key).header")
-            content().padding(14)
+        let heading = Text(title).font(.headline).fixedSize(horizontal: true, vertical: false)
+            .accessibilityAddTraits(.isHeader)
+            .accessibilityIdentifier("lab.pad.home.\(key).header")
+
+        func choice(_ label: String, firstOption: Bool) -> some View {
+            let selected = first.wrappedValue == firstOption
+            return Button { first.wrappedValue = firstOption } label: {
+                Text(label).font(.subheadline.weight(selected ? .bold : .medium))
+                    .foregroundStyle(selected ? palette.accent : palette.ink)
+                    .padding(.horizontal, 8).padding(.vertical, 2)
+                    .background(selected ? palette.panel : .clear, in: Capsule())
+                    .frame(maxWidth: .infinity, minHeight: 36)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityAddTraits(selected ? .isSelected : [])
+            .accessibilityIdentifier("lab.pad.home.\(key).\(firstOption ? "first" : "second")")
+        }
+
+        return VStack(alignment: .leading, spacing: 0) {
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 4) {
+                    choice(choices.0, firstOption: true)
+                    heading
+                    choice(choices.1, firstOption: false)
+                }
+                VStack(spacing: 0) {
+                    heading
+                    HStack {
+                        choice(choices.0, firstOption: true)
+                        choice(choices.1, firstOption: false)
+                    }
+                }.padding(.top, 4)
+            }
+            .padding(.horizontal, 4)
+            .frame(maxWidth: .infinity)
+            .background(palette.panelHeader)
+            Rectangle().fill(palette.line).frame(height: 1).accessibilityHidden(true)
+            content()
                 .frame(maxWidth: .infinity, maxHeight: fillsHeight ? .infinity : nil, alignment: .topLeading)
         }
         .labPadHomePanel()
@@ -46,40 +90,55 @@ struct LabPadHomeReading: View {
         .accessibilityIdentifier("lab.pad.home.\(key)")
     }
 
-    private var headlines: some View {
+    @ViewBuilder private var headlines: some View {
         let articles = showsLocal ? session.localHeadlines : session.nationalHeadlines
         let loading = showsLocal ? session.localPress.contains { $0.section.loading } : session.news.loading
-        return VStack(alignment: .leading, spacing: 10) {
-            Picker("Headlines", selection: $showsLocal) {
-                Text("Local").tag(true)
-                Text("National").tag(false)
-            }
-            .pickerStyle(.segmented)
-            .accessibilityIdentifier("lab.pad.home.headlines.mode")
-            if articles.isEmpty {
+        if articles.isEmpty {
+            Group {
                 if loading { ProgressView("Loading headlines…") }
                 else { Text("No \(showsLocal ? "local" : "national") headlines available.").font(.subheadline).foregroundStyle(palette.secondary) }
+            }.padding(12)
+        } else {
+            ScrollView(.vertical) {
+                LazyVStack(alignment: .leading, spacing: 0) {
+                    ForEach(articles) { article in
+                        Link(destination: article.url) {
+                            let source = Text(article.source).font(.caption).foregroundStyle(palette.secondary)
+                            HStack(alignment: .firstTextBaseline, spacing: 6) {
+                                Text("\(Text(article.headline))  ·  \(source)")
+                                    .font(.subheadline).foregroundStyle(palette.ink)
+                                    .fixedSize(horizontal: false, vertical: true)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                Image(systemName: "arrow.up.right").font(.caption2).foregroundStyle(palette.accent)
+                                    .accessibilityHidden(true)
+                            }
+                            .padding(.vertical, 5).contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("lab.pad.home.headlines.\(article.id)")
+                        Divider()
+                    }
+                }.padding(.horizontal, 12)
             }
-            ForEach(articles.prefix(3)) { article in
-                readingLink(article.headline, detail: article.source, url: article.url, lineLimit: nil)
-                    .accessibilityIdentifier("lab.pad.home.headlines.\(article.id)")
-            }
+            .scrollBounceBehavior(.basedOnSize)
+            .id(showsLocal)
+            .accessibilityIdentifier("lab.pad.home.headlines.list")
         }
     }
 
     private var posts: some View {
+        let postMode: NBASocial.Mode = showsRecent ? .recent : .popular
         let feed = session.social.value
         let posts = feed?.posts(mode: postMode, team: session.team.id) ?? []
         return VStack(alignment: .leading, spacing: 10) {
-            Picker("X Posts", selection: $postMode) {
-                Text("Recent").tag(NBASocial.Mode.recent)
-                Text("Most Liked").tag(NBASocial.Mode.popular)
-            }
-            .pickerStyle(.segmented)
-            .accessibilityIdentifier("lab.pad.home.posts.mode")
             if posts.isEmpty {
                 if session.social.loading { ProgressView("Loading posts…") }
-                else {
+                else if let error = session.social.error {
+                    Text(error).font(.subheadline).foregroundStyle(palette.secondary)
+                        .accessibilityIdentifier("lab.pad.home.posts.error")
+                    Link("Open on X", destination: session.team.socialSourceURL
+                         ?? NBASocial.searchURL(team: session.team, recent: postMode == .recent))
+                } else {
                     Text(postMode == .recent ? "No recent posts available." : "No verified likes from the last 24 hours.")
                         .font(.subheadline).foregroundStyle(palette.secondary)
                 }

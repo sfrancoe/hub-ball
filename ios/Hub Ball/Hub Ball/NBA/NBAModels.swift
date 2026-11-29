@@ -63,6 +63,8 @@ nonisolated struct NBASide: Codable, Sendable {
     let name: String
     let score: Int?
     let quarters: [Int]
+    var hits: Int? = nil
+    var errors: Int? = nil
 }
 nonisolated struct NBAGame: Codable, Identifiable, Sendable {
     let id: String
@@ -76,6 +78,14 @@ nonisolated struct NBAGame: Codable, Identifiable, Sendable {
     let broadcast: String
     var isLive: Bool { state == "in" }
     var isFinal: Bool { completed && state == "post" && home.score != nil && away.score != nil }
+    var isOffSchedule: Bool {
+        let inactive = ["postponed", "canceled", "cancelled", "abandoned", "suspended"]
+        return inactive.contains(state.lowercased()) || inactive.contains(status.lowercased())
+    }
+    func awaitsScore(at now: Date) -> Bool {
+        // Allow for delayed starts and the gap between the start time and the first live report.
+        !completed && !isLive && !isOffSchedule && (0..<6 * 3600).contains(now.timeIntervalSince(date))
+    }
     func scheduleBroadcast(for sport: LabSport) -> String {
         guard sport == .nfl, broadcast.isEmpty else { return broadcast }
         return completed || isLive ? "TV unavailable" : "TV TBD"

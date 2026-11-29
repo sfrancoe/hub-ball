@@ -7,7 +7,6 @@ struct NBATodayView: View {
     let open: (NBAGame) -> Void
     let navigate: (String) -> Void
     @Environment(\.dynamicTypeSize) private var typeSize
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var showingTeams = false
     @AppStorage("lab.favoriteTeams") private var favorites = ""
     @ScaledMetric(relativeTo: .largeTitle) private var teamHeadingHeight = 44.0
@@ -168,7 +167,7 @@ struct NBATodayView: View {
     }
 
     private var latestGame: NBAGame? {
-        session.schedule.value?.games.filter(\.isFinal).max { $0.date < $1.date }
+        session.homeFinalGames.last
     }
 
     @ViewBuilder private var upcomingSchedule: some View {
@@ -298,13 +297,7 @@ struct NBATodayView: View {
     @ViewBuilder private func scheduleStatus(_ game: NBAGame) -> some View {
         if game.isLive {
             if session.homeGameIsFresh(game) {
-                TimelineView(.animation(minimumInterval: 1.0 / 30, paused: reduceMotion)) { context in
-                    let phase = context.date.timeIntervalSinceReferenceDate * .pi * 2 / 2.5
-                    Text("Live")
-                        .foregroundStyle(Color.orange)
-                        .opacity(reduceMotion ? 1 : 0.65 + 0.35 * cos(phase))
-                }
-                .fixedSize()
+                HomeLiveLabel()
             } else {
                 Text("Last update").foregroundStyle(AppColor.boneMuted)
             }
@@ -358,6 +351,19 @@ struct NBAFigure: View {
             Text(value).font(AppFont.numberLarge).monospacedDigit()
             Text(label).font(.caption).foregroundStyle(AppColor.boneDim)
         }
+    }
+}
+
+struct HomeLiveLabel: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    var body: some View {
+        TimelineView(.animation(minimumInterval: 1.0 / 30, paused: reduceMotion)) { context in
+            let phase = context.date.timeIntervalSinceReferenceDate * .pi * 2 / 2.5
+            Text("Live")
+                .foregroundStyle(Color.orange)
+                .opacity(reduceMotion ? 1 : 0.65 + 0.35 * cos(phase))
+        }
+        .fixedSize()
     }
 }
 

@@ -90,6 +90,26 @@ import Testing
         wrong["game"] = ["id": -1]
         #expect(throws: BDLError.self) { try BDLNFLParse.box(game, rows: [json(wrong)], teamStats: []) }
     }
+    @MainActor @Test func homeBoxUsesOffensiveRolesAndVerifiedTeamTotals() throws {
+        let game = try BDLNFLParse.game(fixture("schedule")["data"].array[0])
+        let rows = try fixture("game-stats")["data"].array
+        let teamRows = try fixture("team-stats")["data"].array
+        let team = try #require(LabSport.nfl.team("17"))
+        let box = try BDLNFLParse.box(game, rows: rows, teamStats: teamRows)
+        let tables = LabLastGameTable.summary(game: game, box: box, team: team)
+        let players = try #require(tables.first)
+        #expect(players.columns == ["C/A", "Pass Yd", "Rec", "Rec Yd", "Rush Yd", "TD", "INT"])
+        #expect(players.rows.map(\.name) == ["Drake Maye", "Rhamondre Stevenson", "Mack Hollins"])
+        #expect(players.rows.map(\.values) == [["23/33", "178", "", "", "47", "1", "3"], ["", "", "5", "44", "51", "0", ""],
+                                               ["", "", "4", "51", "", "0", ""]])
+        let teams = try #require(tables.last)
+        let stats = Dictionary(uniqueKeysWithValues: zip(teams.columns, teams.rows[0].values))
+        #expect(teams.columns == ["Yds", "Pass", "Rush", "1st", "TOP", "TO", "Pen/Yds"])
+        #expect(stats["TOP"] == "34:17" && stats["Pen/Yds"] == "7/50" && stats["TO"] == "3")
+        let incomplete = try BDLNFLParse.box(game, rows: rows.filter { $0["player"]["last_name"].string != "Stevenson" }, teamStats: teamRows)
+        #expect(incomplete.teams.first { $0.id == team.id }?.stats.contains { $0.id == "offensive_touchdowns" } == false)
+    }
+
     @Test func officialRSSPreservesHeadlinesAndRejectsForeignLinks() throws {
         let rss = """
         <rss><channel><item><title><![CDATA[Maye & Patriots: original headline]]></title><link>https://www.patriots.com/news/one</link><pubDate>Tue, 10 Nov 2026 12:00:00 GMT</pubDate></item><item><title>Wrong site</title><link>https://www.espn.com/story</link><pubDate>Tue, 10 Nov 2026 12:00:00 GMT</pubDate></item></channel></rss>

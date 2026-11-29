@@ -20,9 +20,9 @@ nonisolated enum BDLParse {
     }
     static func game(_ row: NBAJSON) throws -> NBAGame {
         guard let date = NBAParse.date(row["datetime"].string), !row["id"].string.isEmpty else { throw BDLError.invalidResponse }
-        let state = row["status_state"].string
-        let final = state == "final" && !row["postponed"].bool
-        let live = state == "in_progress" && !row["postponed"].bool
+        let state = row["postponed"].bool ? "postponed" : row["status_state"].string
+        let final = state == "final"
+        let live = state == "in_progress"
         func side(_ key: String) throws -> NBASide {
             let team = row[key + "_team"], id = try teamID(team)
             var quarters: [Int] = []
@@ -42,7 +42,7 @@ nonisolated enum BDLParse {
         }
         let detail = live && !row["time"].string.isEmpty ? row["time"].string : row["status"].string
         return NBAGame(id: "bdl-" + row["id"].string, date: date, home: try side("home"), away: try side("visitor"),
-                       state: final ? "post" : live ? "in" : "pre", status: detail, completed: final, venue: "", broadcast: "")
+                       state: final ? "post" : live ? "in" : state == "scheduled" || state.isEmpty ? "pre" : state, status: detail, completed: final, venue: "", broadcast: "")
     }
     static func standings(_ rows: [NBAJSON]) throws -> [NBAStanding] {
         let standings = try rows.map { row in
@@ -113,7 +113,7 @@ nonisolated enum BDLParse {
                 let player = p["player"], playerID = player["id"].string
                 let lineup = lineups.first { $0["game_id"].string == row["id"].string && $0["player"]["id"].string == playerID }
                 var stats: [String: String] = [:]
-                for (label, field) in [("PTS","pts"),("REB","reb"),("AST","ast"),("STL","stl"),("BLK","blk"),("MIN","min"),("+/-","plus_minus")] {
+                for (label, field) in [("PTS","pts"),("REB","reb"),("AST","ast"),("STL","stl"),("BLK","blk"),("TO","turnover"),("MIN","min"),("+/-","plus_minus")] {
                     stats[label] = p[field].exists ? p[field].string : "—"
                 }
                 for (label, made, attempted) in [("FG","fgm","fga"),("3PT","fg3m","fg3a"),("FT","ftm","fta")] {
