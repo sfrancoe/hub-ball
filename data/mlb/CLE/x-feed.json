@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-11-29T07:55:06.844227+00:00",
+  "generated_at": "2026-11-30T08:10:03.183036+00:00",
   "source": "X",
   "source_kind": "syndication-lab",
   "source_url": "https://x.com/CleGuardians",
   "team_id": "5",
   "sport": "mlb",
-  "likes_as_of": "2026-11-29T07:55:06.844227+00:00",
+  "likes_as_of": "2026-11-30T08:10:03.183036+00:00",
   "recent": [
     {
       "id": "2126821642613743915",
@@ -26,7 +26,7 @@
       "text": "We have re-signed LHP Foster Griffin to a contract through 2029. Welcome back to Cleveland, Foster! #GuardsBall https://t.co/ea85ehLcwB",
       "url": "https://x.com/CleGuardians/status/2126820937970725269",
       "published": "2026-11-28T23:30:00+00:00",
-      "likes": 1325,
+      "likes": 1674,
       "author": "Cleveland Guardians",
       "handle": "CleGuardians",
       "avatar": "https://pbs.twimg.com/profile_images/2117317180597362688/NkuHZWWC_normal.jpg",
@@ -36,34 +36,5 @@
       "quoted_handle": ""
     }
   ],
-  "popular": [
-    {
-      "id": "2126820937970725269",
-      "text": "We have re-signed LHP Foster Griffin to a contract through 2029. Welcome back to Cleveland, Foster! #GuardsBall https://t.co/ea85ehLcwB",
-      "url": "https://x.com/CleGuardians/status/2126820937970725269",
-      "published": "2026-11-28T23:30:00+00:00",
-      "likes": 1325,
-      "author": "Cleveland Guardians",
-      "handle": "CleGuardians",
-      "avatar": "https://pbs.twimg.com/profile_images/2117317180597362688/NkuHZWWC_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HYPpyrMWgAEAErE.jpg",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
-    },
-    {
-      "id": "2126821642613743915",
-      "text": "RT @GuardsInsider: With the Griffin signing becoming official, we have made the following move. #GuardsBall https://t.co/rNq3EdOgvO",
-      "url": "https://x.com/CleGuardians/status/2126821642613743915",
-      "published": "2026-11-28T23:32:48+00:00",
-      "likes": 0,
-      "author": "Cleveland Guardians",
-      "handle": "CleGuardians",
-      "avatar": "https://pbs.twimg.com/profile_images/2117317180597362688/NkuHZWWC_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HYP8lLoXsAAdauG.jpg",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
-    }
-  ]
+  "popular": []
 }

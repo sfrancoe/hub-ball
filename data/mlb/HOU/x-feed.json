@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-11-29T07:55:06.844227+00:00",
+  "generated_at": "2026-11-30T08:10:03.183036+00:00",
   "source": "X",
   "source_kind": "syndication-lab",
   "source_url": "https://x.com/astros",
   "team_id": "18",
   "sport": "mlb",
-  "likes_as_of": "2026-11-29T07:55:06.844227+00:00",
+  "likes_as_of": "2026-11-30T08:10:03.183036+00:00",
   "recent": [
     {
       "id": "2126883641699799125",
@@ -26,7 +26,7 @@
       "text": "A peek behind the MVP. 🏆 https://t.co/kyKU5rX8La",
       "url": "https://x.com/astros/status/2126455850332311990",
       "published": "2026-11-27T23:19:17+00:00",
-      "likes": 393,
+      "likes": 407,
       "author": "Houston Astros",
       "handle": "astros",
       "avatar": "https://pbs.twimg.com/profile_images/2105751822740639744/iBz_OazD_normal.jpg",
@@ -48,50 +48,7 @@
       "quoted_text": "",
       "quoted_author": "",
       "quoted_handle": ""
-    },
-    {
-      "id": "2126377002533896677",
-      "text": "Start them young, H-Town! Our Astros Rookies Club presented by @MethodistHosp is on sale for just $45 this Black Friday when you use code ROOKIESHOLIDAY. 🚀 From first smiles to first ballgames, commemorate every milestone with a bib, blanket, and milestone markers. Join https://t.co/ve1feo64hs",
-      "url": "https://x.com/astros/status/2126377002533896677",
-      "published": "2026-11-27T18:05:58+00:00",
-      "likes": 21,
-      "author": "Houston Astros",
-      "handle": "astros",
-      "avatar": "https://pbs.twimg.com/profile_images/2105751822740639744/iBz_OazD_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HYJonWBXUAEPMAL.jpg",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
-    },
-    {
-      "id": "2126345305037603275",
-      "text": "The holiday savings start NOW! 🎄 From now through Cyber Monday, save 25% on Light Up the Park tickets presented by @MethodistHosp with code LUTPCYBER. https://t.co/wbTr3ByL7B",
-      "url": "https://x.com/astros/status/2126345305037603275",
-      "published": "2026-11-27T16:00:00+00:00",
-      "likes": 29,
-      "author": "Houston Astros",
-      "handle": "astros",
-      "avatar": "https://pbs.twimg.com/profile_images/2105751822740639744/iBz_OazD_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HX_GaQKXIAAvmtS.jpg",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
     }
   ],
-  "popular": [
-    {
-      "id": "2126883641699799125",
-      "text": "RT @MLB: Top Plays of 2026: No. 9 Lucas Spence entered the night with 0 MLB home runs … Then he hit THREE in one game! https://t.co/FZcKB…",
-      "url": "https://x.com/astros/status/2126883641699799125",
-      "published": "2026-11-29T03:39:10+00:00",
-      "likes": 0,
-      "author": "Houston Astros",
-      "handle": "astros",
-      "avatar": "https://pbs.twimg.com/profile_images/2105751822740639744/iBz_OazD_normal.jpg",
-      "media": "",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
-    }
-  ]
+  "popular": []
 }

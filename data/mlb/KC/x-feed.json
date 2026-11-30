@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-11-29T07:55:06.844227+00:00",
+  "generated_at": "2026-11-30T08:10:03.183036+00:00",
   "source": "X",
   "source_kind": "syndication-lab",
   "source_url": "https://x.com/Royals",
   "team_id": "7",
   "sport": "mlb",
-  "likes_as_of": "2026-11-29T07:55:06.844227+00:00",
+  "likes_as_of": "2026-11-30T08:10:03.183036+00:00",
   "recent": [
     {
       "id": "2126709928148742230",
       "text": "Our team photographer's favorite flicks from the 2026 season. 📸 @JasonHannaphoto https://t.co/YicOaDfg8u",
       "url": "https://x.com/Royals/status/2126709928148742230",
       "published": "2026-11-28T16:08:53+00:00",
-      "likes": 943,
+      "likes": 1093,
       "author": "Kansas City Royals",
       "handle": "Royals",
       "avatar": "https://pbs.twimg.com/profile_images/2103838200795983872/BbF-GFOZ_normal.jpg",
@@ -22,20 +22,5 @@
       "quoted_handle": ""
     }
   ],
-  "popular": [
-    {
-      "id": "2126709928148742230",
-      "text": "Our team photographer's favorite flicks from the 2026 season. 📸 @JasonHannaphoto https://t.co/YicOaDfg8u",
-      "url": "https://x.com/Royals/status/2126709928148742230",
-      "published": "2026-11-28T16:08:53+00:00",
-      "likes": 943,
-      "author": "Kansas City Royals",
-      "handle": "Royals",
-      "avatar": "https://pbs.twimg.com/profile_images/2103838200795983872/BbF-GFOZ_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HYORjfOXgAAfhKs.jpg",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
-    }
-  ]
+  "popular": []
 }

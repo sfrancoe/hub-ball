@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-11-29T07:55:06.844227+00:00",
+  "generated_at": "2026-11-30T08:10:03.183036+00:00",
   "source": "X",
   "source_kind": "syndication-lab",
   "source_url": "https://x.com/Reds",
   "team_id": "17",
   "sport": "mlb",
-  "likes_as_of": "2026-11-29T07:55:06.844227+00:00",
+  "likes_as_of": "2026-11-30T08:10:03.183036+00:00",
   "recent": [
     {
       "id": "2126834860698607857",
@@ -26,7 +26,7 @@
       "text": "All for Cincy ⚔️ @stewart_sal https://t.co/CGm77Azv9X",
       "url": "https://x.com/Reds/status/2126829901290393664",
       "published": "2026-11-29T00:05:37+00:00",
-      "likes": 1565,
+      "likes": 2016,
       "author": "Cincinnati Reds",
       "handle": "Reds",
       "avatar": "https://pbs.twimg.com/profile_images/2111082352768102400/c9tgQi-J_normal.jpg",
@@ -54,7 +54,7 @@
       "text": "For Fiona ❤️ https://t.co/mUPz1Wg1zP",
       "url": "https://x.com/Reds/status/2126818450081501625",
       "published": "2026-11-28T23:20:07+00:00",
-      "likes": 2459,
+      "likes": 3016,
       "author": "Cincinnati Reds",
       "handle": "Reds",
       "avatar": "https://pbs.twimg.com/profile_images/2111082352768102400/c9tgQi-J_normal.jpg",
@@ -68,7 +68,7 @@
       "text": "Wishing Trevi a very happy birthday‼️ https://t.co/OzYsHSBDA6",
       "url": "https://x.com/Reds/status/2126724353060675858",
       "published": "2026-11-28T17:06:13+00:00",
-      "likes": 456,
+      "likes": 495,
       "author": "Cincinnati Reds",
       "handle": "Reds",
       "avatar": "https://pbs.twimg.com/profile_images/2111082352768102400/c9tgQi-J_normal.jpg",
@@ -78,76 +78,5 @@
       "quoted_handle": ""
     }
   ],
-  "popular": [
-    {
-      "id": "2126818450081501625",
-      "text": "For Fiona ❤️ https://t.co/mUPz1Wg1zP",
-      "url": "https://x.com/Reds/status/2126818450081501625",
-      "published": "2026-11-28T23:20:07+00:00",
-      "likes": 2459,
-      "author": "Cincinnati Reds",
-      "handle": "Reds",
-      "avatar": "https://pbs.twimg.com/profile_images/2111082352768102400/c9tgQi-J_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HYP6GmCXcAAwXzj.jpg",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
-    },
-    {
-      "id": "2126829901290393664",
-      "text": "All for Cincy ⚔️ @stewart_sal https://t.co/CGm77Azv9X",
-      "url": "https://x.com/Reds/status/2126829901290393664",
-      "published": "2026-11-29T00:05:37+00:00",
-      "likes": 1565,
-      "author": "Cincinnati Reds",
-      "handle": "Reds",
-      "avatar": "https://pbs.twimg.com/profile_images/2111082352768102400/c9tgQi-J_normal.jpg",
-      "media": "https://pbs.twimg.com/amplify_video_thumb/2126829118176059392/img/tsAYu5r56vK6TKZY.jpg",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
-    },
-    {
-      "id": "2126724353060675858",
-      "text": "Wishing Trevi a very happy birthday‼️ https://t.co/OzYsHSBDA6",
-      "url": "https://x.com/Reds/status/2126724353060675858",
-      "published": "2026-11-28T17:06:13+00:00",
-      "likes": 456,
-      "author": "Cincinnati Reds",
-      "handle": "Reds",
-      "avatar": "https://pbs.twimg.com/profile_images/2111082352768102400/c9tgQi-J_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HYOkhxxXYAAqDwa.jpg",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
-    },
-    {
-      "id": "2126834860698607857",
-      "text": "RT @fccincinnati: A ritual like no other. ⚔️ https://t.co/GWNUe0GXax",
-      "url": "https://x.com/Reds/status/2126834860698607857",
-      "published": "2026-11-29T00:25:20+00:00",
-      "likes": 0,
-      "author": "Cincinnati Reds",
-      "handle": "Reds",
-      "avatar": "https://pbs.twimg.com/profile_images/2111082352768102400/c9tgQi-J_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HYQHgk4WIAA94NX.jpg",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
-    },
-    {
-      "id": "2126829086026907901",
-      "text": "RT @fccincinnati: ⚾️ Stewart 🤝 Smith ⚽️ https://t.co/iboveqEh7P",
-      "url": "https://x.com/Reds/status/2126829086026907901",
-      "published": "2026-11-29T00:02:23+00:00",
-      "likes": 0,
-      "author": "Cincinnati Reds",
-      "handle": "Reds",
-      "avatar": "https://pbs.twimg.com/profile_images/2111082352768102400/c9tgQi-J_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HYP4rgWWYAA04k-.jpg",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
-    }
-  ]
+  "popular": []
 }
