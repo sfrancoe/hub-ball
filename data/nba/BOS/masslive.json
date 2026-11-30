@@ -3,6 +3,13 @@
     "articles": [
       {
         "category": "Boston Celtics",
+        "description": "The Celtics fell apart in the second half once again, this time in a blowout loss to the Spurs.",
+        "published": "2026-11-30T00:57:21+00:00",
+        "title": "What’s wrong with the Celtics in 2nd half? Is there a fix? What we learned from Spurs loss",
+        "url": "https://www.masslive.com/celtics/2026/11/whats-wrong-with-the-celtics-in-2nd-half-is-there-a-fix-what-we-learned-from-spurs-loss.html"
+      },
+      {
+        "category": "Boston Celtics",
         "description": "The Celtics have now lost six of their last seven games after Sunday's loss in San Antonio.",
         "published": "2026-11-29T23:33:35+00:00",
         "title": "4 takeaways as Celtics lose to Spurs as familiar problem resurfaces",
@@ -105,16 +112,9 @@
         "published": "2026-11-27T17:15:00+00:00",
         "title": "Experts release Celtics vs. Hawks prediction ahead of final NBA Cup Group Play matchup",
         "url": "https://www.masslive.com/betting/2026/11/experts-release-celtics-vs-hawks-prediction-ahead-of-final-nba-cup-group-play-matchup.html"
-      },
-      {
-        "category": "Boston Celtics",
-        "description": "The Celtics will be shorthanded in their frontcourt on Friday night when they host the Hawks in NBA Cup action.",
-        "published": "2026-11-27T16:56:46+00:00",
-        "title": "Celtics injury report: Key center downgraded for Friday’s game vs. Hawks",
-        "url": "https://www.masslive.com/celtics/2026/11/celtics-injury-report-key-center-upgraded-for-fridays-game-vs-hawks.html"
       }
     ],
-    "generated_at": "2026-11-29T23:37:26.296970+00:00",
+    "generated_at": "2026-11-30T01:07:51.817121+00:00",
     "source": "MassLive",
     "source_url": "https://www.masslive.com/celtics/"
   },
