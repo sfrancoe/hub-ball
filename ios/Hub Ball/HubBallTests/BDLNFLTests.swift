@@ -21,6 +21,32 @@ import Testing
         #expect(BDLNFLParse.season(now: try #require(NBAParse.date("2027-02-10T12:00:00Z"))) == 2026)
         #expect(BDLNFLParse.season(now: try #require(NBAParse.date("2027-09-10T12:00:00Z"))) == 2027)
     }
+    @Test @MainActor func patriotsFlexedKickoffAndFinalSurviveAnOlderScheduleRow() throws {
+        let teams = try fixture("teams")["data"].array
+        let chargers = try #require(teams.first { $0["name"].string == "Chargers" })
+        var row = try #require((object("schedule")["data"] as? [[String: Any]])?.first)
+        row["home_team"] = try JSONSerialization.jsonObject(with: JSONEncoder().encode(chargers))
+        row["id"] = 1392393
+        row["status_state"] = "scheduled"
+        row["date"] = "2026-11-30T01:20:00Z"
+        let original = try BDLNFLParse.game(json(row))
+        row["date"] = "2026-11-29T21:05:00Z"
+        let rescheduled = try BDLNFLParse.game(json(row))
+        let clock = try #require(NBAParse.date("2026-11-29T20:50:00Z"))
+        #expect(NBASession.homeUpcoming([rescheduled], now: clock).first?.date == clock.addingTimeInterval(15 * 60))
+        row["status_state"] = "in_progress"
+        let live = try BDLNFLParse.game(json(row))
+        let merged = NBASession.mergeSchedule([original], scoreboard: [live], teamID: "17")
+        #expect(merged.first?.date == rescheduled.date && merged.first?.isLive == true)
+        row["status_state"] = "final"
+        let final = try BDLNFLParse.game(json(row))
+        for games in [NBASession.mergeSchedule([original], scoreboard: [final], teamID: "17"),
+                      NBASession.mergeSchedule([final], scoreboard: [original], teamID: "17")] {
+            #expect(games.count == 1 && games.first?.isFinal == true)
+            #expect(NBASession.homeUpcoming(games, now: clock).isEmpty)
+        }
+    }
+
     @Test func lifecycleTiesOvertimeMissingPeriodsAndIdentity() throws {
         var game = try #require((object("schedule")["data"] as? [[String: Any]])?.first)
         let final = try BDLNFLParse.game(json(game))

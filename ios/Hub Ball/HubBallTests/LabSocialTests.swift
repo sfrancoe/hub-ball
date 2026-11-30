@@ -81,6 +81,37 @@ import Testing
         #expect(!NBASession.selectedTeamHasLiveGame(teamID: "19", scoreboard: nil, schedule: nil))
     }
 
+    @Test @MainActor func selectedTeamFeedRefreshesAtTwentySecondsLiveAndSixtyAfterFinal() async throws {
+        var now = Date(timeIntervalSince1970: 1000)
+        func game(_ state: String) -> NBAGame {
+            NBAGame(id: "patriots-chargers", date: now,
+                    home: NBASide(teamID: "24", abbreviation: "LAC", name: "Chargers", score: 10, quarters: []),
+                    away: NBASide(teamID: "17", abbreviation: "NE", name: "Patriots", score: 35, quarters: []),
+                    state: state, status: state, completed: state == "post", venue: "", broadcast: "")
+        }
+        let live = game("in")
+        var current = live
+        var attempts = 0
+        let scheduler = RefreshScheduler(now: { now })
+        defer { scheduler.stop() }
+        scheduler.register("social", isLive: {
+            NBASession.selectedTeamHasLiveGame(teamID: "17", scoreboard: [current], schedule: [live])
+        }) { attempts += 1; return true }
+        func check(at time: TimeInterval, attempts expected: Int) async throws {
+            scheduler.setVisible(false, observer: "test", jobs: ["social"])
+            now = Date(timeIntervalSince1970: time)
+            scheduler.setVisible(true, observer: "test", jobs: ["social"])
+            try await Task.sleep(for: .milliseconds(40))
+            #expect(attempts == expected)
+        }
+        try await check(at: 1000, attempts: 1)
+        try await check(at: 1019, attempts: 1)
+        try await check(at: 1020, attempts: 2)
+        current = game("post")
+        try await check(at: 1079, attempts: 2)
+        try await check(at: 1080, attempts: 3)
+    }
+
     @Test @MainActor func patriotsDefaultTeamHasPublishedFeedRouteAndLabOnlyBootstrap() throws {
         let team = LabSport.nfl.defaultTeam
         #expect(team.abbreviation == "NE")
