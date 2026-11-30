@@ -1,13 +1,73 @@
 {
   "schemaVersion": 1,
   "season": 2026,
-  "generatedAt": "2026-11-29T20:41:17.053368+00:00",
+  "generatedAt": "2026-11-30T02:15:29.972670+00:00",
   "windowHours": 12,
   "source": "Configured team newspapers and The Athletic via Bing News RSS",
   "sourceURL": "https://www.bing.com/news/search",
   "teamCount": 12,
-  "coveredTeamCount": 4,
+  "coveredTeamCount": 5,
   "articles": [
+    {
+      "title": "Luis Arraez’s imperfect fit leaves burning Yankees question for rest of offseason",
+      "description": "",
+      "url": "https://nypost.com/2026/11/29/sports/luis-arraezs-imperfect-fit-leaves-big-yankees-question-trade-for-rest-of-offseason/",
+      "published": "2026-11-30T00:00:58+00:00",
+      "source": "New York Post",
+      "teamId": 147,
+      "teamName": "New York Yankees",
+      "teamAbbreviation": "NYY",
+      "league": "AL",
+      "publishedSource": "publisher"
+    },
+    {
+      "title": "Tyler Mahle ‘knew right away’ Braves would top his list as a free agent",
+      "description": "Braves pitcher Tyler Mahle said Atlanta quickly became his top free-agent choice after a strong finish to the 2026 season.",
+      "url": "https://www.ajc.com/sports/2026/11/mahle-wanted-to-return-to-braves/",
+      "published": "2026-11-29T22:26:56.216000+00:00",
+      "source": "AJC",
+      "teamId": 144,
+      "teamName": "Atlanta Braves",
+      "teamAbbreviation": "ATL",
+      "league": "NL",
+      "publishedSource": "publisher"
+    },
+    {
+      "title": "Yankees agree to 3-year deal with Luis Arraez, addressing offense and second base: source",
+      "description": "More than a month after Hal Steinbrenner ripped the Yankees’ underwhelming 2026 offense, the club...",
+      "url": "https://www.nydailynews.com/2026/11/29/yankees-luis-arraez-deal-offense/",
+      "published": "2026-11-29T22:16:56+00:00",
+      "source": "New York Daily News",
+      "teamId": 147,
+      "teamName": "New York Yankees",
+      "teamAbbreviation": "NYY",
+      "league": "AL",
+      "publishedSource": "publisher"
+    },
+    {
+      "title": "Yankees to sign Luis Arraez to 3-year, $45M deal, bolstering lineup and infield: Source",
+      "description": "Adding the three-time batting champ gives the Yankees cover at second base after Jazz Chisholm Jr. left for the Toronto Blue Jays.",
+      "url": "https://www.nytimes.com/athletic/7737214/2026/11/29/yankees-luis-arraez-mlb-free-agent-contract/",
+      "published": "",
+      "source": "The Athletic",
+      "teamId": 147,
+      "teamName": "New York Yankees",
+      "teamAbbreviation": "NYY",
+      "league": "AL",
+      "publishedSource": "unverified"
+    },
+    {
+      "title": "Three-time batting champ signing with Yankees on $45 million contract in huge lineup boost",
+      "description": "",
+      "url": "https://nypost.com/2026/11/29/sports/luis-arraez-signing-with-yankees-on-three-year-45-million-contract-in-huge-lineup-boost/",
+      "published": "2026-11-29T22:03:13+00:00",
+      "source": "New York Post",
+      "teamId": 147,
+      "teamName": "New York Yankees",
+      "teamAbbreviation": "NYY",
+      "league": "AL",
+      "publishedSource": "publisher"
+    },
     {
       "title": "Rangers sign former Rays outfielder Cedric Mullins",
       "description": "Mullins, a standout defender in centerfield, fills a pressing need for Texas given the uncertainty surrounding Evan Carter.",
@@ -45,52 +105,16 @@
       "publishedSource": "unverified"
     },
     {
-      "title": "Column: A beautiful friendship between a Chicago Bears player and the legendary writer who covered him",
-      "description": "Chicago Bears guard Revie Sorey’s friendship with late Chicago Tribune writer Fred Mitchell, and other takeaways from Thanksgiving week.",
-      "url": "https://www.chicagotribune.com/2026/11/29/chicago-bears-cubs-blackhawks-high-schools/",
-      "published": "2026-11-29T12:00:57+00:00",
-      "source": "Chicago Tribune",
-      "teamId": 112,
-      "teamName": "Chicago Cubs",
-      "teamAbbreviation": "CHC",
+      "title": "Los nuevos dueños de los Padres están totalmente comprometidos con la comunidad de San Diego y se espera que lo demuestren también en el terreno de juego",
+      "description": "La expectativa es que seguiremos teniendo acceso a todos los recursos que necesitamos para ganar un campeonato” ...",
+      "url": "https://www.sandiegouniontribune.com/2026/11/29/los-nuevos-duenos-de-los-padres-estan-totalmente-comprometidos-con-la-comunidad-de-san-diego-y-se-espera-que-lo-demuestren-tambien-en-el-terreno-de-juego/",
+      "published": "2026-11-29T15:30:20+00:00",
+      "source": "Union-Tribune",
+      "teamId": 135,
+      "teamName": "San Diego Padres",
+      "teamAbbreviation": "SD",
       "league": "NL",
       "publishedSource": "publisher"
-    },
-    {
-      "title": "Red Sox land MLB's Opening Night spotlight for 2027 (if the season starts on time)",
-      "description": "If the 2027 season begins on time — and that's a big \"if\" — the Red Sox will have primetime billing on Opening Day.",
-      "url": "https://www.masslive.com/redsox/2026/11/red-sox-get-opening-day-primetime-nod-if-the-season-starts-on-time-of-course.html",
-      "published": "",
-      "source": "MassLive",
-      "teamId": 111,
-      "teamName": "Boston Red Sox",
-      "teamAbbreviation": "BOS",
-      "league": "AL",
-      "publishedSource": "unverified"
-    },
-    {
-      "title": "Red Sox mailbag: Do Sox have big move up their sleeves before lockout?",
-      "description": "Do the Red Sox still have one more big move up their sleeve before the lockout begins? That and other reader questions answered in this week’s Herald mailbag.",
-      "url": "https://www.bostonherald.com/2026/11/29/red-sox-mailbag-do-sox-have-big-move-up-their-sleeves-before-lockout/",
-      "published": "2026-11-29T10:30:18+00:00",
-      "source": "The Boston Herald",
-      "teamId": 111,
-      "teamName": "Boston Red Sox",
-      "teamAbbreviation": "BOS",
-      "league": "AL",
-      "publishedSource": "publisher"
-    },
-    {
-      "title": "Some Things I Think I Think: As division rivals make improvements, Red Sox are idle",
-      "description": "Random thoughts about (mostly) sports topics.",
-      "url": "https://www.masslive.com/redsox/2026/11/some-things-i-think-i-think-as-division-rivals-make-improvements-red-sox-are-idle.html",
-      "published": "",
-      "source": "MassLive",
-      "teamId": 111,
-      "teamName": "Boston Red Sox",
-      "teamAbbreviation": "BOS",
-      "league": "AL",
-      "publishedSource": "unverified"
     }
   ]
 }
