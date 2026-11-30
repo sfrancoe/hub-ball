@@ -451,7 +451,7 @@ struct NBAGameRow: View {
             }
             ForEach([game.away, game.home], id: \.teamID) { side in
                 HStack(spacing: 10) {
-                    NBAMonogram(teamID: side.teamID, size: 30, sport: sport)
+                    LabTeamLogo(teamID: side.teamID, size: 30, sport: sport)
                     Text(side.name).font(.subheadline.weight(side.teamID == favorite ? .bold : .regular))
                     Spacer()
                     if game.isLive || game.completed { Text(side.score.map(String.init) ?? "—").font(.title3.bold()).monospacedDigit() }

@@ -261,7 +261,7 @@ struct NBATeamPicker: View {
         HStack {
             Button { selected = team.id; dismiss() } label: {
                 HStack(spacing: 12) {
-                    NBAMonogram(teamID: team.id, size: 40, sport: sport)
+                    LabTeamLogo(teamID: team.id, size: 40, sport: sport)
                     Text(team.fullName).font(AppFont.body).foregroundStyle(AppColor.bone)
                     Spacer()
                     if selected == team.id { Image(systemName: "checkmark.circle.fill").foregroundStyle(AppColor.amber) }
@@ -273,17 +273,30 @@ struct NBATeamPicker: View {
 
 }
 
-struct NBAMonogram: View {
+struct LabTeamLogo: View {
     let teamID: String
     var size: CGFloat = 44
     var sport: LabSport = .nba
     var body: some View {
-        let team = sport.team(teamID)
-        Text(team?.abbreviation ?? sport.rawValue).font(.system(size: size * 0.27, weight: .black, design: .rounded))
-            .foregroundStyle(.white).frame(width: size, height: size)
-            .background(Color(hubHex: team?.color ?? "#334155").gradient, in: RoundedRectangle(cornerRadius: size * 0.3))
-            .overlay(RoundedRectangle(cornerRadius: size * 0.3).stroke(.white.opacity(0.22), lineWidth: 1))
-            .accessibilityHidden(true)
+        Group {
+            if let team = sport.team(teamID) {
+                Image(team.logoAssetName)
+                    .renderingMode(.original)
+                    .resizable()
+                    .scaledToFit()
+                    // The former monogram filled its frame. Allow for the logo asset's transparent inset.
+                    .scaleEffect(1.15)
+            } else {
+                Text(sport.rawValue)
+                    .font(.system(size: size * 0.27, weight: .black, design: .rounded))
+                    .foregroundStyle(.white)
+                    .frame(width: size, height: size)
+                    .background(Color(hubHex: "#334155").gradient, in: RoundedRectangle(cornerRadius: size * 0.3))
+                    .overlay(RoundedRectangle(cornerRadius: size * 0.3).stroke(.white.opacity(0.22), lineWidth: 1))
+            }
+        }
+        .frame(width: size, height: size)
+        .accessibilityHidden(true)
     }
 }
 

@@ -455,7 +455,7 @@ struct NBAStatsView: View {
             ForEach(Array(rows.enumerated()), id: \.element.id) { index, row in
                 HStack(spacing: 10) {
                     Text(String(index + 1)).font(.caption.monospacedDigit()).foregroundStyle(AppColor.boneMuted).frame(width: 18)
-                    if showTeam { NBAMonogram(teamID: row.teamID, size: 28) }
+                    if showTeam { LabTeamLogo(teamID: row.teamID, size: 28) }
                     Text(row.name).font(.subheadline).frame(maxWidth: .infinity, alignment: .leading)
                     Text(row.display).font(.headline.monospacedDigit()).foregroundStyle(row.teamID == session.team.id ? AppColor.amber : AppColor.bone)
                 }

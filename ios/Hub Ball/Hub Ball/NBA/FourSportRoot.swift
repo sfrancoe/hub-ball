@@ -55,7 +55,7 @@ private struct FourSportWelcome: View {
             ForEach(sport.teams.sorted { $0.fullName < $1.fullName }) { team in
                 Button { selected = team } label: {
                     HStack(spacing: 12) {
-                        NBAMonogram(teamID: team.id, sport: sport)
+                        LabTeamLogo(teamID: team.id, sport: sport)
                         Text(team.fullName).foregroundStyle(AppColor.bone)
                         Spacer()
                         if selected?.id == team.id { Image(systemName: "checkmark.circle.fill") }
