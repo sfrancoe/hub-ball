@@ -1,6 +1,13 @@
 {
   "articles": [
     {
+      "category": "BASEBALL",
+      "description": "The Warwick, R.I., native righthander allowed one run in three playoff appearances last season, including seven shutout innings against the Cubs in the NL Wild Card Series.",
+      "published": "2026-11-30T04:45:37.063Z",
+      "title": "Padres reportedly get busy in the free agent market, including re-signing former BC hurler Michael King",
+      "url": "https://www.bostonglobe.com/2026/11/29/sports/mlb-padres-michael-king/"
+    },
+    {
       "category": "MLB",
       "description": "Morejon’s deal is for the most dollars given to a relief pitcher, topping Edwin Díaz’s $102 million, five-year contract with the Mets.",
       "published": "2026-11-29T00:49:43.527Z",
@@ -104,16 +111,9 @@
       "published": "2026-11-18T08:00:00Z",
       "title": "Jake Bauers could be Boston’s big offseason move, but his arrival forces Craig Breslow to act elsewhere",
       "url": "https://www.bostonglobe.com/2026/11/18/sports/red-sox-lineup-jake-bauers-signing/"
-    },
-    {
-      "category": "Red Sox",
-      "description": "Bauers wasn’t just the Sox’ first addition of the offseason. He may well be their biggest.",
-      "published": "2026-11-18T02:07:40.45Z",
-      "title": "Red Sox’ interest in Jake Bauers began long before free agency: ‘Hopefully this doesn’t get out of reach’",
-      "url": "https://www.bostonglobe.com/2026/11/17/sports/jake-bauers-red-sox/"
     }
   ],
-  "generated_at": "2026-11-29T03:26:24.338345+00:00",
+  "generated_at": "2026-11-30T11:39:31.464834+00:00",
   "source": "The Boston Globe",
   "source_url": "https://www.bostonglobe.com/sports/red-sox/"
 }
