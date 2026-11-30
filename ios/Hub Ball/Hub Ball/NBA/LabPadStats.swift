@@ -135,19 +135,20 @@ struct LabPadStatTable: View {
     private var palette: LabPadPalette { LabPadPalette() }
     private var expanded: Bool { typeSize.usesExpandedReadingLayout }
     private var compactHome: Bool { isHomePreview && !expanded }
+    private var narrowHome: Bool { compactHome && width < 870 }
     private var rowHeight: CGFloat {
         if expanded { return scaledRowHeight }
         return scaledRowHeight * (compactHome ? 0.5 : 0.75)
     }
     private var statWidth: CGFloat {
         if expanded { return scaledStatWidth }
-        return scaledStatWidth * (compactHome ? 44 : 52) / 82
+        return scaledStatWidth * (narrowHome ? 40 : compactHome ? 44 : 52) / 82
     }
     private var headingHeight: CGFloat {
         if expanded { return scaledHeadingHeight }
         return scaledHeadingHeight * (compactHome ? 24 : 33) / 44
     }
-    private var nameWidth: CGFloat { expanded ? min(max(150, width * 0.5), 460) : min(max(124, width * 0.24), 176) }
+    private var nameWidth: CGFloat { expanded ? min(max(150, width * 0.5), 460) : min(max(124, width * 0.24), narrowHome ? 146 : 176) }
     private var namePadding: CGFloat { expanded ? 12 : 8 }
     private var jerseyWidth: CGFloat { expanded ? 36 : 24 }
     private var statFont: Font { expanded ? .body : .subheadline }

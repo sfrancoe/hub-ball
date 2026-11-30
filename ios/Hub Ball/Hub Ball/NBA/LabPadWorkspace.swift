@@ -106,7 +106,9 @@ struct LabPadWorkspace: View {
         } detail: {
             NavigationStack {
                 GeometryReader { geometry in
-                    let inset: CGFloat = geometry.size.width < 540 ? 14 : geometry.size.width < 760 ? 22 : 32
+                    let standardInset: CGFloat = geometry.size.width < 540 ? 14 : geometry.size.width < 760 ? 22 : 32
+                    let inset = page == "today" && geometry.size.width >= 760
+                        ? min(standardInset, max(16, (geometry.size.width - 760) / 6)) : standardInset
                     let width = max(0, min(1120, geometry.size.width - inset * 2))
                     VStack(spacing: 0) {
                         if usesSectionBar {

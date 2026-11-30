@@ -11,7 +11,7 @@ struct LabPadHome: View {
     @State private var side = LabLeaderSide.offense
     @State private var sort = ""
     @State private var ascending = false
-    @ScaledMetric(relativeTo: .body) private var standardGamesHeight: CGFloat = 405
+    @ScaledMetric(relativeTo: .body) private var gamesHeight: CGFloat = 405
     @ScaledMetric(relativeTo: .headline) private var resultHeight: CGFloat = 46
     @ScaledMetric(relativeTo: .caption2) private var minimumResultWidth: CGFloat = 82.8
     @ScaledMetric(relativeTo: .subheadline) private var teamRecordSize: CGFloat = 22.5
@@ -31,21 +31,21 @@ struct LabPadHome: View {
         return session.sport.leaderCategories[0].0
     }
     private var rows: [LabLeaderRow] { LabLeaderTable.homeRows(session.teamLeaders.value, sport: session.sport, sort: sortKey, ascending: ascending, side: side) }
-    private let panelSpacing: CGFloat = 18
-    private var showsScheduleBesideStandings: Bool { width >= 870 && !typeSize.usesExpandedReadingLayout }
-    private var scheduleWidth: CGFloat { (width - panelSpacing) * 0.40 }
+    @ScaledMetric(relativeTo: .caption) private var minimumGamesWidth: CGFloat = 300
+    @ScaledMetric(relativeTo: .caption) private var minimumStandingsWidth: CGFloat = 265
+    private var panelSpacing: CGFloat { width < 870 ? 12 : 18 }
+    private var scheduleWidth: CGFloat { (width - panelSpacing) * 0.57 }
+    private var showsScheduleBesideStandings: Bool {
+        scheduleWidth >= minimumGamesWidth
+            && width - panelSpacing - scheduleWidth >= minimumStandingsWidth
+            && !typeSize.usesExpandedReadingLayout
+    }
+    private var compactDashboard: Bool { showsScheduleBesideStandings && width < 870 }
     private var standingsWidth: CGFloat { showsScheduleBesideStandings ? width - scheduleWidth - panelSpacing : width }
-    private var gamesHeight: CGFloat {
-        // Narrow side-by-side cards can wrap the team totals into a second table.
-        let narrowCard = showsScheduleBesideStandings && scheduleWidth < 400
-        return standardGamesHeight + (narrowCard ? resultHeight + 8 : 0)
-    }
-    private var standingsHeight: CGFloat {
-        standingsWidth >= 490 && !typeSize.usesExpandedReadingLayout ? gamesHeight : gamesHeight * 1.55
-    }
+    private var narrowGamesCard: Bool { showsScheduleBesideStandings && scheduleWidth < 400 }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 22) {
+        VStack(alignment: .leading, spacing: compactDashboard ? 14 : 22) {
             VStack(alignment: .leading, spacing: 8) {
                 masthead
                 recentResults.frame(minHeight: resultHeight)
@@ -124,7 +124,7 @@ struct LabPadHome: View {
                     if let next = games.first {
                         if latest != nil { scheduleDivider }
                         LabPadGameCard(game: next, session: session,
-                                       verifiedLive: session.homeGameIsFresh(next), compact: true, open: { openGame(next) })
+                                       verifiedLive: session.homeGameIsFresh(next), compact: true, narrowCard: narrowGamesCard, open: { openGame(next) })
                     } else if session.schedule.value != nil {
                         if latest != nil { scheduleDivider }
                         Text("No upcoming games").font(.headline).padding(12)
@@ -189,21 +189,18 @@ struct LabPadHome: View {
     }
 
     private var standings: some View {
-        ScrollView(.vertical) {
-            LabPadHomeStandings(sport: session.sport, selected: session.team, section: session.standings,
-                                width: standingsWidth, minimumHeight: standingsHeight) {
-                navigate("standings")
-            }
+        LabPadHomeStandings(sport: session.sport, selected: session.team, section: session.standings,
+                            width: standingsWidth) {
+            navigate("standings")
         }
-        .scrollBounceBehavior(.basedOnSize)
-        .frame(height: standingsHeight, alignment: .top)
+        .frame(height: gamesHeight)
     }
 
     private var recentResults: some View {
         let limit = 10
         let spacing: CGFloat = 6
         let proportionalWidth = (width - CGFloat(limit - 1) * spacing) / CGFloat(limit) * 0.92
-        let tileWidth = min(width, max(minimumResultWidth, proportionalWidth))
+        let tileWidth = min(width, max(compactDashboard ? minimumResultWidth * 0.82 : minimumResultWidth, proportionalWidth))
         let count = min(limit, max(1, Int((width + spacing) / (tileWidth + spacing))))
         let recent = Array(finalGames.suffix(count))
         return HStack(spacing: spacing) {
@@ -373,7 +370,7 @@ struct LabPadHome: View {
                     : AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
                 tableLayout {
                     ForEach(tables, id: \.title) { table in
-                        LabLastGameTableView(table: table)
+                        LabLastGameTableView(table: table, narrowCard: narrowGamesCard)
                     }
                 }
                 .frame(width: isNFL ? max(0, tableWidth) : nil, alignment: .leading)
@@ -396,6 +393,7 @@ struct LabPadGameCard: View {
     var title = ""
     var verifiedLive = false
     var compact = false
+    var narrowCard = false
     let open: () -> Void
     @Environment(\.dynamicTypeSize) private var typeSize
     private var palette: LabPadPalette { LabPadPalette() }
@@ -561,8 +559,8 @@ struct LabPadGameCard: View {
         let team = session.sport.team(side.teamID)
         let name = team?.name ?? side.name
         let abbreviation = team?.abbreviation ?? side.abbreviation
-        let logo: CGFloat = compact ? 26 : 48
-        let layout = compact ? AnyLayout(HStackLayout(spacing: 4)) : AnyLayout(VStackLayout(spacing: 6))
+        let logo: CGFloat = narrowCard ? 20 : compact ? 26 : 48
+        let layout = compact ? AnyLayout(HStackLayout(spacing: narrowCard ? 2 : 4)) : AnyLayout(VStackLayout(spacing: 6))
         return LabTeamLink(sport: session.sport, teamID: side.teamID) {
             layout {
                 if let team {
@@ -570,7 +568,7 @@ struct LabPadGameCard: View {
                 }
                 Text(abbreviated && !abbreviation.isEmpty ? abbreviation : name)
                     .accessibilityLabel(name)
-                    .font(.subheadline.weight(.semibold)).multilineTextAlignment(.center)
+                    .font((narrowCard ? Font.caption : .subheadline).weight(.semibold)).multilineTextAlignment(.center)
             }.frame(maxWidth: compact ? nil : .infinity, minHeight: 44).contentShape(Rectangle())
         }
     }

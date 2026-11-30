@@ -124,7 +124,7 @@ import Testing
         let box = try BDLNFLParse.box(game, rows: rows, teamStats: teamRows)
         let tables = LabLastGameTable.summary(game: game, box: box, team: team)
         let players = try #require(tables.first)
-        #expect(players.columns == ["C/A", "Pass Yd", "Rec", "Rec Yd", "Rush Yd", "TD", "INT"])
+        #expect(players.columns == ["C/Att", "Pass Yd", "Rec", "Rec Yd", "Rush Yd", "TD", "INT"])
         #expect(players.rows.map(\.name) == ["Drake Maye", "Rhamondre Stevenson", "Mack Hollins"])
         #expect(players.rows.map(\.values) == [["23/33", "178", "", "", "47", "1", "3"], ["", "", "5", "44", "51", "0", ""],
                                                ["", "", "4", "51", "", "0", ""]])

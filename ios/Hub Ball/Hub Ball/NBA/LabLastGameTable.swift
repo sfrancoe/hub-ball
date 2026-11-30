@@ -104,7 +104,7 @@ struct LabLastGameTable {
             let values = [s["C/ATT"], s["PASS"], s["CATCH"], s["REC"], s["RUSH"], td, s["P INT"]]
             return Row(name: player.name, values: values.map(nflStat))
         }
-        return Self(title: "Player", columns: ["C/A", "Pass Yd", "Rec", "Rec Yd", "Rush Yd", "TD", "INT"], rows: rows, centersStats: true,
+        return Self(title: "Player", columns: ["C/Att", "Pass Yd", "Rec", "Rec Yd", "Rush Yd", "TD", "INT"], rows: rows, centersStats: true,
                     fullColumnLabels: ["Completions/attempts", "Passing yards", "Receptions", "Receiving yards", "Rushing yards", "Touchdowns", "Interceptions thrown"])
     }
 
@@ -230,6 +230,8 @@ struct LabLastGameTable {
 
 struct LabLastGameTableView: View {
     let table: LabLastGameTable
+    var narrowCard = false
+    private var footballFont: Font { narrowCard ? .caption2 : .caption }
     @Environment(\.dynamicTypeSize) private var typeSize
     private let palette = LabPadPalette()
 
@@ -246,8 +248,8 @@ struct LabLastGameTableView: View {
                         }
                     }.padding(.vertical, 4)
                 }
-            } else if table.fullColumnLabels != nil {
-                nflPlayerGrid
+            } else if table.fullColumnLabels != nil || (narrowCard && table.centersStats) {
+                footballGrid
             } else if table.columns.count >= 7 {
                 let mid = (table.columns.count + 1) / 2
                 ViewThatFits(in: .horizontal) {
@@ -267,10 +269,11 @@ struct LabLastGameTableView: View {
         .background(palette.raised.opacity(0.55), in: RoundedRectangle(cornerRadius: 5))
     }
 
-    private var nflPlayerGrid: some View {
-        HStack(alignment: .top, spacing: 2) {
+    private var footballGrid: some View {
+        let compactTeam = narrowCard && table.fullColumnLabels == nil
+        return HStack(alignment: .top, spacing: narrowCard ? 1 : 2) {
             VStack(alignment: .leading, spacing: 1) {
-                Text(table.title).font(.caption.bold()).foregroundStyle(palette.secondary)
+                Text(table.title).font(footballFont.bold()).foregroundStyle(palette.secondary)
                 ForEach(table.rows.indices, id: \.self) { i in
                     let name = table.rows[i].name
                     ViewThatFits(in: .horizontal) {
@@ -279,20 +282,21 @@ struct LabLastGameTableView: View {
                     }
                 }
             }
-            .frame(minWidth: 64, maxWidth: .infinity, alignment: .leading)
+            .frame(minWidth: narrowCard ? (compactTeam ? 26 : 52) : 90, maxWidth: compactTeam ? nil : .infinity, alignment: .leading)
             ForEach(table.columns.indices, id: \.self) { j in
                 Spacer(minLength: 0)
                 VStack(spacing: 1) {
-                    Text(table.columns[j]).font(.caption.bold()).foregroundStyle(palette.secondary)
+                    Text(table.columns[j]).font(footballFont.bold()).foregroundStyle(palette.secondary)
                     ForEach(table.rows.indices, id: \.self) { i in
                         let value = table.rows[i].values[j]
                         Text(value.isEmpty ? " " : value).monospacedDigit()
                     }
                 }
                 .fixedSize()
+                .frame(maxWidth: narrowCard ? nil : .infinity)
             }
         }
-        .font(.caption)
+        .font(footballFont)
         .fixedSize(horizontal: false, vertical: true)
         .accessibilityRepresentation {
             VStack {
