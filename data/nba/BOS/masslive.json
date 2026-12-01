@@ -3,6 +3,13 @@
     "articles": [
       {
         "category": "Boston Celtics",
+        "description": "The Maine Celtics are 7-2 to open the G League season with the two-way guys leading the way.",
+        "published": "2026-12-01T18:05:12+00:00",
+        "title": "Checking in on Celtics rookie, two-way signings in G League play",
+        "url": "https://www.masslive.com/celtics/2026/12/checking-in-on-celtics-rookie-two-way-signings-in-g-league-play.html"
+      },
+      {
+        "category": "Boston Celtics",
         "description": "The Celtics faith in their youth was rewarded in Monday's win over the Mavericks.",
         "published": "2026-12-01T11:44:22+00:00",
         "title": "Celtics trade gamble emerges in win over Mavericks",
@@ -105,16 +112,9 @@
         "published": "2026-11-29T16:53:08+00:00",
         "title": "NBA announces new Celtics schedule scenarios for NBA Cup after Hawks loss",
         "url": "https://www.masslive.com/celtics/2026/11/nba-announces-new-celtics-schedule-scenarios-for-nba-cup-after-hawks-loss.html"
-      },
-      {
-        "category": "Boston Celtics",
-        "description": "Random thoughts about (mostly) sports topics.",
-        "published": "2026-11-29T10:00:00+00:00",
-        "title": "Some Things I Think I Think: As division rivals make improvements, Red Sox are idle",
-        "url": "https://www.masslive.com/redsox/2026/11/some-things-i-think-i-think-as-division-rivals-make-improvements-red-sox-are-idle.html"
       }
     ],
-    "generated_at": "2026-12-01T11:58:51.036894+00:00",
+    "generated_at": "2026-12-01T18:10:39.318812+00:00",
     "source": "MassLive",
     "source_url": "https://www.masslive.com/celtics/"
   },
