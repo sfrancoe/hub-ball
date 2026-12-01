@@ -1,68 +1,41 @@
 {
-  "generated_at": "2026-11-30T08:10:03.183036+00:00",
+  "generated_at": "2026-12-01T08:15:02.686259+00:00",
   "source": "X",
   "source_kind": "syndication-lab",
   "source_url": "https://x.com/SFGiants",
   "team_id": "26",
   "sport": "mlb",
-  "likes_as_of": "2026-11-30T08:10:03.183036+00:00",
+  "likes_as_of": "2026-12-01T08:15:02.686259+00:00",
   "recent": [
     {
-      "id": "2126754041476927860",
-      "text": "RT @MLBNetwork: .@SamDykstraMiLB says the @SFGiants have the most improved farm system from last year: “Across all levels, this was a winn…",
-      "url": "https://x.com/SFGiants/status/2126754041476927860",
-      "published": "2026-11-28T19:04:11+00:00",
+      "id": "2127552917783941379",
+      "text": "RT @OracleParkSF: Our 2026 in review 🏟️ https://t.co/PrTIqahfgA",
+      "url": "https://x.com/SFGiants/status/2127552917783941379",
+      "published": "2026-11-30T23:58:38+00:00",
       "likes": 0,
       "author": "SFGiants",
       "handle": "SFGiants",
       "avatar": "https://pbs.twimg.com/profile_images/2111137933109633024/BFxztRBe_normal.jpg",
-      "media": "",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
-    },
-    {
-      "id": "2126732855627686232",
-      "text": "Wishing #ForeverGiant Robb Nen a happy birthday 🎉 https://t.co/RYbHLWBkhv",
-      "url": "https://x.com/SFGiants/status/2126732855627686232",
-      "published": "2026-11-28T17:40:00+00:00",
-      "likes": 382,
-      "author": "SFGiants",
-      "handle": "SFGiants",
-      "avatar": "https://pbs.twimg.com/profile_images/2111137933109633024/BFxztRBe_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HYCFldybYAA1yVx.jpg",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
-    },
-    {
-      "id": "2126729080737349648",
-      "text": "Happy birthday to #ForeverGiant Matt Williams 🥳 https://t.co/yVUQwstnJM",
-      "url": "https://x.com/SFGiants/status/2126729080737349648",
-      "published": "2026-11-28T17:25:00+00:00",
-      "likes": 507,
-      "author": "SFGiants",
-      "handle": "SFGiants",
-      "avatar": "https://pbs.twimg.com/profile_images/2111137933109633024/BFxztRBe_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HYCDa3zaoAArQRv.jpg",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
-    },
-    {
-      "id": "2126722790195687546",
-      "text": "Join us in wishing #ForeverGiant Dave Righetti a happy birthday 🎂 https://t.co/dv8oCx1Jcs",
-      "url": "https://x.com/SFGiants/status/2126722790195687546",
-      "published": "2026-11-28T17:00:00+00:00",
-      "likes": 385,
-      "author": "SFGiants",
-      "handle": "SFGiants",
-      "avatar": "https://pbs.twimg.com/profile_images/2111137933109633024/BFxztRBe_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HYCB50kakAAmWxI.jpg",
+      "media": "https://pbs.twimg.com/media/HYaJTyYaEAAdz2E.jpg",
       "quoted_text": "",
       "quoted_author": "",
       "quoted_handle": ""
     }
   ],
-  "popular": []
+  "popular": [
+    {
+      "id": "2127552917783941379",
+      "text": "RT @OracleParkSF: Our 2026 in review 🏟️ https://t.co/PrTIqahfgA",
+      "url": "https://x.com/SFGiants/status/2127552917783941379",
+      "published": "2026-11-30T23:58:38+00:00",
+      "likes": 0,
+      "author": "SFGiants",
+      "handle": "SFGiants",
+      "avatar": "https://pbs.twimg.com/profile_images/2111137933109633024/BFxztRBe_normal.jpg",
+      "media": "https://pbs.twimg.com/media/HYaJTyYaEAAdz2E.jpg",
+      "quoted_text": "",
+      "quoted_author": "",
+      "quoted_handle": ""
+    }
+  ]
 }
