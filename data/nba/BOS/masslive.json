@@ -3,6 +3,13 @@
     "articles": [
       {
         "category": "Boston Celtics",
+        "description": "The Celtics faith in their youth was rewarded in Monday's win over the Mavericks.",
+        "published": "2026-12-01T11:44:22+00:00",
+        "title": "Celtics trade gamble emerges in win over Mavericks",
+        "url": "https://www.masslive.com/celtics/2026/12/celtics-trade-gamble-emerges-in-win-over-mavericks.html"
+      },
+      {
+        "category": "Boston Celtics",
         "description": "Mitchell Robinson played well for the Celtics in their win over the Mavericks after coming off COVID-19 in the past couple weeks.",
         "published": "2026-12-01T10:00:00+00:00",
         "title": "Celtics free agent addition ‘getting back to who he is’ after dealing with COVID",
@@ -105,16 +112,9 @@
         "published": "2026-11-29T10:00:00+00:00",
         "title": "Some Things I Think I Think: As division rivals make improvements, Red Sox are idle",
         "url": "https://www.masslive.com/redsox/2026/11/some-things-i-think-i-think-as-division-rivals-make-improvements-red-sox-are-idle.html"
-      },
-      {
-        "category": "Boston Celtics",
-        "description": "The Celtics offense had their worst night of the season against the Hawks in Friday's loss.",
-        "published": "2026-11-28T11:15:00+00:00",
-        "title": "Joe Mazzulla makes eye opening declaration after Celtics lose to Hawks",
-        "url": "https://www.masslive.com/celtics/2026/11/joe-mazzulla-makes-eye-opening-declaration-after-celtics-lose-to-hawks.html"
       }
     ],
-    "generated_at": "2026-12-01T10:08:16.484777+00:00",
+    "generated_at": "2026-12-01T11:58:51.036894+00:00",
     "source": "MassLive",
     "source_url": "https://www.masslive.com/celtics/"
   },
