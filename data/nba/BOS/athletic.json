@@ -3,6 +3,13 @@
     "articles": [
       {
         "category": "Boston Celtics",
+        "description": "As a rout of the Mavericks ends their skid, the Celtics are hoping a tougher regular season leads to a \"calloused\" team for the playoffs.",
+        "published": "2026-12-01T11:00:22+00:00",
+        "title": "Joe Mazzulla hopes difficult stretch pays dividends for Celtics: 'Those things are necessary'",
+        "url": "https://www.nytimes.com/athletic/7827102/2026/12/01/joe-mazzulla-celtics-lessons-tough-regular-season/"
+      },
+      {
+        "category": "Boston Celtics",
         "description": "Which new faces have helped their teams this season and which ones have made less of a positive impact?",
         "published": "2026-11-30T16:34:43+00:00",
         "title": "NBA Power Rankings: Grizzlies roar into contenders tier but Spurs still at the top",
@@ -105,16 +112,9 @@
         "published": "2026-11-16T19:19:53+00:00",
         "title": "Jayson Tatum reveals how he learned he would be benched during the 2024 Olympics",
         "url": "https://www.nytimes.com/athletic/7787400/2026/11/16/jayson-tatum-olympics-benched-steve-kerr/"
-      },
-      {
-        "category": "Boston Celtics",
-        "description": "Coincidentally, Boston has been arguably the healthiest team in the league, a major reason for the C's early success.",
-        "published": "2026-11-16T17:09:22+00:00",
-        "title": "NBA Power Rankings: Celtics rise to contenders tier as injuries impact almost every team",
-        "url": "https://www.nytimes.com/athletic/7786874/2026/11/16/nba-power-rankings-celtics-lakers-sixers-injuries/"
       }
     ],
-    "generated_at": "2026-11-30T16:42:30.474926+00:00",
+    "generated_at": "2026-12-01T11:08:35.905835+00:00",
     "source": "The Athletic",
     "source_url": "https://www.nytimes.com/athletic/nba/team/celtics/"
   },
