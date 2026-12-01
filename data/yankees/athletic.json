@@ -2,6 +2,20 @@
   "articles": [
     {
       "category": "Yankees",
+      "description": "The Yankees took a step toward slimming their glut of position players when they traded the utilityman to Seattle for two pitchers.",
+      "published": "2026-12-01T02:36:17+00:00",
+      "title": "Yankees trade José Caballero to Mariners for reliever Michael Rucker, prospect",
+      "url": "https://www.nytimes.com/athletic/7826722/2026/11/30/yankees-mariners-trade-jose-caballero/"
+    },
+    {
+      "category": "Yankees",
+      "description": "The Yankees will have plenty of time to figure out their order with the MLB lockout almost 24 hours away.",
+      "published": "2026-12-01T01:52:06+00:00",
+      "title": "Will the Yankees bat Luis Arraez leadoff? Not so fast, Aaron Boone says",
+      "url": "https://www.nytimes.com/athletic/7826482/2026/11/30/yankees-luis-arraez-aaron-boone-batting-order/"
+    },
+    {
+      "category": "Yankees",
       "description": "After missing out on their top pen targets, the Yankees shifted their focus to Blackburn, re-singing him to a two-year, $12 million deal.",
       "published": "2026-11-30T21:28:00+00:00",
       "title": "Yankees bring back Paul Blackburn on 2-year deal, further solidifying bullpen: Sources",
@@ -125,23 +139,9 @@
       "published": "2026-11-16T11:01:41+00:00",
       "title": "Should the Yankees trade Luis García Jr. amid potential roster crunch?",
       "url": "https://www.nytimes.com/athletic/7782580/2026/11/16/yankees-luis-garcia-trade-possiblity-roster-fit/"
-    },
-    {
-      "category": "Yankees",
-      "description": "Hill's return is expected to be the first of several bullpen moves for the Yankees.",
-      "published": "2026-11-15T16:40:03+00:00",
-      "title": "Yankees re-sign Tim Hill in first of many expected bullpen moves: Sources",
-      "url": "https://www.nytimes.com/athletic/7783937/2026/11/15/yankees-sign-tim-hill-bullpen/"
-    },
-    {
-      "category": "Yankees",
-      "description": "Tarik Skubal's suitors include the Mets and Blue Jays, while Freddy Peralta and Michael King are expected to get significant deals.",
-      "published": "2026-11-15T11:00:29+00:00",
-      "title": "What I'm hearing off the GM meetings: Padres aggressive, Yankees make bullpen priority",
-      "url": "https://www.nytimes.com/athletic/7781841/2026/11/15/mlb-gm-meetings-rumors-padres-yankees-mets/"
     }
   ],
-  "generated_at": "2026-12-01T00:23:07.789975+00:00",
+  "generated_at": "2026-12-01T16:21:42.543602+00:00",
   "source": "The Athletic",
   "source_url": "https://www.nytimes.com/athletic/mlb/team/yankees/"
 }

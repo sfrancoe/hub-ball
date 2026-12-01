@@ -2,6 +2,13 @@
   "articles": [
     {
       "category": "Diamondbacks",
+      "description": "The lockout is expected to begin after the collective bargaining agreement expires at 11:59 p.m. Eastern time on Tuesday.",
+      "published": "2026-11-30T16:39:00+00:00",
+      "title": "Lockout complicates possible Ketel Marte trade for Diamondbacks: Sources",
+      "url": "https://www.nytimes.com/athletic/7826360/2026/11/30/ketel-marte-diamondbacks-trade-lockout/"
+    },
+    {
+      "category": "Diamondbacks",
       "description": "Kona Takahashi's prospects for signing an MLB contract increased after his 2026 season improved on his 2025 performance. Yosuke Hayasaka / The Yomiuri Shimbun via AP Images Kona Takahashi, a ...",
       "published": "2026-11-27T09:28:00+00:00",
       "title": "Diamondbacks strike deal with right-hander Kona Takahashi from Japan",
@@ -15,7 +22,7 @@
       "url": "https://www.nytimes.com/athletic/7793506/2026/11/19/mlb-trade-ideas-ketel-marte-otto-lopez/"
     }
   ],
-  "generated_at": "2026-12-01T00:23:24.059713+00:00",
+  "generated_at": "2026-12-01T16:22:02.536144+00:00",
   "source": "The Athletic",
   "source_url": "https://www.nytimes.com/athletic/mlb/team/diamondbacks/"
 }

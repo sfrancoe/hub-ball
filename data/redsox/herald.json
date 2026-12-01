@@ -2,6 +2,27 @@
   "articles": [
     {
       "category": "Boston Red Sox",
+      "description": "The Red Sox bolstered their rotation depth ahead of the lockout, signing a veteran starter with extensive ties to New England.",
+      "published": "2026-12-01T15:18:50Z",
+      "title": "Source: Red Sox signing veteran starting pitcher to one-year deal",
+      "url": "https://www.bostonherald.com/2026/12/01/source-red-sox-signing-veteran-starting-pitcher-to-one-year-deal/"
+    },
+    {
+      "category": "Boston Red Sox",
+      "description": "Barring a last-minute deal MLB is expected to lock out the players tonight. What do the Red Sox still have on their to-do list in the final hours before the sport shuts down?",
+      "published": "2026-12-01T10:45:01Z",
+      "title": "On last day before lockout, what is still on Red Sox’s to-do list?",
+      "url": "https://www.bostonherald.com/2026/12/01/on-last-day-before-lockout-what-is-still-on-red-soxs-to-do-list/"
+    },
+    {
+      "category": "Boston Red Sox",
+      "description": "Two former Red Sox were among the flurry of free-agent signings around MLB on Monday, ahead of the collective bargaining agreement expiration on Tuesday.",
+      "published": "2026-12-01T00:47:17Z",
+      "title": "Two ex-Red Sox sign contracts ahead of MLB lockout",
+      "url": "https://www.bostonherald.com/2026/11/30/ex-red-sox-isiah-kiner-falefa-connor-wong-contracts-ahead-of-mlb-lockout/"
+    },
+    {
+      "category": "Boston Red Sox",
       "description": "Do the Red Sox still have one more big move up their sleeve before the lockout begins? That and other reader questions answered in this week’s Herald mailbag.",
       "published": "2026-11-29T10:30:18Z",
       "title": "Red Sox mailbag: Do Sox have big move up their sleeves before lockout?",
@@ -90,30 +111,9 @@
       "published": "2026-11-18T21:24:40Z",
       "title": "Top Red Sox free agent signs two-year deal with Twins",
       "url": "https://www.bostonherald.com/2026/11/18/top-red-sox-free-agent-signs-two-year-deal-with-twins/"
-    },
-    {
-      "category": "Boston Red Sox",
-      "description": "The Red Sox shook up their catcher’s room on Wednesday, acquiring a new backup from the Rays while designating one of the club’s longest tenured veterans for assignment.",
-      "published": "2026-11-18T20:18:36Z",
-      "title": "Red Sox acquire catcher from Rays, designate Connor Wong for assignment",
-      "url": "https://www.bostonherald.com/2026/11/18/red-sox-acquire-catcher-from-rays-designate-connor-wong-for-assignment/"
-    },
-    {
-      "category": "Boston Red Sox",
-      "description": "Amid a roster crunch and looming uncertainty over whether the Rule 5 Draft will even take place, the Red Sox opted to stand pat at Tuesday’s Rule 5 protection deadline.",
-      "published": "2026-11-18T00:39:42Z",
-      "title": "Red Sox stand pat at Rule 5 deadline, don’t add any prospects to roster",
-      "url": "https://www.bostonherald.com/2026/11/17/red-sox-stand-pat-at-rule-5-deadline-dont-add-any-prospects-to-roster/"
-    },
-    {
-      "category": "Boston Red Sox",
-      "description": "Red Sox boss Craig Breslow details next steps for offseason after signing of Jake Bauers ‘puts a pretty sizable dent in the shopping list’",
-      "published": "2026-11-18T00:24:12Z",
-      "title": "Red Sox boss details ‘aggressive’ Jake Bauers signing, next offseason steps",
-      "url": "https://www.bostonherald.com/2026/11/17/red-sox-jake-bauers-press-conference-craig-breslow-mlb-offseason-news/"
     }
   ],
-  "generated_at": "2026-11-29T12:20:57.198693+00:00",
+  "generated_at": "2026-12-01T16:21:35.604602+00:00",
   "source": "The Boston Herald",
   "source_url": "https://www.bostonherald.com/sports/mlb/boston-red-sox/"
 }

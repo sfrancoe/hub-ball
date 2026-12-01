@@ -2,6 +2,13 @@
   "articles": [
     {
       "category": "Reds",
+      "description": "Reliever Cole Sulser is the fifth free agent landed by Cincinnati in a week as the Reds spend $40.35 million on pre-lockout MLB contracts.",
+      "published": "2026-11-30T17:03:00+00:00",
+      "title": "Cincinnati Reds join frenzied free agency race to beat MLB lockout",
+      "url": "https://www.cincinnati.com/story/sports/mlb/reds/2026/11/30/reds-mlb-lockout-5-free-agent-deals/93020868007/"
+    },
+    {
+      "category": "Reds",
       "description": "Veteran right-hander Enyel De Los Santos, who joins the Cincinnati Reds on a one-year deal, had his best seasons for Terry Francona in Cleveland.",
       "published": "2026-11-29T10:59:00+00:00",
       "title": "Cincinnati Reds add veteran reliever Enyel De Los Santos on $2.6M deal",
@@ -9,17 +16,17 @@
     },
     {
       "category": "Reds",
-      "description": "Right-hander Jimmy Herget brings his funky, sidearm delivery back to the Cincinnati Reds on a one-year, $1.5 million deal.",
-      "published": "2026-11-29T13:51:00+00:00",
-      "title": "Reunion week rolls on for Cincinnati Reds, who add Jimmy Herget to pen",
-      "url": "https://www.cincinnati.com/story/sports/mlb/reds/2026/11/29/reds-add-another-familiar-face-land-free-agent-reliever-jimmy-herget/93008998007/"
-    },
-    {
-      "category": "Reds",
       "description": "Starter Frankie Montas, who spent four months with the Cincinnati Reds in 2024, marks the team's second signing in a week, just ahead of a lockout.",
       "published": "2026-11-28T16:17:00+00:00",
       "title": "Frankie Montas to return to Cincinnati Reds on $5 million deal",
       "url": "https://www.cincinnati.com/story/sports/mlb/reds/2026/11/28/rhp-frankie-montas-back-with-cincinnati-reds-on-5-million-deal/92999248007/"
+    },
+    {
+      "category": "Reds",
+      "description": "Right-hander Jimmy Herget brings his funky, sidearm delivery back to the Cincinnati Reds on a one-year, $1.5 million deal.",
+      "published": "2026-11-29T13:51:00+00:00",
+      "title": "Reunion week rolls on for Cincinnati Reds, who add Jimmy Herget to pen",
+      "url": "https://www.cincinnati.com/story/sports/mlb/reds/2026/11/29/reds-add-another-familiar-face-land-free-agent-reliever-jimmy-herget/93008998007/"
     },
     {
       "category": "Reds",
@@ -43,7 +50,7 @@
       "url": "https://www.cincinnati.com/story/sports/mlb/reds/2026/11/25/mlb-lockout-news-lawsuit-mlbpa/92961654007/"
     }
   ],
-  "generated_at": "2026-11-30T11:39:56.052291+00:00",
+  "generated_at": "2026-12-01T16:21:58.702961+00:00",
   "source": "Enquirer",
   "source_url": "https://www.cincinnati.com/sports/reds/"
 }

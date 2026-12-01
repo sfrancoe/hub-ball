@@ -2,6 +2,27 @@
   "articles": [
     {
       "category": "Red Sox",
+      "description": "Facing a midnight deadline to get all free agent deals done, the Red Sox struck a one-year deal with a veteran who has local ties Tuesday morning.",
+      "published": "2026-12-01T14:18:12+00:00",
+      "title": "Red Sox sign Aaron Civale to bolster pitching depth",
+      "url": "https://www.masslive.com/redsox/2026/12/red-sox-sign-veteran-free-agent-pitcher-with-local-ties-to-one-year-deal-shoring-up-depth.html"
+    },
+    {
+      "category": "Red Sox",
+      "description": "The last work stoppage drove fans away for years. A new lockout risks repeating history at a worse time for the sport's credibility.",
+      "published": "2026-12-01T10:00:00+00:00",
+      "title": "As lockout looms, MLB owners about to deal sport a body blow | Matt Vautour",
+      "url": "https://www.masslive.com/redsox/2026/12/as-mlb-lockout-looms-at-midnight-baseball-owners-about-to-deal-sport-a-body-blow.html"
+    },
+    {
+      "category": "Red Sox",
+      "description": "Will the Red Sox make a move before the lockout goes into effect Tuesday night? Here's what we're hearing.",
+      "published": "2026-12-01T03:34:03+00:00",
+      "title": "What we’re hearing on Red Sox free agent pursuits ahead of lockout deadline",
+      "url": "https://www.masslive.com/redsox/2026/12/what-were-hearing-on-red-sox-free-agent-pursuits-ahead-of-lockout-deadline.html"
+    },
+    {
+      "category": "Red Sox",
       "description": "Longtime Red Sox catcher Connor Wong is joining the Pirates after being cut loose by Boston earlier in the month.",
       "published": "2026-11-30T18:56:45+00:00",
       "title": "Connor Wong lands with Pirates after Red Sox cut him loose",
@@ -71,7 +92,7 @@
       "url": "https://www.masslive.com/redsox/2026/11/will-the-red-sox-enter-mlbs-free-agent-frenzy-after-tarik-skubal-other-moves-the-fenway-rundown.html"
     }
   ],
-  "generated_at": "2026-12-01T00:23:01.677236+00:00",
+  "generated_at": "2026-12-01T16:21:36.506397+00:00",
   "source": "MassLive",
   "source_url": "https://www.masslive.com/redsox/"
 }

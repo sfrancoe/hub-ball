@@ -2,17 +2,17 @@
   "articles": [
     {
       "category": "Mets",
+      "description": "As free-agency perks up, it's time to revisit The Athletic's eight-step plan for the Mets’ offseason.",
+      "published": "2026-12-01T12:00:15+00:00",
+      "title": "Did the Mets accomplish all of their goals in free agency? What's left to do?",
+      "url": "https://www.nytimes.com/athletic/7826874/2026/12/01/mets-mlb-free-agency-next-steps/"
+    },
+    {
+      "category": "Mets",
       "description": "Thompson, a former 11th-round pick out of Louisville, spent the past two seasons pitching in South Korea.",
       "published": "2026-11-30T23:37:38+00:00",
       "title": "Riley Thompson agrees to 2-year deal with Mets after KBO stint: Sources",
       "url": "https://www.nytimes.com/athletic/7826397/2026/11/30/riley-thompson-signs-mets-mlb-offseason/"
-    },
-    {
-      "category": "Mets",
-      "description": "Skubal, the two-time Cy Young Award winner, will be replaced by Colorado Rockies pitcher David Peterson on the subcommittee.",
-      "published": "2026-11-30T20:19:38+00:00",
-      "title": "Tarik Skubal steps down from MLBPA executive subcommittee days after signing with Mets",
-      "url": "https://www.nytimes.com/athletic/7825849/2026/11/30/tarik-skubal-mlbpa-subcommittee/"
     },
     {
       "category": "Mets",
@@ -141,7 +141,7 @@
       "url": "https://www.nytimes.com/athletic/7738020/2026/11/22/tarik-skubal-signs-mets/"
     }
   ],
-  "generated_at": "2026-12-01T00:23:12.453398+00:00",
+  "generated_at": "2026-12-01T16:21:46.466465+00:00",
   "source": "The Athletic",
   "source_url": "https://www.nytimes.com/athletic/mlb/team/mets/"
 }

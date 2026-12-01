@@ -2,6 +2,13 @@
   "articles": [
     {
       "category": "Twins",
+      "description": "The league has argued implementing a salary cap and narrowing payroll disparities would give small-market teams like the Twins a better chance to compete.",
+      "published": "2026-12-01T00:59:00+00:00",
+      "title": "Here’s what Twins fans need to know about the impending MLB lockout",
+      "url": "https://www.startribune.com/minnesota-twins-roster-news-signings-mlb-free-agency-lockout-salary-cap-tom-pohlad-family-payroll/601932940"
+    },
+    {
+      "category": "Twins",
       "description": "Bradley, 25, will receive $72 million over the next five years. The Twins also signed Okert, a lefty reliever, to help their bullpen.",
       "published": "2026-11-30T06:01:00+00:00",
       "title": "Twins continue spending spree by extending Taj Bradley, signing Steven Okert",
@@ -16,13 +23,6 @@
     },
     {
       "category": "Twins",
-      "description": "Ryan Fitzgerald, a utility infielder, spent the entire 2026 season in Class AAA with the Los Angeles Dodgers. He hit .315 with 16 homers and 102 RBI in the minors.",
-      "published": "2026-11-27T17:27:00+00:00",
-      "title": "Backup infielder Ryan Fitzgerald returning to Twins on a one-year contract",
-      "url": "https://www.startribune.com/minnesota-twins-roster-moves-mlb-free-agency-offseason-lockout-los-angeles-dodgers-ryan-fitzgerald/601931044"
-    },
-    {
-      "category": "Twins",
       "description": "Edmundo Sosa, a 30-year-old utilityman, agreed to a two-year, $17.5 million contract after spending the past four seasons with the Phillies.",
       "published": "2026-11-28T21:28:00+00:00",
       "title": "Twins continue busy offseason, signing free agent Edmundo Sosa to a two-year deal",
@@ -30,17 +30,24 @@
     },
     {
       "category": "Twins",
-      "description": "The Twins remain active on the free-agent market, targeting a reliever and a hitter who could start on the right side of their infield. Here are names to know.",
-      "published": "2026-11-23T19:30:00+00:00",
-      "title": "Twins turn to bullpen and infield needs after fast start to MLB offseason",
-      "url": "https://www.startribune.com/minnesota-twins-free-agency-targets-mlb-royce-lewis-trade-sonny-gray-ryan-jeffers-offseason-lockout/601921232"
-    },
-    {
-      "category": "Twins",
       "description": "Kevin Ginkel, who had a 4.12 ERA in 74 games for the Diamondbacks last season, is joining the Twins on a two-year, $18 million contract.",
       "published": "2026-11-25T19:53:00+00:00",
       "title": "Twins bolster bullpen, signing Kevin Ginkel to a two-year contract",
       "url": "https://www.startribune.com/kevin-ginkel-contract-minnesota-twins-roster-2027-mlb-free-agency-news-payroll-sonny-gray-offseason/601929948"
+    },
+    {
+      "category": "Twins",
+      "description": "Ryan Fitzgerald, a utility infielder, spent the entire 2026 season in Class AAA with the Los Angeles Dodgers. He hit .315 with 16 homers and 102 RBI in the minors.",
+      "published": "2026-11-27T17:27:00+00:00",
+      "title": "Backup infielder Ryan Fitzgerald returning to Twins on a one-year contract",
+      "url": "https://www.startribune.com/minnesota-twins-roster-moves-mlb-free-agency-offseason-lockout-los-angeles-dodgers-ryan-fitzgerald/601931044"
+    },
+    {
+      "category": "Twins",
+      "description": "The Twins remain active on the free-agent market, targeting a reliever and a hitter who could start on the right side of their infield. Here are names to know.",
+      "published": "2026-11-23T19:30:00+00:00",
+      "title": "Twins turn to bullpen and infield needs after fast start to MLB offseason",
+      "url": "https://www.startribune.com/minnesota-twins-free-agency-targets-mlb-royce-lewis-trade-sonny-gray-ryan-jeffers-offseason-lockout/601921232"
     },
     {
       "category": "Twins",
@@ -76,16 +83,9 @@
       "published": "2026-11-20T16:40:00+00:00",
       "title": "Twins cut Bailey Ober, Trevor Larnach in flurry of moves before MLB roster deadline",
       "url": "https://www.startribune.com/minnesota-twins-roster-moves-bailey-ober-royce-lewis-trevor-larnach-mlb-offseason-free-agency-trade/601921233"
-    },
-    {
-      "category": "Twins",
-      "description": "Jeffers’ surprising return on a $23.15 million deal gives the Twins a chance to contend in 2027, but ownership must invest in the roster around him rather than squander another opportunity to win.",
-      "published": "2026-11-18T05:31:00+00:00",
-      "title": "Neal: Ryan Jeffers gave the Twins a gift — and now the Pohlads need to capitalize",
-      "url": "https://www.startribune.com/minnesota-twins-roster-2027-ryan-jeffers-qualifying-offer-tom-pohlad-payroll-mlb-free-agency-moves/601921516"
     }
   ],
-  "generated_at": "2026-12-01T00:23:16.660873+00:00",
+  "generated_at": "2026-12-01T16:21:51.550756+00:00",
   "source": "Star Tribune",
   "source_url": "https://www.startribune.com/sports/twins/"
 }
