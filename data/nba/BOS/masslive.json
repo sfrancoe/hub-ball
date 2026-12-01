@@ -3,6 +3,13 @@
     "articles": [
       {
         "category": "Boston Celtics",
+        "description": "Baylor Scheierman gave the Celtics a huge boost in the third quarter of their blowout win over the Mavericks.",
+        "published": "2026-12-01T04:48:26+00:00",
+        "title": "Baylor Scheierman is Celtics ‘Name to Know’ Player of the Game in win over Mavericks",
+        "url": "https://www.masslive.com/celtics/2026/12/baylor-scheierman-is-celtics-name-to-know-player-of-the-game-in-win-over-mavericks.html"
+      },
+      {
+        "category": "Boston Celtics",
         "description": "Baylor Scheierman scored 16 of his 19 points in the third quarter to help lead the Celtics to the blowout win over the Mavericks.",
         "published": "2026-12-01T04:33:52+00:00",
         "title": "The Baylor Scheierman show carries Celtics to win over Mavericks (What we learned)",
@@ -105,16 +112,9 @@
         "published": "2026-11-28T11:00:00+00:00",
         "title": "NBA announces start time for Celtics NBA Cup game vs. Pistons",
         "url": "https://www.masslive.com/celtics/2026/11/nba-announces-start-time-for-celtics-nba-cup-game-vs-pistons.html"
-      },
-      {
-        "category": "Boston Celtics",
-        "description": "Jayson Tatum scored just four points in the second half of the Celtics' loss to the Hawks on Friday.",
-        "published": "2026-11-28T10:00:00+00:00",
-        "title": "Jayson Tatum’s worrisome trend, Celtics’ NBA Cup hopes (Notebook)",
-        "url": "https://www.masslive.com/celtics/2026/11/jayson-tatums-worrisome-trend-celtics-nba-cup-hopes-notebook.html"
       }
     ],
-    "generated_at": "2026-12-01T04:36:36.235788+00:00",
+    "generated_at": "2026-12-01T04:56:44.878493+00:00",
     "source": "MassLive",
     "source_url": "https://www.masslive.com/celtics/"
   },
