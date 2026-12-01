@@ -1,12 +1,26 @@
 {
-  "generated_at": "2026-11-30T11:25:02.507596+00:00",
+  "generated_at": "2026-11-30T19:05:02.447616+00:00",
   "source": "X",
   "source_kind": "syndication-lab",
   "source_url": "https://x.com/i/lists/2119450835151142983",
   "team_id": "29",
   "sport": "nba",
-  "likes_as_of": "2026-11-30T11:25:02.507596+00:00",
+  "likes_as_of": "2026-11-30T19:05:02.447616+00:00",
   "recent": [
+    {
+      "id": "2127477771123487215",
+      "text": "The Memphis Grizzlies made a valiant comeback in the fourth quarter against the Lakers last night, who needed a \"Super Saiyan\" Luka Doncic to pull out the win. Luke and Rusty discuss the game, Cedric Coward's star potential and much more! #memphisgrizzlies #lalakers https://t.co/DbeSYCM8YF",
+      "url": "https://x.com/bcmGrizzlies/status/2127477771123487215",
+      "published": "2026-11-30T19:00:01+00:00",
+      "likes": 0,
+      "author": "Bluff City Media",
+      "handle": "bcmGrizzlies",
+      "avatar": "https://pbs.twimg.com/profile_images/1633692801463459840/bPTc_4Tw_normal.jpg",
+      "media": "https://pbs.twimg.com/amplify_video_thumb/2127471161093111808/img/MjljiKWgPykC_RZI.jpg",
+      "quoted_text": "",
+      "quoted_author": "",
+      "quoted_handle": ""
+    },
     {
       "id": "2127249341845020786",
       "text": "RT @JoeMullinax: It's a new episode of Locked on Grizzlies! - Memphis experiences Luka Magic as the Lakers beat the Grizzlies - The Good a…",
@@ -54,7 +68,7 @@
       "text": "Kris Murray and Jahmai Mashack have been so good. Making the Lakers work hard for everything. Grizzlies have a chance to steal this one if they can string together some baskets",
       "url": "https://x.com/DamichaelC/status/2127176463560433803",
       "published": "2026-11-29T23:02:44+00:00",
-      "likes": 28,
+      "likes": 32,
       "author": "Damichael Cole",
       "handle": "DamichaelC",
       "avatar": "https://pbs.twimg.com/profile_images/1955278878512971776/RHl2p5L-_normal.jpg",
@@ -314,20 +328,6 @@
       "quoted_text": "",
       "quoted_author": "",
       "quoted_handle": ""
-    },
-    {
-      "id": "2126386718873956745",
-      "text": "The Minnesota Timberwolves have ruled LaMelo Ball out for today’s NBA Cup game against the Grizzlies (left ankle sprain. Big loss for Minnesota. Zach Edey and Isaiah Stewart are questionable for Memphis.",
-      "url": "https://x.com/DamichaelC/status/2126386718873956745",
-      "published": "2026-11-27T18:44:34+00:00",
-      "likes": 174,
-      "author": "Damichael Cole",
-      "handle": "DamichaelC",
-      "avatar": "https://pbs.twimg.com/profile_images/1955278878512971776/RHl2p5L-_normal.jpg",
-      "media": "",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
     }
   ],
   "popular": [
@@ -364,21 +364,7 @@
       "text": "Kris Murray and Jahmai Mashack have been so good. Making the Lakers work hard for everything. Grizzlies have a chance to steal this one if they can string together some baskets",
       "url": "https://x.com/DamichaelC/status/2127176463560433803",
       "published": "2026-11-29T23:02:44+00:00",
-      "likes": 28,
-      "author": "Damichael Cole",
-      "handle": "DamichaelC",
-      "avatar": "https://pbs.twimg.com/profile_images/1955278878512971776/RHl2p5L-_normal.jpg",
-      "media": "",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
-    },
-    {
-      "id": "2127114354340610241",
-      "text": "Grizzlies-Lakers this afternoon. Fun hoops in a couple of hours. This is a really intriguing matchup. Two really good teams having success in drastically different ways. https://t.co/iLVFMkLKyR",
-      "url": "https://x.com/DamichaelC/status/2127114354340610241",
-      "published": "2026-11-29T18:55:56+00:00",
-      "likes": 13,
+      "likes": 32,
       "author": "Damichael Cole",
       "handle": "DamichaelC",
       "avatar": "https://pbs.twimg.com/profile_images/1955278878512971776/RHl2p5L-_normal.jpg",
@@ -430,6 +416,20 @@
       "quoted_handle": ""
     },
     {
+      "id": "2127477771123487215",
+      "text": "The Memphis Grizzlies made a valiant comeback in the fourth quarter against the Lakers last night, who needed a \"Super Saiyan\" Luka Doncic to pull out the win. Luke and Rusty discuss the game, Cedric Coward's star potential and much more! #memphisgrizzlies #lalakers https://t.co/DbeSYCM8YF",
+      "url": "https://x.com/bcmGrizzlies/status/2127477771123487215",
+      "published": "2026-11-30T19:00:01+00:00",
+      "likes": 0,
+      "author": "Bluff City Media",
+      "handle": "bcmGrizzlies",
+      "avatar": "https://pbs.twimg.com/profile_images/1633692801463459840/bPTc_4Tw_normal.jpg",
+      "media": "https://pbs.twimg.com/amplify_video_thumb/2127471161093111808/img/MjljiKWgPykC_RZI.jpg",
+      "quoted_text": "",
+      "quoted_author": "",
+      "quoted_handle": ""
+    },
+    {
       "id": "2127249341845020786",
       "text": "RT @JoeMullinax: It's a new episode of Locked on Grizzlies! - Memphis experiences Luka Magic as the Lakers beat the Grizzlies - The Good a…",
       "url": "https://x.com/DamichaelC/status/2127249341845020786",
@@ -438,20 +438,6 @@
       "author": "Damichael Cole",
       "handle": "DamichaelC",
       "avatar": "https://pbs.twimg.com/profile_images/1955278878512971776/RHl2p5L-_normal.jpg",
-      "media": "",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
-    },
-    {
-      "id": "2127095697396674933",
-      "text": "RT @FedExForum: Don’t miss today’s 〽️atinee in the 〽️ @memgrizz 🆚 @Lakers 🕒 3:00pm 🎟️ https://t.co/iPrOR9DBeI 🎁 Grizz Basketball Giveawa…",
-      "url": "https://x.com/memgrizz/status/2127095697396674933",
-      "published": "2026-11-29T17:41:48+00:00",
-      "likes": 0,
-      "author": "Memphis Grizzlies",
-      "handle": "memgrizz",
-      "avatar": "https://pbs.twimg.com/profile_images/2099960573207117824/gqvyqO_f_normal.jpg",
       "media": "",
       "quoted_text": "",
       "quoted_author": "",
