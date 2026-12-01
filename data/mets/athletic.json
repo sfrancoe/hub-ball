@@ -2,6 +2,20 @@
   "articles": [
     {
       "category": "Mets",
+      "description": "Thompson, a former 11th-round pick out of Louisville, spent the past two seasons pitching in South Korea.",
+      "published": "2026-11-30T23:37:38+00:00",
+      "title": "Riley Thompson agrees to 2-year deal with Mets after KBO stint: Sources",
+      "url": "https://www.nytimes.com/athletic/7826397/2026/11/30/riley-thompson-signs-mets-mlb-offseason/"
+    },
+    {
+      "category": "Mets",
+      "description": "Skubal, the two-time Cy Young Award winner, will be replaced by Colorado Rockies pitcher David Peterson on the subcommittee.",
+      "published": "2026-11-30T20:19:38+00:00",
+      "title": "Tarik Skubal steps down from MLBPA executive subcommittee days after signing with Mets",
+      "url": "https://www.nytimes.com/athletic/7825849/2026/11/30/tarik-skubal-mlbpa-subcommittee/"
+    },
+    {
+      "category": "Mets",
       "description": "McLean could be in line for a massive extension like similar young starters around the league, but should he wait for a free-agent deal?",
       "published": "2026-11-29T15:49:20+00:00",
       "title": "With a lockout looming, will Nolan McLean be the next young Met to get a contract extension?",
@@ -125,23 +139,9 @@
       "published": "2026-11-22T22:02:27+00:00",
       "title": "Tarik Skubal, New York Mets agree to record 9-year, $450 million deal: Sources",
       "url": "https://www.nytimes.com/athletic/7738020/2026/11/22/tarik-skubal-signs-mets/"
-    },
-    {
-      "category": "Mets",
-      "description": "Examining extensions that similar players have received, it's possible to project what new deals for Benge and McLean might look like.",
-      "published": "2026-11-22T11:00:57+00:00",
-      "title": "The Mets extended A.J. Ewing. What would it take for Carson Benge and Nolan McLean?",
-      "url": "https://www.nytimes.com/athletic/7801661/2026/11/22/mets-a-j-ewing-extension-carson-benge-nolan-mclean/"
-    },
-    {
-      "category": "Mets",
-      "description": "The deal is pending a physical and includes a $25 million club option for a ninth year.",
-      "published": "2026-11-21T18:37:19+00:00",
-      "title": "Mets sign A.J. Ewing to 8-year, $95 million extension: Sources",
-      "url": "https://www.nytimes.com/athletic/7800767/2026/11/21/mets-aj-ewing-contract-extension/"
     }
   ],
-  "generated_at": "2026-11-29T20:45:46.274602+00:00",
+  "generated_at": "2026-12-01T00:23:12.453398+00:00",
   "source": "The Athletic",
   "source_url": "https://www.nytimes.com/athletic/mlb/team/mets/"
 }

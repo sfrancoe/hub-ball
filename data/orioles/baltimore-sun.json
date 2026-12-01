@@ -2,6 +2,13 @@
   "articles": [
     {
       "category": "Orioles",
+      "description": "Orioles starter Freddy Peralta has experience in small markets after starring for both the Milwaukee Brewers and Tampa Bay Rays.",
+      "published": "2026-11-30T07:20:00+00:00",
+      "title": "With Orioles, Freddy Peralta embraces ‘underdog’ mentality of small market",
+      "url": "https://www.baltimoresun.com/2026/11/30/orioles-freddy-peralta-underdog-small-market/"
+    },
+    {
+      "category": "Orioles",
       "description": "Taxpayer subsidies for sports stadiums should be judged by how they serve the common good, writes Stan Heuisler.",
       "published": "2026-11-29T08:09:00+00:00",
       "title": "Taxpayer subsidies for stadiums serve the public good | READER COMMENTARY",
@@ -9,17 +16,17 @@
     },
     {
       "category": "Orioles",
-      "description": "The unknown future of the former B&O Railroad headquarters is in the mix of the Baltimore Orioles’ redevelopment plans at Camden Yards.",
-      "published": "2026-11-27T02:35:00+00:00",
-      "title": "170 years later, Camden Station is not a protected landmark. Should it be?",
-      "url": "https://www.baltimoresun.com/2026/11/27/camden-station-historic-property-orioles/"
-    },
-    {
-      "category": "Orioles",
       "description": "Despite signing Freddy Peralta for $125 million, the Orioles are still projected to have the AL East’s worst rotation in 2027.",
       "published": "2026-11-25T13:11:00+00:00",
       "title": "Orioles rotation analysis: Does Freddy Peralta move the needle?",
       "url": "https://www.baltimoresun.com/2026/11/25/orioles-rotation-analysis-freddy-peralta/"
+    },
+    {
+      "category": "Orioles",
+      "description": "The unknown future of the former B&O Railroad headquarters is in the mix of the Baltimore Orioles’ redevelopment plans at Camden Yards.",
+      "published": "2026-11-27T02:35:00+00:00",
+      "title": "170 years later, Camden Station is not a protected landmark. Should it be?",
+      "url": "https://www.baltimoresun.com/2026/11/27/camden-station-historic-property-orioles/"
     },
     {
       "category": "Orioles",
@@ -37,17 +44,17 @@
     },
     {
       "category": "Orioles",
-      "description": "Here’s what The Baltimore Sun staff said immediately after the Orioles reportedly agreed to a five-year deal with free agent pitcher Freddy Peralta.",
-      "published": "2026-11-24T09:36:00+00:00",
-      "title": "Instant analysis: Orioles sign SP Freddy Peralta to lead rotation",
-      "url": "https://www.baltimoresun.com/2026/11/24/instant-analysis-orioles-freddy-peralta/"
-    },
-    {
-      "category": "Orioles",
       "description": "The Orioles are finalizing a contract to re-sign Luis Robert Jr., adding a right-handed bat and good defender to the outfield mix.",
       "published": "2026-11-25T16:50:00+00:00",
       "title": "Orioles, OF Luis Robert Jr. reunite in free agency after 2026 rental",
       "url": "https://www.baltimoresun.com/2026/11/25/orioles-luis-robert-jr-returns/"
+    },
+    {
+      "category": "Orioles",
+      "description": "Here’s what The Baltimore Sun staff said immediately after the Orioles reportedly agreed to a five-year deal with free agent pitcher Freddy Peralta.",
+      "published": "2026-11-24T09:36:00+00:00",
+      "title": "Instant analysis: Orioles sign SP Freddy Peralta to lead rotation",
+      "url": "https://www.baltimoresun.com/2026/11/24/instant-analysis-orioles-freddy-peralta/"
     },
     {
       "category": "Orioles",
@@ -65,20 +72,20 @@
     },
     {
       "category": "Orioles",
-      "description": "Brandon Hyde is making his way around the American League East. The former Orioles manager is set to be hired by the New York Yankees as skipper Aaron Boone’s new bench coach, according to multiple ...",
-      "published": "2026-11-25T10:51:00+00:00",
-      "title": "Yankees hire ex-Orioles manager Brandon Hyde as bench coach: reports",
-      "url": "https://www.baltimoresun.com/2026/11/25/former-orioles-manager-brandon-hyde-yankees-bench-coach/"
+      "description": "A reported $3 billion development deal between Orioles owner David Rubenstein and Baltimore could transform the area surrounding Camden Yards and unlock another $200 million in public funding for the ...",
+      "published": "2026-11-30T13:03:00+00:00",
+      "title": "Orioles owner reaches Camden Yards development deal with new convention center",
+      "url": "https://www.baltimoresun.com/2026/11/30/orioles-camden-yards-devlopment-baltimore-convention-center/"
     },
     {
       "category": "Orioles",
-      "description": "I find it very funny that the Orioles are trying to distract their beleaguered fans with alternate baseball caps in 2027 (“Orioles unveil new alternate caps, jersey changes for 2027,” Nov. 18). To be ...",
-      "published": "2026-11-24T08:19:00+00:00",
-      "title": "Alternate baseball caps won’t satisfy Orioles fans | READER COMMENTARY",
-      "url": "https://www.baltimoresun.com/2026/11/24/orioles-alternate-caps-fans/"
+      "description": "Trevor Rogers won’t be re-signing with the Orioles after reportedly reaching a multiyear deal with the Chicago Cubs in free agency Monday.",
+      "published": "2026-11-23T20:28:00+00:00",
+      "title": "Ex-Orioles starter Trevor Rogers to sign deal with Cubs: reports",
+      "url": "https://www.baltimoresun.com/2026/11/23/orioles-trevor-rogers-cubs-deal/"
     }
   ],
-  "generated_at": "2026-11-30T11:39:44.647292+00:00",
+  "generated_at": "2026-12-01T00:23:13.988621+00:00",
   "source": "Baltimore Sun",
   "source_url": "https://www.baltimoresun.com/sports/orioles/"
 }

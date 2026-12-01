@@ -2,6 +2,13 @@
   "articles": [
     {
       "category": "Blue Jays",
+      "description": "Jazz Chisholm Jr., Kaima Taira and Adrian Morejon donned Jays jerseys for the first time under the spectre of a lockout.",
+      "published": "2026-11-30T14:01:00+00:00",
+      "title": "Blue Jays celebrate their $215 million spending spree ahead of baseball’s looming lockout",
+      "url": "https://www.nytimes.com/athletic/7826017/2026/11/30/blue-jays-pre-lockout-offseason-spending-spree/"
+    },
+    {
+      "category": "Blue Jays",
       "description": "The Toronto Blue Jays have added the top reliever on the free-agent market, agreeing to terms with left-handed pitcher Adrian Morejon on a five-year, $115 million contract, the largest guarantee to a ...",
       "published": "2026-11-28T13:55:00+00:00",
       "title": "Blue Jays reach 5-year, $115 million agreement with reliever Adrian Morejon: Sources",
@@ -23,13 +30,6 @@
     },
     {
       "category": "Blue Jays",
-      "description": "Chisholm had a disappointing 2026 campaign after declaring before the season that he would hit 50 homers and steal 50 bases.",
-      "published": "2026-11-27T13:05:00+00:00",
-      "title": "Jazz Chisholm Jr., Blue Jays agree to 1-year deal: Source",
-      "url": "https://www.nytimes.com/athletic/7731155/2026/11/27/jazz-chisholm-blue-jays/"
-    },
-    {
-      "category": "Blue Jays",
       "description": "Toronto's search for the jewel of free agency is a recurring winter theme. It has come with real offers and made real recruitment efforts.",
       "published": "2026-11-19T03:03:00+00:00",
       "title": "Blue Jays pursue top free agent Tarik Skubal despite risk of more heartbreak",
@@ -37,20 +37,13 @@
     },
     {
       "category": "Blue Jays",
-      "description": "The Yankees were fortunate that David Bednar accepted the qualifying offer and that they were able to bring back lefty specialist Tim Hill. Now they need to prioritize signing the top reliever still ...",
-      "published": "2026-11-20T03:00:00+00:00",
-      "title": "Moves the Yankees, Padres, Blue Jays and White Sox should make before the lockout",
-      "url": "https://www.nytimes.com/athletic/7795881/2026/11/20/mlb-offseason-moves-yankees-padres-blue-jays-white-sox/"
-    },
-    {
-      "category": "Blue Jays",
-      "description": "Adrian Morejon could combine with the Jays' current relief corps to make the best bullpen in the league. Orlando Ramirez / Getty Images With free agents flying off the board, the Toronto Blue Jays’ ...",
-      "published": "2026-11-24T08:57:00+00:00",
-      "title": "Blue Jays pivot attention to Adrian Morejon, Kaima Taira in fast-moving pitching market: Sources",
-      "url": "https://www.nytimes.com/athletic/7809267/2026/11/24/blue-jays-interest-kaima-taira-adrian-morejon/"
+      "description": "Chisholm had a disappointing 2026 campaign after declaring before the season that he would hit 50 homers and steal 50 bases.",
+      "published": "2026-11-27T13:05:00+00:00",
+      "title": "Jazz Chisholm Jr., Blue Jays agree to 1-year deal: Source",
+      "url": "https://www.nytimes.com/athletic/7731155/2026/11/27/jazz-chisholm-blue-jays/"
     }
   ],
-  "generated_at": "2026-11-30T11:39:45.311583+00:00",
+  "generated_at": "2026-12-01T00:23:14.662853+00:00",
   "source": "The Athletic",
   "source_url": "https://www.nytimes.com/athletic/mlb/team/blue-jays/"
 }

@@ -2,6 +2,27 @@
   "articles": [
     {
       "category": "Red Sox",
+      "description": "Longtime Red Sox catcher Connor Wong is joining the Pirates after being cut loose by Boston earlier in the month.",
+      "published": "2026-11-30T18:56:45+00:00",
+      "title": "Connor Wong lands with Pirates after Red Sox cut him loose",
+      "url": "https://www.masslive.com/redsox/2026/11/longtime-red-sox-catcher-signs-with-pirates-weeks-after-boston-cut-him.html"
+    },
+    {
+      "category": "Red Sox",
+      "description": "The Red Sox had just three free agents hit the open market at the end of the postseason and all three of them have now signed elsewhere.",
+      "published": "2026-11-30T17:43:04+00:00",
+      "title": "Kiner-Falefa leaves Red Sox, signs with A's",
+      "url": "https://www.masslive.com/redsox/2026/11/veteran-infielder-leaves-red-sox-after-one-year-signs-free-agent-deal-with-as.html"
+    },
+    {
+      "category": "Red Sox",
+      "description": "NESN Nation is now on MassLive. Here's how to watch the FAST channel for free.",
+      "published": "2026-11-30T12:00:00+00:00",
+      "title": "How to watch NESN Nation for free on MassLive",
+      "url": "https://www.masslive.com/bruins/2026/11/how-to-watch-nesn-nation-for-free-on-masslive.html"
+    },
+    {
+      "category": "Red Sox",
       "description": "Weeks after being cut loose by the Red Sox, reliever Zack Kelly has found a new home out west with one of baseball's best organizations.",
       "published": "2026-11-29T19:49:42+00:00",
       "title": "Ex-Red Sox reliever Zack Kelly signs with Dodgers",
@@ -50,7 +71,7 @@
       "url": "https://www.masslive.com/redsox/2026/11/will-the-red-sox-enter-mlbs-free-agent-frenzy-after-tarik-skubal-other-moves-the-fenway-rundown.html"
     }
   ],
-  "generated_at": "2026-11-29T20:45:36.358050+00:00",
+  "generated_at": "2026-12-01T00:23:01.677236+00:00",
   "source": "MassLive",
   "source_url": "https://www.masslive.com/redsox/"
 }
