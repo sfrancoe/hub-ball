@@ -3,6 +3,13 @@
     "articles": [
       {
         "category": "Boston Celtics",
+        "description": "The Celtics will be back at full strength for the first time in December for their game against the Hornets Wednesday night.",
+        "published": "2026-12-02T17:45:03+00:00",
+        "title": "Celtics injury report: Starter returns for Wednesday’s game vs. Hornets",
+        "url": "https://www.masslive.com/celtics/2026/12/celtics-injury-report-starter-returns-for-wednesdays-game-vs-hornets.html"
+      },
+      {
+        "category": "Boston Celtics",
         "description": "Dusty May took aim at some of Boston's tactics after the Celtics blowout win over the Mavericks this week.",
         "published": "2026-12-02T17:28:25+00:00",
         "title": "Dusty May subtly calls out Celtics tactics after win over Mavericks",
@@ -105,16 +112,9 @@
         "published": "2026-11-29T23:25:48+00:00",
         "title": "Derrick White is Celtics ‘Name to Know’ Player of the Game in loss to Spurs",
         "url": "https://www.masslive.com/celtics/2026/11/derrick-white-is-celtics-name-to-know-player-of-the-game-in-loss-to-spurs.html"
-      },
-      {
-        "category": "Boston Celtics",
-        "description": "There's a chance the Celtics and Sixers meet five times this season because of the NBA Cup scheduling.",
-        "published": "2026-11-29T17:48:23+00:00",
-        "title": "Celtics could face Jaylen Brown with new schedule, but won’t be in Boston",
-        "url": "https://www.masslive.com/celtics/2026/11/celtics-could-face-jaylen-brown-with-new-schedule-but-wont-be-in-boston.html"
       }
     ],
-    "generated_at": "2026-12-02T17:37:58.913076+00:00",
+    "generated_at": "2026-12-02T17:58:06.261963+00:00",
     "source": "MassLive",
     "source_url": "https://www.masslive.com/celtics/"
   },
