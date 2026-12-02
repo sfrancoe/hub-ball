@@ -3,6 +3,13 @@
     "articles": [
       {
         "category": "Boston Celtics",
+        "description": "The Celtics will debut new jerseys Wednesday against the Hornets, though they've gotten mixed reviews from fans.",
+        "published": "2026-12-02T17:09:36+00:00",
+        "title": "Why Celtics wearing new spray paint green jerseys that only 8 teams get",
+        "url": "https://www.masslive.com/celtics/2026/12/why-celtics-wearing-new-spray-paint-green-jerseys-that-only-8-teams-get.html"
+      },
+      {
+        "category": "Boston Celtics",
         "description": "The Maine Celtics are 7-2 to open the G League season with the two-way guys leading the way.",
         "published": "2026-12-01T18:05:12+00:00",
         "title": "Checking in on Celtics rookie, two-way signings in G League play",
@@ -105,16 +112,9 @@
         "published": "2026-11-29T17:15:53+00:00",
         "title": "Celtics injury report: Center downgraded for Sunday’s game vs. Spurs",
         "url": "https://www.masslive.com/celtics/2026/11/celtics-injury-report-center-upgraded-for-sundays-game-vs-spurs.html"
-      },
-      {
-        "category": "Boston Celtics",
-        "description": "The Celtics will play at least one more game next week that was not originally on their regular season schedule.",
-        "published": "2026-11-29T16:53:08+00:00",
-        "title": "NBA announces new Celtics schedule scenarios for NBA Cup after Hawks loss",
-        "url": "https://www.masslive.com/celtics/2026/11/nba-announces-new-celtics-schedule-scenarios-for-nba-cup-after-hawks-loss.html"
       }
     ],
-    "generated_at": "2026-12-01T18:10:39.318812+00:00",
+    "generated_at": "2026-12-02T17:17:52.896867+00:00",
     "source": "MassLive",
     "source_url": "https://www.masslive.com/celtics/"
   },
