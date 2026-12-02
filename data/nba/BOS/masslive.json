@@ -3,6 +3,13 @@
     "articles": [
       {
         "category": "Boston Celtics",
+        "description": "Dusty May took aim at some of Boston's tactics after the Celtics blowout win over the Mavericks this week.",
+        "published": "2026-12-02T17:28:25+00:00",
+        "title": "Dusty May subtly calls out Celtics tactics after win over Mavericks",
+        "url": "https://www.masslive.com/celtics/2026/12/dusty-may-subtly-calls-out-celtics-tactics-after-win-over-mavericks.html"
+      },
+      {
+        "category": "Boston Celtics",
         "description": "The Celtics will debut new jerseys Wednesday against the Hornets, though they've gotten mixed reviews from fans.",
         "published": "2026-12-02T17:09:36+00:00",
         "title": "Why Celtics wearing new spray paint green jerseys that only 8 teams get",
@@ -105,16 +112,9 @@
         "published": "2026-11-29T17:48:23+00:00",
         "title": "Celtics could face Jaylen Brown with new schedule, but won’t be in Boston",
         "url": "https://www.masslive.com/celtics/2026/11/celtics-could-face-jaylen-brown-with-new-schedule-but-wont-be-in-boston.html"
-      },
-      {
-        "category": "Boston Celtics",
-        "description": "Mitchell Robinson will miss his fifth straight game on Sunday.",
-        "published": "2026-11-29T17:15:53+00:00",
-        "title": "Celtics injury report: Center downgraded for Sunday’s game vs. Spurs",
-        "url": "https://www.masslive.com/celtics/2026/11/celtics-injury-report-center-upgraded-for-sundays-game-vs-spurs.html"
       }
     ],
-    "generated_at": "2026-12-02T17:17:52.896867+00:00",
+    "generated_at": "2026-12-02T17:37:58.913076+00:00",
     "source": "MassLive",
     "source_url": "https://www.masslive.com/celtics/"
   },
