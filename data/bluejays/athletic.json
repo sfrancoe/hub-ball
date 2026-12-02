@@ -2,6 +2,13 @@
   "articles": [
     {
       "category": "Blue Jays",
+      "description": "With the injection of fresh talent across the roster, the Jays have a new framework in place, just in time for the lockout to begin.",
+      "published": "2026-12-02T03:15:00+00:00",
+      "title": "After busy November, Blue Jays still have work to do after the lockout ends",
+      "url": "https://www.nytimes.com/athletic/7828622/2026/12/02/blue-jays-roster-status-lockout/"
+    },
+    {
+      "category": "Blue Jays",
       "description": "Jazz Chisholm Jr., Kaima Taira and Adrian Morejon donned Jays jerseys for the first time under the spectre of a lockout.",
       "published": "2026-11-30T07:18:00+00:00",
       "title": "Blue Jays celebrate their $215 million spending spree ahead of baseball’s looming lockout",
@@ -13,37 +20,9 @@
       "published": "2026-11-28T13:55:00+00:00",
       "title": "Blue Jays reach 5-year, $115 million agreement with reliever Adrian Morejon: Sources",
       "url": "https://www.nytimes.com/athletic/7736297/2026/11/28/adrian-morejon-blue-jays-free-agent/"
-    },
-    {
-      "category": "Blue Jays",
-      "description": "Signing Nippon Professional Baseball’s 2026 ERA leader, Kaima Taira, was the Toronto Blue Jays’ first significant splash of the offseason. It’s not likely to be the last.",
-      "published": "2026-11-25T04:00:00+00:00",
-      "title": "What Kaima Taira means for Blue Jays’ pitching and offseason plans",
-      "url": "https://www.nytimes.com/athletic/7811021/2026/11/25/kaima-taira-blue-jays-pitching-offseason-plans/"
-    },
-    {
-      "category": "Blue Jays",
-      "description": "Adding an ace would have made Toronto's rotation formidable but there are needs beyond what Skubal could have provided.",
-      "published": "2026-11-22T14:38:00+00:00",
-      "title": "Blue Jays fall short on Tarik Skubal. Where do they go now?",
-      "url": "https://www.nytimes.com/athletic/7804255/2026/11/22/blue-jays-tarik-skubal-mets-whats-next/"
-    },
-    {
-      "category": "Blue Jays",
-      "description": "Toronto's search for the jewel of free agency is a recurring winter theme. It has come with real offers and made real recruitment efforts.",
-      "published": "2026-11-19T03:03:00+00:00",
-      "title": "Blue Jays pursue top free agent Tarik Skubal despite risk of more heartbreak",
-      "url": "https://www.nytimes.com/athletic/7794104/2026/11/19/blue-jays-tarik-skubal/"
-    },
-    {
-      "category": "Blue Jays",
-      "description": "Chisholm had a disappointing 2026 campaign after declaring before the season that he would hit 50 homers and steal 50 bases.",
-      "published": "2026-11-27T13:05:00+00:00",
-      "title": "Jazz Chisholm Jr., Blue Jays agree to 1-year deal: Source",
-      "url": "https://www.nytimes.com/athletic/7731155/2026/11/27/jazz-chisholm-blue-jays/"
     }
   ],
-  "generated_at": "2026-12-01T16:21:48.724366+00:00",
+  "generated_at": "2026-12-02T13:59:33.150529+00:00",
   "source": "The Athletic",
   "source_url": "https://www.nytimes.com/athletic/mlb/team/blue-jays/"
 }

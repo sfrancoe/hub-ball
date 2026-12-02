@@ -2,9 +2,30 @@
   "articles": [
     {
       "category": "Boston Red Sox",
+      "description": "With the lockout underway MLB’s offseason will now crash to a halt. How have the Red Sox done addressing their needs so far? Here’s a look at their roster heading into the work stoppage.",
+      "published": "2026-12-02T10:30:56Z",
+      "title": "With lockout underway, how does Red Sox roster stack up?",
+      "url": "https://www.bostonherald.com/2026/12/02/with-lockout-underway-how-does-red-sox-roster-stack-up/"
+    },
+    {
+      "category": "Boston Red Sox",
+      "description": "In an open letter to baseball fans, MLB commissioner Rob Manfred officially announced a lockout will begin at 12:01 a.m. ET on Dec. 2.",
+      "published": "2026-12-02T00:56:12Z",
+      "title": "MLB commissioner Rob Manfred announces lockout, players union responds",
+      "url": "https://www.bostonherald.com/2026/12/01/red-sox-mlb-lockout-official-commissioner-rob-manfred-letter-fans-mlbpa-statement-news/"
+    },
+    {
+      "category": "Boston Red Sox",
+      "description": "After years of rumors and speculation, the Red Sox traded Jarren Duran for a trio of prospects hours before MLB’s lockout was set to begin.",
+      "published": "2026-12-02T00:54:26Z",
+      "title": "Red Sox trade All-Star outfielder to San Diego Padres for three prospects",
+      "url": "https://www.bostonherald.com/2026/12/01/report-red-sox-trading-all-star-outfielder-to-san-diego-padres/"
+    },
+    {
+      "category": "Boston Red Sox",
       "description": "The Red Sox bolstered their rotation depth ahead of the lockout, signing a veteran starter with extensive ties to New England.",
       "published": "2026-12-01T15:18:50Z",
-      "title": "Source: Red Sox signing veteran starting pitcher to one-year deal",
+      "title": "Red Sox signing veteran starting pitcher to one-year deal",
       "url": "https://www.bostonherald.com/2026/12/01/source-red-sox-signing-veteran-starting-pitcher-to-one-year-deal/"
     },
     {
@@ -90,30 +111,9 @@
       "published": "2026-11-20T10:30:43Z",
       "title": "Red Sox face big decisions ahead of Friday’s non-tender deadline",
       "url": "https://www.bostonherald.com/2026/11/20/red-sox-face-big-decisions-ahead-of-fridays-non-tender-deadline/"
-    },
-    {
-      "category": "Boston Red Sox",
-      "description": "Sonny Gray sheds light on talks with Red Sox: ‘It felt like it was never gaining any traction’",
-      "published": "2026-11-20T00:27:01Z",
-      "title": "Sonny Gray sheds light on Red Sox exit after return to Minnesota Twins",
-      "url": "https://www.bostonherald.com/2026/11/19/red-sox-sonny-gray-comments-minnesota-twins-free-agency-mlb/"
-    },
-    {
-      "category": "Boston Red Sox",
-      "description": "Fresh off completing his first year leading the St. Louis Cardinals, former Red Sox chief baseball officer Chaim Bloom spoke to the Herald about his new gig and what he learned from his time in Boston.",
-      "published": "2026-11-19T10:30:09Z",
-      "title": "Chaim Bloom reflects on Red Sox tenure, first year leading Cardinals",
-      "url": "https://www.bostonherald.com/2026/11/19/chaim-bloom-reflects-on-red-sox-tenure-first-year-leading-cardinals/"
-    },
-    {
-      "category": "Boston Red Sox",
-      "description": "The Red Sox’s top free agent will officially be one-and-done in Boston, agreeing to a two-year deal with one of his former clubs.",
-      "published": "2026-11-18T21:24:40Z",
-      "title": "Top Red Sox free agent signs two-year deal with Twins",
-      "url": "https://www.bostonherald.com/2026/11/18/top-red-sox-free-agent-signs-two-year-deal-with-twins/"
     }
   ],
-  "generated_at": "2026-12-01T16:21:35.604602+00:00",
+  "generated_at": "2026-12-02T13:59:11.171059+00:00",
   "source": "The Boston Herald",
   "source_url": "https://www.bostonherald.com/sports/mlb/boston-red-sox/"
 }

@@ -2,8 +2,15 @@
   "articles": [
     {
       "category": "Twins",
+      "description": "The owners have locked out the players, and it’s likely that some number of regular-season games will be cancelled in 2027.",
+      "published": "2026-12-01T19:30:00+00:00",
+      "title": "Neal: MLB owners and players are fighting, and Twins fans get a lump of coal",
+      "url": "https://www.startribune.com/mlb-lockout-2027-minnesota-twins-tarik-skubal-salary-cap-baseball-season-schedule/601933195"
+    },
+    {
+      "category": "Twins",
       "description": "The league has argued implementing a salary cap and narrowing payroll disparities would give small-market teams like the Twins a better chance to compete.",
-      "published": "2026-12-01T00:59:00+00:00",
+      "published": "2026-12-01T14:59:00+00:00",
       "title": "Here’s what Twins fans need to know about the impending MLB lockout",
       "url": "https://www.startribune.com/minnesota-twins-roster-news-signings-mlb-free-agency-lockout-salary-cap-tom-pohlad-family-payroll/601932940"
     },
@@ -58,13 +65,6 @@
     },
     {
       "category": "Twins",
-      "description": "The 37-year-old pitcher said he wouldn’t have returned to Minnesota if he didn’t believe the Twins could win. The team plans to keep adding to its roster before a potential MLB lockout.",
-      "published": "2026-11-19T19:30:00+00:00",
-      "title": "Sonny Gray had options in free agency but chose Twins because he sees a winner",
-      "url": "https://www.startribune.com/sonny-gray-contract-minnesota-twins-roster-2027-mlb-free-agency-moves-ryan-jeffers-qualifying-offer/601924343"
-    },
-    {
-      "category": "Twins",
       "description": "The veteran righthander won an American League-leading 18 games with Boston this season and finished fifth in Cy Young voting. He rejoins Minnesota three years after leaving in free agency.",
       "published": "2026-11-18T04:59:00+00:00",
       "title": "Sonny Gray returns to Twins at age 37 on two-year, $55 million deal",
@@ -76,16 +76,9 @@
       "published": "2026-11-22T19:30:00+00:00",
       "title": "RandBall: Twins have one more reason to regret the Louis Varland trade",
       "url": "https://www.startribune.com/minnesota-twins-louis-varland-trade-blue-jays-al-reliever-year-award-2026-mlb-offseason/601926779"
-    },
-    {
-      "category": "Twins",
-      "description": "Ober had a 4.47 ERA last season, but he was squeezed out of the team’s plans for next year. The Twins also have decisions to make on Royce Lewis and Trevor Larnach.",
-      "published": "2026-11-20T16:40:00+00:00",
-      "title": "Twins cut Bailey Ober, Trevor Larnach in flurry of moves before MLB roster deadline",
-      "url": "https://www.startribune.com/minnesota-twins-roster-moves-bailey-ober-royce-lewis-trevor-larnach-mlb-offseason-free-agency-trade/601921233"
     }
   ],
-  "generated_at": "2026-12-01T16:21:51.550756+00:00",
+  "generated_at": "2026-12-02T13:59:40.878109+00:00",
   "source": "Star Tribune",
   "source_url": "https://www.startribune.com/sports/twins/"
 }

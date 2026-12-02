@@ -2,6 +2,48 @@
   "articles": [
     {
       "category": "Red Sox",
+      "description": "Major League Baseball officially locked out its players. So, what’s next? Sean McAdam breaks down everything you need to know.",
+      "published": "2026-12-02T11:30:00+00:00",
+      "title": "MLB Lockout: What you need to know as 2027 season officially in danger",
+      "url": "https://www.masslive.com/redsox/2026/12/mlb-lockout-what-you-need-to-know-as-2027-season-officially-in-danger.html"
+    },
+    {
+      "category": "Red Sox",
+      "description": "Jarren Duran's time in Boston was complicated. His impact on those struggling with their mental health was not.",
+      "published": "2026-12-02T10:00:00+00:00",
+      "title": "What is Jarren Duran's legacy with the Red Sox? | The Fenway Rundown",
+      "url": "https://www.masslive.com/redsox/2026/12/what-is-jarren-durans-legacy-with-the-red-sox-after-trade-to-san-diego-the-fenway-rundown.html"
+    },
+    {
+      "category": "Red Sox",
+      "description": "Chris Cotillo will be filling in for Sean McAdam on this week's Fenway Insider Live. What Red Sox questions do you have? Drop them in the comments or send them to fenwayinsider@masslive.com",
+      "published": "2026-12-02T10:00:00+00:00",
+      "title": "Fenway Insider: Submit questions for MassLive’s Chris Cotillo",
+      "url": "https://www.masslive.com/redsox/2026/12/fenway-insider-submit-questions-for-masslives-chris-cotillo.html"
+    },
+    {
+      "category": "Red Sox",
+      "description": "MLB owners have locked out players after the CBA expired, with a salary cap demand at the center of a dispute that could threaten the 2027 season.",
+      "published": "2026-12-02T05:01:00+00:00",
+      "title": "Owners want a cap, players say never: Here's what the MLB lockout means for fans and the future of baseball",
+      "url": "https://www.masslive.com/redsox/2026/12/mlbs-lockout-has-begun-what-to-expect-from-here-sean-mcadam.html"
+    },
+    {
+      "category": "Red Sox",
+      "description": "The Red Sox traded declining outfielder Jarren Duran to the Padres for three prospects, ending a tenure marked by a dramatic fall from 2024 All-Star form and ongoing clashes with fans.",
+      "published": "2026-12-02T02:11:20+00:00",
+      "title": "The Red Sox traded Jarren Duran for 3 prospects — here's why the return package was almost beside the point",
+      "url": "https://www.masslive.com/redsox/2026/12/jarren-durans-time-in-boston-was-up-on-tuesday-it-finally-came-to-an-end-sean-mcadam.html"
+    },
+    {
+      "category": "Red Sox",
+      "description": "After years of speculation, it finally happened: The Red Sox have traded Jarren Duran to the Padres, according to multiple sources.",
+      "published": "2026-12-02T00:54:08+00:00",
+      "title": "Red Sox trade Jarren Duran to Padres for three prospects",
+      "url": "https://www.masslive.com/redsox/2026/12/red-sox-trade-jarren-duran-to-padres-for-three-prospects.html"
+    },
+    {
+      "category": "Red Sox",
       "description": "Facing a midnight deadline to get all free agent deals done, the Red Sox struck a one-year deal with a veteran who has local ties Tuesday morning.",
       "published": "2026-12-01T14:18:12+00:00",
       "title": "Red Sox sign Aaron Civale to bolster pitching depth",
@@ -69,30 +111,9 @@
       "published": "2026-11-28T10:20:00+00:00",
       "title": "Triston Casas homers in first winter ball game after 19-month injury absence",
       "url": "https://www.masslive.com/redsox/2026/11/triston-casas-hits-grand-slam-in-first-game-in-19-months-starting-red-sox-comeback-bid-in-dr.html"
-    },
-    {
-      "category": "Red Sox",
-      "description": "A matchup with the lowly Chargers offers a quick, clear verdict on how much fight is left in the banged-up Patriots.",
-      "published": "2026-11-27T10:00:00+00:00",
-      "title": "Patriots face a defining moment against the Chargers | Matt Vautour",
-      "url": "https://www.masslive.com/sports/2026/11/sunday-will-reveal-a-lot-about-these-patriots.html"
-    },
-    {
-      "category": "Red Sox",
-      "description": "Patrick Sandoval had a disappointing tenure in a Red Sox uniform, but that didn’t stop him from landing a lucrative deal in free agency.",
-      "published": "2026-11-26T02:07:12+00:00",
-      "title": "Patrick Sandoval lands $42M deal with Rockies after brief Red Sox run",
-      "url": "https://www.masslive.com/redsox/2026/11/red-sox-lefty-signs-with-rockies-lands-42m-deal-after-just-15-games-in-boston.html"
-    },
-    {
-      "category": "Red Sox",
-      "description": "It has been a busy 48 hours in baseball with Tarik Skubal, Freddy Peralta and others coming off the board. Are the Red Sox going to get back in on the free agent frenzy?",
-      "published": "2026-11-24T22:26:38+00:00",
-      "title": "Fenway Rundown: Will Red Sox join MLB's free agent frenzy?",
-      "url": "https://www.masslive.com/redsox/2026/11/will-the-red-sox-enter-mlbs-free-agent-frenzy-after-tarik-skubal-other-moves-the-fenway-rundown.html"
     }
   ],
-  "generated_at": "2026-12-01T16:21:36.506397+00:00",
+  "generated_at": "2026-12-02T13:59:13.197804+00:00",
   "source": "MassLive",
   "source_url": "https://www.masslive.com/redsox/"
 }

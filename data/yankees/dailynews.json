@@ -2,6 +2,20 @@
   "articles": [
     {
       "category": "Yankees",
+      "description": "With the baseball world shut down, what have the Yankees done this offseason, and what...",
+      "published": "2026-12-02T13:00:14+00:00",
+      "title": "Where do the Yankees stand with MLB owners’ lockout in effect?",
+      "url": "https://www.nydailynews.com/2026/12/02/yankees-lockout-mlb-hal-steinbrenner-trades-luis-arraez/"
+    },
+    {
+      "category": "Yankees",
+      "description": "The pact comes with an invite to major league spring training and will pay Robles...",
+      "published": "2026-12-02T00:09:55+00:00",
+      "title": "Yankees agree to minor league deal with Victor Robles, add outfield depth: source",
+      "url": "https://www.nydailynews.com/2026/12/01/yankees-agree-to-minor-league-deal-with-victor-robles-add-outfield-depth-source/"
+    },
+    {
+      "category": "Yankees",
       "description": "DeHart spent the last two seasons serving as the Yankees' director of hitting, a player...",
       "published": "2026-12-01T15:27:45+00:00",
       "title": "Yankees promote Jarret DeHart to senior hitting director as coaching search continues: source",
@@ -125,23 +139,9 @@
       "published": "2026-11-18T00:10:38+00:00",
       "title": "Yankees protect Carlos Lagrange, 2 others with 40-man roster additions",
       "url": "https://www.nydailynews.com/2026/11/17/yankees-protect-carlos-lagrange-rule-5-draft-40-man-roster/"
-    },
-    {
-      "category": "Yankees",
-      "description": "The Yankees can rest easy knowing that they have their closer locked in for 2027.",
-      "published": "2026-11-17T21:41:24+00:00",
-      "title": "Closer David Bednar accepts record-setting qualifying offer from Yankees: sources",
-      "url": "https://www.nydailynews.com/2026/11/17/closer-david-bednar-accepts-record-setting-qualifying-offer-from-yankees-sources/"
-    },
-    {
-      "category": "Yankees",
-      "description": "Brett Gardner, a member of the Yankees’ 2009 championship team and one of the most...",
-      "published": "2026-11-16T19:18:37+00:00",
-      "title": "Yankees’ Brett Gardner among the first-time candidates on 2027 Hall of Fame ballot",
-      "url": "https://www.nydailynews.com/2026/11/16/yankees-brett-gardner-2027-hall-of-fame-ballot-buster-poster-jon-lester/"
     }
   ],
-  "generated_at": "2026-12-01T16:21:36.815759+00:00",
+  "generated_at": "2026-12-02T13:59:13.597891+00:00",
   "source": "New York Daily News",
   "source_url": "https://www.nydailynews.com/sports/mlb/new-york-yankees/"
 }

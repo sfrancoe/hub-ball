@@ -2,10 +2,31 @@
   "articles": [
     {
       "category": "Rangers",
+      "description": "Welcome to our podcast, SportsDay Insider, hosted by The Dallas Morning News sportswriters Kevin Sherrington and Evan Grant. Hear their expert analysis, hot takes and humor about the things you’d ...",
+      "published": "2026-12-02T04:00:00+00:00",
+      "title": "Podcast: Potential Cowboys coaches, new Rangers, and Texas Tech, Texas CFP picks",
+      "url": "https://www.dallasnews.com/sports/cowboys/article/podcast-cowboys-coaches-rangers-cfp-picks-texas-22559721.php"
+    },
+    {
+      "category": "Rangers",
+      "description": "Evan Grant looks at what's keeping the MLB owners and players apart: Salary cap/floor, private equity and more.",
+      "published": "2026-12-01T16:00:00+00:00",
+      "title": "The MLB lockout is on: What it could mean for the Rangers, the fans and the 2027 season",
+      "url": "https://www.dallasnews.com/sports/rangers/article/texas-rangers-mlb-lockout-salary-cap-players-22558629.php"
+    },
+    {
+      "category": "Rangers",
       "description": "After spending last season with the Rays, the free-agent acquisition will look to fill an area of need for the Rangers.",
       "published": "2026-11-29T16:00:00+00:00",
       "title": "Who is Cedric Mullins? 5 things to know about the new Texas Rangers center fielder",
       "url": "https://www.dallasnews.com/sports/rangers/article/cedric-mullins-texas-rangers-mlb-free-agency-22555922.php"
+    },
+    {
+      "category": "Rangers",
+      "description": "There are pros and cons to shifting the Vandy Boys to the bullpen, which Chris Young presented as an option Tuesday.",
+      "published": "2026-12-01T15:08:00+00:00",
+      "title": "Could Leiter, Rocker shift to bullpen? Imanaga signing gives Rangers something to think about",
+      "url": "https://www.dallasnews.com/sports/rangers/article/texas-rangers-bullpen-jack-leiter-kumar-rocker-22557044.php"
     },
     {
       "category": "Rangers",
@@ -41,23 +62,9 @@
       "published": "2026-11-24T14:22:00+00:00",
       "title": "Rangers' 2027 promotional schedule highlighted by Post Malone bobblehead, other giveaways",
       "url": "https://www.dallasnews.com/sports/rangers/article/rangers-2027-promotional-schedule-includes-post-22548629.php"
-    },
-    {
-      "category": "Rangers",
-      "description": "The 27-year-old Gore was the club’s most durable starter after Texas acquired him from Washington last season.",
-      "published": "2026-11-17T15:02:00+00:00",
-      "title": "Rangers taking calls about MacKenzie Gore, but potential trade would come with complications",
-      "url": "https://www.dallasnews.com/sports/rangers/article/texas-rangers-mackenzie-gore-trade-22536201.php"
-    },
-    {
-      "category": "Rangers",
-      "description": "Josh Boyd helped Texas establish a stronger presence in Asia and is taking over Pacific Rim scouting efforts for San Diego.",
-      "published": "2026-11-17T16:00:00+00:00",
-      "title": "Key member of Rangers front office departs for Padres following recent promotion",
-      "url": "https://www.dallasnews.com/sports/rangers/article/josh-boyd-rangers-front-office-asia-padres-22536560.php"
     }
   ],
-  "generated_at": "2026-12-01T16:21:56.430297+00:00",
+  "generated_at": "2026-12-02T13:59:50.009015+00:00",
   "source": "Dallas Morning News",
   "source_url": "https://www.dallasnews.com/sports/rangers/"
 }

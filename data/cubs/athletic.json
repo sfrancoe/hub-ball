@@ -2,6 +2,13 @@
   "articles": [
     {
       "category": "Cubs",
+      "description": "With MLB locked out, the Cubs and White Sox face a frozen winter after a banner year as owners chase a salary cap.",
+      "published": "2026-12-02T04:30:00+00:00",
+      "title": "In Chicago, home of the Cubs and White Sox, a baseball town prepares for a lockout",
+      "url": "https://www.nytimes.com/athletic/7829747/2026/12/02/mlb-lockout-chicago-cubs-white-sox-wrigleyville/"
+    },
+    {
+      "category": "Cubs",
       "description": "Teruaki Sato remembers when the Chicago Cubs opened the 2025 season in Japan against the Los Angeles Dodgers. Sato’s former team, the Hanshin Tigers, played exhibition games against both teams, with ...",
       "published": "2026-12-01T02:03:00+00:00",
       "title": "Slugger Teruaki Sato and the Chicago Cubs is a union years in the making",
@@ -9,8 +16,29 @@
     },
     {
       "category": "Cubs",
+      "description": "The lockout is here. Until baseball reopens, whenever that might be, there can be no more free-agent deals or trades. The Chicago Cubs were one of the more active teams ahead of the lockout, moving ...",
+      "published": "2026-12-02T04:30:00+00:00",
+      "title": "The lockout is here. Here’s what the Cubs have done so far — and what still remains",
+      "url": "https://www.nytimes.com/athletic/7829065/2026/12/02/chicago-cubs-mlb-lockout-free-agency/"
+    },
+    {
+      "category": "Cubs",
+      "description": "The Cubs believe their pitching coaches and an elite defense can help the 29-year-old Rogers reach a new level on the mound.",
+      "published": "2026-12-02T04:00:00+00:00",
+      "title": "Cubs, Trevor Rogers begin partnership: ‘Nice to meet you; talk when the lockout’s over’",
+      "url": "https://www.nytimes.com/athletic/7829539/2026/12/02/cubs-trevor-rogers-free-agent-lockout/"
+    },
+    {
+      "category": "Cubs",
+      "description": "Hiromi Itoh, 29, agreed to a deal with the Chicago Cubs over the weekend. Chung Sung-Jun / The Chicago Cubs’ investment in Japan over the last six years has consistently borne fruit for the ...",
+      "published": "2026-12-01T13:32:00+00:00",
+      "title": "In Hiromi Itoh, Cubs again see opportunity emerging from NPB",
+      "url": "https://www.nytimes.com/athletic/7821626/2026/12/01/hiromi-itoh-cubs-npb-japan/"
+    },
+    {
+      "category": "Cubs",
       "description": "Adding Teruaki Sato and Trevor Rogers is a good start, but the Cubs still have significant roster holes to fill as a lockout looms.",
-      "published": "2026-12-01T02:29:00+00:00",
+      "published": "2026-12-01T07:14:00+00:00",
       "title": "Craig Counsell addresses the Cubs’ spending spree, the Brewers’ win and the looming lockout",
       "url": "https://www.nytimes.com/athletic/7826727/2026/12/01/cubs-offseason-spending-brewers-mlb-lockout/"
     },
@@ -37,41 +65,13 @@
     },
     {
       "category": "Cubs",
-      "description": "Michael Busch finished the season with 20 home runs and 77 RBIs. Tanner Pearson / Getty Images In a two-way performance backed by National League MVP Pete Crow-Armstrong, the Chicago Cubs won the team ...",
-      "published": "2026-11-19T02:32:00+00:00",
-      "title": "The Cubs are focused on their pitching issues. But they haven’t forgotten their lineup",
-      "url": "https://www.nytimes.com/athletic/7792647/2026/11/19/cubs-lineup-offseason-needs/"
-    },
-    {
-      "category": "Cubs",
       "description": "Cubs chairman Tom Ricketts gives wide latitude to his baseball operations department, and that big-picture approach has helped the club make nine-figure investments in Crow-Armstrong, Gold Glove ...",
       "published": "2026-11-26T04:00:00+00:00",
       "title": "Cubs get aggressive landing Teruaki Sato, Trevor Rogers. Here’s what it means moving forward",
       "url": "https://www.nytimes.com/athletic/7811971/2026/11/26/cubs-teruaki-sato-trevor-rogers-mlb-offseason/"
-    },
-    {
-      "category": "Cubs",
-      "description": "Even with big additions, the Cubs still probably need to acquire two more proven starting pitchers to create necessary depth.",
-      "published": "2026-11-24T16:09:00+00:00",
-      "title": "Cubs won’t stop bolstering rotation after closing Trevor Rogers’ 5-year, $120M deal",
-      "url": "https://www.nytimes.com/athletic/7810430/2026/11/24/cubs-mlb-free-agency-trevor-rogers-starting-pitching/"
-    },
-    {
-      "category": "Cubs",
-      "description": "With a Dec. 1 signing deadline fast approaching, the Chicago Cubs have remained in the mix for left-handed slugger Teruaki Sato and right-handed pitcher Kaima Taira, according to league sources who ...",
-      "published": "2026-11-22T16:00:00+00:00",
-      "title": "In mix for Teruaki Sato and Kaima Taira, Cubs continue to pursue talent from Japan: Sources",
-      "url": "https://www.nytimes.com/athletic/7807278/2026/11/23/teruaki-sato-kaima-taira-cubs-mlb-offseason/"
-    },
-    {
-      "category": "Cubs",
-      "description": "Pete Crow-Armstrong was named the National League MVP on Thursday night. Michael Reaves / Getty Images With a lockout looming, the Chicago Cubs should not take it for granted that they have one of the ...",
-      "published": "2026-11-16T02:32:00+00:00",
-      "title": "Pete Crow-Armstrong still wants more. Can the Cubs help him get there?",
-      "url": "https://www.nytimes.com/athletic/7784928/2026/11/16/pete-crow-armstrong-mvp-season-cubs-2027/"
     }
   ],
-  "generated_at": "2026-12-01T16:21:58.530122+00:00",
+  "generated_at": "2026-12-02T13:59:55.046927+00:00",
   "source": "The Athletic",
   "source_url": "https://www.nytimes.com/athletic/mlb/team/cubs/"
 }
