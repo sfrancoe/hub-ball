@@ -1,36 +1,22 @@
 {
-  "generated_at": "2026-12-01T08:15:02.686259+00:00",
+  "generated_at": "2026-12-02T08:30:02.562240+00:00",
   "source": "X",
   "source_kind": "syndication-lab",
   "source_url": "https://x.com/whitesox",
   "team_id": "4",
   "sport": "mlb",
-  "likes_as_of": "2026-12-01T08:15:02.686259+00:00",
+  "likes_as_of": "2026-12-02T08:30:02.562240+00:00",
   "recent": [
     {
-      "id": "2127514657191588054",
-      "text": "Nick Martinez leads by example https://t.co/WzjEaTOeY5",
-      "url": "https://x.com/whitesox/status/2127514657191588054",
-      "published": "2026-11-30T21:26:36+00:00",
-      "likes": 611,
+      "id": "2127894427616043115",
+      "text": "The Chicago White Sox have acquired minor-league left-handed pitcher Garrett Brewer from the Colorado Rockies in exchange for outfielder Rikuu Nishida.",
+      "url": "https://x.com/whitesox/status/2127894427616043115",
+      "published": "2026-12-01T22:35:40+00:00",
+      "likes": 1090,
       "author": "Chicago White Sox",
       "handle": "whitesox",
       "avatar": "https://pbs.twimg.com/profile_images/2111134500121960448/C_EBwZBI_normal.jpg",
-      "media": "https://pbs.twimg.com/amplify_video_thumb/2127513648096542722/img/EK5XCi53SL0x8tIH.jpg",
-      "quoted_text": "adding an All-Star to the rotation 😮‍💨 https://t.co/9r8u2yV6RM",
-      "quoted_author": "Chicago White Sox",
-      "quoted_handle": "whitesox"
-    },
-    {
-      "id": "2127490927165857851",
-      "text": "adding an All-Star to the rotation 😮‍💨 https://t.co/9r8u2yV6RM",
-      "url": "https://x.com/whitesox/status/2127490927165857851",
-      "published": "2026-11-30T19:52:18+00:00",
-      "likes": 2056,
-      "author": "Chicago White Sox",
-      "handle": "whitesox",
-      "avatar": "https://pbs.twimg.com/profile_images/2111134500121960448/C_EBwZBI_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HYZduPKXgAAfpR-.jpg",
+      "media": "",
       "quoted_text": "",
       "quoted_author": "",
       "quoted_handle": ""
@@ -38,32 +24,18 @@
   ],
   "popular": [
     {
-      "id": "2127490927165857851",
-      "text": "adding an All-Star to the rotation 😮‍💨 https://t.co/9r8u2yV6RM",
-      "url": "https://x.com/whitesox/status/2127490927165857851",
-      "published": "2026-11-30T19:52:18+00:00",
-      "likes": 2056,
+      "id": "2127894427616043115",
+      "text": "The Chicago White Sox have acquired minor-league left-handed pitcher Garrett Brewer from the Colorado Rockies in exchange for outfielder Rikuu Nishida.",
+      "url": "https://x.com/whitesox/status/2127894427616043115",
+      "published": "2026-12-01T22:35:40+00:00",
+      "likes": 1090,
       "author": "Chicago White Sox",
       "handle": "whitesox",
       "avatar": "https://pbs.twimg.com/profile_images/2111134500121960448/C_EBwZBI_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HYZduPKXgAAfpR-.jpg",
+      "media": "",
       "quoted_text": "",
       "quoted_author": "",
       "quoted_handle": ""
-    },
-    {
-      "id": "2127514657191588054",
-      "text": "Nick Martinez leads by example https://t.co/WzjEaTOeY5",
-      "url": "https://x.com/whitesox/status/2127514657191588054",
-      "published": "2026-11-30T21:26:36+00:00",
-      "likes": 611,
-      "author": "Chicago White Sox",
-      "handle": "whitesox",
-      "avatar": "https://pbs.twimg.com/profile_images/2111134500121960448/C_EBwZBI_normal.jpg",
-      "media": "https://pbs.twimg.com/amplify_video_thumb/2127513648096542722/img/EK5XCi53SL0x8tIH.jpg",
-      "quoted_text": "adding an All-Star to the rotation 😮‍💨 https://t.co/9r8u2yV6RM",
-      "quoted_author": "Chicago White Sox",
-      "quoted_handle": "whitesox"
     }
   ]
 }
