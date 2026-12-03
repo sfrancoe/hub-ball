@@ -13,15 +13,14 @@ struct LabPadWorkspace: View {
     @AppStorage("lab.favoriteTeams") private var favorites = ""
     @State private var columns = NavigationSplitViewVisibility.detailOnly
     @State private var compactColumn = NavigationSplitViewColumn.detail
-    @State private var expandedWindow = false
-    @State private var showingTeams = false
+    @State private var isLandscape = false
     @State private var selectedGame: NBAGame?
     @State private var selectedPlayer: LabPlayerSelection?
     @State private var reportedSession: NBASession?
     @State private var reportedPage: String?
     private var palette: LabPadPalette { LabPadPalette() }
     private var title: String { page == "games" ? "Calendar" : NBAPage(rawValue: page)?.title ?? "Home" }
-    private var usesSectionBar: Bool { columns == .detailOnly }
+    private var usesSectionBar: Bool { !isLandscape || columns == .detailOnly }
     private var savedTeams: [NBATeam] {
         LabSport.allCases.flatMap(\.teams).filter { LabFavorites.contains($0, stored: favorites) }
             .sorted { $0.fullName < $1.fullName }
@@ -29,6 +28,7 @@ struct LabPadWorkspace: View {
     private var observed: Date? {
         switch page {
         case "stats": session.teamLeaders.updated
+        case "fantasy": session.fantasy.updated
         case "standings": session.standings.updated
         case "news": session.news.updated
         case "social": session.social.updated
@@ -40,34 +40,23 @@ struct LabPadWorkspace: View {
         GeometryReader { window in
             VStack(spacing: 0) {
                 leagueBar(width: window.size.width)
-                navigation
+                navigation(viewport: window.size)
             }
-            .allowsHitTesting(!showingTeams)
-            .accessibilityHidden(showingTeams)
-            .overlay {
-                if showingTeams { teamMenu(in: window.size) }
-            }
+            .background { TeamAmbientBackground(team: session.team, viewport: window.size) }
+            .coordinateSpace(name: "hubPadWindow")
             .tint(palette.accent)
             .foregroundStyle(palette.ink)
             .font(.body)
-            .onGeometryChange(for: Bool.self) { $0.size.width >= 1170 } action: { wide in
-                guard expandedWindow != wide else { return }
-                expandedWindow = wide
-                columns = wide && !typeSize.usesExpandedReadingLayout ? .all : .detailOnly
+            .background { LabPadSceneOrientation(isLandscape: $isLandscape) }
+            .onChange(of: isLandscape && window.size.width >= 1170 && !typeSize.usesExpandedReadingLayout,
+                      initial: true) { _, prefersSidebar in
+                columns = prefersSidebar ? .all : .detailOnly
             }
-            .onAppear {
-                expandedWindow = window.size.width >= 1170
-                columns = expandedWindow && !typeSize.usesExpandedReadingLayout ? .all : .detailOnly
-                reportVisibility()
-            }
+            .onAppear { reportVisibility() }
             .onChange(of: page) { _, _ in
-                showingTeams = false
                 selectedPlayer = nil
                 selectedGame = nil
                 reportVisibility()
-            }
-            .onChange(of: typeSize) { _, size in
-                columns = expandedWindow && !size.usesExpandedReadingLayout ? .all : .detailOnly
             }
             .onChange(of: session.team) { _, _ in
                 selectedPlayer = nil; selectedGame = nil
@@ -85,41 +74,55 @@ struct LabPadWorkspace: View {
         .accessibilityIdentifier("lab.pad.workspace")
     }
 
-    private func teamMenu(in size: CGSize) -> some View {
-        ZStack {
-            Color.black.opacity(0.34).ignoresSafeArea()
-                .onTapGesture { showingTeams = false }
-                .accessibilityHidden(true)
-            LabPadTeamMenu(sport: session.sport, teamID: session.team.id,
-                           width: size.width - 28, availableHeight: size.height - 28,
-                           close: { showingTeams = false }, select: { choice in
-                showingTeams = false
-                teamID = choice
-            })
+    @ViewBuilder private func navigation(viewport: CGSize) -> some View {
+        if isLandscape {
+            NavigationSplitView(columnVisibility: $columns, preferredCompactColumn: $compactColumn) {
+                sidebar.navigationSplitViewColumnWidth(min: 220, ideal: 240, max: 280)
+            } detail: {
+                detail(viewport: viewport)
+            }
+            .navigationSplitViewStyle(.balanced)
+        } else {
+            detail(viewport: viewport)
         }
     }
 
-    private var navigation: some View {
-        NavigationSplitView(columnVisibility: $columns, preferredCompactColumn: $compactColumn) {
-            sidebar
-                .navigationSplitViewColumnWidth(min: 220, ideal: 240, max: 280)
-        } detail: {
-            NavigationStack {
-                GeometryReader { geometry in
-                    let standardInset: CGFloat = geometry.size.width < 540 ? 14 : geometry.size.width < 760 ? 22 : 32
-                    let inset = page == "today" && geometry.size.width >= 760
-                        ? min(standardInset, max(16, (geometry.size.width - 760) / 6)) : standardInset
-                    let width = max(0, min(1120, geometry.size.width - inset * 2))
-                    VStack(spacing: 0) {
-                        if usesSectionBar {
-                            sectionBar(width: geometry.size.width)
-                        }
+    private func detail(viewport: CGSize) -> some View {
+        NavigationStack {
+            GeometryReader { geometry in
+                let standardInset: CGFloat = geometry.size.width < 540 ? 14 : geometry.size.width < 760 ? 22 : 32
+                let inset = page == "today" && geometry.size.width >= 760
+                    ? min(standardInset, max(16, (geometry.size.width - 760) / 6)) : standardInset
+                let width = max(0, min(1120, geometry.size.width - inset * 2))
+                VStack(spacing: 0) {
+                    if usesSectionBar {
+                        sectionBar(width: geometry.size.width, canShowSidebar: isLandscape && viewport.width >= 1170)
+                    }
+                    let picker = LabPadTeamPicker(team: session.team, teamID: $teamID, availableSize: geometry.size)
+                    if page == "social" && !NBASocial.opensTeamOnX {
+                        LabPadSocial(session: session, width: width, teamPicker: picker)
+                            .id(session.team.logoAssetName)
+                            .frame(maxWidth: width)
+                            .padding(.horizontal, inset)
+                            .padding(.vertical, 8)
+                            .frame(maxWidth: .infinity)
+                    } else if page == "news" {
+                        LabPadNews(session: session, width: width, teamPicker: picker)
+                            .id(session.team.logoAssetName)
+                            .frame(maxWidth: width)
+                            .padding(.horizontal, inset)
+                            .padding(.vertical, 8)
+                            .frame(maxWidth: .infinity)
+                    } else {
                         ScrollView {
-                            pageContent(width: width, height: geometry.size.height)
+                            VStack(alignment: .leading, spacing: 14) {
+                                if page != "today" && page != "standings" && page != "fantasy" { picker }
+                                pageContent(width: width, height: geometry.size.height, teamPicker: picker)
+                            }
                                 .id(session.team.logoAssetName)
                                 .frame(maxWidth: width, alignment: .leading)
                                 .padding(.horizontal, inset)
-                                .padding(.top, page == "today" ? 10 : (geometry.size.width < 540 ? 14 : 22))
+                                .padding(.top, ["today", "standings"].contains(page) ? 10 : (geometry.size.width < 540 ? 14 : 22))
                                 .padding(.bottom, 30)
                                 .frame(maxWidth: .infinity, alignment: .top)
                         }
@@ -127,23 +130,23 @@ struct LabPadWorkspace: View {
                         .id(page)
                         .accessibilityIdentifier("lab.pad.content")
                     }
-                    .background(palette.background)
-                    .environment(\.hubContentWidth, width)
                 }
-                .navigationTitle(usesSectionBar || page == "today" ? "" : title)
-                .navigationBarTitleDisplayMode(.inline)
-                .toolbar(usesSectionBar || page == "today" ? .hidden : .visible, for: .navigationBar)
-                .toolbarBackground(palette.background, for: .navigationBar)
-                .toolbarBackground(.visible, for: .navigationBar)
+                .background { TeamAmbientBackground(team: session.team, viewport: viewport) }
+                .monospacedDigit()
+                .environment(\.hubContentWidth, width)
             }
-            .inspector(isPresented: Binding(get: { selectedPlayer != nil }, set: { if !$0 { selectedPlayer = nil } })) {
-                if let selectedPlayer {
-                    LabPlayerProfileView(selection: selectedPlayer, session: session)
-                        .inspectorColumnWidth(min: 320, ideal: 400, max: 520)
-                }
+            .navigationTitle(usesSectionBar || page == "today" ? "" : title)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar(usesSectionBar || page == "today" ? .hidden : .visible, for: .navigationBar)
+            .toolbarBackground(palette.background, for: .navigationBar)
+            .toolbarBackground(.visible, for: .navigationBar)
+        }
+        .inspector(isPresented: Binding(get: { selectedPlayer != nil }, set: { if !$0 { selectedPlayer = nil } })) {
+            if let selectedPlayer {
+                LabPlayerProfileView(selection: selectedPlayer, session: session)
+                    .inspectorColumnWidth(min: 320, ideal: 400, max: 520)
             }
         }
-        .navigationSplitViewStyle(.balanced)
     }
 
     private func leagueBar(width: CGFloat) -> some View {
@@ -172,9 +175,11 @@ struct LabPadWorkspace: View {
                     }
                     .padding(.vertical, 6)
                     .frame(maxWidth: .infinity, minHeight: 54)
-                    .background(selected ? palette.raised : palette.panel, in: RoundedRectangle(cornerRadius: 10))
-                    .overlay(alignment: .bottom) {
-                        if selected { Capsule().fill(palette.accent).frame(height: 2).padding(.horizontal, 12) }
+                    .background(.white.opacity(selected ? 0.16 : 0.06), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    .overlay {
+                        RoundedRectangle(cornerRadius: 12, style: .continuous)
+                            .strokeBorder(.white.opacity(selected ? 0.22 : 0.10))
+                            .allowsHitTesting(false)
                     }
                     .contentShape(RoundedRectangle(cornerRadius: 10))
                 }
@@ -186,7 +191,6 @@ struct LabPadWorkspace: View {
         }
         .padding(.horizontal, barInset(width))
         .padding(.vertical, 8)
-        .background(palette.background)
         .overlay(alignment: .bottom) { Rectangle().fill(palette.line).frame(height: 1).accessibilityHidden(true) }
     }
 
@@ -205,12 +209,12 @@ struct LabPadWorkspace: View {
             .listRowBackground(Color.clear)
 
             Section("\(session.team.name) · \(session.sport.rawValue)") {
-                ForEach(NBAPage.allCases) { item in
+                ForEach(NBAPage.available(for: session.sport)) { item in
                     Button {
                         page = item.rawValue
                         compactColumn = .detail
                     } label: {
-                        Label(item == .games ? "Calendar" : item.title, systemImage: item.icon)
+                        Label(item == .games ? "Calendar" : item.title, systemImage: item == .stats ? "chart.bar.fill" : item.icon)
                             .fontWeight(page == item.rawValue ? .semibold : .regular)
                             .foregroundStyle(page == item.rawValue ? palette.accent : palette.ink)
                             .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
@@ -241,6 +245,7 @@ struct LabPadWorkspace: View {
                 }
             }
         }
+        .accessibilityIdentifier("lab.pad.sidebar")
         .listStyle(.sidebar)
         .scrollContentBackground(.hidden)
         .background(palette.sidebar)
@@ -254,11 +259,11 @@ struct LabPadWorkspace: View {
         }
     }
 
-    private func sectionBar(width: CGFloat) -> some View {
+    private func sectionBar(width: CGFloat, canShowSidebar: Bool) -> some View {
         HStack(spacing: width < 560 ? 6 : 12) {
             compactNavigation.frame(maxWidth: .infinity, alignment: .leading)
             HStack(spacing: 0) {
-                if expandedWindow {
+                if canShowSidebar {
                     Button {
                         columns = .all
                     } label: {
@@ -273,6 +278,7 @@ struct LabPadWorkspace: View {
         }
         .padding(.horizontal, barInset(width))
         .padding(.vertical, 6)
+        .background(.ultraThinMaterial)
         .overlay(alignment: .bottom) { Rectangle().fill(palette.line).frame(height: 1).accessibilityHidden(true) }
     }
 
@@ -282,7 +288,7 @@ struct LabPadWorkspace: View {
         } else {
             ViewThatFits(in: .horizontal) {
                 HStack(spacing: 6) {
-                    ForEach(NBAPage.allCases) { item in
+                    ForEach(NBAPage.available(for: session.sport)) { item in
                         sectionButton(item)
                     }
                 }
@@ -293,8 +299,8 @@ struct LabPadWorkspace: View {
     }
     private var sectionMenu: some View {
         Menu {
-            ForEach(NBAPage.allCases) { item in
-                Button(item == .games ? "Calendar" : item.title, systemImage: item.icon) { page = item.rawValue }
+            ForEach(NBAPage.available(for: session.sport)) { item in
+                Button(item == .games ? "Calendar" : item.title, systemImage: item == .stats ? "chart.bar.fill" : item.icon) { page = item.rawValue }
                     .accessibilityAddTraits(page == item.rawValue ? .isSelected : [])
             }
         } label: {
@@ -306,11 +312,12 @@ struct LabPadWorkspace: View {
     }
     private func sectionButton(_ item: NBAPage) -> some View {
         Button { page = item.rawValue } label: {
-            Label(item == .games ? "Calendar" : item == .social ? "X" : item.title, systemImage: item.icon)
+            Label(item == .games ? "Calendar" : item == .social ? "X" : item.title, systemImage: item == .stats ? "chart.bar.fill" : item.icon)
                 .font(.subheadline.weight(page == item.rawValue ? .semibold : .regular))
-                .fixedSize().padding(.horizontal, 12).frame(minHeight: 44)
-                .foregroundStyle(page == item.rawValue ? palette.accent : palette.secondary)
-                .background(page == item.rawValue ? palette.accent.opacity(0.12) : .clear, in: RoundedRectangle(cornerRadius: 10))
+                .symbolRenderingMode(.hierarchical)
+                .fixedSize().padding(.horizontal, session.sport == .nfl ? 7 : 12).frame(minHeight: 44)
+                .foregroundStyle(page == item.rawValue ? palette.ink : palette.secondary)
+                .background(page == item.rawValue ? Color.white.opacity(0.14) : .clear, in: Capsule())
         }.buttonStyle(.plain)
             .accessibilityLabel(item == .games ? "Calendar" : item.title)
             .accessibilityAddTraits(page == item.rawValue ? .isSelected : [])
@@ -330,17 +337,16 @@ struct LabPadWorkspace: View {
         }.accessibilityLabel("Settings").accessibilityIdentifier("\(session.sport.key).pad.settings")
     }
 
-    @ViewBuilder private func pageContent(width: CGFloat, height: CGFloat) -> some View {
+    @ViewBuilder private func pageContent(width: CGFloat, height: CGFloat, teamPicker: LabPadTeamPicker) -> some View {
         switch page {
-        case "today": LabPadHome(session: session, width: width, chooseTeam: { showingTeams = true },
+        case "today": LabPadHome(session: session, width: width, teamPicker: teamPicker,
                                  openGame: { selectedGame = $0 }, openPlayer: { selectedPlayer = $0 }, navigate: { page = $0 })
         case "stats": LabPadStats(session: session, width: width, openPlayer: { selectedPlayer = $0 })
-        case "standings": LabPadStandings(session: session, width: width)
+        case "fantasy": NFLFantasyView(session: session, teamID: $teamID, tabletSize: CGSize(width: width, height: height))
+        case "standings": LabPadStandings(session: session, width: width, teamPicker: teamPicker)
         case "games": LabPadCalendar(session: session, width: width, height: height, open: { selectedGame = $0 })
-        case "news": LabPadNews(session: session, width: width)
-        default:
-            if NBASocial.opensTeamOnX { TeamXLink(team: session.team) }
-            else { LabPadSocial(session: session, width: width) }
+        case "news": LabPadNews(session: session, width: width, teamPicker: teamPicker)
+        default: TeamXLink(team: session.team)
         }
     }
     private func selectTeam(_ sport: LabSport, _ id: String) {
@@ -369,61 +375,59 @@ struct LabPadWorkspace: View {
     }
 }
 
-struct LabPadHomePanelHeader: View {
-    let title: String
-    let identifier: String
-    static let minimumHeight: CGFloat = 33
+// Use the hosting scene's orientation even when the keyboard or a resized window
+// makes the available content wider than it is tall.
+private struct LabPadSceneOrientation: UIViewRepresentable {
+    @Binding var isLandscape: Bool
 
-    var body: some View {
-        VStack(spacing: 0) {
-            Text(title)
-                .multilineTextAlignment(.center)
-                .labPadHomeHeader()
-                .accessibilityAddTraits(.isHeader)
-                .accessibilityIdentifier(identifier)
-            Rectangle().fill(LabPadPalette().line).frame(height: 1).accessibilityHidden(true)
+    func makeUIView(context: Context) -> OrientationView {
+        let view = OrientationView()
+        view.isUserInteractionEnabled = false
+        view.onChange = { isLandscape = $0 }
+        return view
+    }
+
+    func updateUIView(_ view: OrientationView, context: Context) {}
+
+    final class OrientationView: UIView {
+        var onChange: ((Bool) -> Void)?
+        private var observation: NSKeyValueObservation?
+
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            observation = window?.windowScene?.observe(\.effectiveGeometry, options: [.initial, .new]) { [weak self] _, _ in
+                Task { @MainActor in
+                    guard let self, let scene = self.window?.windowScene else { return }
+                    self.onChange?(scene.effectiveGeometry.interfaceOrientation.isLandscape)
+                }
+            }
         }
     }
 }
 
 struct LabPadPalette {
-    let background = Color(hubHex: "#0D1723")
-    let sidebar = Color(hubHex: "#101C2A")
-    let panel = Color(hubHex: "#152333")
-    let panelHeader = Color(hubHex: "#304961")
-    let raised = Color(hubHex: "#1D3043")
-    let ink = AppColor.bone
-    let secondary = AppColor.boneDim
-    let line = Color(hubHex: "#2B4055")
-    let accent = Color(hubHex: "#F4BB6B")
+    let background = HubBallTheme.canvasBackground
+    let sidebar = HubBallTheme.canvasBackground
+    let panel = HubBallTheme.cardTint
+    let raised = HubBallTheme.elevatedSurface
+    let ink = HubBallTheme.textPrimary
+    let secondary = HubBallTheme.textSecondary
+    let line = HubBallTheme.subtleDivider
+    let accent = HubBallTheme.accentBlue
 }
 
-private struct LabPadPanel: ViewModifier {
-    var padding: CGFloat
-    func body(content: Content) -> some View {
-        let palette = LabPadPalette()
-        content.padding(padding).frame(maxWidth: .infinity, alignment: .leading)
-            .background(palette.panel, in: RoundedRectangle(cornerRadius: 16))
-            .overlay { RoundedRectangle(cornerRadius: 16).strokeBorder(palette.line, lineWidth: 1) }
-    }
-}
 extension View {
-    func labPadPanel(padding: CGFloat = 20) -> some View { modifier(LabPadPanel(padding: padding)) }
+    func labPadPanel(padding: CGFloat = 20) -> some View {
+        self.padding(padding).frame(maxWidth: .infinity, alignment: .leading).hubBallGlassCard()
+    }
 
     func labPadHomeHeader() -> some View {
-        let palette = LabPadPalette()
-        return font(.headline).foregroundStyle(palette.ink)
-            .padding(.horizontal, 12).padding(.vertical, 4)
-            .frame(maxWidth: .infinity, minHeight: LabPadHomePanelHeader.minimumHeight - 1)
-            .background(palette.panelHeader)
-    }
-
-    func labPadHomePanel() -> some View {
-        let palette = LabPadPalette()
-        let border = RoundedRectangle(cornerRadius: 10)
-        return background(palette.panel)
-            .clipShape(border)
-            .overlay { border.strokeBorder(palette.line).allowsHitTesting(false) }
+        font(.headline.weight(.semibold))
+            .foregroundStyle(HubBallTheme.textPrimary)
+            .padding(.horizontal, HubBallTheme.cardPaddingH)
+            .padding(.top, HubBallTheme.cardPaddingV)
+            .padding(.bottom, 10)
+            .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 

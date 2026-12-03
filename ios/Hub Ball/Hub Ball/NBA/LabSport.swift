@@ -107,6 +107,11 @@ nonisolated enum LabSport: String, CaseIterable, Codable, Sendable {
         }
         return specs.map { LabLeaderColumn(id: $0.0, short: $0.1, label: $0.2) }
     }
+    static let nbaPlayingTimeColumns = [
+        LabLeaderColumn(id: "gamesPlayed", short: "GP", label: "Games played"),
+        LabLeaderColumn(id: "avgMinutes", short: "MIN", label: "Minutes per game")
+    ]
+
     func tableLeaderColumns(_ side: LabLeaderSide) -> [LabLeaderColumn] {
         self == .nba ? leaderColumns(.offense) + leaderColumns(.defense) : leaderColumns(side)
     }

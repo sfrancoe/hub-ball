@@ -44,7 +44,7 @@ nonisolated struct LabPressProvider: Sendable {
     init(api: APIClient = .shared) { self.api = api }
 
     @concurrent func news(team: NBATeam, force: Bool) async throws -> [NBANewsItem] {
-        #if HUB_NBA_PROTOTYPE && DEBUG
+        #if DEBUG && (HUB_NBA_PROTOTYPE || (HUB_FOUR_SPORTS && targetEnvironment(simulator)))
         if ProcessInfo.processInfo.environment["NBA_UI_OFFLINE"] == "1" {
             let environment = ProcessInfo.processInfo.environment
             if let fixture = environment["LAB_UI_NEWS_FIXTURE"] {
@@ -74,7 +74,7 @@ nonisolated struct LabPressProvider: Sendable {
     }
 
     @concurrent func feed(configuration: LabNewsConfiguration, source: NBANewspaperSource, force: Bool) async throws -> [NBANewsItem] {
-        #if HUB_NBA_PROTOTYPE && DEBUG
+        #if DEBUG && (HUB_NBA_PROTOTYPE || (HUB_FOUR_SPORTS && targetEnvironment(simulator)))
         if ProcessInfo.processInfo.environment["NBA_UI_OFFLINE"] == "1" {
             let xml = ProcessInfo.processInfo.environment["LAB_UI_PRESS_FIXTURE"] ?? "<rss><channel/></rss>"
             return try Self.parse(Data(xml.utf8), configuration: configuration, source: source)
@@ -112,6 +112,24 @@ nonisolated struct LabPressProvider: Sendable {
 }
 
 nonisolated enum LabNewsContent {
+    static func publication(_ value: String, rss: Bool = false) -> (date: Date, dayOnly: Bool)? {
+        let raw = value.trimmingCharacters(in: .whitespacesAndNewlines)
+        if raw.count == 10 {
+            let day = ISO8601DateFormatter()
+            day.formatOptions = [.withFullDate]
+            day.timeZone = .gmt
+            guard let date = day.date(from: raw), day.string(from: date) == raw else { return nil }
+            return (date, true)
+        }
+        if rss {
+            let formatter = DateFormatter()
+            formatter.locale = Locale(identifier: "en_US_POSIX")
+            formatter.dateFormat = "EEE, dd MMM yyyy HH:mm:ss Z"
+            if let date = formatter.date(from: raw) { return (date, false) }
+        }
+        return NBAParse.date(raw).map { ($0, false) }
+    }
+
     static func text(_ value: String) -> String {
         var text = value.replacingOccurrences(of: "<[^>]*>", with: " ", options: .regularExpression)
         for (entity, replacement) in [("&nbsp;", " "), ("&quot;", "\""), ("&apos;", "'"), ("&#39;", "'"),
@@ -187,12 +205,11 @@ nonisolated private final class LabPressRSSParser: NSObject, XMLParserDelegate {
         // Google RSS descriptions repeat the title and masthead; they are not summaries.
         let summary = google ? "" : LabNewsContent.text(fields["description", default: ""])
         guard !title.isEmpty, configuration.matches(title + " " + summary + " " + (google ? "" : url.path)) else { return }
-        let formatter = DateFormatter(); formatter.locale = Locale(identifier: "en_US_POSIX")
-        formatter.dateFormat = "EEE, dd MMM yyyy HH:mm:ss Z"
-        guard let date = formatter.date(from: fields["pubDate", default: ""].trimmingCharacters(in: .whitespacesAndNewlines)) else { return }
+        guard let published = LabNewsContent.publication(fields["pubDate", default: ""], rss: true) else { return }
         var parts = URLComponents(url: url, resolvingAgainstBaseURL: false)!
         parts.scheme = "https"
         guard let secure = parts.url else { return }
-        items.append(NBANewsItem(id: LabNewsContent.identity(secure), headline: title, source: source.name, date: date, url: secure, summary: summary))
+        items.append(NBANewsItem(id: LabNewsContent.identity(secure), headline: title, source: source.name, date: published.date, url: secure,
+                                 summary: summary, publicationDateOnly: published.dayOnly))
     }
 }

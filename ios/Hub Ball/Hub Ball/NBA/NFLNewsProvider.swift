@@ -45,13 +45,11 @@ nonisolated final class NFLRSSParser: NSObject, XMLParserDelegate {
         let title = fields["title", default: ""].trimmingCharacters(in: .whitespacesAndNewlines)
         let link = fields["link", default: ""].trimmingCharacters(in: .whitespacesAndNewlines)
         let date = fields["pubDate", default: ""].trimmingCharacters(in: .whitespacesAndNewlines)
-        let formatter = DateFormatter(); formatter.locale = Locale(identifier: "en_US_POSIX")
-        formatter.dateFormat = "EEE, dd MMM yyyy HH:mm:ss Z"
         guard !title.isEmpty, let url = URL(string: link), ["http", "https"].contains(url.scheme),
               let actualHost = url.host, actualHost == host || actualHost.hasSuffix("." + host),
-              let published = formatter.date(from: date), seen.insert(link).inserted else { return }
+              let published = LabNewsContent.publication(date, rss: true), seen.insert(link).inserted else { return }
         var parts = URLComponents(url: url, resolvingAgainstBaseURL: false)!; parts.scheme = "https"
-        items.append(NBANewsItem(id: link, headline: LabNewsContent.text(title), source: source, date: published, url: parts.url!,
-                                summary: LabNewsContent.text(fields["description", default: ""])))
+        items.append(NBANewsItem(id: link, headline: LabNewsContent.text(title), source: source, date: published.date, url: parts.url!,
+                                summary: LabNewsContent.text(fields["description", default: ""]), publicationDateOnly: published.dayOnly))
     }
 }

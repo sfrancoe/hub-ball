@@ -352,8 +352,8 @@ struct NBAStandingsView: View {
             }.font(compactNFL ? .system(size: 12, weight: .bold) : .caption2.bold()).foregroundStyle(AppColor.boneDim).padding(.horizontal, 8).padding(.vertical, compactNFL ? 4 : 6)
             ForEach(Array(rows.enumerated()), id: \.element.id) { index, row in
                 let rank = divisionRanks ? index + 1 : row.rank
-                if session.sport == .nba && !divisionRanks && (row.rank == 7 || row.rank == 11) {
-                    Text(row.rank == 7 ? "PLAY-IN POSITIONS" : "OUTSIDE THE TOP 10")
+                if session.sport == .nba, !divisionRanks, let title = row.nbaConferenceDividerTitle {
+                    Text(title)
                         .font(.caption2.bold()).tracking(1).foregroundStyle(AppColor.boneMuted)
                         .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 12).padding(.vertical, 3)
                         .background(AppColor.night)

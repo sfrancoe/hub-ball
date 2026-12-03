@@ -233,8 +233,11 @@ import XCTest
             let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot()); shot.name = "shared-\(sport)-former-profile-\(large)"; shot.lifetime = .keepAlways; add(shot)
             app.buttons["Done"].tap()
             if sport == "nfl" {
-                app.segmentedControls["nfl.leaders.side"].buttons["Fantasy"].tap()
-                app.buttons["nfl.leaders.scope.2"].tap()
+                if app.buttons["nfl.pageMenu"].exists {
+                    app.buttons["nfl.pageMenu"].tap()
+                    app.buttons["nfl.page.fantasy"].tap()
+                } else { app.buttons["nfl.tab.fantasy"].tap() }
+                app.buttons["nfl.fantasy.scope.2"].tap()
                 let fantasy = app.buttons["nfl.fantasy.player.bdl-nfl-990000002"]
                 XCTAssertTrue(fantasy.waitForExistence(timeout: 20))
                 reveal(fantasy, in: app, sport: sport)
@@ -380,7 +383,10 @@ import XCTest
             let playoffShot = XCTAttachment(screenshot: XCUIScreen.main.screenshot()); playoffShot.name = "shared-\(sport)-career-playoffs-\(large)"; playoffShot.lifetime = .keepAlways; add(playoffShot)
             app.buttons["Done"].tap()
             if sport == "nfl" {
-                app.segmentedControls["nfl.leaders.side"].buttons["Fantasy"].tap()
+                if app.buttons["nfl.pageMenu"].exists {
+                    app.buttons["nfl.pageMenu"].tap()
+                    app.buttons["nfl.page.fantasy"].tap()
+                } else { app.buttons["nfl.tab.fantasy"].tap() }
                 let result = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "nfl.fantasy.player.")).firstMatch
                 XCTAssertTrue(result.waitForExistence(timeout: 20), "Prepared Fantasy results missing")
                 if !large {

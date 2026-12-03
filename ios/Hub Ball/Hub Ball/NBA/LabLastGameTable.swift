@@ -1,14 +1,18 @@
 import SwiftUI
 
 struct LabLastGameTable {
+    private static let playerLimit = 5
+
     let title: String
     let columns: [String]
     var rows: [Row]
+    var isTeamComparison = false
+    var spreadsStats = false
     var centersStats = false
     var fullColumnLabels: [String]? = nil
 
     func statLabel(_ index: Int) -> String {
-        fullColumnLabels?[index] ?? (columns[index] == "Pl TO" ? "Player turnovers" : columns[index])
+        fullColumnLabels?[index] ?? columns[index]
     }
 
     struct Row {
@@ -33,7 +37,7 @@ struct LabLastGameTable {
         var selected = Set<String>()
         var tables: [Self] = []
         func add(_ title: String, columns: [String], keys: [String], rank: [String], count: Int) {
-            let remaining = min(count, 3 - selected.count)
+            let remaining = min(count, playerLimit - selected.count)
             guard remaining > 0 else { return }
             let playersWithStats = players.compactMap { player -> (NBAPlayerLine, [Double])? in
                 guard !player.didNotPlay, !selected.contains(player.id) else { return nil }
@@ -50,23 +54,26 @@ struct LabLastGameTable {
             }
             guard !rows.isEmpty else { return }
             if let index = tables.firstIndex(where: { $0.title == title }) { tables[index].rows += rows }
-            else { tables.append(Self(title: title, columns: columns, rows: rows)) }
+            else { tables.append(Self(title: title, columns: columns, rows: rows, spreadsStats: sport == .nba)) }
         }
 
         switch sport {
         case .nba:
-            let keys = ["MIN", "PTS", "REB", "AST", "FG%", "3PM", "3P%"]
-            add("Player", columns: keys, keys: keys, rank: ["PTS", "REB", "AST"], count: 3)
+            let keys = ["MIN", "PTS", "FG%", "REB", "AST", "3PM", "3P%", "TO", "STL", "BLK", "FT"]
+            add("Player", columns: keys, keys: keys, rank: ["PTS", "REB", "AST"], count: playerLimit)
         case .nfl:
             if let table = nflPlayers(players) { tables.append(table) }
         case .mlb:
             let batting = ["bat-H", "bat-HR", "bat-RBI", "bat-BB"]
-            add("Batter", columns: ["H", "HR", "RBI", "BB"], keys: batting, rank: batting, count: 2)
-            add("Pitcher", columns: ["IP", "K", "ER"], keys: ["pitch-IP", "pitch-SO", "pitch-ER"], rank: ["pitch-IP"], count: 1)
-            add("Batter", columns: ["H", "HR", "RBI", "BB"], keys: batting, rank: batting, count: 1)
+            add("Batter", columns: ["H", "HR", "RBI", "BB"], keys: batting, rank: batting, count: 3)
+            add("Pitcher", columns: ["IP", "K", "ER"], keys: ["pitch-IP", "pitch-SO", "pitch-ER"], rank: ["pitch-IP"], count: 2)
+            add("Batter", columns: ["H", "HR", "RBI", "BB"], keys: batting, rank: batting, count: playerLimit)
         case .nhl:
-            add("Skater", columns: ["G", "A", "SOG"], keys: ["G", "A", "SOG"], rank: ["PTS", "G", "A", "SOG"], count: 3)
+            let skater = ["G", "A", "SOG"]
+            let skaterRank = ["PTS"] + skater
+            add("Skater", columns: skater, keys: skater, rank: skaterRank, count: 4)
             add("Goalie", columns: ["SV", "GA"], keys: ["SV", "GA"], rank: ["SV"], count: 1)
+            add("Skater", columns: skater, keys: skater, rank: skaterRank, count: playerLimit)
         }
         return tables
     }
@@ -80,12 +87,12 @@ struct LabLastGameTable {
         let active = players.filter { !$0.didNotPlay }
         var selected: [NBAPlayerLine] = []
         func choose(upTo limit: Int = 1, _ metric: (NBAPlayerLine) -> Int?) {
-            guard selected.count < 3 else { return }
+            guard selected.count < playerLimit else { return }
             let ranked = active.compactMap { player -> (NBAPlayerLine, Int)? in
                 guard !selected.contains(where: { $0.id == player.id }), let value = metric(player) else { return nil }
                 return (player, value)
             }.sorted { $0.1 == $1.1 ? $0.0.name < $1.0.name : $0.1 > $1.1 }
-            selected.append(contentsOf: ranked.prefix(min(limit, 3 - selected.count)).map { $0.0 })
+            selected.append(contentsOf: ranked.prefix(min(limit, playerLimit - selected.count)).map { $0.0 })
         }
         func scrimmageYards(_ player: NBAPlayerLine) -> Int? {
             let yards = ["RUSH", "REC"].compactMap { Int(player.stats[$0] ?? "") }
@@ -95,7 +102,7 @@ struct LabLastGameTable {
         choose { Int($0.stats["RUSH"] ?? "") }
         choose { Int($0.stats["REC"] ?? "") }
         // A game can have only one ball carrier, or one player can lead multiple categories.
-        choose(upTo: 3, scrimmageYards)
+        choose(upTo: playerLimit, scrimmageYards)
         guard !selected.isEmpty else { return nil }
         let rows = selected.map { player in
             let s = player.stats
@@ -118,7 +125,17 @@ struct LabLastGameTable {
             for i in sides.indices { values[i].append(displays[i]) }
         }
         func reported(_ key: String) -> [String?] {
-            teams.map { $0?.stats.first { $0.id == key }?.display }
+            teams.map { team in
+                guard let display = team?.stats.first(where: { $0.id == key })?.display else { return nil }
+                if key == "fieldGoalPct" || key == "threePointFieldGoalPct" {
+                    let number = display.trimmingCharacters(in: .whitespacesAndNewlines)
+                    let digits = number.hasSuffix("%") ? String(number.dropLast()) : number
+                    guard let percent = Double(digits.trimmingCharacters(in: .whitespaces)),
+                          (0...100).contains(percent) else { return nil }
+                    return String(Int(percent.rounded()))
+                }
+                return display
+            }
         }
         func periods(_ prefix: String, count: Int) {
             for i in 0..<count {
@@ -131,15 +148,13 @@ struct LabLastGameTable {
         switch sport {
         case .nba:
             let totals = zip(sides, teams).map { nbaTotals(side: $0, players: $1?.players ?? []) }
-            let teamStats = ["FG%": "fieldGoalPct", "3P%": "threePointFieldGoalPct", "FT%": "freeThrowPct",
-                             "AST": "assists", "STL": "steals", "BLK": "blocks"]
-            for key in ["FGM", "FG%", "3PM", "3P%", "FTM", "FT%", "AST", "STL", "BLK"] {
+            let teamStats = ["FG%": "fieldGoalPct", "3P%": "threePointFieldGoalPct",
+                             "OREB": "offensiveRebounds", "DREB": "defensiveRebounds", "PF": "fouls",
+                             "AST": "assists", "STL": "steals", "BLK": "blocks", "TO": "totalTurnovers"]
+            for key in ["FGM", "FG%", "3PM", "3P%", "FTM", "OREB", "DREB", "AST", "STL", "BLK", "PF", "TO"] {
                 let official = teamStats[key].map(reported)
                 column(key, totals.indices.map { official?[$0] ?? totals[$0][key] })
             }
-            let turnovers = reported("totalTurnovers")
-            column("TO", turnovers)
-            column("Pl TO", totals.indices.map { turnovers[$0] == nil ? totals[$0]["TO"] : nil })
             if headers.isEmpty { periods("Q", count: 4) }
         case .nfl:
             for (key, short) in [("total_yards", "Yds"), ("net_passing_yards", "Pass"), ("rushing_yards", "Rush"),
@@ -163,14 +178,14 @@ struct LabLastGameTable {
         }
         guard !headers.isEmpty else { return nil }
         return Self(title: "Team", columns: headers, rows: zip(sides, values).map { Row(name: $0.abbreviation, values: $1) },
-                    centersStats: sport == .nfl)
+                    isTeamComparison: true, centersStats: sport == .nfl)
     }
 
     private struct ShootingLine {
         var made = 0
         var attempted = 0
         var percentage: String? {
-            attempted > 0 ? String(format: "%.1f", 100 * Double(made) / Double(attempted)) : nil
+            attempted > 0 ? String(Int((100 * Double(made) / Double(attempted)).rounded())) : nil
         }
 
         init() {}
@@ -217,8 +232,7 @@ struct LabLastGameTable {
         guard seconds.count == lines.count, abs(seconds.reduce(0, +) - expected) <= Double(lines.count) else { return totals }
         totals["FG%"] = fg.percentage
         totals["3P%"] = three.percentage
-        totals["FT%"] = ft.percentage
-        for key in ["AST", "STL", "BLK", "TO"] {
+        for key in ["OREB", "DREB", "AST", "STL", "BLK", "PF", "TO"] {
             let counts = lines.compactMap { Int($0.stats[key] ?? "") }
             if counts.count == lines.count && counts.allSatisfy({ $0 >= 0 }) {
                 totals[key] = String(counts.reduce(0, +))
@@ -242,51 +256,55 @@ struct LabLastGameTableView: View {
                 ForEach(table.rows.indices, id: \.self) { i in
                     let row = table.rows[i]
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(row.name).fontWeight(.semibold)
+                        Text(row.name).fontWeight(table.isTeamComparison ? .semibold : .bold)
+                            .foregroundStyle(palette.ink)
                         ForEach(table.columns.indices, id: \.self) { j in
                             LabeledContent(table.statLabel(j), value: row.values[j])
                         }
-                    }.padding(.vertical, 4)
+                    }.padding(.vertical, table.isTeamComparison ? 4 : 6)
                 }
             } else if table.fullColumnLabels != nil || (narrowCard && table.centersStats) {
                 footballGrid
             } else if table.columns.count >= 7 {
                 let mid = (table.columns.count + 1) / 2
                 ViewThatFits(in: .horizontal) {
-                    grid(table.columns.indices, compact: true, spread: table.centersStats)
+                    compactGridOptions(table.columns.indices)
                     VStack(spacing: 3) {
-                        grid(0..<mid, compact: true, spread: table.centersStats)
+                        compactGrid(0..<mid)
                         Divider()
-                        grid(mid..<table.columns.count, compact: true, spread: table.centersStats)
+                        compactGrid(mid..<table.columns.count)
                     }
                 }
             } else {
                 grid(table.columns.indices, compact: false)
             }
         }
-        .font(.subheadline)
+        .font(.subheadline).monospacedDigit()
         .padding(.horizontal, 6).padding(.vertical, 2)
         .background(palette.raised.opacity(0.55), in: RoundedRectangle(cornerRadius: 5))
     }
 
     private var footballGrid: some View {
         let compactTeam = narrowCard && table.fullColumnLabels == nil
+        let rowSpacing: CGFloat = table.isTeamComparison ? 1 : 5
         return HStack(alignment: .top, spacing: narrowCard ? 1 : 2) {
-            VStack(alignment: .leading, spacing: 1) {
-                Text(table.title).font(footballFont.bold()).foregroundStyle(palette.secondary)
+            VStack(alignment: .leading, spacing: rowSpacing) {
+                Text(table.title).hubTableHeading()
                 ForEach(table.rows.indices, id: \.self) { i in
                     let name = table.rows[i].name
                     ViewThatFits(in: .horizontal) {
                         Text(name).fixedSize()
                         Text(LabLeaderTable.shortName(name)).lineLimit(1).minimumScaleFactor(0.8)
                     }
+                    .foregroundStyle(palette.ink)
+                    .fontWeight(table.isTeamComparison ? nil : .semibold)
                 }
             }
             .frame(minWidth: narrowCard ? (compactTeam ? 26 : 52) : 90, maxWidth: compactTeam ? nil : .infinity, alignment: .leading)
             ForEach(table.columns.indices, id: \.self) { j in
                 Spacer(minLength: 0)
-                VStack(spacing: 1) {
-                    Text(table.columns[j]).font(footballFont.bold()).foregroundStyle(palette.secondary)
+                VStack(spacing: rowSpacing) {
+                    Text(table.columns[j]).hubTableHeading()
                     ForEach(table.rows.indices, id: \.self) { i in
                         let value = table.rows[i].values[j]
                         Text(value.isEmpty ? " " : value).monospacedDigit()
@@ -308,19 +326,39 @@ struct LabLastGameTableView: View {
         }
     }
 
-    private func grid(_ indices: Range<Int>, compact: Bool, spread: Bool = false) -> some View {
-        Grid(alignment: .trailing, horizontalSpacing: 6, verticalSpacing: 0) {
+    @ViewBuilder private func compactGrid(_ indices: Range<Int>) -> some View {
+        ViewThatFits(in: .horizontal) {
+            compactGridOptions(indices)
+        }
+    }
+
+    @ViewBuilder private func compactGridOptions(_ indices: Range<Int>) -> some View {
+        if table.spreadsStats {
+            grid(indices, compact: true, spacing: 14)
+            grid(indices, compact: true, spacing: 10)
+            grid(indices, compact: true, spacing: 8)
+        }
+        grid(indices, compact: true)
+        if table.isTeamComparison && !table.centersStats {
+            grid(indices, compact: true, spacing: 3)
+        }
+    }
+
+    private func grid(_ indices: Range<Int>, compact: Bool, spacing: CGFloat = 6) -> some View {
+        // Split stat groups repeat each player, so share the extra height between both grids.
+        let playerPadding: CGFloat = indices.count < table.columns.count ? 3 : 4
+        return Grid(alignment: .trailing, horizontalSpacing: spacing, verticalSpacing: 0) {
             GridRow {
                 Text(table.title).frame(maxWidth: .infinity, alignment: .leading)
                 ForEach(indices, id: \.self) { j in
                     let centered = table.centersStats || table.columns[j] == "MIN"
                     Text(table.columns[j]).lineLimit(1).fixedSize()
-                        .frame(minWidth: compact ? 23 : 32, maxWidth: spread ? .infinity : nil,
+                        .frame(minWidth: compact ? 23 : 32, maxWidth: compact && table.centersStats ? .infinity : nil,
                                alignment: centered ? .center : .trailing)
                         .gridColumnAlignment(centered ? .center : .trailing)
                 }
             }
-            .font(.caption.bold()).foregroundStyle(palette.secondary)
+            .hubTableHeading()
             .padding(.vertical, 3)
             ForEach(table.rows.indices, id: \.self) { i in
                 let row = table.rows[i]
@@ -330,13 +368,15 @@ struct LabLastGameTableView: View {
                         Text(LabLeaderTable.shortName(row.name)).fixedSize()
                         Text(row.name).fixedSize(horizontal: false, vertical: true)
                     }
+                    .foregroundStyle(palette.ink)
+                    .fontWeight(table.isTeamComparison ? nil : .semibold)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     ForEach(indices, id: \.self) { j in
                         Text(row.values[j]).monospacedDigit().fixedSize()
                     }
                 }
                 .font(compact ? .caption : .subheadline)
-                .padding(.vertical, 2)
+                .padding(.vertical, table.isTeamComparison ? 2 : playerPadding)
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(([row.name] + indices.filter { !row.values[$0].isEmpty }.map { j in
                     "\(table.statLabel(j)) \(row.values[j])"

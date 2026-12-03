@@ -62,10 +62,10 @@ nonisolated struct NFLFantasySnapshot: Codable, Sendable {
             return lhs.name == rhs.name ? lhs.id < rhs.id : lhs.name < rhs.name
         }
     }
-    func display(_ row: NFLFantasyPlayer, column: String, scoring: NFLFantasyScoring) -> String {
+    func display(_ row: NFLFantasyPlayer, column: String, scoring: NFLFantasyScoring, fractionDigits: Int = 2) -> String {
         if let value = row.value(column, scoring: scoring) {
             let records = Int(column).map { row.weeks[$0] ?? [] } ?? Array(row.weeks.values.joined())
-            return (records.contains { $0.provisional == true } ? "~" : "") + value.formatted(.number.precision(.fractionLength(2)))
+            return (records.contains { $0.provisional == true } ? "~" : "") + value.formatted(.number.precision(.fractionLength(fractionDigits)))
         }
         guard let week = Int(column) else { return "—" }
         // Only call a bye when a fully downloaded league schedule has no game.

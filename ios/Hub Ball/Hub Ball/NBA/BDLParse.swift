@@ -80,7 +80,8 @@ nonisolated enum BDLParse {
         ("pointsPerGame", "pts", false), ("assistsPerGame", "ast", false), ("reboundsPerGame", "reb", false),
         ("blocksPerGame", "blk", false), ("stealsPerGame", "stl", false), ("threePointersPerGame", "fg3m", false),
         ("avgOffensiveRebounds", "oreb", false), ("avgDefensiveRebounds", "dreb", false), ("avgTurnovers", "tov", false),
-        ("avgFouls", "pf", false), ("fieldGoalPct", "fg_pct", true), ("threePointPct", "fg3_pct", true), ("freeThrowPct", "ft_pct", true)]
+        ("avgFouls", "pf", false), ("fieldGoalPct", "fg_pct", true), ("threePointPct", "fg3_pct", true), ("freeThrowPct", "ft_pct", true),
+        ("gamesPlayed", "gp", false), ("avgMinutes", "min", false)]
     static func leaders(_ averages: [NBAJSON], players: [NBAJSON], season: Int) throws -> NBALeaders {
         var teams: [String: String] = [:]
         for p in players {
@@ -95,11 +96,13 @@ nonisolated enum BDLParse {
                 guard row["stats"]["team_count"].number == 1,
                       let team = teams[id], let number = row["stats"][field].number, number.isFinite else { continue }
                 let value = percent ? number * 100 : number
+                let display = String(format: key == "gamesPlayed" ? "%.0f" : "%.1f", value)
                 leaders.append(NBALeader(id: "bdl-" + id, name: player["first_name"].string + " " + player["last_name"].string,
-                    teamID: team, display: String(format: "%.1f", value), value: value))
+                    teamID: team, display: display, value: value))
             }
             let spec = LabSport.nba.allLeaderCategories.first { $0.0 == key }
-            categories.append(NBALeaderCategory(id: key, label: spec?.2 ?? key, abbreviation: spec?.1 ?? key,
+            let minutesOrGames = LabSport.nbaPlayingTimeColumns.first { $0.id == key }
+            categories.append(NBALeaderCategory(id: key, label: spec?.2 ?? minutesOrGames?.label ?? key, abbreviation: spec?.1 ?? minutesOrGames?.short ?? key,
                 leaders: leaders.sorted { $0.value == $1.value ? $0.name < $1.name : $0.value > $1.value }))
         }
         guard !averages.isEmpty, categories.first?.leaders.isEmpty == false else { throw BDLError.invalidResponse }
@@ -113,7 +116,8 @@ nonisolated enum BDLParse {
                 let player = p["player"], playerID = player["id"].string
                 let lineup = lineups.first { $0["game_id"].string == row["id"].string && $0["player"]["id"].string == playerID }
                 var stats: [String: String] = [:]
-                for (label, field) in [("PTS","pts"),("REB","reb"),("AST","ast"),("STL","stl"),("BLK","blk"),("TO","turnover"),("MIN","min"),("+/-","plus_minus")] {
+                for (label, field) in [("PTS","pts"),("REB","reb"),("OREB","oreb"),("DREB","dreb"),("PF","pf"),
+                                       ("AST","ast"),("STL","stl"),("BLK","blk"),("TO","turnover"),("MIN","min"),("+/-","plus_minus")] {
                     stats[label] = p[field].exists ? p[field].string : "—"
                 }
                 for (label, made, attempted) in [("FG","fgm","fga"),("3PT","fg3m","fg3a"),("FT","ftm","fta")] {

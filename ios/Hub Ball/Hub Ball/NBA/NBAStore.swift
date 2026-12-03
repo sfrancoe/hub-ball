@@ -154,7 +154,6 @@ import Observation
     private(set) var fantasyWithEstimates: NFLFantasySnapshot?
     var displayedFantasy: NFLFantasySnapshot? { fantasyWithEstimates ?? fantasy.value }
     private let fantasyProvider: NFLFantasyProvider
-    private(set) var fantasyVisible = false
     let teamLeaders: NBASection<NBALeaders>
     let seasonThreePointers: NBASection<NBALeaders>
     let leagueLeaders: NBASection<NBALeaders>
@@ -359,7 +358,10 @@ import Observation
         case "today": return ["schedule", "scoreboard", "standings", "leaders"]
         case "games":
             return (leagueCalendarVisible ? ["games-day"] : ["schedule", "scoreboard"]) + (sport == .nfl ? ["standings"] : [])
-        case "stats": return fantasyVisible ? (screenService == nil ? ["fantasy"] : ["fantasy", "fantasy-live"]) : fullRosterVisible ? ["leaders", "players"] : ["leaders", "conference-leaders"]
+        case "fantasy":
+            guard sport == .nfl else { return [] }
+            return screenService == nil ? ["fantasy"] : ["fantasy", "fantasy-live"]
+        case "stats": return fullRosterVisible ? ["leaders", "players"] : ["leaders", "conference-leaders"]
         case "home-reading":
             #if HUB_TESTFLIGHT_X_FEEDS
             return team.hasSocialSource ? ["news", "social"] : ["news"]
@@ -377,7 +379,10 @@ import Observation
         }
     }
     func visible(_ screen: String, _ value: Bool) {
-        if value && ["today", "games", "standings", "stats"].contains(screen) { visiblePage = screen }
+        if NBAPage(rawValue: screen) != nil {
+            if value { visiblePage = screen }
+            else if visiblePage == screen { visiblePage = "" }
+        }
         scheduler.setVisible(value, observer: screen, jobs: jobs(screen))
     }
     private(set) var leagueCalendarVisible = false
@@ -388,11 +393,10 @@ import Observation
         if visiblePage == "games" { scheduler.setVisible(true, observer: "games", jobs: jobs("games")) }
     }
     private(set) var fullRosterVisible = false
-    func setStatsGroup(roster: Bool, fantasy: Bool) {
-        guard fullRosterVisible != roster || fantasyVisible != fantasy else { return }
+    func setRosterVisible(_ roster: Bool) {
+        guard fullRosterVisible != roster else { return }
         scheduler.setVisible(false, observer: "stats", jobs: jobs("stats"))
         fullRosterVisible = roster
-        fantasyVisible = fantasy
         if visiblePage == "stats" { scheduler.setVisible(true, observer: "stats", jobs: jobs("stats")) }
     }
     func refresh(_ screen: String) async {
@@ -1104,13 +1108,15 @@ import Observation
         guard !Task.isCancelled else { return }
         if let cached = section.value, cached.game.isFinal {
             // Re-project older BDL snapshots when Home needs newly decoded stats.
-            let needsTurnovers = sport == .nba && cached.teams.contains { team in
-                team.players.contains { $0.id.hasPrefix("bdl-") && $0.stats["TO"] == nil }
+            let needsNBAStats = sport == .nba && cached.teams.contains { team in
+                team.players.contains { player in
+                    player.id.hasPrefix("bdl-") && ["TO", "OREB", "DREB", "PF"].contains { player.stats[$0] == nil }
+                }
             }
             let needsNFLStats = sport == .nfl && cached.teams.contains { team in
                 !team.stats.isEmpty && !team.stats.contains { $0.id == "interceptions_thrown" }
             }
-            if !needsTurnovers && !needsNFLStats { return }
+            if !needsNBAStats && !needsNFLStats { return }
         }
         await refreshBox(id, force: false)
     }

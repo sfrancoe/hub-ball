@@ -290,7 +290,7 @@ nonisolated struct NBASocialSnapshotProvider: Sendable {
         guard feed.permitted else { throw SocialFeedError.unsupportedSource }
     }
     @concurrent func feed(team: NBATeam, force: Bool) async throws -> NBASocialFeed {
-        #if HUB_NBA_PROTOTYPE
+        #if HUB_NBA_PROTOTYPE || (DEBUG && HUB_FOUR_SPORTS && targetEnvironment(simulator))
         if let fixture = ProcessInfo.processInfo.environment["NBA_UI_SOCIAL_FIXTURE"] {
             let feed = try JSONDecoder().decode(NBASocialFeed.self, from: Data(fixture.utf8))
             try Self.validate(feed, team: team)

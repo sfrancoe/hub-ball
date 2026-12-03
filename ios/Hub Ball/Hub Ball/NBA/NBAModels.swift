@@ -117,6 +117,14 @@ nonisolated struct NBAStanding: Codable, Identifiable, Sendable {
         guard let value = Double(gamesBehind), value.isFinite else { return gamesBehind }
         return String(format: "%.1f", value)
     }
+    var nbaConferenceDividerTitle: String? {
+        switch rank {
+        case 7: "PLAY-IN POSITIONS"
+        case 11: "OUTSIDE THE TOP 10"
+        default: nil
+        }
+    }
+
     func gamesBehindDivisionLeader(_ leader: Self) -> String {
         let gap = Double(leader.wins - wins + losses - leader.losses) / 2
         return gap == 0 ? "—" : String(format: "%.1f", gap)
@@ -190,6 +198,18 @@ nonisolated struct NBANewsItem: Codable, Identifiable, Sendable {
     let date: Date
     let url: URL
     var summary: String? = nil
+    // Older saved articles came from feeds that required a timestamp.
+    var publicationDateOnly: Bool? = nil
+
+    var publicationLabel: String {
+        var style = Date.FormatStyle.dateTime.month(.abbreviated).day()
+        if publicationDateOnly == true {
+            style.timeZone = .gmt
+        } else {
+            style = style.hour().minute()
+        }
+        return date.formatted(style)
+    }
 }
 nonisolated struct NBASchedule: Codable, Sendable {
     let season: String
@@ -352,12 +372,13 @@ nonisolated enum NBAParse {
         return d["articles"].array.compactMap { a in
             // The endpoint sometimes returns league-wide video or unrelated stories.
             let tagged = a["categories"].array.contains { $0["teamId"].string == team }
-            guard tagged, a["type"].string != "Media", let date = date(a["published"].string),
+            guard tagged, a["type"].string != "Media", let published = LabNewsContent.publication(a["published"].string),
                   let url = URL(string: a["links"]["web"]["href"].string), url.scheme == "https",
                   !a["headline"].string.isEmpty, seen.insert(a["id"].string).inserted else { return nil }
             return NBANewsItem(id: a["id"].string, headline: a["headline"].string,
-                              source: a["source"].string.isEmpty ? "ESPN" : a["source"].string, date: date, url: url,
-                              summary: LabNewsContent.text(a["description"].string))
+                              source: a["source"].string.isEmpty ? "ESPN" : a["source"].string, date: published.date, url: url,
+                              summary: [a["description"], a["summary"]].map { LabNewsContent.text($0.string) }.first { !$0.isEmpty },
+                              publicationDateOnly: published.dayOnly)
         }.sorted { $0.date > $1.date }
     }
 }

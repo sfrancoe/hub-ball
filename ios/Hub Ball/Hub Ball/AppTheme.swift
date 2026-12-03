@@ -13,19 +13,19 @@ struct HubTeamPalette: Sendable {
 }
 
 enum AppColor {
-    static let night = Color(hubHex: "#0B1B2B")
-    static let nightRaised = Color(hubHex: "#14293D")
-    static let nightCell = Color(hubHex: "#22405C")
-    static let rule = Color(hubHex: "#26415A")
-    static let bone = Color(hubHex: "#F5F2EA")
+    static let night = deviceColor(phone: HubBallTheme.canvasBackground, pad: Color(hubHex: "#0B1B2B"))
+    static let nightRaised = deviceColor(phone: HubBallTheme.pinnedColumnSurface, pad: Color(hubHex: "#14293D"))
+    static let nightCell = deviceColor(phone: Color(hubHex: "#343B48"), pad: Color(hubHex: "#22405C"))
+    static let rule = deviceColor(phone: HubBallTheme.cardBorder, pad: Color(hubHex: "#26415A"))
+    static let bone = deviceColor(phone: HubBallTheme.textPrimary, pad: Color(hubHex: "#F5F2EA"))
     static let scheduleGray = Color(hubHex: "#D8DEE4")
-    static let boneMuted = Color(hubHex: "#7C93A8")
-    static let boneDim = Color(hubHex: "#A9BECE")
-    static let calendarOutline = Color(hubHex: "#2E4E6B")
-    static let emptyDay = Color(hubHex: "#41607C")
-    static let amber = Color(hubHex: "#E8A33D")
-    static let playoffTBD = Color(hubHex: "#EEE6C9")
-    static let steel = Color(hubHex: "#4FA3D1")
+    static let boneMuted = deviceColor(phone: HubBallTheme.textSecondary, pad: Color(hubHex: "#7C93A8"))
+    static let boneDim = deviceColor(phone: Color(hubHex: "#CBCDD5"), pad: Color(hubHex: "#A9BECE"))
+    static let calendarOutline = deviceColor(phone: Color(hubHex: "#535B69"), pad: Color(hubHex: "#2E4E6B"))
+    static let emptyDay = deviceColor(phone: Color(hubHex: "#545B68"), pad: Color(hubHex: "#41607C"))
+    static let amber = deviceColor(phone: HubBallTheme.accentBlue, pad: Color(hubHex: "#E8A33D"))
+    static let playoffTBD = deviceColor(phone: boneDim, pad: Color(hubHex: "#EEE6C9"))
+    static let steel = deviceColor(phone: HubBallTheme.accentBlue, pad: Color(hubHex: "#4FA3D1"))
 
     // Legacy aliases keep existing view structure intact while routing every active
     // color through the Night Game palette above.
@@ -34,12 +34,12 @@ enum AppColor {
     static let ink = bone
     static let inkMuted = boneMuted
     static let accent = amber
-    static let positive = amber
+    static let positive = deviceColor(phone: HubBallTheme.winText, pad: amber)
     static let cream = night
-    static let resultWin = nightRaised
-    static let resultLoss = nightRaised
-    static let resultWinText = amber
-    static let resultLossText = steel
+    static let resultWin = deviceColor(phone: HubBallTheme.winBackground, pad: nightRaised)
+    static let resultLoss = deviceColor(phone: HubBallTheme.lossBackground, pad: nightRaised)
+    static let resultWinText = deviceColor(phone: HubBallTheme.winText, pad: amber)
+    static let resultLossText = deviceColor(phone: HubBallTheme.lossText, pad: steel)
     static let teamAccent = bone
     static let accentSoft = nightRaised
     static let paleBlue = nightRaised
@@ -47,16 +47,21 @@ enum AppColor {
     static let navy = bone
     static let red = steel
     static let darkRed = steel
-    static let green = amber
+    static let green = deviceColor(phone: HubBallTheme.winText, pad: amber)
     static let hunterGreen = boneMuted
     static let border = rule
     static let separator = rule
     static let panelBorderWidth: CGFloat = 1
 
+    // Shared detail screens inherit the palette from their device's approved preview.
+    private static func deviceColor(phone: Color, pad: Color) -> Color {
+        UIDevice.current.userInterfaceIdiom == .phone ? phone : pad
+    }
+
     static func streakColor(_ streak: String) -> Color {
         let count = Int(streak.dropFirst()) ?? 0
         guard count >= 3 else { return bone }
-        return streak.hasPrefix("W") ? amber : steel
+        return streak.hasPrefix("W") ? resultWinText : resultLossText
     }
 }
 

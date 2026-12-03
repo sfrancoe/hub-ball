@@ -92,12 +92,15 @@ struct NBATodayView: View {
         if let games = session.schedule.value?.games.filter(\.isFinal), !games.isEmpty {
             HStack(spacing: 6) {
                 ForEach(Array(games.suffix(10))) { game in
+                    let won = game.won(session.team.id) == true
+                    let tile = RoundedRectangle(cornerRadius: 7, style: .continuous)
                     Button { open(game) } label: {
                         Text(session.sport.result(game, team: session.team.id)).font(.caption.bold())
                             .lineLimit(1).minimumScaleFactor(0.6).dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                             .frame(maxWidth: .infinity).frame(minHeight: 34)
-                            .background(game.won(session.team.id) == true ? AppColor.amber : AppColor.nightCell, in: Rectangle())
-                            .foregroundStyle(game.won(session.team.id) == true ? AppColor.night : AppColor.bone)
+                            .foregroundStyle(won ? HubBallTheme.winText : HubBallTheme.lossText)
+                            .background(won ? HubBallTheme.winBackground : HubBallTheme.lossBackground, in: tile)
+                            .overlay { tile.strokeBorder(won ? HubBallTheme.winBorder : HubBallTheme.lossBorder) }
                     }.accessibilityLabel("\(session.sport.result(game, team: session.team.id)) against \(game.opponent(session.team.id).name)")
                         .accessibilityIdentifier("\(session.sport.key).recentGame.\(game.id)")
                 }
@@ -146,19 +149,20 @@ struct NBATodayView: View {
                         HStack(spacing: 8) {
                             Text("\(row.rank)").foregroundStyle(AppColor.boneMuted).frame(width: 22)
                             Text(session.sport.team(row.id)?.placeName ?? row.id).fontWeight(row.id == session.team.id ? .bold : .regular)
-                                .foregroundStyle(row.id == session.team.id ? AppColor.amber : AppColor.bone)
+                                .foregroundStyle(AppColor.bone)
                                 .lineLimit(1).frame(maxWidth: .infinity, alignment: .leading)
                             Text("\(row.wins)").frame(width: 30)
                             Text("\(row.losses)").frame(width: 30)
                             Text(session.sport == .nhl ? row.overtimeLosses ?? "—" : session.sport.metric(row)).frame(width: 38)
                             Text(session.sport == .nhl ? row.points ?? "—" : row.streak).frame(width: 48)
                         }.font(AppFont.bodySmall).monospacedDigit().padding(.vertical, 4)
-                            .background(row.id == session.team.id ? AppColor.nightRaised : AppColor.night)
+                            .background(row.id == session.team.id ? HubBallTheme.activeRowHighlight : .clear)
                         }
                         if !hasGap || row.id != displayedRows[3].id { Divider().overlay(AppColor.rule) }
                     }
                     }
             }
+            .hubBallGlassCard(cornerRadius: 10)
         }
     }
 
@@ -177,6 +181,9 @@ struct NBATodayView: View {
                     scheduleRow(game, isResult: false)
                 }
             }
+            .padding(.horizontal, 6)
+            .padding(.vertical, 3)
+            .hubBallGlassCard(cornerRadius: 10)
         }
     }
 
@@ -212,6 +219,7 @@ struct NBATodayView: View {
                     .frame(minWidth: scheduleLocationWidth, alignment: .leading)
                 LabTeamLink(sport: session.sport, teamID: opponent.teamID, identifier: "\(session.sport.key).homeOpponent.\(game.id)") {
                     Text(scheduleOpponent(opponent))
+                        .foregroundStyle(HubBallTheme.accentBlue)
                         .fixedSize(horizontal: false, vertical: true)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
@@ -614,6 +622,7 @@ private struct LabHomeLeaderTable: View {
                 .accessibilityIdentifier("\(session.sport.key).homeLeaders.statsTable")
             }
             .frame(height: headingHeight + cellHeight * 5)
+            .hubBallGlassCard(cornerRadius: 10)
             if players.isEmpty, feed != nil {
                 Text([LabSport.nfl, .mlb, .nhl].contains(session.sport) ? "No player stats available." : "No leaders available for this category.")
                     .font(.caption).foregroundStyle(AppColor.boneMuted)

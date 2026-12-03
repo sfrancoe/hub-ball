@@ -73,8 +73,8 @@ import Testing
         let shared = HubStatsTransport(origin: origin, api: APIClient(session: URLSession(configuration: config)), directory: directory)
         let provider = NFLFantasyProvider(client: BDLClient(directory: directory, credential: { nil }, shared: shared), season: season, directory: directory)
         let session = NBASession(team: LabSport.nfl.defaultTeam, leaderCacheDirectory: directory, fantasyProvider: provider, screenService: shared)
-        session.setStatsGroup(roster: false, fantasy: true)
-        #expect(session.jobs("stats").contains("fantasy-live"))
+        #expect(session.jobs("stats") == ["leaders", "conference-leaders"])
+        #expect(session.jobs("fantasy") == ["fantasy", "fantasy-live"])
         let format = ISO8601DateFormatter()
         format.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
         let stamp = format.string(from: .now.addingTimeInterval(-10))

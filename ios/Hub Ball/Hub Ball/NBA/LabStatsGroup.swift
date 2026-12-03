@@ -2,10 +2,10 @@ import Foundation
 
 /// Stats-page choices are independent of Home's two-sided leader presentation.
 nonisolated enum LabStatsGroup: String, CaseIterable, Sendable {
-    case offense, defense, batting, pitching, fielding, fantasy, allPlayers
+    case offense, defense, batting, pitching, fielding, allPlayers
 
     static func groups(for sport: LabSport) -> [Self] {
-        sport == .mlb ? [.batting, .pitching, .fielding, .allPlayers] : sport == .nfl ? [.offense, .defense, .fantasy, .allPlayers] : [.offense, .defense, .allPlayers]
+        sport == .mlb ? [.batting, .pitching, .fielding, .allPlayers] : [.offense, .defense, .allPlayers]
     }
     func title(for sport: LabSport) -> String {
         switch self {
@@ -14,7 +14,6 @@ nonisolated enum LabStatsGroup: String, CaseIterable, Sendable {
         case .batting: "Batting"
         case .pitching: "Pitching"
         case .fielding: "Fielding"
-        case .fantasy: "Fantasy"
         case .allPlayers: "All Players"
         }
     }
@@ -25,7 +24,6 @@ nonisolated enum LabStatsGroup: String, CaseIterable, Sendable {
         case .batting: MLBPlayerGroup.batting.columns.map(\.leaderColumn)
         case .pitching: MLBPlayerGroup.pitching.columns.map(\.leaderColumn)
         case .fielding: MLBPlayerGroup.fielding.columns.map(\.leaderColumn)
-        case .fantasy: []
         case .allPlayers: Self.allColumns(for: sport)
         }
     }
@@ -41,7 +39,6 @@ nonisolated enum LabStatsGroup: String, CaseIterable, Sendable {
         return result
     }
     func initialSort(for sport: LabSport) -> String {
-        if self == .fantasy { return "total" }
         if self == .allPlayers { return "jersey" }
         if sport == .nhl { return self == .offense ? NHLPlayerStat.points.rawValue : NHLPlayerStat.wins.rawValue }
         if sport == .mlb {

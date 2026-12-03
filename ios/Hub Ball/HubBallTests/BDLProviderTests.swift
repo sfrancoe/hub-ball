@@ -218,9 +218,11 @@ import Testing
         #expect(box.teams.allSatisfy { $0.stats.isEmpty })
     }
     @Test func averagesNormalizePercentagesAndNeverPretendToBeTotals() throws {
-        let averages = try NBAParse.json(Data(#"{"data":[{"player":{"id":1,"first_name":"Test","last_name":"Player"},"stats":{"team_count":1,"pts":20.1,"fg3m":2.3,"fg_pct":0.425,"stl":0}},{"player":{"id":2,"first_name":"Traded","last_name":"Player"},"stats":{"team_count":2,"pts":30}}]}"#.utf8))["data"].array
+        let averages = try NBAParse.json(Data(#"{"data":[{"player":{"id":1,"first_name":"Test","last_name":"Player"},"stats":{"team_count":1,"gp":14,"min":33.6,"pts":20.1,"fg3m":2.3,"fg_pct":0.425,"stl":0}},{"player":{"id":2,"first_name":"Traded","last_name":"Player"},"stats":{"team_count":2,"pts":30}}]}"#.utf8))["data"].array
         let players = try NBAParse.json(Data(#"{"data":[{"id":1,"team":{"id":2}},{"id":2,"team":{"id":2}}]}"#.utf8))["data"].array
         let feed = try BDLParse.leaders(averages, players: players, season: 2026)
+        #expect(feed.categories.first { $0.id == "gamesPlayed" }?.leaders.first?.display == "14")
+        #expect(feed.categories.first { $0.id == "avgMinutes" }?.leaders.first?.display == "33.6")
         #expect(feed.categories.first { $0.id == "fieldGoalPct" }?.leaders.first?.value == 42.5)
         #expect(feed.categories.first { $0.id == "threePointersPerGame" }?.leaders.first?.value == 2.3)
         #expect(!feed.categories.contains { $0.id == "threePointFieldGoalsMade" })

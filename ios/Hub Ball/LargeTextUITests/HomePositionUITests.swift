@@ -9,7 +9,7 @@ import XCTest
         app.launchArguments = ["-hubFourSportCompletedOnboarding", "YES", "-lab.mlb.team", "2", "-lab.nhl.team", "1", "-lab.nba.team", "2", "-lab.nfl.team", "17", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryL"]
         app.launchEnvironment["HUB_API_ROOT"] = ProcessInfo.processInfo.environment["HUB_UI_API_ROOT"]
         app.launch()
-        let headers = ["homeSchedule.header", "homeStandings.scope", "home.leaders.header",
+        let headers = ["homeSchedule", "homeStandings", "home.leaders.header",
                        "home.headlines.header", "home.posts.header"]
         var positions = [String: CGPoint]()
         for league in ["mlb", "nhl", "nba", "nfl", "mlb"] {
@@ -30,8 +30,8 @@ import XCTest
                 positions[header] = positions[header] ?? point
             }
             if app.frame.width >= 820 {
-                let games = try XCTUnwrap(positions["homeSchedule.header"])
-                let standings = try XCTUnwrap(positions["homeStandings.scope"])
+                let games = try XCTUnwrap(positions["homeSchedule"])
+                let standings = try XCTUnwrap(positions["homeStandings"])
                 XCTAssertEqual(games.y, standings.y, accuracy: 4)
                 XCTAssertLessThan(games.x, standings.x)
                 let gamesWidth = app.descendants(matching: .any)["lab.pad.homeSchedule"].firstMatch.frame.width

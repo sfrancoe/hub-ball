@@ -38,7 +38,12 @@ struct NBALabLegacyRoot: View {
                 LabPadWorkspace(session: activeSession, sport: $sport, teamID: activeTeamID, page: $page,
                                 showSettings: { showingNBASettings = true }, selectFavorite: selectFavorite)
             } else {
-                phoneContent
+                GeometryReader { window in
+                    phoneContent
+                        .tint(HubBallTheme.accentBlue)
+                        .background { TeamAmbientBackground(team: activeSession.team, viewport: window.size) }
+                        .coordinateSpace(name: "hubPadWindow")
+                }
             }
         }
         .background(AppColor.cream).foregroundStyle(AppColor.ink).font(AppFont.body)
@@ -301,7 +306,7 @@ struct LabTeamLogo: View {
 }
 
 nonisolated enum NBAPage: String, CaseIterable, Identifiable {
-    case today, stats, standings, news, social, games
+    case today, stats, standings, fantasy, news, social, games
     var id: String { rawValue }
     var title: String {
         switch self {
@@ -309,6 +314,7 @@ nonisolated enum NBAPage: String, CaseIterable, Identifiable {
         case .games: "Games"
         case .standings: "Standings"
         case .stats: "Stats"
+        case .fantasy: "Fantasy"
         case .news: "News"
         case .social: NBASocial.opensTeamOnX ? "X" : "X Posts"
         }
@@ -319,6 +325,7 @@ nonisolated enum NBAPage: String, CaseIterable, Identifiable {
         case .games: "calendar"
         case .standings: "list.number"
         case .stats: "chart.bar.xaxis"
+        case .fantasy: "trophy"
         case .news: "newspaper"
         case .social: "bubble.left.and.bubble.right"
         }
@@ -326,7 +333,7 @@ nonisolated enum NBAPage: String, CaseIterable, Identifiable {
     static let preferenceKey = "lab.nba.pageOrder"
     static var defaultOrder: String { allCases.map(\.rawValue).joined(separator: ",") }
     static func available(for sport: LabSport) -> [NBAPage] {
-        allCases
+        sport == .nfl ? [.today, .standings, .stats, .fantasy, .news, .social, .games] : allCases.filter { $0 != .fantasy }
     }
     static func ordered(from stored: String, sport: LabSport = .nba) -> [NBAPage] {
         available(for: sport)
@@ -367,9 +374,7 @@ struct NBAPageOrderSettings: View {
                     ForEach(pages) { page in
                         Label(page.title, systemImage: page.icon)
                     }
-                } header: { Text("PAGE ORDER") } footer: {
-                    Text("The same tab order is used for every sport.")
-                }
+                } header: { Text("Pages") }
                 Section {
                     Button { showingAbout = true } label: {
                         #if HUB_FOUR_SPORTS
@@ -439,37 +444,24 @@ struct NBAHomeShell: View {
                         Image(systemName: "chevron.up.chevron.down").font(.system(size: 16))
                     }.padding(12).foregroundStyle(AppColor.amber)
                 }.padding(.horizontal, 16).accessibilityIdentifier("\(session.sport.key).pageMenu")
+                    .modifier(LabPageNavigationHeight())
+            } else if session.sport == .nfl {
+                HStack(spacing: 0) {
+                    ForEach(pages) { item in phoneTab(item, inGrid: true) }
+                }
+                .padding(.horizontal, 8)
+                .accessibilityElement(children: .contain)
+                .accessibilityIdentifier("nfl.pages")
             } else {
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(alignment: .center, spacing: 22) {
-                    ForEach(pages) { item in
-                        Button { page = item.rawValue } label: {
-                            Group {
-                                if item == .today { Image(systemName: "house.fill") }
-                                else if item == .games { Image(systemName: "calendar").font(.system(size: 24, weight: .semibold)) }
-                                else if item == .social {
-                                    Image("Lab-X").renderingMode(.original).resizable().scaledToFit()
-                                        .frame(width: 26, height: 26)
-                                }
-                                else { Text(item == .social ? "X" : item.title) }
-                            }
-                                .font(item == .today ? .system(size: 24, weight: page == item.rawValue ? .bold : .medium) : page == item.rawValue ? .headline.weight(.bold) : .subheadline.weight(.medium))
-                                .foregroundStyle(page == item.rawValue ? AppColor.bone : AppColor.boneMuted)
-                                .fixedSize(horizontal: true, vertical: false)
-                                .frame(height: 30)
-                                .padding(.vertical, 11)
-                                .overlay(alignment: .bottom) {
-                                    if page == item.rawValue { Rectangle().fill(AppColor.amber).frame(height: 2).offset(y: -3) }
-                                }
-                        }.accessibilityLabel(item.title).accessibilityIdentifier("\(session.sport.key).tab.\(item.rawValue)")
-                            .accessibilityAddTraits(page == item.rawValue ? .isSelected : [])
-                    }
-                }.padding(.horizontal, 16)
-            }
-            .accessibilityIdentifier("\(session.sport.key).pages")
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(alignment: .center, spacing: 22) {
+                        ForEach(pages) { item in phoneTab(item, inGrid: false) }
+                    }.padding(.horizontal, 16)
+                }
+                .modifier(LabPageNavigationHeight())
+                .accessibilityIdentifier("\(session.sport.key).pages")
             }
             }
-            .modifier(LabPageNavigationHeight())
             GeometryReader { geometry in
             let topInset: CGFloat = page == "today" ? 12 : 8
             if page == "news" {
@@ -496,6 +488,7 @@ struct NBAHomeShell: View {
                     case "standings": NBAStandingsView(session: session, availableHeight: max(0, geometry.size.height - (session.sport == .nfl ? 8 : 24)))
                     case "stats":
                         LabLeadersView(session: session, teamID: $teamID)
+                    case "fantasy": NFLFantasyView(session: session, teamID: $teamID)
                     default:
                         LabTeamScopePicker(team: session.team, teamID: $teamID, scope: .constant(0), identifier: "social", showsScopes: false)
                         TeamXLink(team: session.team)
@@ -520,7 +513,7 @@ struct NBAHomeShell: View {
             }
                 .simultaneousGesture(DragGesture(minimumDistance: 20, coordinateSpace: .global).onEnded { value in
                     guard !(page == "today" && topFiveFrame.contains(value.startLocation)),
-                          page != "stats",
+                          page != "stats", page != "fantasy",
                           page != "news",
                           !(page == "social" && typeSize.isAccessibilitySize),
                           !(page == "games" && typeSize.isAccessibilitySize),
@@ -542,6 +535,34 @@ struct NBAHomeShell: View {
                 .environment(\.labSelectTeam, selectTeam)
         }
         .environment(\.labSelectTeam, selectTeam)
+    }
+    private func phoneTab(_ item: NBAPage, inGrid: Bool) -> some View {
+        let selected = page == item.rawValue
+        return Button { page = item.rawValue } label: {
+            Group {
+                switch item {
+                case .today: Image(systemName: "house.fill").font(.system(size: 24))
+                case .games: Image(systemName: "calendar").font(.system(size: 24, weight: .semibold))
+                case .social:
+                    Image("Lab-X").renderingMode(.original).resizable().scaledToFit()
+                        .frame(width: 26, height: 26)
+                default: Text(inGrid && item == .standings ? "Stand." : item.title)
+                    .lineLimit(1).minimumScaleFactor(inGrid ? 0.75 : 1)
+                }
+            }
+            .font(inGrid ? .system(size: 13, weight: selected ? .bold : .medium)
+                  : selected ? .headline.weight(.bold) : .subheadline.weight(.medium))
+            .foregroundStyle(selected ? AppColor.bone : AppColor.boneMuted)
+            .fixedSize(horizontal: !inGrid, vertical: false)
+            .frame(minWidth: inGrid ? 0 : nil, maxWidth: inGrid ? .infinity : nil, minHeight: 44)
+            .contentShape(Rectangle())
+            .overlay(alignment: .bottom) {
+                if selected { Rectangle().fill(AppColor.amber).frame(height: 2) }
+            }
+        }
+        .accessibilityLabel(item.title)
+        .accessibilityIdentifier("\(session.sport.key).tab.\(item.rawValue)")
+        .accessibilityAddTraits(selected ? .isSelected : [])
     }
     private func selectTeam(_ sport: LabSport, _ id: String) {
         guard sport == session.sport, sport.team(id) != nil else { return }

@@ -40,7 +40,7 @@ struct LabRosterTests {
         }
     }
     @Test func groupsHaveTheRequestedOrderAndNBAStatsAreSeparated() {
-        #expect(LabStatsGroup.groups(for: .nfl).map { $0.title(for: .nfl) } == ["Offense", "Defense", "Fantasy", "All Players"])
+        #expect(LabStatsGroup.groups(for: .nfl).map { $0.title(for: .nfl) } == ["Offense", "Defense", "All Players"])
         #expect(LabStatsGroup.groups(for: .nhl).map { $0.title(for: .nhl) } == ["Skaters", "Goalies", "All Players"])
         #expect(LabStatsGroup.groups(for: .nba).map { $0.title(for: .nba) } == ["Offense", "Defense", "All Players"])
         #expect(LabStatsGroup.groups(for: .mlb).map { $0.title(for: .mlb) } == ["Batting", "Pitching", "Fielding", "All Players"])

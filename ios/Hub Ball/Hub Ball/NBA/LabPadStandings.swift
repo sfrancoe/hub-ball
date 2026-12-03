@@ -65,9 +65,7 @@ struct LabPadHomeStandings: View {
             }
             .pickerStyle(.segmented)
             .accessibilityIdentifier("lab.pad.homeStandings.scope")
-            .padding(.horizontal, 8)
-            .frame(maxWidth: .infinity, minHeight: LabPadHomePanelHeader.minimumHeight)
-            .background(palette.panelHeader)
+            .labPadHomeHeader()
 
             GeometryReader { area in
                 ScrollView {
@@ -83,7 +81,9 @@ struct LabPadHomeStandings: View {
             }
             fullStandingsLink
         }
-        .labPadHomePanel()
+        .hubBallGlassCard()
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("lab.pad.homeStandings")
     }
 
     private var fullStandingsLabel: some View {
@@ -104,7 +104,7 @@ struct LabPadHomeStandings: View {
         let defaultLimit = sport == .nfl ? 4 : 5
         let defaultRowHeight: CGFloat = typeSize.usesExpandedReadingLayout ? 44 : 32
         let rowSpace = max(0, (height ?? 0) - columnHeaderHeight)
-        let compactRowHeight: CGFloat = 30
+        let compactRowHeight: CGFloat = 32
         let rowsWithoutGap = Int(rowSpace / compactRowHeight)
         let selectedIndex = entries.firstIndex { $0.id == selected.id }
         // If the selected team falls outside the consecutive rows, leave room for its row and divider.
@@ -117,7 +117,7 @@ struct LabPadHomeStandings: View {
         let rowCount = leaders.count + (selectedEntry == nil ? 0 : 1)
         let minimumRowHeight = leaders.count > defaultLimit ? compactRowHeight : defaultRowHeight
         let fittedRowHeight = (rowSpace - (hasGap ? gapHeight : 0)) / CGFloat(max(1, rowCount))
-        let rowHeight = max(minimumRowHeight, fittedRowHeight)
+        let rowHeight = max(minimumRowHeight, min(34, fittedRowHeight))
         return VStack(spacing: 0) {
             if entries.isEmpty {
                 if !section.loading && section.error == nil {
@@ -150,8 +150,7 @@ struct LabPadHomeStandings: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             statColumns(record: "Record", gamesBehind: "GB", streak: "Strk")
         }
-        .font(.caption.weight(.semibold))
-        .foregroundStyle(palette.secondary)
+        .hubTableHeading()
         .padding(.horizontal, rowInset)
         .frame(minHeight: columnHeaderHeight)
         .accessibilityElement(children: .combine)
@@ -192,7 +191,7 @@ struct LabPadHomeStandings: View {
                     }
                 }
                     .fontWeight(isSelected ? .semibold : .medium)
-                    .foregroundStyle(isSelected ? palette.accent : palette.ink)
+                    .foregroundStyle(palette.ink)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 statColumns(record: entry.record, gamesBehind: entry.gamesBehind, streak: entry.streak)
                     .monospacedDigit()
@@ -200,7 +199,8 @@ struct LabPadHomeStandings: View {
             .font(.subheadline)
             .padding(.horizontal, rowInset).padding(.vertical, 3)
             .frame(minHeight: height)
-            .background(isSelected ? palette.accent.opacity(0.11) : .clear)
+            .background(isSelected ? HubBallTheme.activeRowHighlight : .clear, in: RoundedRectangle(cornerRadius: 8))
+            .padding(.horizontal, 4)
         }
         .accessibilityLabel("\(entry.rank), \(team?.fullName ?? teamName), Record \(entry.record), Games behind \(entry.gamesBehind), Streak \(entry.streak)")
         .accessibilityAddTraits(isSelected ? .isSelected : [])
@@ -210,38 +210,49 @@ struct LabPadHomeStandings: View {
 struct LabPadStandings: View {
     let session: NBASession
     let width: CGFloat
+    let teamPicker: LabPadTeamPicker
     @Environment(\.dynamicTypeSize) private var typeSize
-    @State private var mode = "Conference"
+    @State private var mode = "Division"
     private var palette: LabPadPalette { LabPadPalette() }
+    private var scopePicker: some View {
+        Picker("Standings view", selection: $mode) {
+            Text("Division").tag("Division")
+            Text("Conference").tag("Conference")
+        }
+        .pickerStyle(.segmented)
+        .frame(idealWidth: 250, maxWidth: 280)
+        .accessibilityIdentifier("lab.pad.standings.scope")
+    }
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 24) {
-            Picker("Standings view", selection: $mode) {
-                Text("Conference").tag("Conference"); Text("Division").tag("Division")
-            }.pickerStyle(.segmented).frame(maxWidth: 440).accessibilityIdentifier("lab.pad.standings.scope")
-            if let row = session.standing {
-                VStack(alignment: .leading, spacing: 8) {
-                    Text(session.team.fullName).font(.title2.bold())
-                    Text("\(session.sport.record(row)) · #\(row.rank) in \(row.conference) · \(row.streak)")
-                        .font(.body.monospacedDigit()).foregroundStyle(palette.secondary)
-                }.labPadPanel()
+        let leaders = session.sport == .nfl ? LabStandingsDivision.leaderIDs(session.standings.value ?? [], sport: .nfl) : []
+        let division = mode == "Division"
+        let paired = !typeSize.usesExpandedReadingLayout && width >= (division ? 610 : 940)
+        VStack(alignment: .leading, spacing: 12) {
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 18) {
+                    teamPicker.fixedSize(horizontal: true, vertical: false)
+                    scopePicker.fixedSize(horizontal: true, vertical: false)
+                }
+                VStack(alignment: .leading, spacing: 6) { teamPicker; scopePicker }
             }
             LabPadSectionStatus(section: session.standings)
-            let layout = width >= 940 && !typeSize.usesExpandedReadingLayout
-                ? AnyLayout(HStackLayout(alignment: .top, spacing: 24))
-                : AnyLayout(VStackLayout(alignment: .leading, spacing: 24))
+            let layout = paired
+                ? AnyLayout(HStackLayout(alignment: .top, spacing: division ? 14 : 24))
+                : AnyLayout(VStackLayout(alignment: .leading, spacing: 16))
             layout {
                 ForEach(session.sport.conferences, id: \.self) { conference in
-                    VStack(alignment: .leading, spacing: 16) {
+                    VStack(alignment: .leading, spacing: division ? 10 : 16) {
                         Text(conferenceTitle(conference)).font(.title2.bold()).accessibilityAddTraits(.isHeader)
-                        if mode == "Division" {
+                        if division {
                             ForEach(LabStandingsDivision.groups(session.standings.value ?? [], sport: session.sport, conference: conference)) { group in
-                                VStack(alignment: .leading, spacing: 12) {
-                                    Text(group.name).font(.headline)
-                                    LabPadStandingTable(session: session, rows: group.rows, division: true)
-                                }.labPadPanel()
+                                LabPadStandingTable(session: session, rows: group.rows, divisionLeaders: leaders, divisionName: group.name,
+                                                    narrowDivision: paired && width < 900)
+                                    .labPadPanel(padding: 8)
                             }
                         } else {
-                            LabPadStandingTable(session: session, rows: (session.standings.value ?? []).filter { $0.conference == conference }.sorted { $0.rank < $1.rank })
+                            LabPadStandingTable(session: session, rows: (session.standings.value ?? []).filter { $0.conference == conference }.sorted { $0.rank < $1.rank },
+                                                divisionLeaders: leaders)
                                 .labPadPanel()
                         }
                     }.frame(maxWidth: .infinity, alignment: .topLeading)
@@ -261,28 +272,44 @@ struct LabPadStandings: View {
 struct LabPadStandingTable: View {
     let session: NBASession
     let rows: [NBAStanding]
-    var compact = false
-    var division = false
+    let divisionLeaders: Set<String>
+    var divisionName: String?
+    var narrowDivision = false
+    private var division: Bool { divisionName != nil }
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.hubContentWidth) private var width
     private var palette: LabPadPalette { LabPadPalette() }
-    private var stacksRows: Bool { typeSize.usesExpandedReadingLayout || width < 350 || (!compact && width < 455) }
+    private var stacksRows: Bool { typeSize.usesExpandedReadingLayout || width < 455 }
     private var metricTitle: String { session.sport == .nfl ? "PCT" : session.sport.standingsMetric }
     var body: some View {
         VStack(spacing: 0) {
+            if let divisionName, stacksRows || rows.isEmpty { divisionHeading(divisionName) }
             if rows.isEmpty {
                 Text("Standings are unavailable. Pull to refresh.")
                     .font(.callout).foregroundStyle(palette.secondary).padding(.vertical, 12)
             }
             if !rows.isEmpty && !stacksRows {
                 HStack(spacing: 8) {
-                    Text("TEAM").frame(maxWidth: .infinity, alignment: .leading)
-                    Text(session.sport == .nhl ? "W–L–OT" : session.sport == .nfl ? "W–L–T" : "W–L").frame(width: 80)
-                    Text(metricTitle).frame(width: 50)
-                    if !compact { Text("STRK").frame(width: 44) }
-                }.font(.caption.weight(.semibold)).foregroundStyle(palette.secondary).padding(.vertical, 12)
+                    Group {
+                        if let divisionName { divisionHeading(divisionName) }
+                        else { Text("TEAM").hubTableHeading() }
+                    }.frame(maxWidth: .infinity, alignment: .leading)
+                    Text(session.sport == .nhl ? "W–L–OT" : session.sport == .nfl ? "W–L–T" : "W–L").hubTableHeading().frame(width: recordWidth)
+                    Text(metricTitle).hubTableHeading().frame(width: metricWidth)
+                    Text("STRK").hubTableHeading().frame(width: streakWidth)
+                }.padding(.horizontal, 8).padding(.vertical, division ? 4 : 12)
             }
             ForEach(Array(rows.enumerated()), id: \.element.id) { index, row in
+                if session.sport == .nba, !division, let title = row.nbaConferenceDividerTitle {
+                    Text(title)
+                        .font(.caption2.bold()).tracking(0.7)
+                        .foregroundStyle(palette.secondary)
+                        .padding(.horizontal, 8).padding(.vertical, 4)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(palette.raised)
+                        .accessibilityAddTraits(.isHeader)
+                        .accessibilityIdentifier("nba.pad.cutoff.\(row.conference).\(row.rank)")
+                }
                 LabTeamLink(sport: session.sport, teamID: row.id) {
                     Group {
                         if stacksRows {
@@ -293,31 +320,44 @@ struct LabPadStandingTable: View {
                         } else {
                             HStack(spacing: 8) {
                                 teamName(row, rank: division ? index + 1 : row.rank).frame(maxWidth: .infinity, alignment: .leading)
-                                Text(session.sport.record(row)).frame(width: 80)
-                                Text(metric(row)).foregroundStyle(palette.secondary).frame(width: 50)
-                                if !compact { Text(row.streak).foregroundStyle(row.streak.hasPrefix("W") ? palette.accent : palette.secondary).frame(width: 44) }
+                                Text(session.sport.record(row)).frame(width: recordWidth)
+                                Text(metric(row)).foregroundStyle(palette.secondary).frame(width: metricWidth)
+                                Text(row.streak).foregroundStyle(row.streak.hasPrefix("W") ? palette.accent : palette.secondary).frame(width: streakWidth)
                             }.font(.subheadline.monospacedDigit())
                         }
                     }
-                    .padding(.horizontal, 8).padding(.vertical, 9)
-                    .frame(maxWidth: .infinity, minHeight: 44)
-                    .background(row.id == session.team.id ? palette.accent.opacity(0.11) : .clear, in: RoundedRectangle(cornerRadius: 7))
+                    .padding(.horizontal, 8).padding(.vertical, division && !stacksRows ? 3 : 9)
+                    .frame(maxWidth: .infinity, minHeight: narrowDivision ? 36 : 44)
+                    .background(row.id == session.team.id ? HubBallTheme.activeRowHighlight : .clear, in: RoundedRectangle(cornerRadius: 7))
                 }
                 .accessibilityIdentifier("\(session.sport.key).pad.standing.\(row.id)")
                 Divider().overlay(palette.line)
             }
         }
     }
+    private var recordWidth: CGFloat { narrowDivision ? 60 : 80 }
+    private var metricWidth: CGFloat { narrowDivision ? 42 : 50 }
+    private var streakWidth: CGFloat { narrowDivision ? 32 : 44 }
+
+    private func divisionHeading(_ name: String) -> some View {
+        Text(name).font(.headline).accessibilityAddTraits(.isHeader)
+            .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
     private func teamName(_ row: NBAStanding, rank: Int) -> some View {
         HStack(spacing: 8) {
             Text("\(rank)").font(.caption.monospacedDigit()).foregroundStyle(palette.secondary).frame(minWidth: 18)
             if let team = session.sport.team(row.id) {
                 Image(team.logoAssetName).resizable().scaledToFit().frame(width: 21, height: 21).accessibilityHidden(true)
             }
-            Text(compact ? session.sport.team(row.id)?.name ?? row.id : session.sport.team(row.id)?.fullName ?? row.id)
+            Text(narrowDivision ? session.sport.team(row.id)?.name ?? row.id : session.sport.team(row.id)?.fullName ?? row.id)
                 .fontWeight(row.id == session.team.id ? .semibold : .regular)
-                .foregroundStyle(row.id == session.team.id ? palette.accent : palette.ink)
+                .foregroundStyle(palette.ink)
                 .fixedSize(horizontal: false, vertical: true)
+            if divisionLeaders.contains(row.id) {
+                Text("D").font(.caption.bold()).foregroundStyle(palette.accent)
+                    .fixedSize().accessibilityLabel("Division leader")
+            }
         }
     }
     private func metric(_ row: NBAStanding) -> String {

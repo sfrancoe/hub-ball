@@ -1,5 +1,45 @@
 import SwiftUI
 
+struct LabPadTeamPicker: View {
+    let team: NBATeam
+    @Binding var teamID: String
+    let availableSize: CGSize
+    @State private var showingTeams = false
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @ScaledMetric(relativeTo: .title) private var titleSize: CGFloat = 30
+
+    var body: some View {
+        Button { showingTeams = true } label: {
+            HStack(spacing: 10) {
+                Image(team.logoAssetName).renderingMode(.original).resizable().scaledToFit()
+                    .frame(width: 30, height: 30).accessibilityHidden(true)
+                Text(team.fullName)
+                    .font(.system(size: titleSize, weight: .bold)).tracking(-0.5)
+                    .lineLimit(typeSize.usesExpandedReadingLayout ? 2 : 1, reservesSpace: true)
+                    .minimumScaleFactor(0.8)
+                Image(systemName: "chevron.down").font(.subheadline.weight(.semibold)).foregroundStyle(HubBallTheme.accentBlue)
+            }
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Switch team")
+        .accessibilityValue(team.fullName)
+        .accessibilityHint("Opens the team menu")
+        .accessibilityIdentifier("lab.pad.chooseTeam")
+        .popover(isPresented: $showingTeams) {
+            LabPadTeamMenu(sport: team.sport, teamID: team.id,
+                           width: min(600, max(0, availableSize.width - 40)),
+                           availableHeight: min(560, max(0, availableSize.height * 0.65)),
+                           close: { showingTeams = false }, select: { id in
+                showingTeams = false
+                teamID = id
+            })
+            .presentationCompactAdaptation(.popover)
+        }
+    }
+}
+
 struct LabPadTeamMenu: View {
     let sport: LabSport
     let teamID: String

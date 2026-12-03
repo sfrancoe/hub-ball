@@ -34,7 +34,7 @@ import Testing
         let players: [NBAPlayerLine] = (0..<5).map { i in
             let (points, fg, three, ft) = i < shooting.count ? shooting[i] : ("0", "0-0", "0-0", "0-0")
             let stats = ["MIN": "48:00", "PTS": points, "FG": fg, "3PT": three, "FT": ft,
-                         "AST": "1", "STL": "0", "BLK": "0", "TO": "2"]
+                         "OREB": "1", "DREB": "3", "PF": "2", "AST": "1", "STL": "0", "BLK": "0", "TO": "2"]
             return NBAPlayerLine(id: String(i), name: "Player \(i)", position: "", starter: true,
                                  didNotPlay: false, stats: stats)
         }
@@ -46,15 +46,29 @@ import Testing
         }
         let summary = tables(players)
         let leaders = try #require(summary.first)
-        #expect(leaders.columns == ["MIN", "PTS", "REB", "AST", "FG%", "3PM", "3P%"])
-        #expect(leaders.rows[0].values == ["48:00", "5", "—", "1", "66.7", "1", "50.0"])
-        #expect(leaders.rows[1].values == ["48:00", "2", "—", "1", "0.0", "0", "—"])
+        #expect(leaders.columns == ["MIN", "PTS", "FG%", "REB", "AST", "3PM", "3P%", "TO", "STL", "BLK", "FT"])
+        #expect(leaders.rows[0].values == ["48:00", "5", "67", "—", "1", "1", "50", "2", "0", "0", "0-0"])
+        #expect(leaders.rows[1].values == ["48:00", "2", "0", "—", "1", "0", "—", "2", "0", "0", "2-2"])
         let comparison = try #require(summary.last)
-        #expect(comparison.columns == ["FGM", "FG%", "3PM", "3P%", "FTM", "FT%", "AST", "STL", "BLK", "TO", "Pl TO"])
-        #expect(comparison.rows[0].values == ["2", "40.0", "1", "50.0", "2", "100.0", "5", "0", "0", "—", "10"])
-        #expect(comparison.rows[1].values.suffix(2) == ["13", "—"])
+        #expect(comparison.columns == ["FGM", "FG%", "3PM", "3P%", "FTM", "OREB", "DREB", "AST", "STL", "BLK", "PF", "TO"])
+        #expect(comparison.rows[0].values == ["2", "40", "1", "50", "2", "5", "15", "5", "0", "0", "10", "10"])
+        #expect(comparison.rows[1].values.last == "13")
         let incomplete = try #require(tables(Array(players.dropLast())).last)
         #expect(incomplete.columns == ["FGM", "3PM", "FTM", "TO"])
+    }
+
+    @Test func reportedShootingPercentagesRoundToWholeNumbers() throws {
+        let team = NBATeam.boston
+        let game = game(team)
+        let stats = [NBAStat(id: "fieldGoalPct", label: "FG%", display: "45.4", value: 45.4),
+                     NBAStat(id: "threePointFieldGoalPct", label: "3P%", display: "37.5%", value: 37.5),
+                     NBAStat(id: "offensiveRebounds", label: "Offensive rebounds", display: "0", value: 0),
+                     NBAStat(id: "defensiveRebounds", label: "Defensive rebounds", display: "27", value: 27),
+                     NBAStat(id: "fouls", label: "Personal fouls", display: "17", value: 17)]
+        let box = NBABoxScore(game: game, teams: [NBABoxTeam(id: team.id, stats: stats, players: [])])
+        let comparison = try #require(LabLastGameTable.summary(game: game, box: box, team: team).last)
+        #expect(comparison.columns == ["FG%", "3P%", "OREB", "DREB", "PF"])
+        #expect(comparison.rows.map(\.values) == [["45", "38", "0", "27", "17"], ["—", "—", "—", "—", "—"]])
     }
 
     @Test func baseballUsesLineScoreWhenPlayerBoxIsUnavailable() throws {

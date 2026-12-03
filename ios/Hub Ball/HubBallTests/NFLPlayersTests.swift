@@ -150,9 +150,13 @@ import Testing
         NFLPlayersStub.reset([roster: ["data": [], "meta": ["next_cursor": 5]], roster + "&cursor=5": ["data": [], "meta": ["next_cursor": 5]]])
         await #expect(throws: BDLError.self) { try await provider.roster(team: "17", force: true) }
     }
-    @Test @MainActor func allSportsHaveTheSameSixPages() {
+    @Test @MainActor func allSportsShareCorePagesAndOnlyFootballAddsFantasy() {
         let expected: [NBAPage] = [.today, .stats, .standings, .news, .social, .games]
-        for sport in LabSport.allCases { #expect(NBAPage.available(for: sport) == expected) }
+        for sport in LabSport.allCases {
+            let pages = NBAPage.available(for: sport)
+            #expect(Set(pages.filter { $0 != .fantasy }) == Set(expected))
+            #expect(pages.contains(.fantasy) == (sport == .nfl))
+        }
     }
 }
 

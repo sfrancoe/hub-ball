@@ -17,7 +17,8 @@ import Testing
         #expect(NBAPage.preferenceKey != HubPreferences.pageOrderKey)
         for sport in LabSport.allCases {
             #expect(NBAPage.ordered(from: "social,players,games,today", sport: sport).map(\.rawValue) ==
-                ["today", "stats", "standings", "news", "social", "games"])
+                (sport == .nfl ? ["today", "standings", "stats", "fantasy", "news", "social", "games"] :
+                    ["today", "stats", "standings", "news", "social", "games"]))
         }
     }
     @Test func combinedGamesFiltersKeepLiveAndExcludeUnplayedResults() throws {

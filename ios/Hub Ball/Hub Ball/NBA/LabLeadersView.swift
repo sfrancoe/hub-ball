@@ -50,34 +50,30 @@ struct LabLeadersView: View {
             .pickerStyle(.segmented)
             .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
             .accessibilityIdentifier("\(session.sport.key).leaders.side")
-            if group == .fantasy {
-                NFLFantasyView(session: session, scope: scope)
-            } else {
-                NBASectionStatus(section: section)
-                if allPlayers { LabRosterStatus(session: session) }
-                if allPlayers ? session.rosterAvailable : section.value != nil {
-                    let players = rows
-                    if players.isEmpty {
-                        Text(allPlayers ? "No players available." : "No player statistics available.")
-                            .font(.subheadline).foregroundStyle(AppColor.boneDim)
-                    } else { table(players) }
-                }
-                Text("Tap a column to sort · Swipe for more stats")
-                    .font(.caption2).foregroundStyle(AppColor.boneMuted)
-                if session.sport == .nfl, columns.contains(where: { $0.id == "passesDefended" }),
-                   let feed = section.value, !feed.categories.contains(where: { $0.id == "passesDefended" }) {
-                    Text("Passes defended temporarily unavailable.").font(.caption).foregroundStyle(AppColor.boneDim)
-                }
-                Text(statNotes).font(.caption2).foregroundStyle(AppColor.boneDim)
+            NBASectionStatus(section: section)
+            if allPlayers { LabRosterStatus(session: session) }
+            if allPlayers ? session.rosterAvailable : section.value != nil {
+                let players = rows
+                if players.isEmpty {
+                    Text(allPlayers ? "No players available." : "No player statistics available.")
+                        .font(.subheadline).foregroundStyle(AppColor.boneDim)
+                } else { table(players) }
             }
+            Text("Tap a column to sort · Swipe for more stats")
+                .font(.caption2).foregroundStyle(AppColor.boneMuted)
+            if session.sport == .nfl, columns.contains(where: { $0.id == "passesDefended" }),
+               let feed = section.value, !feed.categories.contains(where: { $0.id == "passesDefended" }) {
+                Text("Passes defended temporarily unavailable.").font(.caption).foregroundStyle(AppColor.boneDim)
+            }
+            Text(statNotes).font(.caption2).foregroundStyle(AppColor.boneDim)
         }
         .sheet(item: $selectedPlayer) { selection in LabPlayerProfileView(selection: selection, session: session) }
-        .onAppear { session.setStatsGroup(roster: allPlayers, fantasy: group == .fantasy) }
+        .onAppear { session.setRosterVisible(allPlayers) }
         .onChange(of: group) { _, value in
             sort = value.initialSort(for: session.sport)
             ascending = value == .allPlayers
             if allPlayers { scope = 0 }
-            session.setStatsGroup(roster: allPlayers, fantasy: value == .fantasy)
+            session.setRosterVisible(allPlayers)
         }
     }
     private var statNotes: String {
