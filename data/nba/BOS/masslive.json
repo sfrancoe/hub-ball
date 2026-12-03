@@ -3,6 +3,13 @@
     "articles": [
       {
         "category": "Boston Celtics",
+        "description": "Paul George credits one part of the Celtics organization for helping him reach a higher level in Boston so far.",
+        "published": "2026-12-03T11:00:00+00:00",
+        "title": "Celtics trade addition shares telling revelation after win over Hornets",
+        "url": "https://www.masslive.com/celtics/2026/12/celtics-trade-addition-shares-telling-revelation-after-win-over-hornets.html"
+      },
+      {
+        "category": "Boston Celtics",
         "description": "Payton Pritchard was taken out early in the first half after taking just one field goal, and he used that as motivation to look more like himself Wednesday against the Hornets.",
         "published": "2026-12-03T10:00:00+00:00",
         "title": "Celtics guard gives candid reason for 2nd half scoring explosion in Hornets win",
@@ -105,16 +112,9 @@
         "published": "2026-11-30T16:15:00+00:00",
         "title": "Experts release Celtics vs. Mavericks prediction as Tatum and Flagg headline latest player props",
         "url": "https://www.masslive.com/betting/2026/11/experts-release-celtics-vs-mavericks-prediction-as-tatum-and-flagg-headline-latest-player-props.html"
-      },
-      {
-        "category": "Boston Celtics",
-        "description": "Jayson Tatum did not mince words when addressing the Celtics struggles after Sunday's loss to the Spurs.",
-        "published": "2026-11-30T11:00:00+00:00",
-        "title": "Celtics star makes blunt admission after Spurs loss",
-        "url": "https://www.masslive.com/celtics/2026/11/celtics-star-makes-blunt-admission-after-spurs-loss.html"
       }
     ],
-    "generated_at": "2026-12-03T10:13:28.771512+00:00",
+    "generated_at": "2026-12-03T11:03:43.928616+00:00",
     "source": "MassLive",
     "source_url": "https://www.masslive.com/celtics/"
   },
