@@ -3,6 +3,13 @@
     "articles": [
       {
         "category": "Boston Celtics",
+        "description": "Gregory M. Economou will replace current CEO John L. Doleva, who leaves his job at the end of the year but will stay on for several months as an advisor.",
+        "published": "2026-12-03T15:59:38+00:00",
+        "title": "Basketball Hall of Fame taps Phoenix Suns exec as its new CEO",
+        "url": "https://www.masslive.com/westernmass/2026/12/basketball-hall-of-fame-taps-phoenix-suns-exec-as-its-new-ceo.html"
+      },
+      {
+        "category": "Boston Celtics",
         "description": "Tacko Fall is making the most of his opportunity with the Philadelphia 76ers after returning to the NBA following a four-year absence.",
         "published": "2026-12-03T15:11:42+00:00",
         "title": "Former Celtics fan favorite posts career night in NBA comeback with new team",
@@ -105,16 +112,9 @@
         "published": "2026-12-01T03:29:49+00:00",
         "title": "4 takeaways as Celtics blow out Mavericks, young wings take over",
         "url": "https://www.masslive.com/celtics/2026/12/4-takeaways-as-celtics-blow-out-mavericks-young-wings-take-over.html"
-      },
-      {
-        "category": "Boston Celtics",
-        "description": "The Celtics are looking to bounce back as they've lost six of their last seven games, though they'll be without a key starter.",
-        "published": "2026-11-30T20:09:13+00:00",
-        "title": "Paul George downgraded on Celtics injury report for Mavericks game",
-        "url": "https://www.masslive.com/celtics/2026/11/paul-george-downgraded-on-celtics-injury-report-for-mavericks-game.html"
       }
     ],
-    "generated_at": "2026-12-03T15:14:59.284804+00:00",
+    "generated_at": "2026-12-03T16:05:13.718140+00:00",
     "source": "MassLive",
     "source_url": "https://www.masslive.com/celtics/"
   },
