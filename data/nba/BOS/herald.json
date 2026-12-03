@@ -3,6 +3,13 @@
     "articles": [
       {
         "category": "Boston Celtics",
+        "description": "Payton Pritchard and Paul George led the Celtics to a hard-fought win over the upset-minded Hornets on Wednesday.",
+        "published": "2026-12-03T03:02:18Z",
+        "title": "Payton Pritchard, Paul George power Celtics to scrappy win over Hornets",
+        "url": "https://www.bostonherald.com/2026/12/02/payton-pritchard-paul-george-power-celtics-to-scrappy-win-over-hornets/"
+      },
+      {
+        "category": "Boston Celtics",
         "description": "Yes, those really are the uniforms the Celtics will wear Wednesday night vs. Charlotte.",
         "published": "2026-12-02T19:09:13Z",
         "title": "Celtics debut divisive Specter Edition uniforms: ‘We’ll make it look good’",
@@ -105,16 +112,9 @@
         "published": "2026-11-19T18:22:52Z",
         "title": "Celtics’ ‘really versatile’ rookie makes case for regular role in breakout game",
         "url": "https://www.bostonherald.com/2026/11/19/celtics-really-versatile-rookie-makes-case-for-regular-role-in-breakout-game/"
-      },
-      {
-        "category": "Boston Celtics",
-        "description": "A controversial Jayson Tatum technical foul helped doom the Celtics in their loss to the Nuggets. Tatum said he should have used better judgment.",
-        "published": "2026-11-19T15:04:20Z",
-        "title": "Jayson Tatum takes blame for late technical foul vs. Nuggets: ‘That’s on me’",
-        "url": "https://www.bostonherald.com/2026/11/19/jayson-tatum-takes-blame-for-late-technical-foul-vs-nuggets-thats-on-me/"
       }
     ],
-    "generated_at": "2026-12-02T19:18:33.445857+00:00",
+    "generated_at": "2026-12-03T03:11:12.432360+00:00",
     "source": "The Boston Herald",
     "source_url": "https://www.bostonherald.com/sports/nba/boston-celtics/"
   },
