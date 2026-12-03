@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T03:02:23.530536+00:00",
+  "generated_at": "2026-12-03T07:48:42.887894+00:00",
   "source": "X",
   "source_url": "https://x.com/Brewers",
   "recent": [
@@ -8,7 +8,7 @@
       "text": "He'll fit right in https://t.co/UpXuEW151c",
       "url": "https://x.com/Brewers/status/2127945889754824773",
       "published": "2026-12-02T02:00:10+00:00",
-      "likes": 1218,
+      "likes": 2954,
       "author": "Milwaukee Brewers",
       "handle": "Brewers",
       "avatar": "https://pbs.twimg.com/profile_images/2115706254546915328/fTKOK4v2_normal.jpg",
@@ -22,7 +22,7 @@
       "text": "Michael Soroka is officially a Brewer ‼️ Welcome to MKE, Mike! https://t.co/JNZ9uw0R9Q",
       "url": "https://x.com/Brewers/status/2127942082689945736",
       "published": "2026-12-02T01:45:02+00:00",
-      "likes": 1638,
+      "likes": 2878,
       "author": "Milwaukee Brewers",
       "handle": "Brewers",
       "avatar": "https://pbs.twimg.com/profile_images/2115706254546915328/fTKOK4v2_normal.jpg",
@@ -32,34 +32,5 @@
       "quoted_handle": ""
     }
   ],
-  "popular": [
-    {
-      "id": "2127942082689945736",
-      "text": "Michael Soroka is officially a Brewer ‼️ Welcome to MKE, Mike! https://t.co/JNZ9uw0R9Q",
-      "url": "https://x.com/Brewers/status/2127942082689945736",
-      "published": "2026-12-02T01:45:02+00:00",
-      "likes": 1638,
-      "author": "Milwaukee Brewers",
-      "handle": "Brewers",
-      "avatar": "https://pbs.twimg.com/profile_images/2115706254546915328/fTKOK4v2_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HYf4C9CXMAAhsMw.jpg",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
-    },
-    {
-      "id": "2127945889754824773",
-      "text": "He'll fit right in https://t.co/UpXuEW151c",
-      "url": "https://x.com/Brewers/status/2127945889754824773",
-      "published": "2026-12-02T02:00:10+00:00",
-      "likes": 1218,
-      "author": "Milwaukee Brewers",
-      "handle": "Brewers",
-      "avatar": "https://pbs.twimg.com/profile_images/2115706254546915328/fTKOK4v2_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HYf7gmZXEAA70AC.jpg",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
-    }
-  ]
+  "popular": []
 }

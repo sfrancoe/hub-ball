@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T03:02:23.531511+00:00",
+  "generated_at": "2026-12-03T07:48:42.888719+00:00",
   "source": "X",
   "source_url": "https://x.com/Rockies",
   "recent": [
@@ -8,7 +8,7 @@
       "text": "Welcome to Colorado, Rikuu! https://t.co/bOvXbQemjG",
       "url": "https://x.com/Rockies/status/2127891134362132547",
       "published": "2026-12-01T22:22:35+00:00",
-      "likes": 9362,
+      "likes": 15867,
       "author": "Colorado Rockies",
       "handle": "Rockies",
       "avatar": "https://pbs.twimg.com/profile_images/1916167715200634881/QPsdtkda_normal.jpg",
@@ -18,20 +18,5 @@
       "quoted_handle": ""
     }
   ],
-  "popular": [
-    {
-      "id": "2127891134362132547",
-      "text": "Welcome to Colorado, Rikuu! https://t.co/bOvXbQemjG",
-      "url": "https://x.com/Rockies/status/2127891134362132547",
-      "published": "2026-12-01T22:22:35+00:00",
-      "likes": 9362,
-      "author": "Colorado Rockies",
-      "handle": "Rockies",
-      "avatar": "https://pbs.twimg.com/profile_images/1916167715200634881/QPsdtkda_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HYfJklsagAAl1jx.jpg",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
-    }
-  ]
+  "popular": []
 }
