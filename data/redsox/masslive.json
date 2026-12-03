@@ -2,6 +2,20 @@
   "articles": [
     {
       "category": "Red Sox",
+      "description": "Should the Red Sox feel good about what they got back for their former All-Star outfielder? Plus, now that Patrice Bergeron’s No. 37 is in the rafters, which Boston athletes should have their numbers retired next?",
+      "published": "2026-12-02T21:16:12+00:00",
+      "title": "The Red Sox dealt Jarren Duran to San Diego for three prospects — was it enough?",
+      "url": "https://www.masslive.com/redsox/2026/12/did-the-red-sox-get-enough-in-jarren-duran-trade.html"
+    },
+    {
+      "category": "Red Sox",
+      "description": "The Red Sox followed their pre-lockout gameplan, adding a bat while trading Jarren Duran and changing a couple things on the fringe of the roster. More creative and surprising moves could come after the lockout is lifted.",
+      "published": "2026-12-02T17:34:13+00:00",
+      "title": "Cotillo: Red Sox didn’t make many surprise moves before the lockout, but they might not be done",
+      "url": "https://www.masslive.com/redsox/2026/12/red-sox-didnt-make-many-surprise-moves-before-the-lockout-but-they-might-not-be-done-chris-cotillo.html"
+    },
+    {
+      "category": "Red Sox",
       "description": "Major League Baseball officially locked out its players. So, what’s next? Sean McAdam breaks down everything you need to know.",
       "published": "2026-12-02T11:30:00+00:00",
       "title": "MLB Lockout: What you need to know as 2027 season officially in danger",
@@ -97,23 +111,9 @@
       "published": "2026-11-29T11:25:00+00:00",
       "title": "Red Sox land MLB's Opening Night spotlight for 2027 (if the season starts on time)",
       "url": "https://www.masslive.com/redsox/2026/11/red-sox-get-opening-day-primetime-nod-if-the-season-starts-on-time-of-course.html"
-    },
-    {
-      "category": "Red Sox",
-      "description": "Random thoughts about (mostly) sports topics.",
-      "published": "2026-11-29T10:00:00+00:00",
-      "title": "Some Things I Think I Think: As division rivals make improvements, Red Sox are idle",
-      "url": "https://www.masslive.com/redsox/2026/11/some-things-i-think-i-think-as-division-rivals-make-improvements-red-sox-are-idle.html"
-    },
-    {
-      "category": "Red Sox",
-      "description": "Appearing in a real game for the first time in nearly 19 months, Red Sox first baseman Triston Casas immediately made his presence felt Friday night in his winter ball debut in the Dominican Republic.",
-      "published": "2026-11-28T10:20:00+00:00",
-      "title": "Triston Casas homers in first winter ball game after 19-month injury absence",
-      "url": "https://www.masslive.com/redsox/2026/11/triston-casas-hits-grand-slam-in-first-game-in-19-months-starting-red-sox-comeback-bid-in-dr.html"
     }
   ],
-  "generated_at": "2026-12-02T13:59:13.197804+00:00",
+  "generated_at": "2026-12-03T16:22:36.363257+00:00",
   "source": "MassLive",
   "source_url": "https://www.masslive.com/redsox/"
 }

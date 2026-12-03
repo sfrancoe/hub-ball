@@ -2,6 +2,20 @@
   "articles": [
     {
       "category": "Boston Red Sox",
+      "description": "Major League Baseball and the Players Union are at a critical impasse in their collective bargaining agreement negotiations, as the former wants to implement a salary cap-and-floor system and the latter is vehemently opposed. Nevertheless, speaking to media in Scottsdale, Arizona hours before the league locked out the union at 12:01 a.m. ET on Dec. […]",
+      "published": "2026-12-03T10:30:59Z",
+      "title": "MLB commissioner on possibility of missed games in 2027: ‘Not in that crystal-ball business’",
+      "url": "https://www.bostonherald.com/2026/12/03/mlb-commissioner-rob-manfred-possibility-of-missed-games-in-2027-red-sox/"
+    },
+    {
+      "category": "Boston Red Sox",
+      "description": "What exactly did the Red Sox get back in exchange for Jarren Duran? Here’s a closer look at the three prospects coming to Boston in Tuesday’s deal.",
+      "published": "2026-12-02T17:00:55Z",
+      "title": "Getting to know the three prospects Red Sox got in Jarren Duran trade",
+      "url": "https://www.bostonherald.com/2026/12/02/getting-to-know-the-three-prospects-red-sox-got-in-jarren-duran-trade/"
+    },
+    {
+      "category": "Boston Red Sox",
       "description": "With the lockout underway MLB’s offseason will now crash to a halt. How have the Red Sox done addressing their needs so far? Here’s a look at their roster heading into the work stoppage.",
       "published": "2026-12-02T10:30:56Z",
       "title": "With lockout underway, how does Red Sox roster stack up?",
@@ -97,23 +111,9 @@
       "published": "2026-11-20T23:19:30Z",
       "title": "Red Sox trade Johan Oviedo after tendering contracts to eligible players",
       "url": "https://www.bostonherald.com/2026/11/20/red-sox-trade-johan-oviedo-after-tendering-contracts-eligible-players-tanner-houck-kutter-crawford-jarren-duran-triston-casas-mlb-news/"
-    },
-    {
-      "category": "Boston Red Sox",
-      "description": "The Red Sox reached one-year agreements to avoid arbitration with four players hours before Friday’s non-tender deadline.",
-      "published": "2026-11-20T19:00:41Z",
-      "title": "Red Sox agree to one-year deals with four players, avoiding arbitration",
-      "url": "https://www.bostonherald.com/2026/11/20/red-sox-agree-to-one-year-deals-with-four-players-avoiding-arbitration/"
-    },
-    {
-      "category": "Boston Red Sox",
-      "description": "The Red Sox have a huge class of arbitration-eligible players this winter, and Friday they’ll have to decide if there are any who might not be worth keeping around.",
-      "published": "2026-11-20T10:30:43Z",
-      "title": "Red Sox face big decisions ahead of Friday’s non-tender deadline",
-      "url": "https://www.bostonherald.com/2026/11/20/red-sox-face-big-decisions-ahead-of-fridays-non-tender-deadline/"
     }
   ],
-  "generated_at": "2026-12-02T13:59:11.171059+00:00",
+  "generated_at": "2026-12-03T16:22:35.032535+00:00",
   "source": "The Boston Herald",
   "source_url": "https://www.bostonherald.com/sports/mlb/boston-red-sox/"
 }
