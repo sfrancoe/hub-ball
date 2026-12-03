@@ -3,6 +3,13 @@
     "articles": [
       {
         "category": "Boston Celtics",
+        "description": "Payton Pritchard was taken out early in the first half after taking just one field goal, and he used that as motivation to look more like himself Wednesday against the Hornets.",
+        "published": "2026-12-03T10:00:00+00:00",
+        "title": "Celtics guard gives candid reason for 2nd half scoring explosion in Hornets win",
+        "url": "https://www.masslive.com/celtics/2026/12/celtics-guard-gives-candid-reason-for-2nd-half-scoring-explosion-in-hornets-win.html"
+      },
+      {
+        "category": "Boston Celtics",
         "description": "Both Payton Pritchard and Derrick White had big nights as the Celtics beat the Hornets on Wednesday.",
         "published": "2026-12-03T04:12:02+00:00",
         "title": "Are Derrick White, Payton Pritchard back? What we learned from Celtics’ win over Hornets",
@@ -105,16 +112,9 @@
         "published": "2026-11-30T11:00:00+00:00",
         "title": "Celtics star makes blunt admission after Spurs loss",
         "url": "https://www.masslive.com/celtics/2026/11/celtics-star-makes-blunt-admission-after-spurs-loss.html"
-      },
-      {
-        "category": "Boston Celtics",
-        "description": "The Celtics fell apart again in the second half in the loss to the Spurs, and they're not sure why that keeps happening.",
-        "published": "2026-11-30T01:35:11+00:00",
-        "title": "Joe Mazzulla gives revealing hint on Celtics’ 2nd-half woes after Spurs loss",
-        "url": "https://www.masslive.com/celtics/2026/11/joe-mazzulla-gives-revealing-hint-on-celtics-2nd-half-woes-after-spurs-loss.html"
       }
     ],
-    "generated_at": "2026-12-03T04:21:39.609331+00:00",
+    "generated_at": "2026-12-03T10:13:28.771512+00:00",
     "source": "MassLive",
     "source_url": "https://www.masslive.com/celtics/"
   },
