@@ -3,6 +3,13 @@
     "articles": [
       {
         "category": "Boston Celtics",
+        "description": "Both Payton Pritchard and Derrick White had big nights as the Celtics beat the Hornets on Wednesday.",
+        "published": "2026-12-03T04:12:02+00:00",
+        "title": "Are Derrick White, Payton Pritchard back? What we learned from Celtics’ win over Hornets",
+        "url": "https://www.masslive.com/celtics/2026/12/are-derrick-white-payton-pritchard-back-what-we-learned-from-celtics-win-over-hornets.html"
+      },
+      {
+        "category": "Boston Celtics",
         "description": "The Celtics won their second straight game on Wednesday night in their return to TD Garden.",
         "published": "2026-12-03T02:57:11+00:00",
         "title": "4 takeaways as Celtics beat Hornets as guard snaps out of slump",
@@ -105,16 +112,9 @@
         "published": "2026-11-30T01:35:11+00:00",
         "title": "Joe Mazzulla gives revealing hint on Celtics’ 2nd-half woes after Spurs loss",
         "url": "https://www.masslive.com/celtics/2026/11/joe-mazzulla-gives-revealing-hint-on-celtics-2nd-half-woes-after-spurs-loss.html"
-      },
-      {
-        "category": "Boston Celtics",
-        "description": "The Celtics fell apart in the second half once again, this time in a blowout loss to the Spurs.",
-        "published": "2026-11-30T00:57:21+00:00",
-        "title": "What’s wrong with the Celtics in 2nd half? Is there a fix? What we learned from Spurs loss",
-        "url": "https://www.masslive.com/celtics/2026/11/whats-wrong-with-the-celtics-in-2nd-half-is-there-a-fix-what-we-learned-from-spurs-loss.html"
       }
     ],
-    "generated_at": "2026-12-03T03:11:13.425670+00:00",
+    "generated_at": "2026-12-03T04:21:39.609331+00:00",
     "source": "MassLive",
     "source_url": "https://www.masslive.com/celtics/"
   },
