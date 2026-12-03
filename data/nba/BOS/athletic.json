@@ -3,6 +3,13 @@
     "articles": [
       {
         "category": "Boston Celtics",
+        "description": "Pritchard has been open throughout the years about his mental ups and downs.",
+        "published": "2026-12-03T04:33:43+00:00",
+        "title": "Payton Pritchard to 'go out and just play mad aggressive' to snap shooting slump",
+        "url": "https://www.nytimes.com/athletic/7833088/2026/12/02/payton-pritchard-celtics-nba-shooting-slump/"
+      },
+      {
+        "category": "Boston Celtics",
         "description": "As a rout of the Mavericks ends their skid, the Celtics are hoping a tougher regular season leads to a \"calloused\" team for the playoffs.",
         "published": "2026-12-01T11:00:22+00:00",
         "title": "Joe Mazzulla hopes difficult stretch pays dividends for Celtics: 'Those things are necessary'",
@@ -105,16 +112,9 @@
         "published": "2026-11-17T10:05:57+00:00",
         "title": "Joe Mazzulla after mistakes snap Celtics' streak: 'That's who we're not going to be'",
         "url": "https://www.nytimes.com/athletic/7788725/2026/11/17/celtics-mistakes-snap-winning-streak-magic-mazulla/"
-      },
-      {
-        "category": "Boston Celtics",
-        "description": "The Celtics star said Steve Kerr, then the coach for Team USA, told him to \"be patient\" without saying directly that he would be benched.",
-        "published": "2026-11-16T19:19:53+00:00",
-        "title": "Jayson Tatum reveals how he learned he would be benched during the 2024 Olympics",
-        "url": "https://www.nytimes.com/athletic/7787400/2026/11/16/jayson-tatum-olympics-benched-steve-kerr/"
       }
     ],
-    "generated_at": "2026-12-01T11:08:35.905835+00:00",
+    "generated_at": "2026-12-03T04:41:46.941008+00:00",
     "source": "The Athletic",
     "source_url": "https://www.nytimes.com/athletic/nba/team/celtics/"
   },
