@@ -164,7 +164,7 @@ import Testing
         #expect(await section.load { try await provider.fetch(force: true) } == false)
         #expect(section.value?.players.count == 2 && section.error != nil)
         FantasyStub.reset(routes())
-        let owner = NBASession(team: LabSport.nfl.defaultTeam, leaderCacheDirectory: directory, fantasyProvider: provider)
+        let owner = NBASession(team: LabSport.nfl.defaultTeam, provider: BDLNFLProvider.shared, leaderCacheDirectory: directory, fantasyProvider: provider)
         #expect(await owner.load("fantasy", force: true))
         #expect(owner.fantasy.value?.complete == true)
     }

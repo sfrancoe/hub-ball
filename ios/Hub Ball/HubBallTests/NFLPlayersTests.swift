@@ -98,7 +98,7 @@ import Testing
         #expect(NFLPlayersStub.requests.count == 3)
         _ = try await provider.roster(team: "17", force: true)
         #expect(NFLPlayersStub.requests.count == 5)
-        let session = NBASession(team: LabSport.nfl.defaultTeam, nflPlayerProvider: provider)
+        let session = NBASession(team: LabSport.nfl.defaultTeam, provider: BDLNFLProvider.shared, nflPlayerProvider: provider)
         #expect(await session.load("players"))
         #expect(await session.load("player-stats"))
         NFLPlayersStub.reset([:], status: 503)
