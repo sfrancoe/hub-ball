@@ -45,6 +45,7 @@ struct LabBoxPlayerTable: View {
     let players: [NBAPlayerLine]
     let columns: [(String, String)]
     let sport: String
+    let openPlayer: (NBAPlayerLine) -> Void
     @State private var sort: String
     @State private var ascending: Bool
     @ScaledMetric(relativeTo: .subheadline) private var rowHeight = LabStatTableStyle.rowHeight
@@ -52,9 +53,10 @@ struct LabBoxPlayerTable: View {
     @ScaledMetric(relativeTo: .caption) private var columnWidth = LabStatTableStyle.columnWidth
     @ScaledMetric(relativeTo: .caption) private var headerHeight = LabStatTableStyle.headerHeight
 
-    init(players: [NBAPlayerLine], columns: [(String, String)], sport: String) {
+    init(players: [NBAPlayerLine], columns: [(String, String)], sport: String, openPlayer: @escaping (NBAPlayerLine) -> Void) {
         self.players = players
         self.columns = columns
+        self.openPlayer = openPlayer
         self.sport = sport
         _sort = State(initialValue: sport == "nba" ? "PTS" : "name")
         _ascending = State(initialValue: sport != "nba")
@@ -69,11 +71,15 @@ struct LabBoxPlayerTable: View {
                     ForEach(rows) { player in
                         let short = LabLeaderTable.shortName(player.name)
                         let duplicate = players.contains { $0.id != player.id && LabLeaderTable.shortName($0.name) == short }
+                        Button { openPlayer(player) } label: {
                         Text(duplicate ? player.name : short)
                             .font(.system(size: fontSize)).lineLimit(1).minimumScaleFactor(0.6)
                             .padding(.horizontal, 5)
                             .frame(maxWidth: .infinity, minHeight: rowHeight, maxHeight: rowHeight, alignment: .leading)
                             .background(AppColor.nightRaised).overlay(alignment: .bottom) { Divider() }
+                        }
+                            .buttonStyle(.plain)
+                            .accessibilityHint("Open player profile")
                             .accessibilityLabel(player.name + ", " + player.position + (player.didNotPlay ? ", Did not play" : ""))
                             .accessibilityIdentifier("\(sport).box.player.\(player.id)")
                     }

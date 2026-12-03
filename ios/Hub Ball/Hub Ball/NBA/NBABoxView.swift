@@ -4,6 +4,7 @@ struct NBABoxView: View {
     let session: NBASession
     let game: NBAGame
     @Environment(\.dismiss) private var dismiss
+    @State private var selectedPlayer: LabPlayerSelection?
     @State private var teamID = ""
     private var store: NBASection<NBABoxScore> { session.box(game.id) }
     var body: some View {
@@ -26,9 +27,9 @@ struct NBABoxView: View {
                             Text(box.game.away.abbreviation).tag(box.game.away.teamID)
                             Text(box.game.home.abbreviation).tag(box.game.home.teamID)
                         }.pickerStyle(.segmented)
-                        if session.sport == .nhl { NHLBoxTable(box: box, teamID: teamID) }
-                        if session.sport == .mlb { MLBBoxTable(box: box, teamID: teamID) }
-                        if session.sport == .nfl { NFLBoxTable(box: box, teamID: teamID) }
+                        if session.sport == .nhl { NHLBoxTable(box: box, teamID: teamID, openPlayer: openPlayer) }
+                        if session.sport == .mlb { MLBBoxTable(box: box, teamID: teamID, openPlayer: openPlayer) }
+                        if session.sport == .nfl { NFLBoxTable(box: box, teamID: teamID, openPlayer: openPlayer) }
                         if session.sport == .nba, let team = box.teams.first(where: { $0.id == teamID }) {
                             Text("Player box score").font(.title2.bold())
                             LabBoxPlayerTable(players: team.players, columns: [
@@ -36,7 +37,7 @@ struct NBABoxView: View {
                                 ("STL", "Steals"), ("BLK", "Blocks"), ("MIN", "Minutes"),
                                 ("FG", "Field goals made/attempted"), ("3PT", "Three-pointers made/attempted"),
                                 ("FT", "Free throws made/attempted"), ("+/-", "Plus/minus")
-                            ], sport: "nba")
+                            ], sport: "nba", openPlayer: openPlayer)
                             if !team.stats.isEmpty {
                             Text("Team comparison").font(.title2.bold())
                             let other = box.teams.first { $0.id != team.id }
@@ -64,7 +65,12 @@ struct NBABoxView: View {
                 }
                 .onDisappear { session.boxVisible(game.id, false) }
         }.preferredColorScheme(.dark)
+        .sheet(item: $selectedPlayer) { LabPlayerProfileView(selection: $0, session: session) }
     }
+    private func openPlayer(_ player: NBAPlayerLine) {
+        selectedPlayer = LabPlayerSelection(row: .init(athleteID: player.id, teamID: teamID, name: player.name, stats: [:]), sport: session.sport)
+    }
+
     private func quarterTable(_ game: NBAGame) -> some View {
         ScrollView(.horizontal, showsIndicators: false) {
             Grid(horizontalSpacing: 18, verticalSpacing: 12) {

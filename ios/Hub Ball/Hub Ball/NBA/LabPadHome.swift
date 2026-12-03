@@ -354,8 +354,8 @@ struct LabPadHome: View {
             finalScore.fixedSize()
         }
         let tables = LabLastGameTable.summary(game: game, box: session.box(game.id).value, team: session.team)
-        return Button { openGame(game) } label: {
-            VStack(alignment: .leading, spacing: 5) {
+        return VStack(alignment: .leading, spacing: 5) {
+                Button { openGame(game) } label: {
                 if typeSize.usesExpandedReadingLayout {
                     ViewThatFits(in: .horizontal) {
                         scoreRow
@@ -367,6 +367,8 @@ struct LabPadHome: View {
                 } else {
                     scoreRow
                 }
+                }
+                .buttonStyle(.plain)
                 if !isNFL, !game.broadcast.isEmpty {
                     Text(game.broadcast).font(.caption).foregroundStyle(palette.secondary)
                 }
@@ -376,7 +378,9 @@ struct LabPadHome: View {
                     : AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
                 tableLayout {
                     ForEach(tables, id: \.title) { table in
-                        LabLastGameTableView(table: table, narrowCard: narrowGamesCard)
+                        LabLastGameTableView(table: table, narrowCard: narrowGamesCard) { id, name in
+                            openPlayer(LabPlayerSelection(row: .init(athleteID: id, teamID: session.team.id, name: name, stats: [:]), sport: session.sport))
+                        }
                     }
                 }
                 .frame(width: isNFL ? max(0, tableWidth) : nil, alignment: .leading)
@@ -384,8 +388,6 @@ struct LabPadHome: View {
             .padding(12)
             .frame(maxWidth: .infinity, alignment: .leading)
             .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
         .accessibilityIdentifier("lab.pad.latestGame")
         .task(id: "\(session.team.id):\(game.id)") { await session.loadHomeBox(game.id) }
     }

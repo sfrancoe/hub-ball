@@ -18,6 +18,7 @@ struct LabLastGameTable {
     struct Row {
         let name: String
         let values: [String]
+        var athleteID: String? = nil
     }
 
     static func summary(game: NBAGame, box: NBABoxScore?, team: NBATeam) -> [Self] {
@@ -50,7 +51,7 @@ struct LabLastGameTable {
             for (player, _) in playersWithStats.prefix(remaining) {
                 selected.insert(player.id)
                 let values = keys.map { sport == .nba ? nbaPlayerValue($0, player: player) : player.stats[$0] ?? "—" }
-                rows.append(Row(name: player.name, values: values))
+                rows.append(Row(name: player.name, values: values, athleteID: player.id))
             }
             guard !rows.isEmpty else { return }
             if let index = tables.firstIndex(where: { $0.title == title }) { tables[index].rows += rows }
@@ -109,7 +110,7 @@ struct LabLastGameTable {
             let touchdowns = ["P TD", "R TD", "C TD"].compactMap { Int(s[$0] ?? "") }
             let td = touchdowns.isEmpty ? nil : String(touchdowns.reduce(0, +))
             let values = [s["C/ATT"], s["PASS"], s["CATCH"], s["REC"], s["RUSH"], td, s["P INT"]]
-            return Row(name: player.name, values: values.map(nflStat))
+            return Row(name: player.name, values: values.map(nflStat), athleteID: player.id)
         }
         return Self(title: "Player", columns: ["C/Att", "Pass Yd", "Rec", "Rec Yd", "Rush Yd", "TD", "INT"], rows: rows, centersStats: true,
                     fullColumnLabels: ["Completions/attempts", "Passing yards", "Receptions", "Receiving yards", "Rushing yards", "Touchdowns", "Interceptions thrown"])
@@ -245,6 +246,7 @@ struct LabLastGameTable {
 struct LabLastGameTableView: View {
     let table: LabLastGameTable
     var narrowCard = false
+    let openPlayer: (String, String) -> Void
     private var footballFont: Font { narrowCard ? .caption2 : .caption }
     @Environment(\.dynamicTypeSize) private var typeSize
     private let palette = LabPadPalette()
@@ -256,7 +258,7 @@ struct LabLastGameTableView: View {
                 ForEach(table.rows.indices, id: \.self) { i in
                     let row = table.rows[i]
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(row.name).fontWeight(table.isTeamComparison ? .semibold : .bold)
+                        playerName(row) { Text(row.name) }.fontWeight(table.isTeamComparison ? .semibold : .bold)
                             .foregroundStyle(palette.ink)
                         ForEach(table.columns.indices, id: \.self) { j in
                             LabeledContent(table.statLabel(j), value: row.values[j])
@@ -284,6 +286,18 @@ struct LabLastGameTableView: View {
         .background(palette.raised.opacity(0.55), in: RoundedRectangle(cornerRadius: 5))
     }
 
+    @ViewBuilder private func playerName<Content: View>(_ row: LabLastGameTable.Row, @ViewBuilder label: () -> Content) -> some View {
+        if let id = row.athleteID {
+            Button { openPlayer(id, row.name) } label: { label() }
+                .buttonStyle(.plain)
+                .accessibilityLabel(row.name)
+                .accessibilityHint("Open player profile")
+                .accessibilityIdentifier("lab.home.player.\(id)")
+        } else {
+            label()
+        }
+    }
+
     private var footballGrid: some View {
         let compactTeam = narrowCard && table.fullColumnLabels == nil
         let rowSpacing: CGFloat = table.isTeamComparison ? 1 : 5
@@ -291,10 +305,12 @@ struct LabLastGameTableView: View {
             VStack(alignment: .leading, spacing: rowSpacing) {
                 Text(table.title).hubTableHeading()
                 ForEach(table.rows.indices, id: \.self) { i in
-                    let name = table.rows[i].name
-                    ViewThatFits(in: .horizontal) {
-                        Text(name).fixedSize()
-                        Text(LabLeaderTable.shortName(name)).lineLimit(1).minimumScaleFactor(0.8)
+                    let row = table.rows[i]
+                    playerName(row) {
+                        ViewThatFits(in: .horizontal) {
+                            Text(row.name).fixedSize()
+                            Text(LabLeaderTable.shortName(row.name)).lineLimit(1).minimumScaleFactor(0.8)
+                        }
                     }
                     .foregroundStyle(palette.ink)
                     .fontWeight(table.isTeamComparison ? nil : .semibold)
@@ -320,7 +336,7 @@ struct LabLastGameTableView: View {
             VStack {
                 ForEach(table.rows.indices, id: \.self) { i in
                     let row = table.rows[i]
-                    Text(([row.name] + table.columns.indices.filter { !row.values[$0].isEmpty }.map { "\(table.statLabel($0)) \(row.values[$0])" }).joined(separator: ", "))
+                    playerName(row) { Text(([row.name] + table.columns.indices.filter { !row.values[$0].isEmpty }.map { "\(table.statLabel($0)) \(row.values[$0])" }).joined(separator: ", ")) }
                 }
             }
         }
@@ -363,10 +379,12 @@ struct LabLastGameTableView: View {
             ForEach(table.rows.indices, id: \.self) { i in
                 let row = table.rows[i]
                 GridRow {
+                    playerName(row) {
                     ViewThatFits(in: .horizontal) {
                         Text(row.name).fixedSize()
                         Text(LabLeaderTable.shortName(row.name)).fixedSize()
                         Text(row.name).fixedSize(horizontal: false, vertical: true)
+                    }
                     }
                     .foregroundStyle(palette.ink)
                     .fontWeight(table.isTeamComparison ? nil : .semibold)
@@ -377,7 +395,7 @@ struct LabLastGameTableView: View {
                 }
                 .font(compact ? .caption : .subheadline)
                 .padding(.vertical, table.isTeamComparison ? 2 : playerPadding)
-                .accessibilityElement(children: .ignore)
+                .accessibilityElement(children: .contain)
                 .accessibilityLabel(([row.name] + indices.filter { !row.values[$0].isEmpty }.map { j in
                     "\(table.statLabel(j)) \(row.values[j])"
                 }).joined(separator: ", "))

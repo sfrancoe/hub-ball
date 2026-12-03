@@ -386,12 +386,14 @@ struct NBAStandingsView: View {
 
 struct NBAStatsView: View {
     let session: NBASession
+    @State private var selectedPlayer: LabPlayerSelection?
     @State private var category = "pointsPerGame"
     private let choices = [("pointsPerGame", "Points"), ("reboundsPerGame", "Rebounds"), ("assistsPerGame", "Assists"), ("stealsPerGame", "Steals"), ("blocksPerGame", "Blocks"), ("fieldGoalPercentage", "FG %")]
     private var teamCategory: NBALeaderCategory? { session.teamLeaders.value?.categories.first { $0.id == category } }
     private var leagueCategory: NBALeaderCategory? { session.leagueLeaders.value?.categories.first { $0.id == category } }
     var body: some View {
         NBAHeading(eyebrow: session.teamLeaders.value?.season ?? "Season leaders", title: "Greatness, in context.")
+            .sheet(item: $selectedPlayer) { LabPlayerProfileView(selection: $0, session: session) }
         ScrollView(.horizontal, showsIndicators: false) {
             HStack {
                 ForEach(choices, id: \.0) { c in
@@ -439,10 +441,18 @@ struct NBAStatsView: View {
             }.nbaPanel()
         }
     }
+    private func playerName(_ player: NBALeader) -> some View {
+        Button {
+            selectedPlayer = LabPlayerSelection(row: .init(athleteID: player.id, teamID: player.teamID, name: player.name, stats: [:]), sport: session.sport)
+        } label: { Text(player.name) }
+        .buttonStyle(.plain)
+        .accessibilityHint("Open player profile")
+    }
+
     private func leaderBar(_ player: NBALeader, label: String, max: Double, color: Color) -> some View {
         VStack(alignment: .leading, spacing: 7) {
             Text(label.uppercased()).font(.caption2.bold()).foregroundStyle(AppColor.boneDim)
-            HStack { Text(player.name).font(.subheadline.bold()); Spacer(); Text(player.display).font(.title2.bold()).monospacedDigit().foregroundStyle(color) }
+            HStack { playerName(player).font(.subheadline.bold()); Spacer(); Text(player.display).font(.title2.bold()).monospacedDigit().foregroundStyle(color) }
             GeometryReader { geometry in
                 Rectangle().fill(AppColor.night)
                 Rectangle().fill(color).frame(width: geometry.size.width * CGFloat(max > 0 ? min(1, player.value / max) : 0))
@@ -456,7 +466,7 @@ struct NBAStatsView: View {
                 HStack(spacing: 10) {
                     Text(String(index + 1)).font(.caption.monospacedDigit()).foregroundStyle(AppColor.boneMuted).frame(width: 18)
                     if showTeam { LabTeamLogo(teamID: row.teamID, size: 28) }
-                    Text(row.name).font(.subheadline).frame(maxWidth: .infinity, alignment: .leading)
+                    playerName(row).font(.subheadline).frame(maxWidth: .infinity, alignment: .leading)
                     Text(row.display).font(.headline.monospacedDigit()).foregroundStyle(row.teamID == session.team.id ? AppColor.amber : AppColor.bone)
                 }
                 if index < rows.count - 1 { Divider() }

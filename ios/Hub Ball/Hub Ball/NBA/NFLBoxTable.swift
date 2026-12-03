@@ -3,6 +3,7 @@ import SwiftUI
 struct NFLBoxTable: View {
     let box: NBABoxScore
     let teamID: String
+    let openPlayer: (NBAPlayerLine) -> Void
     var body: some View {
         if let team = box.teams.first(where: { $0.id == teamID }) {
             Text("Player box score").font(.title2.bold())
@@ -10,7 +11,7 @@ struct NFLBoxTable: View {
                 Text("Player statistics have not been reported yet.").foregroundStyle(AppColor.boneDim)
             } else {
                 LabBoxPlayerTable(players: team.players,
-                                  columns: BDLNFLParse.boxColumns.map { ($0.0, $0.1) }, sport: "nfl")
+                                  columns: BDLNFLParse.boxColumns.map { ($0.0, $0.1) }, sport: "nfl", openPlayer: openPlayer)
             }
             if !team.stats.isEmpty {
                 Text("Team comparison").font(.title2.bold())
