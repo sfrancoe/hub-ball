@@ -3,6 +3,13 @@
     "articles": [
       {
         "category": "Boston Celtics",
+        "description": "Dalano Banton is back stateside within the Mavericks organization, which is where he spent parts of last season.",
+        "published": "2026-12-04T11:00:01+00:00",
+        "title": "Ex-Celtics guard back with Mavericks org after getting waived in China",
+        "url": "https://www.masslive.com/celtics/2026/12/ex-celtics-guard-back-with-mavericks-org-after-getting-waived-in-china.html"
+      },
+      {
+        "category": "Boston Celtics",
         "description": "The Celtics have stabilized after a rough finish to November but how soon could an upgrade be necessary?",
         "published": "2026-12-04T10:45:00+00:00",
         "title": "How will Celtics re-enter trade market? (Mailbag)",
@@ -105,16 +112,9 @@
         "published": "2026-12-01T10:00:00+00:00",
         "title": "Celtics free agent addition ‘getting back to who he is’ after dealing with COVID",
         "url": "https://www.masslive.com/celtics/2026/12/celtics-free-agent-addition-getting-back-to-who-he-is-after-dealing-with-covid.html"
-      },
-      {
-        "category": "Boston Celtics",
-        "description": "Baylor Scheierman gave the Celtics a huge boost in the third quarter of their blowout win over the Mavericks.",
-        "published": "2026-12-01T04:48:26+00:00",
-        "title": "Baylor Scheierman is Celtics ‘Name to Know’ Player of the Game in win over Mavericks",
-        "url": "https://www.masslive.com/celtics/2026/12/baylor-scheierman-is-celtics-name-to-know-player-of-the-game-in-win-over-mavericks.html"
       }
     ],
-    "generated_at": "2026-12-04T10:51:01.955313+00:00",
+    "generated_at": "2026-12-04T11:11:09.698779+00:00",
     "source": "MassLive",
     "source_url": "https://www.masslive.com/celtics/"
   },
