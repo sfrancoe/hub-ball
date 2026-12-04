@@ -1,14 +1,42 @@
 {
-  "generated_at": "2026-12-03T07:48:42.882201+00:00",
+  "generated_at": "2026-12-04T08:01:59.456123+00:00",
   "source": "X",
   "source_url": "https://x.com/RaysBaseball",
   "recent": [
+    {
+      "id": "2128616050631553197",
+      "text": "RT @tropicanafield: Sounds right! https://t.co/u7alnhkbX0",
+      "url": "https://x.com/RaysBaseball/status/2128616050631553197",
+      "published": "2026-12-03T22:23:08+00:00",
+      "likes": 0,
+      "author": "Tampa Bay Rays",
+      "handle": "RaysBaseball",
+      "avatar": "https://pbs.twimg.com/profile_images/2115827526450741248/_YCdUPdx_normal.jpg",
+      "media": "https://pbs.twimg.com/amplify_video_thumb/2128615274152591360/img/ukOJBv7t39roAz4h.jpg",
+      "quoted_text": "",
+      "quoted_author": "",
+      "quoted_handle": ""
+    },
+    {
+      "id": "2128566627444908088",
+      "text": "RT @tropicanafield: Home (field) for the Holidays 🎁 Take a festive tour of Tropicana Field and explore the history of the ballpark, discov…",
+      "url": "https://x.com/RaysBaseball/status/2128566627444908088",
+      "published": "2026-12-03T19:06:45+00:00",
+      "likes": 0,
+      "author": "Tampa Bay Rays",
+      "handle": "RaysBaseball",
+      "avatar": "https://pbs.twimg.com/profile_images/2115827526450741248/_YCdUPdx_normal.jpg",
+      "media": "",
+      "quoted_text": "",
+      "quoted_author": "",
+      "quoted_handle": ""
+    },
     {
       "id": "2127921049786585328",
       "text": "All hands on deck 🌊🏀 Welcome to #TeamTampaBay, @treasureupshot ! https://t.co/wjAN89kjit",
       "url": "https://x.com/RaysBaseball/status/2127921049786585328",
       "published": "2026-12-02T00:21:27+00:00",
-      "likes": 138,
+      "likes": 140,
       "author": "Tampa Bay Rays",
       "handle": "RaysBaseball",
       "avatar": "https://pbs.twimg.com/profile_images/2115827526450741248/_YCdUPdx_normal.jpg",
@@ -18,5 +46,34 @@
       "quoted_handle": ""
     }
   ],
-  "popular": []
+  "popular": [
+    {
+      "id": "2128616050631553197",
+      "text": "RT @tropicanafield: Sounds right! https://t.co/u7alnhkbX0",
+      "url": "https://x.com/RaysBaseball/status/2128616050631553197",
+      "published": "2026-12-03T22:23:08+00:00",
+      "likes": 0,
+      "author": "Tampa Bay Rays",
+      "handle": "RaysBaseball",
+      "avatar": "https://pbs.twimg.com/profile_images/2115827526450741248/_YCdUPdx_normal.jpg",
+      "media": "https://pbs.twimg.com/amplify_video_thumb/2128615274152591360/img/ukOJBv7t39roAz4h.jpg",
+      "quoted_text": "",
+      "quoted_author": "",
+      "quoted_handle": ""
+    },
+    {
+      "id": "2128566627444908088",
+      "text": "RT @tropicanafield: Home (field) for the Holidays 🎁 Take a festive tour of Tropicana Field and explore the history of the ballpark, discov…",
+      "url": "https://x.com/RaysBaseball/status/2128566627444908088",
+      "published": "2026-12-03T19:06:45+00:00",
+      "likes": 0,
+      "author": "Tampa Bay Rays",
+      "handle": "RaysBaseball",
+      "avatar": "https://pbs.twimg.com/profile_images/2115827526450741248/_YCdUPdx_normal.jpg",
+      "media": "",
+      "quoted_text": "",
+      "quoted_author": "",
+      "quoted_handle": ""
+    }
+  ]
 }
