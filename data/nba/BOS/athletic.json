@@ -3,6 +3,13 @@
     "articles": [
       {
         "category": "Boston Celtics",
+        "description": "As we near the fourth NBA Cup championship game, it's time to celebrate what's right with the event.",
+        "published": "2026-12-04T10:20:04+00:00",
+        "title": "The NBA Cup is good, actually. Let's embrace it",
+        "url": "https://www.nytimes.com/athletic/7833160/2026/12/04/nba-cup-good-fans-knockout/"
+      },
+      {
+        "category": "Boston Celtics",
         "description": "The Celtics guard has spoken candidly over the years about his mental ups and downs.",
         "published": "2026-12-03T04:33:43+00:00",
         "title": "Payton Pritchard to 'go out and just play mad aggressive' to snap shooting slump",
@@ -105,16 +112,9 @@
         "published": "2026-11-18T10:13:03+00:00",
         "title": "Paul George once gifted Jayson Tatum signature shoes. Now he's his right-hand man",
         "url": "https://www.nytimes.com/athletic/7788150/2026/11/18/paul-george-celtics-jayson-tatum-trade/"
-      },
-      {
-        "category": "Boston Celtics",
-        "description": "\"For us to come back in the third quarter, and then we give up 40 points in the fourth,\" Jayson Tatum said, \"we just can't do that.\"",
-        "published": "2026-11-17T10:05:57+00:00",
-        "title": "Joe Mazzulla after mistakes snap Celtics' streak: 'That's who we're not going to be'",
-        "url": "https://www.nytimes.com/athletic/7788725/2026/11/17/celtics-mistakes-snap-winning-streak-magic-mazulla/"
       }
     ],
-    "generated_at": "2026-12-03T05:01:53.470716+00:00",
+    "generated_at": "2026-12-04T10:30:54.672015+00:00",
     "source": "The Athletic",
     "source_url": "https://www.nytimes.com/athletic/nba/team/celtics/"
   },
