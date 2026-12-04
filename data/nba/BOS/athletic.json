@@ -3,6 +3,13 @@
     "articles": [
       {
         "category": "Boston Celtics",
+        "description": "An in-state rivalry and Ja Morant playing his old team highlight the start of the knockout round.",
+        "published": "2026-12-04T10:47:05+00:00",
+        "title": "What to expect from 2026 NBA Cup knockout round? Predictions, odds, changes to consider",
+        "url": "https://www.nytimes.com/athletic/7831079/2026/12/04/nba-cup-odds-predictions-2026/"
+      },
+      {
+        "category": "Boston Celtics",
         "description": "As we near the fourth NBA Cup championship game, it's time to celebrate what's right with the event.",
         "published": "2026-12-04T10:20:04+00:00",
         "title": "The NBA Cup is good, actually. Let's embrace it",
@@ -105,16 +112,9 @@
         "published": "2026-11-19T11:00:25+00:00",
         "title": "Jayson Tatum regrets costly tech vs. Nuggets, says he should've 'gave the ball to the ref'",
         "url": "https://www.nytimes.com/athletic/7794365/2026/11/19/celtics-jayson-tatum-technical-foul-nuggets/"
-      },
-      {
-        "category": "Boston Celtics",
-        "description": "George has fit in seamlessly with the Celtics so far after arriving in the heavily scrutinized Jaylen Brown trade: \"Everybody gets along.\"",
-        "published": "2026-11-18T10:13:03+00:00",
-        "title": "Paul George once gifted Jayson Tatum signature shoes. Now he's his right-hand man",
-        "url": "https://www.nytimes.com/athletic/7788150/2026/11/18/paul-george-celtics-jayson-tatum-trade/"
       }
     ],
-    "generated_at": "2026-12-04T10:30:54.672015+00:00",
+    "generated_at": "2026-12-04T10:51:02.246676+00:00",
     "source": "The Athletic",
     "source_url": "https://www.nytimes.com/athletic/nba/team/celtics/"
   },

@@ -3,6 +3,13 @@
     "articles": [
       {
         "category": "Boston Celtics",
+        "description": "The Celtics have stabilized after a rough finish to November but how soon could an upgrade be necessary?",
+        "published": "2026-12-04T10:45:00+00:00",
+        "title": "How will Celtics re-enter trade market? (Mailbag)",
+        "url": "https://www.masslive.com/celtics/2026/12/how-will-celtics-re-enter-trade-market-mailbag.html"
+      },
+      {
+        "category": "Boston Celtics",
         "description": "Patrice Bergeron's retired number night was a reminder that Boston's identity is passed down deliberately. James Hagens and Fraser Minten are eager to prove worthy.",
         "published": "2026-12-04T10:00:00+00:00",
         "title": "Minten, Hagens eager to carry on Bruins' storied tradition | Matt Vautour",
@@ -105,16 +112,9 @@
         "published": "2026-12-01T04:48:26+00:00",
         "title": "Baylor Scheierman is Celtics ‘Name to Know’ Player of the Game in win over Mavericks",
         "url": "https://www.masslive.com/celtics/2026/12/baylor-scheierman-is-celtics-name-to-know-player-of-the-game-in-win-over-mavericks.html"
-      },
-      {
-        "category": "Boston Celtics",
-        "description": "Baylor Scheierman scored 16 of his 19 points in the third quarter to help lead the Celtics to the blowout win over the Mavericks.",
-        "published": "2026-12-01T04:33:52+00:00",
-        "title": "The Baylor Scheierman show carries Celtics to win over Mavericks (What we learned)",
-        "url": "https://www.masslive.com/celtics/2026/12/the-baylor-scheierman-show-carries-celtics-to-win-over-mavericks-what-we-learned.html"
       }
     ],
-    "generated_at": "2026-12-04T10:10:47.775510+00:00",
+    "generated_at": "2026-12-04T10:51:01.955313+00:00",
     "source": "MassLive",
     "source_url": "https://www.masslive.com/celtics/"
   },
