@@ -386,7 +386,12 @@ import Observation
         scheduler.setVisible(value, observer: screen, jobs: jobs(screen))
     }
     private(set) var leagueCalendarVisible = false
-    func setLeagueCalendarVisible(_ visible: Bool) {
+    private(set) var weeklyLeagueCalendar = false
+    func setLeagueCalendarVisible(_ visible: Bool, weekly: Bool = false) {
+        if weeklyLeagueCalendar != weekly {
+            weeklyLeagueCalendar = weekly
+            gamesDay = NBASection(key: "\(cachePrefix)games-\(weekly ? "week" : "day")-\(Int(gamesDate.timeIntervalSince1970))", requiresValidity: sharedStats != nil || provider.snapshotCacheNamespace != nil, expectedTeamID: sharedStats?.teamID)
+        }
         guard visible != leagueCalendarVisible else { return }
         scheduler.setVisible(false, observer: "games", jobs: jobs("games"))
         leagueCalendarVisible = visible
@@ -506,6 +511,7 @@ import Observation
         let name: String
         switch job {
         case "standings" where visiblePage == "standings" || (visiblePage == "games" && leagueCalendarVisible): name = "standings"
+        case "games-day" where weeklyLeagueCalendar: name = "fantasy"
         case "games-day": name = "scoreboard/" + BDLNFLParse.day(Calendar.current.startOfDay(for: gamesDate))
         case "players", "player-stats": name = "teams/\(teamID)/players"
         case "fantasy", "fantasy-live": name = job
@@ -837,6 +843,12 @@ import Observation
                 guard let saved = try? await provider.cachedSchedule(team: self.team.id) else { return nil }
                 return .init(date: saved.date, value: saved.value)
             }) { try await provider.schedule(team: team.id, force: force) }
+        case "games-day" where weeklyLeagueCalendar:
+            let date = gamesDate, section = gamesDay
+            let key = "week-" + String(Int(Calendar.current.startOfDay(for: date).timeIntervalSince1970))
+            return await section.load(observedAt: { await provider.observedAt(key) }, validityAt: { await provider.validityAt(key) }) {
+                try await provider.leagueWeek(on: date, force: force)
+            }
         case "scoreboard", "games-day":
             let date = job == "scoreboard" ? Date() : gamesDate
             let section = job == "scoreboard" ? scoreboard : gamesDay
@@ -1062,7 +1074,7 @@ import Observation
         guard day != gamesDate else { return }
         gamesDate = day
         // A separate section prevents an earlier request from overwriting a new date.
-        gamesDay = NBASection(key: "\(cachePrefix)games-day-\(Int(day.timeIntervalSince1970))", requiresValidity: sharedStats != nil || provider.snapshotCacheNamespace != nil, expectedTeamID: sharedStats?.teamID)
+        gamesDay = NBASection(key: "\(cachePrefix)games-\(weeklyLeagueCalendar ? "week" : "day")-\(Int(day.timeIntervalSince1970))", requiresValidity: sharedStats != nil || provider.snapshotCacheNamespace != nil, expectedTeamID: sharedStats?.teamID)
     }
     private func leagueLeaderFeed(force: Bool) async throws -> NBALeaders {
         let feeds = try await withThrowingTaskGroup(of: NBALeaders.self, returning: [NBALeaders].self) { group in

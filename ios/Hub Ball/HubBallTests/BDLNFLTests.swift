@@ -144,6 +144,31 @@ import Testing
         #expect(items.count == 1 && items[0].headline == "Maye & Patriots: original headline")
         #expect(throws: BDLError.self) { try NFLNewsProvider.parse(Data("<html/>".utf8), team: LabSport.nfl.defaultTeam) }
     }
+    @Test func leagueCalendarFetchesWholeWeekAndPreservesOfficialWeek() async throws {
+        let template = try #require((object("schedule")["data"] as? [[String: Any]])?.first)
+        let days = ["2026-11-26T20:00:00Z", "2026-11-29T20:00:00Z", "2026-11-30T20:00:00Z", "2026-12-03T20:00:00Z"]
+        let rows = days.enumerated().map { index, date in
+            var row = template
+            row["id"] = index + 1; row["date"] = date; row["week"] = index == 3 ? 14 : 13
+            row["postseason"] = false
+            return row
+        }
+        let route = "/nfl/v1/games?seasons[]=2026&season_types[]=2&season_types[]=3&per_page=100"
+        NFLStub.reset(routes: [route: ["data": rows]])
+        let config = URLSessionConfiguration.ephemeral; config.protocolClasses = [NFLStub.self]
+        let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let client = BDLClient(api: APIClient(session: URLSession(configuration: config)), spacing: 0, directory: directory, credential: { "fixture" })
+        let provider = BDLNFLProvider(client: client, season: 2026, directory: directory)
+        let date = try #require(NBAParse.date("2026-11-29T12:00:00Z"))
+        let games = try await provider.leagueWeek(on: date, force: false)
+        #expect(games.map(\.id) == ["bdl-nfl-1", "bdl-nfl-2", "bdl-nfl-3"])
+        #expect(games.allSatisfy { $0.nflWeek == 13 && $0.nflSeasonType == 2 })
+        #expect(NFLStub.requests.count == 1)
+        _ = try await provider.leagueWeek(on: date, force: true)
+        #expect(NFLStub.requests.count == 2)
+    }
+
     @Test func providerCachesPaginationAndForceRefreshWithoutESPN() async throws {
         let games = try #require(object("schedule")["data"] as? [[String: Any]])
         let route = "/nfl/v1/games?team_ids[]=1&seasons[]=2026&season_types[]=2&season_types[]=3&per_page=100"

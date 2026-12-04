@@ -57,6 +57,15 @@ actor BDLNFLProvider: NBADataProvider {
         return Dictionary(games.map { ($0.id, $0) }, uniquingKeysWith: { _, new in new }).values
             .filter { $0.date >= start && $0.date < end }.sorted { $0.date < $1.date }
     }
+    func leagueWeek(on date: Date, force: Bool) async throws -> [NBAGame] {
+        let response = try await client.pages("/nfl/v1/games?seasons[]=\(year)&season_types[]=2&season_types[]=3&per_page=100", ttl: 20, force: force)
+        let key = "week-" + String(Int(calendar.startOfDay(for: date).timeIntervalSince1970))
+        let games = try response.rows.map(BDLNFLParse.game)
+        observations[key] = response.date
+        validities[key] = response.validity
+        return NFLLeagueCalendar.games(on: date, from: games)
+    }
+
     /// Disk/memory only: publish saved league standings before request pacing.
     func cachedStandings() async throws -> (value: [NBAStanding], date: Date)? {
         guard let saved = try await client.cachedPages("/nfl/v1/standings?season=\(year)", maxAge: 7 * 86400) else { return nil }

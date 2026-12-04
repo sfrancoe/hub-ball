@@ -76,6 +76,8 @@ nonisolated struct NBAGame: Codable, Identifiable, Sendable {
     let completed: Bool
     let venue: String
     let broadcast: String
+    var nflWeek: Int? = nil
+    var nflSeasonType: Int? = nil
     var isLive: Bool { state == "in" }
     var isFinal: Bool { completed && state == "post" && home.score != nil && away.score != nil }
     var isOffSchedule: Bool {

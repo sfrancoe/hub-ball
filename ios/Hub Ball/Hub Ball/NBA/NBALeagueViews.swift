@@ -9,6 +9,8 @@ struct NBAGamesView: View {
     @State private var scope = 0
     @Environment(\.dynamicTypeSize) private var typeSize
 
+    private var weeklyNFL: Bool { session.sport == .nfl && UIDevice.current.userInterfaceIdiom == .phone }
+
     private var teamGames: [NBAGame] {
         NBASession.mergeSchedule(session.schedule.value?.games ?? [],
             scoreboard: session.scoreboard.value ?? [])
@@ -39,7 +41,7 @@ struct NBAGamesView: View {
             } else {
                 dateNavigation
                 NBASectionStatus(section: session.gamesDay)
-                if session.gamesDay.value != nil && !games.isEmpty {
+                if !weeklyNFL, session.gamesDay.value != nil && !games.isEmpty {
                     Text("\(games.count) games · \(games.filter(\.isLive).count) live · \(games.filter(\.isFinal).count) final")
                         .font(.caption).foregroundStyle(AppColor.boneDim)
                 }
@@ -69,13 +71,13 @@ struct NBAGamesView: View {
             }
             }
             if games.isEmpty && (scope == 0 ? session.schedule.value != nil : session.gamesDay.value != nil) {
-                Text(scope == 0 ? "No games in this view." : "No games scheduled for this date.")
+                Text(scope == 0 ? "No games in this view." : weeklyNFL ? "No games scheduled for this week." : "No games scheduled for this date.")
                     .font(.subheadline).foregroundStyle(AppColor.boneDim).padding(.vertical, 20)
                     .accessibilityIdentifier("\(session.sport.key).games.empty")
             }
         }
         .coordinateSpace(name: "\(session.sport.key).games.content")
-        .onChange(of: scope, initial: true) { _, scope in session.setLeagueCalendarVisible(scope != 0) }
+        .onChange(of: scope, initial: true) { _, scope in session.setLeagueCalendarVisible(scope != 0, weekly: weeklyNFL) }
         .onChange(of: session.gamesDate) { _, _ in
             if scope != 0 { Task { _ = await session.load("games-day") } }
         }
@@ -91,28 +93,38 @@ struct NBAGamesView: View {
         }
     }
     private var datePicker: some View {
+        Group {
+        if weeklyNFL {
+            VStack(spacing: 2) {
+                Text(NFLLeagueCalendar.title(session.gamesDay.value ?? []))
+                    .font(.headline).accessibilityIdentifier("nfl.games.week")
+                Text(NFLLeagueCalendar.rangeLabel(session.gamesDate)).font(.caption).foregroundStyle(AppColor.boneDim)
+            }.frame(maxWidth: .infinity)
+        } else {
         DatePicker("Game date", selection: Binding(get: { session.gamesDate }, set: { session.selectGamesDate($0) }), displayedComponents: .date)
             .labelsHidden().fixedSize().frame(maxWidth: .infinity)
             .accessibilityIdentifier("\(session.sport.key).games.date")
+        }
+        }
     }
     private var previousDay: some View {
         Button { moveDate(-1) } label: {
             Image(systemName: "chevron.left").font(.system(size: 20, weight: .semibold)).frame(width: 44, height: 44)
-        }.accessibilityLabel("Previous day").accessibilityIdentifier("\(session.sport.key).games.previous")
+        }.accessibilityLabel(weeklyNFL ? "Previous week" : "Previous day").accessibilityIdentifier("\(session.sport.key).games.previous")
     }
     private var nextDay: some View {
         Button { moveDate(1) } label: {
             Image(systemName: "chevron.right").font(.system(size: 20, weight: .semibold)).frame(width: 44, height: 44)
-        }.accessibilityLabel("Next day").accessibilityIdentifier("\(session.sport.key).games.next")
+        }.accessibilityLabel(weeklyNFL ? "Next week" : "Next day").accessibilityIdentifier("\(session.sport.key).games.next")
     }
     private var todayButton: some View {
-        Button("Today") { session.selectGamesDate(.now) }
+        Button(weeklyNFL ? "This week" : "Today") { session.selectGamesDate(.now) }
             .font(.subheadline.weight(.semibold)).frame(minHeight: 44)
             .disabled(Calendar.current.isDateInToday(session.gamesDate))
             .accessibilityIdentifier("\(session.sport.key).games.today")
     }
     private func moveDate(_ offset: Int) {
-        if let date = Calendar.current.date(byAdding: .day, value: offset, to: session.gamesDate) { session.selectGamesDate(date) }
+        if let date = Calendar.current.date(byAdding: .day, value: weeklyNFL ? offset * 7 : offset, to: session.gamesDate) { session.selectGamesDate(date) }
     }
 }
 

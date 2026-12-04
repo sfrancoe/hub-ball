@@ -50,7 +50,8 @@ nonisolated enum BDLNFLParse {
         return NBAGame(id: "bdl-nfl-\(id)", date: date, home: home, away: away,
                        state: final ? "post" : live ? "in" : lifecycle,
                        status: row["status"].string, completed: final || ["canceled", "abandoned"].contains(lifecycle),
-                       venue: row["venue"].string, broadcast: row["broadcast"].string)
+                       venue: row["venue"].string, broadcast: row["broadcast"].string,
+                       nflWeek: Int(row["week"].string), nflSeasonType: Int(row["season_type"].string) ?? (row["postseason"].bool ? 3 : 2))
     }
     static func standings(_ rows: [NBAJSON], season: Int) throws -> [NBAStanding] {
         var result: [NBAStanding] = []
