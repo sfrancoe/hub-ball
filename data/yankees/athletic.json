@@ -2,6 +2,13 @@
   "articles": [
     {
       "category": "Yankees",
+      "description": "Espada previously worked for the Yankees and has maintained a strong relationship with general manager Brian Cashman.",
+      "published": "2026-12-04T14:04:11+00:00",
+      "title": "Yankees to hire Joe Espada as senior director of baseball development: Source",
+      "url": "https://www.nytimes.com/athletic/7824165/2026/12/04/joe-espada-yankees-hire-baseball-development/"
+    },
+    {
+      "category": "Yankees",
       "description": "Volpe doesn’t have an obvious starting job, but Yankees manager Aaron Boone still expects him to play a key role.",
       "published": "2026-12-03T10:30:00+00:00",
       "title": "Yankees expect Anthony Volpe to 'break out,' but how?",
@@ -132,16 +139,9 @@
       "published": "2026-11-20T22:12:27+00:00",
       "title": "Yankees non-tender Fernando Cruz and Luis Gil, making them free agents",
       "url": "https://www.nytimes.com/athletic/7565935/2026/11/20/yankees-fernando-cruz-luis-gil-free-agents/"
-    },
-    {
-      "category": "Yankees",
-      "description": "Loásiga is coming off a strong season with the Diamondbacks, with a 2.42 ERA over 67 appearances.",
-      "published": "2026-11-20T14:50:32+00:00",
-      "title": "Jonathan Loáisiga reunites with Yankees on 2-year deal with club option for 2029: Sources",
-      "url": "https://www.nytimes.com/athletic/7782121/2026/11/20/jonathan-loasiga-contract-yankees-reunion/"
     }
   ],
-  "generated_at": "2026-12-03T16:22:41.365444+00:00",
+  "generated_at": "2026-12-04T17:46:26.383645+00:00",
   "source": "The Athletic",
   "source_url": "https://www.nytimes.com/athletic/mlb/team/yankees/"
 }

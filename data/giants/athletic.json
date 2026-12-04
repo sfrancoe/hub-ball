@@ -2,6 +2,13 @@
   "articles": [
     {
       "category": "Giants",
+      "description": "If the Giants can win Sunday versus 10-1 San Francisco, the G-Men would make a statement that they're ready to compete at the highest level.",
+      "published": "2026-12-04T03:00:00+00:00",
+      "title": "Against 49ers, Giants are facing blueprint for what the franchise hopes to become",
+      "url": "https://www.nytimes.com/athletic/7835475/2026/12/04/giants-49ers-analysis-prediction/"
+    },
+    {
+      "category": "Giants",
       "description": "The Giants signed several players to minor-league deals, including a former high school teammate of Logan Webb.",
       "published": "2026-12-03T15:43:00+00:00",
       "title": "Giants sign former AL saves leader Carlos Estévez to minor-league contract",
@@ -15,7 +22,7 @@
       "url": "https://www.nytimes.com/athletic/tag/san-francisco-giants/"
     }
   ],
-  "generated_at": "2026-12-04T08:58:46.803419+00:00",
+  "generated_at": "2026-12-04T17:46:47.372952+00:00",
   "source": "The Athletic",
   "source_url": "https://www.nytimes.com/athletic/mlb/team/giants/"
 }

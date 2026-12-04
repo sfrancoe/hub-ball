@@ -2,6 +2,13 @@
   "articles": [
     {
       "category": "Astros",
+      "description": "Nearly two months after being fired as manager of the Houston Astros, Joe Espada is headed to the New York Yankees, one of his former team's biggest rivals.",
+      "published": "2026-12-04T06:28:00+00:00",
+      "title": "Former Houston Astros manager Joe Espada hired by Yankees as senior director for player development",
+      "url": "https://www.houstonchronicle.com/sports/astros/article/joe-espada-new-york-yankees-new-job-22564198.php"
+    },
+    {
+      "category": "Astros",
       "description": "The Astros entered MLB’s lockout with needs across the outfield, bullpen, infield and rotation. Now, roster decisions are on hold until a new labor deal is reached.",
       "published": "2026-11-30T16:00:00+00:00",
       "title": "Houston Astros enter MLB lockout with critical roster questions still unanswered",
@@ -16,27 +23,20 @@
     },
     {
       "category": "Astros",
+      "description": "MLB's billionaire owners want an even bigger share of the profits. Fans should stand with the players and their right to bargain for what they’re worth.",
+      "published": "2026-12-04T08:00:00+00:00",
+      "title": "Astros fans know MLB lockout isn’t about 'competitive balance.' It’s about billionaire greed. | Opinion",
+      "url": "https://www.houstonchronicle.com/opinion/outlook/article/mlb-lockout-astros-mets-players-union-billionaire-22561486.php"
+    },
+    {
+      "category": "Astros",
       "description": "The Astros' coaching staff makeover under new manager Brad Ausmus continues with two additions from the Braves and Dodgers.",
       "published": "2026-11-23T13:59:00+00:00",
       "title": "Houston Astros adding J.P. Martinez, Aaron Bates to coaching staff",
       "url": "https://www.houstonchronicle.com/sports/astros/article/jp-martinez-aaron-bates-coaching-hires-22547057.php"
-    },
-    {
-      "category": "Astros",
-      "description": "Josh Miller had been retained after the Astros parted with manager Joe Espada but the longtime pitching coach will not be part of new skipper Brad Ausmus' staff.",
-      "published": "2026-11-23T10:31:00+00:00",
-      "title": "Josh Miller not returning as Houston Astros pitching coach after six seasons in role",
-      "url": "https://www.houstonchronicle.com/sports/astros/article/josh-miller-pitching-coach-out-22546090.php"
-    },
-    {
-      "category": "Astros",
-      "description": "The Houston Astros offered contracts or reached deals with all but one of their nine arbitration-eligible players prior to Friday’s deadline. Outfielder Taylor Trammell was the lone ...",
-      "published": "2026-11-20T15:17:00+00:00",
-      "title": "Houston Astros part with Taylor Trammell, offer contracts to all other arbitration-eligible players",
-      "url": "https://www.houstonchronicle.com/sports/astros/article/astros-taylor-trammell-arbitration-22542329.php"
     }
   ],
-  "generated_at": "2026-12-04T08:58:37.406177+00:00",
+  "generated_at": "2026-12-04T17:46:36.970969+00:00",
   "source": "Houston Chronicle",
   "source_url": "https://www.houstonchronicle.com/sports/astros/"
 }

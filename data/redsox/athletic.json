@@ -2,6 +2,20 @@
   "articles": [
     {
       "category": "Boston Red Sox",
+      "description": "Red Sox vice president of player development Brian Abraham breaks down each of the players Boston got from San Diego.",
+      "published": "2026-12-04T11:30:05+00:00",
+      "title": "Jarren Duran trade: What the Red Sox like about the 3 prospects they acquired",
+      "url": "https://www.nytimes.com/athletic/7834643/2026/12/04/jarren-duran-trade-red-sox-prospects/"
+    },
+    {
+      "category": "Boston Red Sox",
+      "description": "This time around, we're factoring in offseason additions and what each team has left to do when the lockout ends.",
+      "published": "2026-12-04T10:30:29+00:00",
+      "title": "MLB Purgatory Power Rankings: How all 30 teams currently stack up until ... who knows when",
+      "url": "https://www.nytimes.com/athletic/7825624/2026/12/04/mlb-power-rankings-lockout-free-agency/"
+    },
+    {
+      "category": "Boston Red Sox",
       "description": "Whenever the lockout ends, the Red Sox will still have some big decisions on their to-do list.",
       "published": "2026-12-02T11:30:33+00:00",
       "title": "Red Sox lockout primer: After Jarren Duran trade, what's left on Boston's to-do list?",
@@ -97,23 +111,9 @@
       "published": "2026-11-20T10:40:20+00:00",
       "title": "Hall of Fame mailbag: Buster Posey, Jon Lester, Dustin Pedroia, rule changes",
       "url": "https://www.nytimes.com/athletic/7796698/2026/11/20/baseball-hall-of-fame-posey-lester-pedroia/"
-    },
-    {
-      "category": "Boston Red Sox",
-      "description": "Gray spent two seasons with Minnesota in a previous stint, finishing second in AL Cy Young voting in 2023.",
-      "published": "2026-11-18T20:45:49+00:00",
-      "title": "Twins sign Sonny Gray to 2-year deal, bringing veteran starter back to Minnesota",
-      "url": "https://www.nytimes.com/athletic/7740198/2026/11/18/sonny-gray-signs-with-twins/"
-    },
-    {
-      "category": "Boston Red Sox",
-      "description": "Fortes, 30, hit .258 with a .680 OPS, 17 doubles and six homers in 109 games for the Rays last season.",
-      "published": "2026-11-18T20:05:15+00:00",
-      "title": "Red Sox acquire veteran catcher Nick Fortes from Rays, DFA Connor Wong",
-      "url": "https://www.nytimes.com/athletic/7792944/2026/11/18/red-sox-rays-trade-nick-fortes/"
     }
   ],
-  "generated_at": "2026-12-02T13:59:12.628877+00:00",
+  "generated_at": "2026-12-04T17:46:18.284546+00:00",
   "source": "The Athletic",
   "source_url": "https://www.nytimes.com/athletic/mlb/team/red-sox/"
 }

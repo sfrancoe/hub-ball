@@ -2,6 +2,13 @@
   "articles": [
     {
       "category": "Red Sox",
+      "description": "Patrice Bergeron's retired number night was a reminder that Boston's identity is passed down deliberately. James Hagens and Fraser Minten are eager to prove worthy.",
+      "published": "2026-12-04T10:00:00+00:00",
+      "title": "Minten, Hagens eager to carry on Bruins' storied tradition | Matt Vautour",
+      "url": "https://www.masslive.com/bruins/2026/12/fraser-minten-and-james-hagens-want-to-earn-a-place-in-bruins-history.html"
+    },
+    {
+      "category": "Red Sox",
       "description": "According to a new report, Fenway Sports Group recently made an unsuccessful $4 billion bid to buy the Bruins and TD Garden from the Jacobs family.",
       "published": "2026-12-04T06:49:34+00:00",
       "title": "John Henry's power play fails as his $4 billion bid for Bruins, TD Garden is rejected",
@@ -44,17 +51,17 @@
     },
     {
       "category": "Red Sox",
-      "description": "Jarren Duran's time in Boston was complicated. His impact on those struggling with their mental health was not.",
-      "published": "2026-12-02T10:00:00+00:00",
-      "title": "What is Jarren Duran's legacy with the Red Sox? | The Fenway Rundown",
-      "url": "https://www.masslive.com/redsox/2026/12/what-is-jarren-durans-legacy-with-the-red-sox-after-trade-to-san-diego-the-fenway-rundown.html"
-    },
-    {
-      "category": "Red Sox",
       "description": "Chris Cotillo will be filling in for Sean McAdam on this week's Fenway Insider Live. What Red Sox questions do you have? Drop them in the comments or send them to fenwayinsider@masslive.com",
       "published": "2026-12-02T10:00:00+00:00",
       "title": "Fenway Insider: Submit questions for MassLive’s Chris Cotillo",
       "url": "https://www.masslive.com/redsox/2026/12/fenway-insider-submit-questions-for-masslives-chris-cotillo.html"
+    },
+    {
+      "category": "Red Sox",
+      "description": "Jarren Duran's time in Boston was complicated. His impact on those struggling with their mental health was not.",
+      "published": "2026-12-02T10:00:00+00:00",
+      "title": "What is Jarren Duran's legacy with the Red Sox? | The Fenway Rundown",
+      "url": "https://www.masslive.com/redsox/2026/12/what-is-jarren-durans-legacy-with-the-red-sox-after-trade-to-san-diego-the-fenway-rundown.html"
     },
     {
       "category": "Red Sox",
@@ -104,16 +111,9 @@
       "published": "2026-11-30T18:56:45+00:00",
       "title": "Connor Wong lands with Pirates after Red Sox cut him loose",
       "url": "https://www.masslive.com/redsox/2026/11/longtime-red-sox-catcher-signs-with-pirates-weeks-after-boston-cut-him.html"
-    },
-    {
-      "category": "Red Sox",
-      "description": "The Red Sox had just three free agents hit the open market at the end of the postseason and all three of them have now signed elsewhere.",
-      "published": "2026-11-30T17:43:04+00:00",
-      "title": "Kiner-Falefa leaves Red Sox, signs with A's",
-      "url": "https://www.masslive.com/redsox/2026/11/veteran-infielder-leaves-red-sox-after-one-year-signs-free-agent-deal-with-as.html"
     }
   ],
-  "generated_at": "2026-12-04T08:58:18.138844+00:00",
+  "generated_at": "2026-12-04T17:46:19.123285+00:00",
   "source": "MassLive",
   "source_url": "https://www.masslive.com/redsox/"
 }

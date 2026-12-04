@@ -2,6 +2,13 @@
   "articles": [
     {
       "category": "Dodgers",
+      "description": "Kelly took inspiration from watching ex-teammate Ryan Brasier reach new heights under the guidance of the Dodgers' staff.",
+      "published": "2026-12-04T06:00:00+00:00",
+      "title": "Zack Kelly chose Dodgers after watching other pitchers break through in Los Angeles",
+      "url": "https://www.nytimes.com/athletic/7835045/2026/12/04/dodgers-mlb-zack-kelly-reliever/"
+    },
+    {
+      "category": "Dodgers",
       "description": "The Los Angeles Dodgers dominated much of the conversation during the run-up to baseball’s latest lockout, so their relative silence before the Dec. 1 deadline was notable. All ...",
       "published": "2026-12-02T06:00:00+00:00",
       "title": "Dodgers played it cool before lockout. What’s left to do when business reopens?",
@@ -9,20 +16,34 @@
     },
     {
       "category": "Dodgers",
-      "description": "Teruaki Sato remembers when the Chicago Cubs opened the 2025 season in Japan against the Los Angeles Dodgers. Sato’s former team, the Hanshin Tigers, played exhibition games against both teams, with ...",
-      "published": "2026-12-01T02:03:00+00:00",
-      "title": "Slugger Teruaki Sato and the Chicago Cubs is a union years in the making",
-      "url": "https://www.nytimes.com/athletic/7826331/2026/12/01/teruaki-sato-chicago-cubs-asia-scouting/"
-    },
-    {
-      "category": "Dodgers",
       "description": "MLB’s offseason has been underway for over a month, and as advertised, the looming expiration of the collective bargaining agreement has resulted in a free-agent frenzy. The Los Angeles Dodgers, whose ...",
       "published": "2026-11-29T13:07:00+00:00",
       "title": "Dodgers have yet to spend in free agency. What’s their plan?",
       "url": "https://www.nytimes.com/athletic/7821684/2026/11/29/dodgers-mlb-free-agency-plan/"
+    },
+    {
+      "category": "Dodgers",
+      "description": "The Dodgers will use Holmes as a starter during the regular season, according to a person with knowledge of the team's plans.",
+      "published": "2026-11-30T15:54:00+00:00",
+      "title": "Clay Holmes fits Dodgers’ wish list: Versatility on a short-term deal",
+      "url": "https://www.nytimes.com/athletic/7826271/2026/11/30/clay-holmes-fits-dodgers-versatility-short-term-deal/"
+    },
+    {
+      "category": "Dodgers",
+      "description": "For years, the Los Angeles Dodgers followed a blueprint for crafting a bullpen. They found gems by churning through the back end of their 40-man roster to discover the next useful piece. They relied ...",
+      "published": "2026-11-30T06:00:00+00:00",
+      "title": "Dodgers must be creative in building bullpen with Evan Phillips, Alex Vesia gone",
+      "url": "https://www.nytimes.com/athletic/7823404/2026/11/30/dodgers-bullpen-offseason-roster-strategy/"
+    },
+    {
+      "category": "Dodgers",
+      "description": "Teruaki Sato remembers when the Chicago Cubs opened the 2025 season in Japan against the Los Angeles Dodgers. Sato’s former team, the Hanshin Tigers, played exhibition games against both teams, with ...",
+      "published": "2026-12-01T02:03:00+00:00",
+      "title": "Slugger Teruaki Sato and the Chicago Cubs is a union years in the making",
+      "url": "https://www.nytimes.com/athletic/7826331/2026/12/01/teruaki-sato-chicago-cubs-asia-scouting/"
     }
   ],
-  "generated_at": "2026-12-04T08:58:45.936236+00:00",
+  "generated_at": "2026-12-04T17:46:46.334696+00:00",
   "source": "The Athletic",
   "source_url": "https://www.nytimes.com/athletic/mlb/team/dodgers/"
 }

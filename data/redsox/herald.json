@@ -2,6 +2,20 @@
   "articles": [
     {
       "category": "Boston Red Sox",
+      "description": "The John Henry-led Fenway Sports Group tried to make a major power move recently that involved the Boston Bruins.",
+      "published": "2026-12-04T14:10:09Z",
+      "title": "John Henry’s Fenway Sports Group reportedly made offer to buy Bruins, TD Garden",
+      "url": "https://www.bostonherald.com/2026/12/04/john-henrys-fenway-sports-group-reportedly-made-offer-to-buy-bruins-td-garden/"
+    },
+    {
+      "category": "Boston Red Sox",
+      "description": "The Red Sox have improved since the end of last season, but once the lockout is over there is still more the club can do to become a true championship contender.",
+      "published": "2026-12-04T10:30:03Z",
+      "title": "Cerullo: Red Sox have improved, but more can still be done post-lockout",
+      "url": "https://www.bostonherald.com/2026/12/04/cerullo-red-sox-have-improved-but-more-can-still-be-done-post-lockout/"
+    },
+    {
+      "category": "Boston Red Sox",
       "description": "Major League Baseball and the Players Union are at a critical impasse in their collective bargaining agreement negotiations, as the former wants to implement a salary cap-and-floor system and the latter is vehemently opposed. Nevertheless, speaking to media in Scottsdale, Arizona hours before the league locked out the union at 12:01 a.m. ET on Dec. […]",
       "published": "2026-12-03T10:30:59Z",
       "title": "MLB commissioner on possibility of missed games in 2027: ‘Not in that crystal-ball business’",
@@ -97,23 +111,9 @@
       "published": "2026-11-24T10:30:13Z",
       "title": "As Thanksgiving approaches, a look at Red Sox’s biggest late-November deals",
       "url": "https://www.bostonherald.com/2026/11/24/as-thanksgiving-approaches-a-look-at-red-soxs-biggest-late-november-deals/"
-    },
-    {
-      "category": "Boston Red Sox",
-      "description": "Next week MLB is likely to lock out its players, initiating a work stoppage that could jeopardize the 2027 season. What can fans expect over the last few days before the lockout begins?",
-      "published": "2026-11-23T10:30:31Z",
-      "title": "MLB notes: What fans can expect in last days before lockout begins",
-      "url": "https://www.bostonherald.com/2026/11/23/mlb-notes-what-fans-can-expect-in-last-days-before-lockout-begins/"
-    },
-    {
-      "category": "Boston Red Sox",
-      "description": "Red Sox trade pitcher who appeared in one game, tender contracts to several trade candidates",
-      "published": "2026-11-20T23:19:30Z",
-      "title": "Red Sox trade Johan Oviedo after tendering contracts to eligible players",
-      "url": "https://www.bostonherald.com/2026/11/20/red-sox-trade-johan-oviedo-after-tendering-contracts-eligible-players-tanner-houck-kutter-crawford-jarren-duran-triston-casas-mlb-news/"
     }
   ],
-  "generated_at": "2026-12-03T16:22:35.032535+00:00",
+  "generated_at": "2026-12-04T17:46:16.839321+00:00",
   "source": "The Boston Herald",
   "source_url": "https://www.bostonherald.com/sports/mlb/boston-red-sox/"
 }
