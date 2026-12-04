@@ -3,6 +3,13 @@
     "articles": [
       {
         "category": "Boston Celtics",
+        "description": "After bowing out in group play in each of the last two NBA Cups, the Celtics are back in the knockout rounds. Here’s everything you need to know about Saturday’s quarterfinal vs. Detroit.",
+        "published": "2026-12-04T19:38:01Z",
+        "title": "Celtics set to face Pistons in return to NBA Cup quarterfinals",
+        "url": "https://www.bostonherald.com/2026/12/04/celtics-set-to-face-pistons-in-return-to-nba-cup-quarterfinals/"
+      },
+      {
+        "category": "Boston Celtics",
         "description": "Nearly 19 months removed from his career-altering Achilles tear, Celtics star Jayson Tatum still does not feel fully recovered. “But I feel a little bit better every single day.”",
         "published": "2026-12-04T17:11:24Z",
         "title": "Jayson Tatum still rediscovering ‘rhythm’ in first full season post-injury",
@@ -105,16 +112,9 @@
         "published": "2026-11-23T04:13:07Z",
         "title": "Celtics’ struggles persist against Warriors, resulting in longest losing streak in five years",
         "url": "https://www.bostonherald.com/2026/11/22/celtics-struggles-persist-against-warriors-resulting-in-longest-losing-streak-in-five-years/"
-      },
-      {
-        "category": "Boston Celtics",
-        "description": "The Celtics got an unlikely performance from a seldom-used role player, but they crumbled in the second half to the lowly Kings.",
-        "published": "2026-11-22T05:53:49Z",
-        "title": "Celtics waste guard’s unlikely performance in embarrassing loss to lowly Kings",
-        "url": "https://www.bostonherald.com/2026/11/22/celtics-waste-guards-unlikely-performance-in-embarrassing-loss-to-lowly-kings/"
       }
     ],
-    "generated_at": "2026-12-04T17:14:23.081369+00:00",
+    "generated_at": "2026-12-04T19:45:12.704519+00:00",
     "source": "The Boston Herald",
     "source_url": "https://www.bostonherald.com/sports/nba/boston-celtics/"
   },
