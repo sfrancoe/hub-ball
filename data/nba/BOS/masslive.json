@@ -3,6 +3,13 @@
     "articles": [
       {
         "category": "Boston Celtics",
+        "description": "The Pistons will be without All-Stars Cade Cunningham and Jalen Duren, while the Celtics will be at full strength for Saturday's NBA Cup game in Detroit.",
+        "published": "2026-12-04T22:22:54+00:00",
+        "title": "Celtics get fortunate injury news for NBA Cup quarterfinals vs. Pistons",
+        "url": "https://www.masslive.com/celtics/2026/12/celtics-get-fortunate-injury-news-for-nba-cup-quarterfinals-vs-pistons.html"
+      },
+      {
+        "category": "Boston Celtics",
         "description": "Jayson Tatum has been a surprising dropoff in production after halftime this season.",
         "published": "2026-12-04T16:42:25+00:00",
         "title": "Celtics star gets candid about his second half struggles",
@@ -105,16 +112,9 @@
         "published": "2026-12-01T18:05:12+00:00",
         "title": "Checking in on Celtics rookie, two-way signings in G League play",
         "url": "https://www.masslive.com/celtics/2026/12/checking-in-on-celtics-rookie-two-way-signings-in-g-league-play.html"
-      },
-      {
-        "category": "Boston Celtics",
-        "description": "The Celtics faith in their youth was rewarded in Monday's win over the Mavericks.",
-        "published": "2026-12-01T11:44:22+00:00",
-        "title": "Celtics trade gamble emerges in win over Mavericks",
-        "url": "https://www.masslive.com/celtics/2026/12/celtics-trade-gamble-emerges-in-win-over-mavericks.html"
       }
     ],
-    "generated_at": "2026-12-04T16:54:10.821813+00:00",
+    "generated_at": "2026-12-04T22:26:08.862407+00:00",
     "source": "MassLive",
     "source_url": "https://www.masslive.com/celtics/"
   },
