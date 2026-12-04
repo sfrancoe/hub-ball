@@ -52,7 +52,7 @@ struct NBAGamesView: View {
                     .id("\(session.sport.key):\(session.team.id)")
                     .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named("\(session.sport.key).games.content")).minY } action: { calendarOffset = $0 }
             } else {
-            LazyVStack(alignment: .leading, spacing: 12) {
+            LazyVStack(alignment: .leading, spacing: weeklyNFL && !typeSize.isAccessibilitySize ? 8 : 12) {
                 ForEach(groups) { group in
                     VStack(alignment: .leading, spacing: 4) {
                         Text(group.date, format: .dateTime.weekday(.abbreviated).month(.abbreviated).day())
@@ -135,6 +135,7 @@ private struct LabCompactGameRow: View {
     let teamRecords: [String: String]
     let open: () -> Void
     @Environment(\.dynamicTypeSize) private var typeSize
+    private var compactNFL: Bool { sport == .nfl && UIDevice.current.userInterfaceIdiom == .phone && !typeSize.isAccessibilitySize }
     private var broadcast: String { game.scheduleBroadcast(for: sport) }
     private var status: String {
         if game.isFinal && (game.home.teamID == favorite || game.away.teamID == favorite) {
@@ -158,13 +159,13 @@ private struct LabCompactGameRow: View {
                 }
             }
         }
-        .padding(.horizontal, 10).padding(.vertical, 9)
+        .padding(.horizontal, 10).padding(.vertical, compactNFL ? 4 : 9)
         .background(involvesFavorite ? AppColor.amber.opacity(0.06) : .clear)
         .accessibilityElement(children: .contain)
     }
     private var involvesFavorite: Bool { game.home.teamID == favorite || game.away.teamID == favorite }
     private var teams: some View {
-        VStack(spacing: 5) {
+        VStack(spacing: compactNFL ? 2 : 5) {
             ForEach([game.away, game.home], id: \.teamID) { side in
                 HStack(spacing: 8) {
                     LabTeamLink(sport: sport, teamID: side.teamID) {
