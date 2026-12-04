@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-03T08:35:01.503663+00:00",
+  "generated_at": "2026-12-04T08:40:03.669746+00:00",
   "source": "X",
   "source_kind": "syndication-lab",
   "source_url": "https://x.com/Nationals",
   "team_id": "20",
   "sport": "mlb",
-  "likes_as_of": "2026-12-03T08:35:01.503663+00:00",
+  "likes_as_of": "2026-12-04T08:40:03.669746+00:00",
   "recent": [
     {
       "id": "2128154624754401549",
@@ -26,7 +26,7 @@
       "text": "hearn in the district https://t.co/wQawbihCEf",
       "url": "https://x.com/Nationals/status/2127974938548306064",
       "published": "2026-12-02T03:55:35+00:00",
-      "likes": 276,
+      "likes": 285,
       "author": "Washington Nationals",
       "handle": "Nationals",
       "avatar": "https://pbs.twimg.com/profile_images/2104207420239081472/Ctk2bN0M_normal.jpg",
@@ -40,7 +40,7 @@
       "text": "pivettal homecoming https://t.co/V1T8ztTQXW",
       "url": "https://x.com/Nationals/status/2127957398388171042",
       "published": "2026-12-02T02:45:53+00:00",
-      "likes": 484,
+      "likes": 502,
       "author": "Washington Nationals",
       "handle": "Nationals",
       "avatar": "https://pbs.twimg.com/profile_images/2104207420239081472/Ctk2bN0M_normal.jpg",
@@ -54,7 +54,7 @@
       "text": "welcome to D.C., Nick! https://t.co/JHORSoZyWU",
       "url": "https://x.com/Nationals/status/2127949819302052117",
       "published": "2026-12-02T02:15:46+00:00",
-      "likes": 922,
+      "likes": 936,
       "author": "Washington Nationals",
       "handle": "Nationals",
       "avatar": "https://pbs.twimg.com/profile_images/2104207420239081472/Ctk2bN0M_normal.jpg",
@@ -64,20 +64,5 @@
       "quoted_handle": ""
     }
   ],
-  "popular": [
-    {
-      "id": "2128154624754401549",
-      "text": "RT @NationalsPark: Just announced! 🔥 Bon Jovi, one of history’s most iconic live acts is coming to Nationals Park on Sat., July 17. Sign u…",
-      "url": "https://x.com/Nationals/status/2128154624754401549",
-      "published": "2026-12-02T15:49:36+00:00",
-      "likes": 0,
-      "author": "Washington Nationals",
-      "handle": "Nationals",
-      "avatar": "https://pbs.twimg.com/profile_images/2104207420239081472/Ctk2bN0M_normal.jpg",
-      "media": "",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
-    }
-  ]
+  "popular": []
 }

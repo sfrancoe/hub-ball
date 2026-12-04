@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-03T08:35:01.503663+00:00",
+  "generated_at": "2026-12-04T08:40:03.669746+00:00",
   "source": "X",
   "source_kind": "syndication-lab",
   "source_url": "https://x.com/CleGuardians",
   "team_id": "5",
   "sport": "mlb",
-  "likes_as_of": "2026-12-03T08:35:01.503663+00:00",
+  "likes_as_of": "2026-12-04T08:40:03.669746+00:00",
   "recent": [
     {
       "id": "2128225191645917430",
       "text": "We're back with 12 Days of Guards! Day 1 takes us to 2013. #GuardsBall https://t.co/fHJ7OLqUba",
       "url": "https://x.com/CleGuardians/status/2128225191645917430",
       "published": "2026-12-02T20:30:00+00:00",
-      "likes": 162,
+      "likes": 190,
       "author": "Cleveland Guardians",
       "handle": "CleGuardians",
       "avatar": "https://pbs.twimg.com/profile_images/2117317180597362688/NkuHZWWC_normal.jpg",
@@ -22,20 +22,5 @@
       "quoted_handle": ""
     }
   ],
-  "popular": [
-    {
-      "id": "2128225191645917430",
-      "text": "We're back with 12 Days of Guards! Day 1 takes us to 2013. #GuardsBall https://t.co/fHJ7OLqUba",
-      "url": "https://x.com/CleGuardians/status/2128225191645917430",
-      "published": "2026-12-02T20:30:00+00:00",
-      "likes": 162,
-      "author": "Cleveland Guardians",
-      "handle": "CleGuardians",
-      "avatar": "https://pbs.twimg.com/profile_images/2117317180597362688/NkuHZWWC_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HYjzrxPWYAEr3bx.jpg",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
-    }
-  ]
+  "popular": []
 }

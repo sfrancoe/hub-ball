@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-11-30T08:10:03.183036+00:00",
+  "generated_at": "2026-12-04T08:40:03.669746+00:00",
   "source": "X",
   "source_kind": "syndication-lab",
   "source_url": "https://x.com/tigers",
   "team_id": "6",
   "sport": "mlb",
-  "likes_as_of": "2026-11-30T08:10:03.183036+00:00",
+  "likes_as_of": "2026-12-04T08:40:03.669746+00:00",
   "recent": [
     {
-      "id": "2126434574322245638",
-      "text": "RT @DetroitTigersPR: The Tigers have agreed to terms on one-year major league contracts with right-handed pitcher Luis Gil and infielder Ha…",
-      "url": "https://x.com/tigers/status/2126434574322245638",
-      "published": "2026-11-27T21:54:44+00:00",
+      "id": "2128598774519828874",
+      "text": "RT @TigersCommunity: The @sheetz Standout of the Season Scholarship Program provided more opportunities for Detroit area youth to participa…",
+      "url": "https://x.com/tigers/status/2128598774519828874",
+      "published": "2026-12-03T21:14:29+00:00",
       "likes": 0,
       "author": "Detroit Tigers",
       "handle": "tigers",
@@ -20,35 +20,22 @@
       "quoted_text": "",
       "quoted_author": "",
       "quoted_handle": ""
-    },
+    }
+  ],
+  "popular": [
     {
-      "id": "2126434534178861060",
-      "text": "We have agreed to terms with INF Ha-Seong Kim on a one-year contract for the 2027 season. Welcome to Detroit, Ha-Seong! https://t.co/03HJQWR02H",
-      "url": "https://x.com/tigers/status/2126434534178861060",
-      "published": "2026-11-27T21:54:34+00:00",
-      "likes": 1399,
+      "id": "2128598774519828874",
+      "text": "RT @TigersCommunity: The @sheetz Standout of the Season Scholarship Program provided more opportunities for Detroit area youth to participa…",
+      "url": "https://x.com/tigers/status/2128598774519828874",
+      "published": "2026-12-03T21:14:29+00:00",
+      "likes": 0,
       "author": "Detroit Tigers",
       "handle": "tigers",
       "avatar": "https://pbs.twimg.com/profile_images/2018701021682290689/hIc08pGt_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HYKc4I9XAAAoQ6d.jpg",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
-    },
-    {
-      "id": "2126434424078090356",
-      "text": "We have agreed to terms with RHP Luis Gil on a one-year contract for the 2027 season. Welcome to Detroit, Luis! https://t.co/g1XvBiib3R",
-      "url": "https://x.com/tigers/status/2126434424078090356",
-      "published": "2026-11-27T21:54:08+00:00",
-      "likes": 1236,
-      "author": "Detroit Tigers",
-      "handle": "tigers",
-      "avatar": "https://pbs.twimg.com/profile_images/2018701021682290689/hIc08pGt_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HYKcwK4XMAAFBhP.jpg",
+      "media": "",
       "quoted_text": "",
       "quoted_author": "",
       "quoted_handle": ""
     }
-  ],
-  "popular": []
+  ]
 }
