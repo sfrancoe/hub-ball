@@ -3,6 +3,13 @@
     "articles": [
       {
         "category": "Boston Celtics",
+        "description": "Patrice Bergeron's retired number night was a reminder that Boston's identity is passed down deliberately. James Hagens and Fraser Minten are eager to prove worthy.",
+        "published": "2026-12-04T10:00:00+00:00",
+        "title": "Minten, Hagens eager to carry on Bruins' storied tradition | Matt Vautour",
+        "url": "https://www.masslive.com/bruins/2026/12/fraser-minten-and-james-hagens-want-to-earn-a-place-in-bruins-history.html"
+      },
+      {
+        "category": "Boston Celtics",
         "description": "Gregory M. Economou will replace current CEO John L. Doleva, who leaves his job at the end of the year but will stay on for several months as an advisor.",
         "published": "2026-12-03T15:59:38+00:00",
         "title": "Naismith Basketball Hall of Fame taps Phoenix Suns exec as its new CEO",
@@ -105,16 +112,9 @@
         "published": "2026-12-01T04:33:52+00:00",
         "title": "The Baylor Scheierman show carries Celtics to win over Mavericks (What we learned)",
         "url": "https://www.masslive.com/celtics/2026/12/the-baylor-scheierman-show-carries-celtics-to-win-over-mavericks-what-we-learned.html"
-      },
-      {
-        "category": "Boston Celtics",
-        "description": "It was the Baylor Scheierman show for the Celtics as they once again blew out the Mavericks.",
-        "published": "2026-12-01T03:29:49+00:00",
-        "title": "4 takeaways as Celtics blow out Mavericks, young wings take over",
-        "url": "https://www.masslive.com/celtics/2026/12/4-takeaways-as-celtics-blow-out-mavericks-young-wings-take-over.html"
       }
     ],
-    "generated_at": "2026-12-03T18:46:04.961807+00:00",
+    "generated_at": "2026-12-04T10:10:47.775510+00:00",
     "source": "MassLive",
     "source_url": "https://www.masslive.com/celtics/"
   },
