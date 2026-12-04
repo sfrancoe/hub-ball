@@ -2,6 +2,13 @@
   "articles": [
     {
       "category": "Mets",
+      "description": "Scouts from multiple clubs liked Tseng’s upside but did not deem him major-league ready.",
+      "published": "2026-12-03T20:35:41+00:00",
+      "title": "Mets agree to minor-league deal with Taiwanese pitcher Jyun-Yue Tseng: Sources",
+      "url": "https://www.nytimes.com/athletic/7824749/2026/12/03/mets-jyun-yue-tseng-taiwan-free-agency/"
+    },
+    {
+      "category": "Mets",
       "description": "Skubal expressed excitement about pitching in New York and said he isn't afraid of being booed: 'I think it just means that fans care.'",
       "published": "2026-12-02T12:00:34+00:00",
       "title": "In Tarik Skubal, the Mets are banking on more than just the pitcher",
@@ -132,16 +139,9 @@
       "published": "2026-11-23T10:20:59+00:00",
       "title": "How did Tarik Skubal get here? Retracing the journey to a record-setting contract",
       "url": "https://www.nytimes.com/athletic/7803534/2026/11/23/tarik-skubal-mets-free-agency-history/"
-    },
-    {
-      "category": "Mets",
-      "description": "With a lockout looming, the Skubal contract — like the Skubal trade at the deadline — will reignite passions on both sides of this fight.",
-      "published": "2026-11-23T10:00:42+00:00",
-      "title": "Tarik Skubal’s Mets megadeal is Exhibit A for both sides of MLB’s brewing labor clash",
-      "url": "https://www.nytimes.com/athletic/7804594/2026/11/23/tarik-skubal-mets-contract-steve-cohen-mlb-salary-cap/"
     }
   ],
-  "generated_at": "2026-12-02T13:59:23.790039+00:00",
+  "generated_at": "2026-12-04T08:58:25.382811+00:00",
   "source": "The Athletic",
   "source_url": "https://www.nytimes.com/athletic/mlb/team/mets/"
 }

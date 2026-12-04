@@ -2,6 +2,27 @@
   "articles": [
     {
       "category": "Red Sox",
+      "description": "According to a new report, Fenway Sports Group recently made an unsuccessful $4 billion bid to buy the Bruins and TD Garden from the Jacobs family.",
+      "published": "2026-12-04T06:49:34+00:00",
+      "title": "John Henry's power play fails as his $4 billion bid for Bruins, TD Garden is rejected",
+      "url": "https://www.masslive.com/redsox/2026/12/john-henrys-fenway-sports-group-reportedly-made-unsuccessful-4-billion-bid-to-buy-bruins-td-garden.html"
+    },
+    {
+      "category": "Red Sox",
+      "description": "The Red Sox plan to give Aaron Civale a chance to compete for a rotation spot, he said after signing a one-year deal with the club.",
+      "published": "2026-12-03T18:54:37+00:00",
+      "title": "Aaron Civale on joining Red Sox, his childhood team: 'A dream come true'",
+      "url": "https://www.masslive.com/redsox/2026/12/red-sox-aaron-civale-im-going-to-go-out-there-and-prepare-to-be-a-starter.html"
+    },
+    {
+      "category": "Red Sox",
+      "description": "MassLive’s Fenway Insider Chris Cotillo filled in for Sean McAdam and hosted a mailbag Thursday, Dec. 3 to highlight the latest news from the Boston Red Sox.",
+      "published": "2026-12-03T16:35:28+00:00",
+      "title": "Fenway Insider Live: Chris Cotillo on Jarren Duran trade, MLB lockout and more",
+      "url": "https://www.masslive.com/redsox/2026/12/fenway-insider-live-chris-cotillo-on-jarren-duran-trade-mlb-lockout-and-more.html"
+    },
+    {
+      "category": "Red Sox",
       "description": "Should the Red Sox feel good about what they got back for their former All-Star outfielder? Plus, now that Patrice Bergeron’s No. 37 is in the rafters, which Boston athletes should have their numbers retired next?",
       "published": "2026-12-02T21:16:12+00:00",
       "title": "The Red Sox dealt Jarren Duran to San Diego for three prospects — was it enough?",
@@ -90,30 +111,9 @@
       "published": "2026-11-30T17:43:04+00:00",
       "title": "Kiner-Falefa leaves Red Sox, signs with A's",
       "url": "https://www.masslive.com/redsox/2026/11/veteran-infielder-leaves-red-sox-after-one-year-signs-free-agent-deal-with-as.html"
-    },
-    {
-      "category": "Red Sox",
-      "description": "NESN Nation is now on MassLive. Here's how to watch the FAST channel for free.",
-      "published": "2026-11-30T12:00:00+00:00",
-      "title": "How to watch NESN Nation for free on MassLive",
-      "url": "https://www.masslive.com/bruins/2026/11/how-to-watch-nesn-nation-for-free-on-masslive.html"
-    },
-    {
-      "category": "Red Sox",
-      "description": "Weeks after being cut loose by the Red Sox, reliever Zack Kelly has found a new home out west with one of baseball's best organizations.",
-      "published": "2026-11-29T19:49:42+00:00",
-      "title": "Ex-Red Sox reliever Zack Kelly signs with Dodgers",
-      "url": "https://www.masslive.com/redsox/2026/11/ex-red-sox-reliever-signs-with-dodgers-will-compete-for-roster-spot-after-5-seasons-in-boston.html"
-    },
-    {
-      "category": "Red Sox",
-      "description": "If the 2027 season begins on time — and that's a big \"if\" — the Red Sox will have primetime billing on Opening Day.",
-      "published": "2026-11-29T11:25:00+00:00",
-      "title": "Red Sox land MLB's Opening Night spotlight for 2027 (if the season starts on time)",
-      "url": "https://www.masslive.com/redsox/2026/11/red-sox-get-opening-day-primetime-nod-if-the-season-starts-on-time-of-course.html"
     }
   ],
-  "generated_at": "2026-12-03T16:22:36.363257+00:00",
+  "generated_at": "2026-12-04T08:58:18.138844+00:00",
   "source": "MassLive",
   "source_url": "https://www.masslive.com/redsox/"
 }
