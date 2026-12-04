@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "season": 2026,
-  "generatedAt": "2026-12-03T18:18:29.321461+00:00",
+  "generatedAt": "2026-12-04T09:45:24.373343+00:00",
   "windowHours": 12,
   "source": "Configured team newspapers and The Athletic via Bing News RSS",
   "sourceURL": "https://www.bing.com/news/search",
@@ -9,9 +9,9 @@
   "coveredTeamCount": 3,
   "articles": [
     {
-      "title": "Fenway Insider Live: Chris Cotillo on Jarren Duran trade, MLB lockout and more",
-      "description": "MassLive’s Fenway Insider Chris Cotillo filled in for Sean McAdam and hosted a mailbag Thursday, Dec. 3 to highlight the latest news from the Boston Red Sox.",
-      "url": "https://www.masslive.com/redsox/2026/12/fenway-insider-live-chris-cotillo-on-jarren-duran-trade-mlb-lockout-and-more.html",
+      "title": "John Henry's power play fails as his $4 billion bid for Bruins, TD Garden is rejected",
+      "description": "According to a new report, Fenway Sports Group recently made an unsuccessful $4 billion bid to buy the Bruins and TD Garden from the Jacobs family.",
+      "url": "https://www.masslive.com/redsox/2026/12/john-henrys-fenway-sports-group-reportedly-made-unsuccessful-4-billion-bid-to-buy-bruins-td-garden.html",
       "published": "",
       "source": "MassLive",
       "teamId": 111,
@@ -21,47 +21,23 @@
       "publishedSource": "unverified"
     },
     {
-      "title": "Dodger Stadium gondola project stays alive, but barely, after parks commission vote",
-      "description": "After a spirited and often tense public meeting that lasted 12 hours, state parks commissioners voted 4-3 to approve the project.",
-      "url": "https://www.latimes.com/sports/dodgers/story/2026-12-03/dodger-stadium-gondola-project-barely-stays-alive-after-close-vote",
-      "published": "2026-12-03T14:48:35.486000+00:00",
-      "source": "LA Times",
-      "teamId": 119,
-      "teamName": "Los Angeles Dodgers",
-      "teamAbbreviation": "LAD",
+      "title": "Here’s where the Padres stand after their pre-lockout roster upgrade",
+      "description": "It’s a unique time,” Padres president of baseball operations A.J. Preller said on Tuesday, a few hours before the lockout commenced. “I mean, maybe a little preview of what’s to come in terms of a ...",
+      "url": "https://www.sandiegouniontribune.com/2026/12/03/heres-where-the-padres-stand-after-their-pre-lockout-roster-upgrade/",
+      "published": "2026-12-04T01:00:39+00:00",
+      "source": "Union-Tribune",
+      "teamId": 135,
+      "teamName": "San Diego Padres",
+      "teamAbbreviation": "SD",
       "league": "NL",
       "publishedSource": "publisher"
     },
     {
-      "title": "Former Northeastern ace Aaron Civale realizes dream by signing deal with Red Sox",
-      "description": "It took nearly 11 years of pro ball and playing for five other organizations before the 31-year-old Civale finally landed with the team he grew up rooting for.",
-      "url": "https://www.bostonglobe.com/2026/12/02/sports/red-sox-aaron-civale-signing-mlb-baseball/",
-      "published": "2026-12-03T13:13:26.266000+00:00",
-      "source": "The Boston Globe",
-      "teamId": 111,
-      "teamName": "Boston Red Sox",
-      "teamAbbreviation": "BOS",
-      "league": "AL",
-      "publishedSource": "publisher"
-    },
-    {
-      "title": "MLB players’ union lists its grievances as club owners lock them out: ‘Divisive tactics aren’t working’",
-      "description": "The players are gathered in Arizona for their annual meetings with the knowledge that the league is waiting for them to cave on a salary cap.",
-      "url": "https://www.bostonglobe.com/2026/12/02/sports/mlb-mlbpa-lockout/",
-      "published": "2026-12-03T13:11:41.032000+00:00",
-      "source": "The Boston Globe",
-      "teamId": 111,
-      "teamName": "Boston Red Sox",
-      "teamAbbreviation": "BOS",
-      "league": "AL",
-      "publishedSource": "publisher"
-    },
-    {
-      "title": "Why Yankees believe Japanese pitching prospect Kosei Hiroike can be a ‘trailblazer’ for them",
-      "description": "Kosei Hiroike is first player the Yankees have signed directly out of Japan since Masahiro...",
-      "url": "https://www.nydailynews.com/2026/12/03/yankees-kosei-hiroike-japan-masahiro-tanaka-mlb-lockout-mario-garza/",
-      "published": "2026-12-03T12:00:21+00:00",
-      "source": "New York Daily News",
+      "title": "Anthony Volpe’s positional clarity comes with renewed Yankees hope",
+      "description": "",
+      "url": "https://nypost.com/2026/12/03/sports/anthony-volpes-positional-clarity-comes-with-renewed-yankees-hope/",
+      "published": "2026-12-04T00:33:46+00:00",
+      "source": "New York Post",
       "teamId": 147,
       "teamName": "New York Yankees",
       "teamAbbreviation": "NYY",
@@ -69,40 +45,16 @@
       "publishedSource": "publisher"
     },
     {
-      "title": "The Dodgers mostly sat out the pre-lockout free-agent frenzy. They’ve done it before",
-      "description": "Some NL rivals have been busy, but the Dodgers were relatively quiet with roster moves before the lockout began.",
-      "url": "https://www.latimes.com/sports/dodgers/story/2026-12-03/dodgers-lockout-offseason-moves-free-agency-frenzy",
-      "published": "2026-12-03T12:00:00+00:00",
-      "source": "LA Times",
-      "teamId": 119,
-      "teamName": "Los Angeles Dodgers",
-      "teamAbbreviation": "LAD",
-      "league": "NL",
-      "publishedSource": "publisher"
-    },
-    {
-      "title": "MLB commissioner on possibility of missed games in 2027: ‘Not in that crystal-ball business’",
-      "description": "Major League Baseball and the Players Union are at a critical impasse in their collective bargaining agreement negotiations, as the former wants to implement a salary cap-and-floor system and the latter is vehemently opposed. Nevertheless, speaking to media in Scottsdale, Arizona hours before the league locked out the union at 12:01 a.m. ET on Dec. […]",
-      "url": "https://www.bostonherald.com/2026/12/03/mlb-commissioner-rob-manfred-possibility-of-missed-games-in-2027-red-sox/",
-      "published": "2026-12-03T10:30:59+00:00",
-      "source": "The Boston Herald",
+      "title": "Lowell Spinners to launch program allowing fans to purchase financial stake in team",
+      "description": "The proposed offering would include a share of distributions if and when the Spinners pay their owners, and a portion of the proceeds if the team is ever sold.",
+      "url": "https://www.bostonglobe.com/2026/12/01/sports/lowell-spinners-shares-fans/",
+      "published": "2026-12-04T00:10:09.278000+00:00",
+      "source": "The Boston Globe",
       "teamId": 111,
       "teamName": "Boston Red Sox",
       "teamAbbreviation": "BOS",
       "league": "AL",
       "publishedSource": "publisher"
-    },
-    {
-      "title": "Yankees expect Anthony Volpe to 'break out,' but how?",
-      "description": "Volpe doesn’t have an obvious starting job, but Yankees manager Aaron Boone still expects him to play a key role.",
-      "url": "https://www.nytimes.com/athletic/7832260/2026/12/03/yankees-anthony-volpe-role-infield-future/",
-      "published": "",
-      "source": "The Athletic",
-      "teamId": 147,
-      "teamName": "New York Yankees",
-      "teamAbbreviation": "NYY",
-      "league": "AL",
-      "publishedSource": "unverified"
     }
   ]
 }
