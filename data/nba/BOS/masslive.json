@@ -3,6 +3,13 @@
     "articles": [
       {
         "category": "Boston Celtics",
+        "description": "Jayson Tatum has been a surprising dropoff in production after halftime this season.",
+        "published": "2026-12-04T16:42:25+00:00",
+        "title": "Celtics star gets candid about his second half struggles",
+        "url": "https://www.masslive.com/celtics/2026/12/celtics-star-gets-candid-about-his-second-half-struggles.html"
+      },
+      {
+        "category": "Boston Celtics",
         "description": "Dalano Banton is back stateside within the Mavericks organization, which is where he spent parts of last season.",
         "published": "2026-12-04T11:00:01+00:00",
         "title": "Ex-Celtics guard back with Mavericks org after getting waived in China",
@@ -105,16 +112,9 @@
         "published": "2026-12-01T11:44:22+00:00",
         "title": "Celtics trade gamble emerges in win over Mavericks",
         "url": "https://www.masslive.com/celtics/2026/12/celtics-trade-gamble-emerges-in-win-over-mavericks.html"
-      },
-      {
-        "category": "Boston Celtics",
-        "description": "Mitchell Robinson played well for the Celtics in their win over the Mavericks after coming off COVID-19 in the past couple weeks.",
-        "published": "2026-12-01T10:00:00+00:00",
-        "title": "Celtics free agent addition ‘getting back to who he is’ after dealing with COVID",
-        "url": "https://www.masslive.com/celtics/2026/12/celtics-free-agent-addition-getting-back-to-who-he-is-after-dealing-with-covid.html"
       }
     ],
-    "generated_at": "2026-12-04T11:11:09.698779+00:00",
+    "generated_at": "2026-12-04T16:54:10.821813+00:00",
     "source": "MassLive",
     "source_url": "https://www.masslive.com/celtics/"
   },
