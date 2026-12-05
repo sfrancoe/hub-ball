@@ -8,7 +8,7 @@ import XCTest
         try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .phone)
         continueAfterFailure = false
         XCUIDevice.shared.orientation = .portrait
-        let app = XCUIApplication(bundleIdentifier: "com.sfrancoe.HubBall.ColorPreview")
+        let app = XCUIApplication(bundleIdentifier: "com.sfrancoe.HubBall")
         app.launchArguments = ["-hubFourSportCompletedOnboarding", "YES", "-lab.sport", "NBA", "-lab.nba.team", "2",
                                "-UIPreferredContentSizeCategoryName", large ? "UICTContentSizeCategoryAccessibilityXXXL" : "UICTContentSizeCategoryL"]
         app.launchEnvironment["HUB_API_ROOT"] = "http://127.0.0.1:8765"
