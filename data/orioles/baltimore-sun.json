@@ -2,6 +2,13 @@
   "articles": [
     {
       "category": "Orioles",
+      "description": "Baltimore announced Friday afternoon the signing of left-hander Angel Perdomo to a minor league contract. While major league activity is prohibited during the lockout — including all communication ...",
+      "published": "2026-12-04T11:14:00+00:00",
+      "title": "Orioles make minor league signing in first move of MLB lockout",
+      "url": "https://www.baltimoresun.com/2026/12/04/orioles-minor-league-signing-angel-perdomo-mlb-lockout/"
+    },
+    {
+      "category": "Orioles",
       "description": "The Baltimore Sun’s Matt Weyrich and Sam Cohn discuss what a cap would mean for the Orioles, which of their prospects will be allowed to play in the minors if the 2027 season is cancelled and the ...",
       "published": "2026-12-03T15:23:00+00:00",
       "title": "WATCH: What does MLB’s lockout mean for Orioles? | Early Birds Podcast",
@@ -27,16 +34,9 @@
       "published": "2026-12-02T03:30:00+00:00",
       "title": "Businesses around Camden Yards brace for lengthy MLB lockout",
       "url": "https://www.baltimoresun.com/2026/12/02/camden-yards-mlb-lockout-orioles-businesses/"
-    },
-    {
-      "category": "Orioles",
-      "description": "Orioles starter Freddy Peralta has experience in small markets after starring for both the Milwaukee Brewers and Tampa Bay Rays.",
-      "published": "2026-11-30T07:20:00+00:00",
-      "title": "With Orioles, Freddy Peralta embraces ‘underdog’ mentality of small market",
-      "url": "https://www.baltimoresun.com/2026/11/30/orioles-freddy-peralta-underdog-small-market/"
     }
   ],
-  "generated_at": "2026-12-04T08:58:28.188835+00:00",
+  "generated_at": "2026-12-05T00:14:55.115603+00:00",
   "source": "Baltimore Sun",
   "source_url": "https://www.baltimoresun.com/sports/orioles/"
 }

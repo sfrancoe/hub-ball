@@ -2,6 +2,13 @@
   "articles": [
     {
       "category": "Yankees",
+      "description": "President Donald Trump is keeping an eye on Major League Baseball’s latest labor war, and...",
+      "published": "2026-12-04T18:37:21+00:00",
+      "title": "Trump says he’ll get involved in MLB lockout if needed, will ‘let them fight’ for now",
+      "url": "https://www.nydailynews.com/2026/12/04/trump-mlb-lockout-involved-owners-mlbpa-yankees/"
+    },
+    {
+      "category": "Yankees",
       "description": "Espada is already well-acquainted with the Yankees organization.",
       "published": "2026-12-04T14:51:04+00:00",
       "title": "Ex-Astros manager Joe Espada returning to Yankees in front office role: source",
@@ -132,16 +139,9 @@
       "published": "2026-11-24T14:48:51+00:00",
       "title": "Yankees agree to deal with Brent Suter, adding another lefty to their bullpen: source",
       "url": "https://www.nydailynews.com/2026/11/23/yankees-agree-to-deal-with-brent-suter-adding-another-lefty-to-their-bullpen-source/"
-    },
-    {
-      "category": "Yankees",
-      "description": "It didn't take long for Luis Gil to land on his feet.",
-      "published": "2026-11-22T21:11:51+00:00",
-      "title": "Tigers pounce on Yankees castoff Luis Gil, agree to one-year deal: source",
-      "url": "https://www.nydailynews.com/2026/11/22/tigers-pounce-on-yankees-castoff-luis-gil-agree-to-one-year-deal-source/"
     }
   ],
-  "generated_at": "2026-12-04T17:46:19.558731+00:00",
+  "generated_at": "2026-12-05T00:14:41.709522+00:00",
   "source": "New York Daily News",
   "source_url": "https://www.nydailynews.com/sports/mlb/new-york-yankees/"
 }

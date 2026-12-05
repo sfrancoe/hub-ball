@@ -2,6 +2,13 @@
   "articles": [
     {
       "category": "Dodgers",
+      "description": "The California Transportation Commission unanimously and without discussion approved a lease between Caltrans and Los Angeles Aerial Rapid Transit.",
+      "published": "2026-12-04T11:54:00+00:00",
+      "title": "For the Dodger Stadium gondola project, two wins in three days",
+      "url": "https://www.latimes.com/sports/dodgers/story/2026-12-04/dodger-stadium-gondola-project-another-approval"
+    },
+    {
+      "category": "Dodgers",
       "description": "After a spirited and often tense public meeting that lasted 12 hours, state parks commissioners voted 4-3 to approve the project.",
       "published": "2026-12-03T06:48:00+00:00",
       "title": "Dodger Stadium gondola project stays alive, but barely, after parks commission vote",
@@ -37,13 +44,6 @@
     },
     {
       "category": "Dodgers",
-      "description": "The staff recommendation is not binding upon the commissioners, who vote Wednesday, but the 30-page evaluation rebuts the objections of project opponents.",
-      "published": "2026-12-01T06:50:00+00:00",
-      "title": "Ahead of state parks commission vote, Dodger Stadium gondola endorsed by parks staff",
-      "url": "https://www.latimes.com/sports/dodgers/story/2026-12-01/ahead-of-state-parks-commission-vote-dodger-stadium-gondola-endorsed-by-parks-staff"
-    },
-    {
-      "category": "Dodgers",
       "description": "It doesn't make sense that the Dodgers would lose out on signing free-agent pitcher Tarik Skubal unless Mark Walter's money troubles played a role.",
       "published": "2026-11-22T17:57:00+00:00",
       "title": "Did Mark Walter’s money troubles cause Dodgers to strike out on Tarik Skubal?",
@@ -57,7 +57,7 @@
       "url": "https://www.latimes.com/sports/dodgers/story/2026-11-22/tarik-skubal-moves-on-dodgers-agrees-deal"
     }
   ],
-  "generated_at": "2026-12-04T17:46:46.018885+00:00",
+  "generated_at": "2026-12-05T00:15:09.691694+00:00",
   "source": "LA Times",
   "source_url": "https://www.latimes.com/sports/dodgers"
 }
