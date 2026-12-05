@@ -2,6 +2,13 @@
   "articles": [
     {
       "category": "White Sox",
+      "description": "2021: Orestes “Minnie” Miñoso — nicknamed “The Cuban Comet” — was finally voted into the Baseball Hall of Fame along with two others with Chicago connections, Jim Kaat and Buck O’Neil.",
+      "published": "2026-12-05T01:59:00+00:00",
+      "title": "Today in Chicago History: White Sox great Minnie Miñoso voted into Baseball Hall of Fame",
+      "url": "https://www.chicagotribune.com/2026/12/05/december-5-chicago-history/"
+    },
+    {
+      "category": "White Sox",
       "description": "The Chicago White Sox were able to add starting pitching and outfield depth before the MLB lockout. Here’s a look at where the roster stands.",
       "published": "2026-12-04T04:00:00+00:00",
       "title": "Chicago White Sox filled some needs before the MLB lockout. Where the roster stands — and what’s still missing.",
@@ -36,7 +43,7 @@
       "url": "https://www.chicagotribune.com/2026/11/30/chicago-white-sox-connor-onion-announcer/"
     }
   ],
-  "generated_at": "2026-12-05T00:14:56.072084+00:00",
+  "generated_at": "2026-12-05T16:41:41.942636+00:00",
   "source": "Chicago Tribune",
   "source_url": "https://www.chicagotribune.com/sports/white-sox/"
 }

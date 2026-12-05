@@ -2,6 +2,13 @@
   "articles": [
     {
       "category": "Blue Jays",
+      "description": "TORONTO - The Toronto Blue Jays and San Francisco Giants completed a swap for pitchers on Tuesday. Right-hander Carson Seymour, who had one start and 25 appearances with the Giants in 2026, was ...",
+      "published": "2026-12-01T18:12:00+00:00",
+      "title": "Blue Jays acquire Seymour in pitcher swap with Giants",
+      "url": "https://www.thestar.com/sports/blue-jays/blue-jays-acquire-seymour-in-pitcher-swap-with-giants/article_9286e6da-ab61-5ceb-890a-54bd8e9953a9.html"
+    },
+    {
+      "category": "Blue Jays",
       "description": "Reliever Adrian Morejon's record-setting $115 million, five-year contract with the Toronto Blue Jays includes $5 million in deferred money payable through 2041.",
       "published": "2026-12-04T08:27:00+00:00",
       "title": "Morejon’s reliever record $115M, 5-year deal with Blue Jays includes deferred payments through 2041",
@@ -13,13 +20,6 @@
       "published": "2026-12-01T11:53:00+00:00",
       "title": "Blue Jays were proactive in free agency, should pay off when baseball resumes",
       "url": "https://www.thestar.com/sports/blue-jays/blue-jays-were-proactive-in-free-agency-should-pay-off-when-baseball-resumes/article_81604020-2444-532e-a2d4-18804249fa54.html"
-    },
-    {
-      "category": "Blue Jays",
-      "description": "TORONTO - The Toronto Blue Jays and San Francisco Giants completed a swap for pitchers on Tuesday. Right-hander Carson Seymour, who had one start and 25 appearances with the Giants in 2026, was ...",
-      "published": "2026-12-01T18:12:00+00:00",
-      "title": "Blue Jays acquire Seymour in pitcher swap with Giants",
-      "url": "https://www.thestar.com/sports/blue-jays/blue-jays-acquire-seymour-in-pitcher-swap-with-giants/article_9286e6da-ab61-5ceb-890a-54bd8e9953a9.html"
     },
     {
       "category": "Blue Jays",
@@ -37,17 +37,17 @@
     },
     {
       "category": "Blue Jays",
-      "description": "TORONTO - The Toronto Blue Jays made their signing of free-agent infielder Jazz Chisholm Jr. official Sunday. The two-time all-star signed a one-year, US$18.5 million contract with options for the ...",
-      "published": "2026-11-29T11:10:00+00:00",
-      "title": "Blue Jays finalize record deal for reliever Morejon, sign infielder Chisholm",
-      "url": "https://www.thestar.com/sports/blue-jays/blue-jays-finalize-us-18-5-million-deal-with-all-star-infielder-jazz-chisholm-jr/article_45a8f539-739a-5d46-b79a-2d2603b7f4fb.html"
-    },
-    {
-      "category": "Blue Jays",
       "description": "New York Yankees infielder Jazz Chisholm Jr. breaks his bat while hitting a pitch in Game 2 of an American League Division Series baseball game against the Tampa Bay Rays on Oct.",
       "published": "2026-11-27T13:26:00+00:00",
       "title": "Source: Blue Jays agree to contract with second baseman Jazz Chisholm Jr.",
       "url": "https://www.thestar.com/sports/blue-jays/reports-blue-jays-agree-to-contract-with-second-baseman-jazz-chisholm-jr/article_6bb9532d-fe74-5fc8-9d87-00b3f7198ae0.html"
+    },
+    {
+      "category": "Blue Jays",
+      "description": "TORONTO - The Toronto Blue Jays made their signing of free-agent infielder Jazz Chisholm Jr. official Sunday. The two-time all-star signed a one-year, US$18.5 million contract with options for the ...",
+      "published": "2026-11-29T11:10:00+00:00",
+      "title": "Blue Jays finalize record deal for reliever Morejon, sign infielder Chisholm",
+      "url": "https://www.thestar.com/sports/blue-jays/blue-jays-finalize-us-18-5-million-deal-with-all-star-infielder-jazz-chisholm-jr/article_45a8f539-739a-5d46-b79a-2d2603b7f4fb.html"
     },
     {
       "category": "Blue Jays",
@@ -76,16 +76,9 @@
       "published": "2026-11-27T14:32:00+00:00",
       "title": "Jazz Chisholm Jr. and Blue Jays agree to 2-year deal guaranteeing $34.5 million, AP sources say",
       "url": "https://www.thestar.com/sports/blue-jays/jazz-chisholm-jr-and-blue-jays-agree-to-2-year-deal-guaranteeing-34-5-million-ap-source-says/article_9c24ca2e-797f-5845-8052-d2ba24886204.html"
-    },
-    {
-      "category": "Blue Jays",
-      "description": "TORONTO - The Toronto Blue Jays appear to have made their first big signing of the Major League Baseball off-season.",
-      "published": "2026-11-24T12:03:00+00:00",
-      "title": "Blue Jays agree to five-year contract with Japanese pitcher Kaima Taira",
-      "url": "https://www.thestar.com/sports/blue-jays/reports-blue-jays-agree-to-five-year-contract-with-japanese-pitcher-kaima-taira/article_0aa3fe08-f684-58a0-9787-6ebd1e1b5e69.html"
     }
   ],
-  "generated_at": "2026-12-05T07:53:00.414532+00:00",
+  "generated_at": "2026-12-05T16:41:41.572840+00:00",
   "source": "Toronto Star",
   "source_url": "https://www.thestar.com/sports/blue-jays/"
 }

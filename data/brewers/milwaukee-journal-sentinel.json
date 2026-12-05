@@ -2,6 +2,13 @@
   "articles": [
     {
       "category": "Brewers",
+      "description": "The Brewers reportedly agreed to a one-year, $16.5 million deal with veteran right-hander Michael Soroka on Tuesday, Dec. 1.",
+      "published": "2026-12-01T06:12:00+00:00",
+      "title": "Brewers sign veteran right-hander Michael Soroka",
+      "url": "https://www.jsonline.com/story/sports/mlb/brewers/2026/12/01/brewers-reportedly-sign-veteran-right-hander-michael-soroka/93041083007/"
+    },
+    {
+      "category": "Brewers",
       "description": "The Milwaukee Brewers are reportedly close to an agreement with starting pitcher Nick Pivetta, a veteran who spent last year with the Padres.",
       "published": "2026-11-30T10:34:00+00:00",
       "title": "Milwaukee Brewers near agreement with starting pitcher Nick Pivetta",
@@ -55,16 +62,9 @@
       "published": "2026-11-25T16:58:00+00:00",
       "title": "Brewers bring back Antonio Senzatela, lose JoJo Romero and Gary Sánchez",
       "url": "https://www.jsonline.com/story/sports/mlb/brewers/2026/11/25/brewers-bring-back-right-hander-antonio-senzatela-cut-tyler-black/92961808007/"
-    },
-    {
-      "category": "Brewers",
-      "description": "Jake Bauers rode off to free agency after his huge season with the Brewers, and Brice Turang stated his case as the best all-around second baseman.",
-      "published": "2026-11-26T03:34:00+00:00",
-      "title": "Brewers grades | Jake Bauers, Brice Turang at top of class on infield",
-      "url": "https://www.jsonline.com/story/sports/mlb/brewers/2026/11/26/brewers-grades-jake-bauers-brice-turang-at-top-of-class-on-infield/92695865007/"
     }
   ],
-  "generated_at": "2026-12-05T07:53:09.030636+00:00",
+  "generated_at": "2026-12-05T16:41:48.056842+00:00",
   "source": "Journal Sentinel",
   "source_url": "https://www.jsonline.com/sports/brewers/"
 }
