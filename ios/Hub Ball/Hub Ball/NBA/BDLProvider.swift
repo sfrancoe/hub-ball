@@ -7,6 +7,13 @@ actor BDLProvider: NBADataProvider {
     private var observations: [String: Date] = [:]
     private var validities: [String: LabStatsValidity] = [:]
     func validityAt(_ resource: String) -> LabStatsValidity? { validities[resource] }
+    private struct StreakHistory: Sendable {
+        var games: [NBAGame] = []
+        var date = Date.distantFuture
+        var validity: LabStatsValidity?
+    }
+    private var streakHistory: (signature: String, checked: Date, value: StreakHistory)?
+    private var streakFlight: Task<StreakHistory, Error>?
     private var knownGames: [String: NBAGame] = [:]
     private var leaderTask: Task<(NBALeaders, Date), Error>?
     private var savedLeaders: (NBALeaders, Date)?
@@ -15,6 +22,7 @@ actor BDLProvider: NBADataProvider {
     init(client: BDLClient = .shared) { self.client = client }
     func observedAt(_ resource: String) -> Date? { observations[resource] }
     func cancelPending() async {
+        streakFlight?.cancel()
         leaderTask?.cancel()
         for task in selectedLeaderTasks.values { task.cancel() }
         await client.cancelPending(sport: "nba")
@@ -73,6 +81,14 @@ actor BDLProvider: NBADataProvider {
         let result = try await client.pages("/nba/v1/standings?season=\(BDLParse.season())", ttl: 300, force: force)
         let rows = try BDLParse.standings(result.rows)
         validities["standings"] = result.validity
+        if client.sharedCacheNamespace != nil {
+            let history = try await sharedStreakHistory(rows, force: force)
+            observations["standings"] = min(result.date, history.date)
+            if let validity = history.validity {
+                validities["standings"] = result.validity.map { $0.intersecting(validity) } ?? validity
+            }
+            return BDLParse.withStreaks(rows, games: history.games)
+        }
         if client.usesSharedStats { observations["standings"] = result.date; return rows }
         // One shared paginated season request supplies streaks for every team.
         // Keep valid standings if the independent game history is unavailable.
@@ -88,6 +104,53 @@ actor BDLProvider: NBADataProvider {
             return rows
         }
     }
+    // Static delivery publishes team schedules, not the legacy league-history
+    // endpoint. Read those existing files with bounded concurrency; no upstream
+    // API calls. A failed team does not hide healthy standings or other streaks.
+    private func sharedStreakHistory(_ rows: [NBAStanding], force: Bool) async throws -> StreakHistory {
+        let signature = rows.sorted { $0.id < $1.id }.map { "\($0.id):\($0.wins):\($0.losses)" }.joined(separator: ",")
+        if !force, let saved = streakHistory, saved.signature == signature,
+           (0..<300).contains(Date().timeIntervalSince(saved.checked)) { return saved.value }
+        if let streakFlight { return try await streakFlight.value }
+        let routes = try rows.map { try scheduleRoute(team: $0.id) }
+        let task = Task { [client] in
+            try await HubStatsTransport.$currentScreen.withValue(nil) {
+                try await withThrowingTaskGroup(of: StreakHistory.self) { group in
+                    var next = routes.makeIterator()
+                    func enqueue(_ route: String) {
+                        group.addTask {
+                            do {
+                                let page: (rows: [NBAJSON], date: Date, validity: LabStatsValidity?)
+                                if !force, let saved = try await client.cachedPages(route, maxAge: 300) { page = saved }
+                                else { page = try await client.pages(route, ttl: 300, force: force) }
+                                let games = try page.rows.filter { !$0["postseason"].bool }.map(BDLParse.game)
+                                return StreakHistory(games: games, date: page.date, validity: page.validity)
+                            } catch {
+                                if APIError.isCancellation(error) { throw CancellationError() }
+                                return StreakHistory()
+                            }
+                        }
+                    }
+                    for _ in 0..<4 { if let route = next.next() { enqueue(route) } }
+                    var history = StreakHistory()
+                    while let part = try await group.next() {
+                        history.games += part.games
+                        history.date = min(history.date, part.date)
+                        if let value = part.validity { history.validity = history.validity.map { $0.intersecting(value) } ?? value }
+                        if let route = next.next() { enqueue(route) }
+                    }
+                    return history
+                }
+            }
+        }
+        streakFlight = task
+        defer { streakFlight = nil }
+        let history = try await task.value
+        try Task.checkCancellation()
+        streakHistory = (signature, Date(), history)
+        return history
+    }
+
     func stats(team: String, force: Bool) async throws -> [NBAStat] { [] }
     func cachedLeaders() async throws -> (value: NBALeaders, date: Date)? {
         if client.usesSharedStats || client.sharedCacheNamespace != nil { return nil }
