@@ -7,7 +7,7 @@ import XCTest
     private func verify(large: Bool) throws {
         try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .phone)
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.sfrancoe.HubBall.ColorPreview")
+        let app = XCUIApplication(bundleIdentifier: "com.sfrancoe.HubBall")
         app.launchEnvironment = ["HUB_API_ROOT": "http://127.0.0.1:8786", "NBA_UI_OFFLINE": "1", "NBA_UI_ISOLATED_CACHE": "1"]
         app.launchArguments = ["-hubFourSportCompletedOnboarding", "YES", "-lab.sport", "NFL", "-lab.nfl.team", "17",
                                "-UIPreferredContentSizeCategoryName", large ? "UICTContentSizeCategoryAccessibilityXXXL" : "UICTContentSizeCategoryL"]
