@@ -3,6 +3,13 @@
     "articles": [
       {
         "category": "Boston Celtics",
+        "description": "The Pelicans have other notable trade pieces, though it remains to be seen if they make another deal this season.",
+        "published": "2026-12-05T10:00:00+00:00",
+        "title": "Could Pelicans explore other trades after dealing Dejounte Murray?",
+        "url": "https://www.masslive.com/celtics/2026/12/could-pelicans-explore-other-trades-after-dealing-dejounte-murray.html"
+      },
+      {
+        "category": "Boston Celtics",
         "description": "The Celtics face the Pistons in the quarterfinals of the NBA Cup on Saturday, but they did get some schedule clarity ahead of then.",
         "published": "2026-12-05T03:21:33+00:00",
         "title": "Celtics get NBA Cup schedule clarity ahead of quarterfinals vs. Pistons",
@@ -105,16 +112,9 @@
         "published": "2026-12-02T17:28:25+00:00",
         "title": "Dusty May subtly calls out Celtics tactics after win over Mavericks",
         "url": "https://www.masslive.com/celtics/2026/12/dusty-may-subtly-calls-out-celtics-tactics-after-win-over-mavericks.html"
-      },
-      {
-        "category": "Boston Celtics",
-        "description": "The Celtics will debut new jerseys Wednesday against the Hornets, though they've gotten mixed reviews from fans.",
-        "published": "2026-12-02T17:09:36+00:00",
-        "title": "Why Celtics wearing new spray paint green jerseys that only 8 teams get",
-        "url": "https://www.masslive.com/celtics/2026/12/why-celtics-wearing-new-spray-paint-green-jerseys-that-only-8-teams-get.html"
       }
     ],
-    "generated_at": "2026-12-05T03:27:48.947097+00:00",
+    "generated_at": "2026-12-05T10:09:53.425603+00:00",
     "source": "MassLive",
     "source_url": "https://www.masslive.com/celtics/"
   },
