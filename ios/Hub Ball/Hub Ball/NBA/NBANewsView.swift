@@ -4,6 +4,8 @@ struct NBANewsView: View {
     let session: NBASession
     @Binding var teamID: String
     let navigate: (Int) -> Void
+    @State private var showsLocal = true
+    private var isPhone: Bool { UIDevice.current.userInterfaceIdiom == .phone }
     @State private var articleURL: URL?
     @Environment(\.dynamicTypeSize) private var typeSize
 
@@ -18,17 +20,24 @@ struct NBANewsView: View {
         }
     }
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            LabTeamScopePicker(team: session.team, teamID: $teamID, scope: .constant(0), identifier: "news", showsScopes: false)
-                .overlay(alignment: .trailing) {
-                    Menu {
-                        ForEach(session.localPress) { paper in
-                            Link(paper.source.name, destination: paper.source.url)
-                        }
-                    } label: {
-                        Image(systemName: "newspaper").foregroundStyle(AppColor.amber).frame(width: 44, height: 44)
-                    }.accessibilityLabel("Local Press sources").accessibilityIdentifier("lab.news.sources")
+        VStack(alignment: .leading, spacing: isPhone ? 8 : 14) {
+            LabTeamScopePicker(team: session.team, teamID: $teamID, scope: .constant(0), identifier: "news", showsScopes: false) {
+                if isPhone && !typeSize.isAccessibilitySize { coveragePicker }
             }
+                .overlay(alignment: .trailing) {
+                    if !isPhone {
+                        Menu {
+                            ForEach(session.localPress) { paper in
+                                Link(paper.source.name, destination: paper.source.url)
+                            }
+                        } label: {
+                            Image(systemName: "newspaper").foregroundStyle(AppColor.amber).frame(width: 44, height: 44)
+                        }.accessibilityLabel("Local Press sources").accessibilityIdentifier("lab.news.sources")
+                    }
+                }
+            if isPhone {
+                phoneFeed
+            } else {
             GeometryReader { geometry in
                 if typeSize.isAccessibilitySize {
                     ScrollView(.horizontal) {
@@ -38,9 +47,52 @@ struct NBANewsView: View {
                     columns
                 }
             }
+            }
         }
         .sheet(isPresented: Binding(get: { articleURL != nil }, set: { if !$0 { articleURL = nil } })) {
             if let articleURL { SafariView(url: articleURL).ignoresSafeArea() }
+        }
+    }
+
+    private var coveragePicker: some View {
+        Picker("News coverage", selection: $showsLocal) {
+            Text("Local").tag(true)
+            Text("National").tag(false)
+        }
+        .pickerStyle(.segmented)
+        .accessibilityIdentifier("lab.news.coverage")
+    }
+
+    private var phoneFeed: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            if !session.localPress.isEmpty {
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("LOCAL SOURCES").font(.caption2.weight(.semibold))
+                        .foregroundStyle(AppColor.boneMuted)
+                    Text(session.localPress.map { $0.source.name }.joined(separator: " · "))
+                        .font(.caption).foregroundStyle(AppColor.boneDim)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("lab.news.localSources")
+                }
+            }
+            if typeSize.isAccessibilitySize { coveragePicker }
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: 8) {
+                    if showsLocal { pressStatus } else { status(session.news) }
+                    ForEach(showsLocal ? localArticles : newsArticles) { article in
+                        card(article, column: showsLocal ? "local" : "general")
+                    }
+                    if (showsLocal ? localArticles : newsArticles).isEmpty &&
+                        !(showsLocal ? session.localPress.contains(where: { $0.section.loading }) : session.news.loading) {
+                        Text("No recent stories are available. Pull to refresh.")
+                            .font(.subheadline).foregroundStyle(AppColor.boneDim)
+                            .padding(.vertical, 12)
+                    }
+                }.frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .id(showsLocal)
+            .accessibilityIdentifier(showsLocal ? "lab.news.scroll.local" : "lab.news.scroll.general")
+            .refreshable { await session.refresh("news") }
         }
     }
 
@@ -123,16 +175,17 @@ struct NBANewsView: View {
     }
     private func card(_ article: NBANewsItem, column: String) -> some View {
         Button { articleURL = article.url } label: {
-            VStack(alignment: .leading, spacing: 7) {
-                Text(article.source).font(.caption2.weight(.bold)).foregroundStyle(AppColor.amber)
+            VStack(alignment: .leading, spacing: isPhone ? 4 : 7) {
+                if !isPhone { Text(article.source).font(.caption2.weight(.bold)).foregroundStyle(AppColor.amber) }
                 Text(article.headline).font(.subheadline.weight(.semibold)).foregroundStyle(AppColor.bone)
                 if let summary = article.summary, !summary.isEmpty, summary != article.headline {
-                    Text(summary).font(.caption).foregroundStyle(AppColor.boneDim)
+                    Text(summary).font(isPhone ? .subheadline : .caption).foregroundStyle(AppColor.boneDim)
+                        .lineLimit(isPhone && !typeSize.isAccessibilitySize ? 2 : nil)
                 } else {
                     Text("Read the full story").font(.caption).foregroundStyle(AppColor.boneDim)
                 }
                 HStack(alignment: .firstTextBaseline) {
-                    Text(article.date, format: .dateTime.month(.abbreviated).day()).font(.caption2)
+                    Text(isPhone ? "\(article.source) · \(article.publicationLabel)" : article.date.formatted(.dateTime.month(.abbreviated).day())).font(.caption2)
                     Spacer(minLength: 0)
                     Image(systemName: "arrow.up.right").font(.caption2)
                 }.foregroundStyle(AppColor.boneMuted)
