@@ -1,14 +1,28 @@
 {
-  "generated_at": "2026-12-04T20:59:03.536426+00:00",
+  "generated_at": "2026-12-05T08:01:27.805146+00:00",
   "source": "X",
   "source_url": "https://x.com/Cubs",
   "recent": [
+    {
+      "id": "2128972620494446841",
+      "text": "Wishing you all a bright and beautiful Hanukkah! https://t.co/hGfSTqUQIC",
+      "url": "https://x.com/Cubs/status/2128972620494446841",
+      "published": "2026-12-04T22:00:01+00:00",
+      "likes": 750,
+      "author": "Chicago Cubs",
+      "handle": "Cubs",
+      "avatar": "https://pbs.twimg.com/profile_images/2105644976331780096/xSR-IbHD_normal.jpg",
+      "media": "https://pbs.twimg.com/media/HYkGHCqXIAA0jug.jpg",
+      "quoted_text": "",
+      "quoted_author": "",
+      "quoted_handle": ""
+    },
     {
       "id": "2127954077954801763",
       "text": "Well, hello there, Ryan. 👋 https://t.co/wEvX1pUWlX",
       "url": "https://x.com/Cubs/status/2127954077954801763",
       "published": "2026-12-02T02:32:42+00:00",
-      "likes": 2035,
+      "likes": 2038,
       "author": "Chicago Cubs",
       "handle": "Cubs",
       "avatar": "https://pbs.twimg.com/profile_images/2105644976331780096/xSR-IbHD_normal.jpg",
@@ -22,7 +36,7 @@
       "text": "The Cubs today agreed to terms with LHP Ryan Yarbrough on a one-year major league contract. In a corresponding move, OF Justin Dean has been designated for assignment. The Cubs 40-man roster currently stands at 40 players.",
       "url": "https://x.com/Cubs/status/2127954045424013765",
       "published": "2026-12-02T02:32:34+00:00",
-      "likes": 976,
+      "likes": 979,
       "author": "Chicago Cubs",
       "handle": "Cubs",
       "avatar": "https://pbs.twimg.com/profile_images/2105644976331780096/xSR-IbHD_normal.jpg",
@@ -36,7 +50,7 @@
       "text": "Everybody say “Hi, Hiromi!” 👋 https://t.co/YKBnYD0JR9",
       "url": "https://x.com/Cubs/status/2127946691894513672",
       "published": "2026-12-02T02:03:21+00:00",
-      "likes": 17725,
+      "likes": 17781,
       "author": "Chicago Cubs",
       "handle": "Cubs",
       "avatar": "https://pbs.twimg.com/profile_images/2105644976331780096/xSR-IbHD_normal.jpg",
@@ -50,7 +64,7 @@
       "text": "The Cubs today agreed to terms with RHP Hiromi Itoh on a one-year major league contract with a club option for 2028.",
       "url": "https://x.com/Cubs/status/2127946505306919312",
       "published": "2026-12-02T02:02:36+00:00",
-      "likes": 4789,
+      "likes": 4788,
       "author": "Chicago Cubs",
       "handle": "Cubs",
       "avatar": "https://pbs.twimg.com/profile_images/2105644976331780096/xSR-IbHD_normal.jpg",
@@ -58,21 +72,22 @@
       "quoted_text": "",
       "quoted_author": "",
       "quoted_handle": ""
-    },
+    }
+  ],
+  "popular": [
     {
-      "id": "2127920093409452264",
-      "text": "Thank you for being part of our season, Clay. https://t.co/QcNdISGd37",
-      "url": "https://x.com/Cubs/status/2127920093409452264",
-      "published": "2026-12-02T00:17:39+00:00",
-      "likes": 996,
+      "id": "2128972620494446841",
+      "text": "Wishing you all a bright and beautiful Hanukkah! https://t.co/hGfSTqUQIC",
+      "url": "https://x.com/Cubs/status/2128972620494446841",
+      "published": "2026-12-04T22:00:01+00:00",
+      "likes": 750,
       "author": "Chicago Cubs",
       "handle": "Cubs",
       "avatar": "https://pbs.twimg.com/profile_images/2105644976331780096/xSR-IbHD_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HYfkDD7XUAAFzUL.jpg",
-      "quoted_text": "The Dodgers signed RHP Clay Holmes to a 2-year contract for $34 million with incentives. In order to make room on the 40-man roster, the Dodgers designated LHP Ronan Kopp for assignment.",
-      "quoted_author": "Los Angeles Dodgers",
-      "quoted_handle": "Dodgers"
+      "media": "https://pbs.twimg.com/media/HYkGHCqXIAA0jug.jpg",
+      "quoted_text": "",
+      "quoted_author": "",
+      "quoted_handle": ""
     }
-  ],
-  "popular": []
+  ]
 }

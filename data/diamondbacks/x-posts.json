@@ -1,8 +1,22 @@
 {
-  "generated_at": "2026-12-04T20:59:03.537631+00:00",
+  "generated_at": "2026-12-05T08:01:27.806792+00:00",
   "source": "X",
   "source_url": "https://x.com/Dbacks",
   "recent": [
+    {
+      "id": "2129013882123665713",
+      "text": "Happy Hanukkah to all who celebrate! https://t.co/gsdg7cM0vz",
+      "url": "https://x.com/Dbacks/status/2129013882123665713",
+      "published": "2026-12-05T00:43:59+00:00",
+      "likes": 215,
+      "author": "Arizona Diamondbacks",
+      "handle": "Dbacks",
+      "avatar": "https://pbs.twimg.com/profile_images/2111127027185324032/B2TPbT_L_normal.jpg",
+      "media": "https://pbs.twimg.com/media/HYvF65rbIAE4w4X.jpg",
+      "quoted_text": "",
+      "quoted_author": "",
+      "quoted_handle": ""
+    },
     {
       "id": "2127946708307087430",
       "text": "Best of luck in Milwaukee, Michael! https://t.co/OV8LIR76ak",
@@ -16,21 +30,22 @@
       "quoted_text": "",
       "quoted_author": "",
       "quoted_handle": ""
-    },
+    }
+  ],
+  "popular": [
     {
-      "id": "2127922895624229215",
-      "text": "Thank you for everything, Vargie ❤️ https://t.co/r8fLMnRIn4",
-      "url": "https://x.com/Dbacks/status/2127922895624229215",
-      "published": "2026-12-02T00:28:47+00:00",
-      "likes": 1072,
+      "id": "2129013882123665713",
+      "text": "Happy Hanukkah to all who celebrate! https://t.co/gsdg7cM0vz",
+      "url": "https://x.com/Dbacks/status/2129013882123665713",
+      "published": "2026-12-05T00:43:59+00:00",
+      "likes": 215,
       "author": "Arizona Diamondbacks",
       "handle": "Dbacks",
       "avatar": "https://pbs.twimg.com/profile_images/2111127027185324032/B2TPbT_L_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HYflveNbQAAn8bR.jpg",
+      "media": "https://pbs.twimg.com/media/HYvF65rbIAE4w4X.jpg",
       "quoted_text": "",
       "quoted_author": "",
       "quoted_handle": ""
     }
-  ],
-  "popular": []
+  ]
 }
