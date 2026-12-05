@@ -1,26 +1,41 @@
 {
-  "generated_at": "2026-12-04T08:40:03.669746+00:00",
+  "generated_at": "2026-12-05T08:50:03.440776+00:00",
   "source": "X",
   "source_kind": "syndication-lab",
   "source_url": "https://x.com/BlueJays",
   "team_id": "14",
   "sport": "mlb",
-  "likes_as_of": "2026-12-04T08:40:03.669746+00:00",
+  "likes_as_of": "2026-12-05T08:50:03.440776+00:00",
   "recent": [
     {
-      "id": "2127942102277669294",
-      "text": "OFFICIAL: We've acquired RHP Carson Seymour from the Giants in exchange for LHP Brendan Cellucci. https://t.co/SC87u1tg4T",
-      "url": "https://x.com/BlueJays/status/2127942102277669294",
-      "published": "2026-12-02T01:45:07+00:00",
-      "likes": 1909,
+      "id": "2128960579612139726",
+      "text": "Happy #Hanukkah! 🕎 https://t.co/UjsIzZpuqm",
+      "url": "https://x.com/BlueJays/status/2128960579612139726",
+      "published": "2026-12-04T21:12:11+00:00",
+      "likes": 1222,
       "author": "Toronto Blue Jays",
       "handle": "BlueJays",
       "avatar": "https://pbs.twimg.com/profile_images/2072887653272584192/OusrTaFo_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HYf1bb7W4AAV4kM.jpg",
+      "media": "https://pbs.twimg.com/media/HYuWXVgXcAAPWPu.jpg",
       "quoted_text": "",
       "quoted_author": "",
       "quoted_handle": ""
     }
   ],
-  "popular": []
+  "popular": [
+    {
+      "id": "2128960579612139726",
+      "text": "Happy #Hanukkah! 🕎 https://t.co/UjsIzZpuqm",
+      "url": "https://x.com/BlueJays/status/2128960579612139726",
+      "published": "2026-12-04T21:12:11+00:00",
+      "likes": 1222,
+      "author": "Toronto Blue Jays",
+      "handle": "BlueJays",
+      "avatar": "https://pbs.twimg.com/profile_images/2072887653272584192/OusrTaFo_normal.jpg",
+      "media": "https://pbs.twimg.com/media/HYuWXVgXcAAPWPu.jpg",
+      "quoted_text": "",
+      "quoted_author": "",
+      "quoted_handle": ""
+    }
+  ]
 }

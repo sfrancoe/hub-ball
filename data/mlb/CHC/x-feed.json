@@ -1,18 +1,32 @@
 {
-  "generated_at": "2026-12-04T08:40:03.669746+00:00",
+  "generated_at": "2026-12-05T08:50:03.440776+00:00",
   "source": "X",
   "source_kind": "syndication-lab",
   "source_url": "https://x.com/Cubs",
   "team_id": "16",
   "sport": "mlb",
-  "likes_as_of": "2026-12-04T08:40:03.669746+00:00",
+  "likes_as_of": "2026-12-05T08:50:03.440776+00:00",
   "recent": [
+    {
+      "id": "2128972620494446841",
+      "text": "Wishing you all a bright and beautiful Hanukkah! https://t.co/hGfSTqUQIC",
+      "url": "https://x.com/Cubs/status/2128972620494446841",
+      "published": "2026-12-04T22:00:01+00:00",
+      "likes": 761,
+      "author": "Chicago Cubs",
+      "handle": "Cubs",
+      "avatar": "https://pbs.twimg.com/profile_images/2105644976331780096/xSR-IbHD_normal.jpg",
+      "media": "https://pbs.twimg.com/media/HYkGHCqXIAA0jug.jpg",
+      "quoted_text": "",
+      "quoted_author": "",
+      "quoted_handle": ""
+    },
     {
       "id": "2127954077954801763",
       "text": "Well, hello there, Ryan. 👋 https://t.co/wEvX1pUWlX",
       "url": "https://x.com/Cubs/status/2127954077954801763",
       "published": "2026-12-02T02:32:42+00:00",
-      "likes": 2030,
+      "likes": 2037,
       "author": "Chicago Cubs",
       "handle": "Cubs",
       "avatar": "https://pbs.twimg.com/profile_images/2105644976331780096/xSR-IbHD_normal.jpg",
@@ -26,7 +40,7 @@
       "text": "The Cubs today agreed to terms with LHP Ryan Yarbrough on a one-year major league contract. In a corresponding move, OF Justin Dean has been designated for assignment. The Cubs 40-man roster currently stands at 40 players.",
       "url": "https://x.com/Cubs/status/2127954045424013765",
       "published": "2026-12-02T02:32:34+00:00",
-      "likes": 974,
+      "likes": 978,
       "author": "Chicago Cubs",
       "handle": "Cubs",
       "avatar": "https://pbs.twimg.com/profile_images/2105644976331780096/xSR-IbHD_normal.jpg",
@@ -40,7 +54,7 @@
       "text": "Everybody say “Hi, Hiromi!” 👋 https://t.co/YKBnYD0JR9",
       "url": "https://x.com/Cubs/status/2127946691894513672",
       "published": "2026-12-02T02:03:21+00:00",
-      "likes": 17652,
+      "likes": 17782,
       "author": "Chicago Cubs",
       "handle": "Cubs",
       "avatar": "https://pbs.twimg.com/profile_images/2105644976331780096/xSR-IbHD_normal.jpg",
@@ -62,35 +76,22 @@
       "quoted_text": "",
       "quoted_author": "",
       "quoted_handle": ""
-    },
-    {
-      "id": "2127920093409452264",
-      "text": "Thank you for being part of our season, Clay. https://t.co/QcNdISGd37",
-      "url": "https://x.com/Cubs/status/2127920093409452264",
-      "published": "2026-12-02T00:17:39+00:00",
-      "likes": 996,
-      "author": "Chicago Cubs",
-      "handle": "Cubs",
-      "avatar": "https://pbs.twimg.com/profile_images/2105644976331780096/xSR-IbHD_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HYfkDD7XUAAFzUL.jpg",
-      "quoted_text": "The Dodgers signed RHP Clay Holmes to a 2-year contract for $34 million with incentives. In order to make room on the 40-man roster, the Dodgers designated LHP Ronan Kopp for assignment.",
-      "quoted_author": "Los Angeles Dodgers",
-      "quoted_handle": "Dodgers"
-    },
-    {
-      "id": "2127910291031675093",
-      "text": "All the best to Aaron! https://t.co/GESkmXQKxX",
-      "url": "https://x.com/Cubs/status/2127910291031675093",
-      "published": "2026-12-01T23:38:42+00:00",
-      "likes": 992,
-      "author": "Chicago Cubs",
-      "handle": "Cubs",
-      "avatar": "https://pbs.twimg.com/profile_images/2105644976331780096/xSR-IbHD_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HYfaOIrXUAAISDC.jpg",
-      "quoted_text": "Welcome to Boston, Aaron! https://t.co/dkhFgL7lqG",
-      "quoted_author": "Red Sox",
-      "quoted_handle": "RedSox"
     }
   ],
-  "popular": []
+  "popular": [
+    {
+      "id": "2128972620494446841",
+      "text": "Wishing you all a bright and beautiful Hanukkah! https://t.co/hGfSTqUQIC",
+      "url": "https://x.com/Cubs/status/2128972620494446841",
+      "published": "2026-12-04T22:00:01+00:00",
+      "likes": 761,
+      "author": "Chicago Cubs",
+      "handle": "Cubs",
+      "avatar": "https://pbs.twimg.com/profile_images/2105644976331780096/xSR-IbHD_normal.jpg",
+      "media": "https://pbs.twimg.com/media/HYkGHCqXIAA0jug.jpg",
+      "quoted_text": "",
+      "quoted_author": "",
+      "quoted_handle": ""
+    }
+  ]
 }

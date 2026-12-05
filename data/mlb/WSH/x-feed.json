@@ -1,12 +1,40 @@
 {
-  "generated_at": "2026-12-04T08:40:03.669746+00:00",
+  "generated_at": "2026-12-05T08:50:03.440776+00:00",
   "source": "X",
   "source_kind": "syndication-lab",
   "source_url": "https://x.com/Nationals",
   "team_id": "20",
   "sport": "mlb",
-  "likes_as_of": "2026-12-04T08:40:03.669746+00:00",
+  "likes_as_of": "2026-12-05T08:50:03.440776+00:00",
   "recent": [
+    {
+      "id": "2128968849450029227",
+      "text": "sending light and love on this first night of hanukkah ❤️ https://t.co/asgi8CKaEh",
+      "url": "https://x.com/Nationals/status/2128968849450029227",
+      "published": "2026-12-04T21:45:02+00:00",
+      "likes": 231,
+      "author": "Washington Nationals",
+      "handle": "Nationals",
+      "avatar": "https://pbs.twimg.com/profile_images/2104207420239081472/Ctk2bN0M_normal.jpg",
+      "media": "https://pbs.twimg.com/media/HYud4uRXQAAH1fQ.jpg",
+      "quoted_text": "",
+      "quoted_author": "",
+      "quoted_handle": ""
+    },
+    {
+      "id": "2128892132266291566",
+      "text": "RT @NationalsPark: Forrest Frank: THE JESUS GENERATION WORLD TOUR is headed to Nationals Park on June 18, 2027! An all-new live experience…",
+      "url": "https://x.com/Nationals/status/2128892132266291566",
+      "published": "2026-12-04T16:40:11+00:00",
+      "likes": 0,
+      "author": "Washington Nationals",
+      "handle": "Nationals",
+      "avatar": "https://pbs.twimg.com/profile_images/2104207420239081472/Ctk2bN0M_normal.jpg",
+      "media": "",
+      "quoted_text": "",
+      "quoted_author": "",
+      "quoted_handle": ""
+    },
     {
       "id": "2128154624754401549",
       "text": "RT @NationalsPark: Just announced! 🔥 Bon Jovi, one of history’s most iconic live acts is coming to Nationals Park on Sat., July 17. Sign u…",
@@ -64,5 +92,34 @@
       "quoted_handle": ""
     }
   ],
-  "popular": []
+  "popular": [
+    {
+      "id": "2128968849450029227",
+      "text": "sending light and love on this first night of hanukkah ❤️ https://t.co/asgi8CKaEh",
+      "url": "https://x.com/Nationals/status/2128968849450029227",
+      "published": "2026-12-04T21:45:02+00:00",
+      "likes": 231,
+      "author": "Washington Nationals",
+      "handle": "Nationals",
+      "avatar": "https://pbs.twimg.com/profile_images/2104207420239081472/Ctk2bN0M_normal.jpg",
+      "media": "https://pbs.twimg.com/media/HYud4uRXQAAH1fQ.jpg",
+      "quoted_text": "",
+      "quoted_author": "",
+      "quoted_handle": ""
+    },
+    {
+      "id": "2128892132266291566",
+      "text": "RT @NationalsPark: Forrest Frank: THE JESUS GENERATION WORLD TOUR is headed to Nationals Park on June 18, 2027! An all-new live experience…",
+      "url": "https://x.com/Nationals/status/2128892132266291566",
+      "published": "2026-12-04T16:40:11+00:00",
+      "likes": 0,
+      "author": "Washington Nationals",
+      "handle": "Nationals",
+      "avatar": "https://pbs.twimg.com/profile_images/2104207420239081472/Ctk2bN0M_normal.jpg",
+      "media": "",
+      "quoted_text": "",
+      "quoted_author": "",
+      "quoted_handle": ""
+    }
+  ]
 }

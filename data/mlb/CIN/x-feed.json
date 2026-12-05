@@ -1,18 +1,32 @@
 {
-  "generated_at": "2026-12-04T08:40:03.669746+00:00",
+  "generated_at": "2026-12-05T08:50:03.440776+00:00",
   "source": "X",
   "source_kind": "syndication-lab",
   "source_url": "https://x.com/Reds",
   "team_id": "17",
   "sport": "mlb",
-  "likes_as_of": "2026-12-04T08:40:03.669746+00:00",
+  "likes_as_of": "2026-12-05T08:50:03.440776+00:00",
   "recent": [
+    {
+      "id": "2128995282985623940",
+      "text": "Happy Hanukkah, Reds Country! https://t.co/Bf9UrRMpYh",
+      "url": "https://x.com/Reds/status/2128995282985623940",
+      "published": "2026-12-04T23:30:04+00:00",
+      "likes": 346,
+      "author": "Cincinnati Reds",
+      "handle": "Reds",
+      "avatar": "https://pbs.twimg.com/profile_images/2111082352768102400/c9tgQi-J_normal.jpg",
+      "media": "https://pbs.twimg.com/media/HYu17QkXUAAzqz5.jpg",
+      "quoted_text": "",
+      "quoted_author": "",
+      "quoted_handle": ""
+    },
     {
       "id": "2127976242041307558",
       "text": "Welcome back to Reds Country, Frankie and Jimmy‼️ https://t.co/7MLljAx3dz",
       "url": "https://x.com/Reds/status/2127976242041307558",
       "published": "2026-12-02T04:00:46+00:00",
-      "likes": 377,
+      "likes": 379,
       "author": "Cincinnati Reds",
       "handle": "Reds",
       "avatar": "https://pbs.twimg.com/profile_images/2111082352768102400/c9tgQi-J_normal.jpg",
@@ -26,7 +40,7 @@
       "text": "Welcome to Reds Country, Enyel and Cole‼️ https://t.co/Fk8zY45UNM",
       "url": "https://x.com/Reds/status/2127974844268749220",
       "published": "2026-12-02T03:55:13+00:00",
-      "likes": 402,
+      "likes": 404,
       "author": "Cincinnati Reds",
       "handle": "Reds",
       "avatar": "https://pbs.twimg.com/profile_images/2111082352768102400/c9tgQi-J_normal.jpg",
@@ -40,7 +54,7 @@
       "text": "The #Reds today announced the following transactions: https://t.co/VWVbt0st5Y",
       "url": "https://x.com/Reds/status/2127973594793689510",
       "published": "2026-12-02T03:50:15+00:00",
-      "likes": 343,
+      "likes": 344,
       "author": "Cincinnati Reds",
       "handle": "Reds",
       "avatar": "https://pbs.twimg.com/profile_images/2111082352768102400/c9tgQi-J_normal.jpg",
@@ -50,5 +64,20 @@
       "quoted_handle": ""
     }
   ],
-  "popular": []
+  "popular": [
+    {
+      "id": "2128995282985623940",
+      "text": "Happy Hanukkah, Reds Country! https://t.co/Bf9UrRMpYh",
+      "url": "https://x.com/Reds/status/2128995282985623940",
+      "published": "2026-12-04T23:30:04+00:00",
+      "likes": 346,
+      "author": "Cincinnati Reds",
+      "handle": "Reds",
+      "avatar": "https://pbs.twimg.com/profile_images/2111082352768102400/c9tgQi-J_normal.jpg",
+      "media": "https://pbs.twimg.com/media/HYu17QkXUAAzqz5.jpg",
+      "quoted_text": "",
+      "quoted_author": "",
+      "quoted_handle": ""
+    }
+  ]
 }

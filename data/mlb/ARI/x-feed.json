@@ -1,18 +1,32 @@
 {
-  "generated_at": "2026-12-04T08:40:03.669746+00:00",
+  "generated_at": "2026-12-05T08:50:03.440776+00:00",
   "source": "X",
   "source_kind": "syndication-lab",
   "source_url": "https://x.com/Dbacks",
   "team_id": "29",
   "sport": "mlb",
-  "likes_as_of": "2026-12-04T08:40:03.669746+00:00",
+  "likes_as_of": "2026-12-05T08:50:03.440776+00:00",
   "recent": [
+    {
+      "id": "2129013882123665713",
+      "text": "Happy Hanukkah to all who celebrate! https://t.co/gsdg7cM0vz",
+      "url": "https://x.com/Dbacks/status/2129013882123665713",
+      "published": "2026-12-05T00:43:59+00:00",
+      "likes": 219,
+      "author": "Arizona Diamondbacks",
+      "handle": "Dbacks",
+      "avatar": "https://pbs.twimg.com/profile_images/2111127027185324032/B2TPbT_L_normal.jpg",
+      "media": "https://pbs.twimg.com/media/HYvF65rbIAE4w4X.jpg",
+      "quoted_text": "",
+      "quoted_author": "",
+      "quoted_handle": ""
+    },
     {
       "id": "2127946708307087430",
       "text": "Best of luck in Milwaukee, Michael! https://t.co/OV8LIR76ak",
       "url": "https://x.com/Dbacks/status/2127946708307087430",
       "published": "2026-12-02T02:03:25+00:00",
-      "likes": 724,
+      "likes": 725,
       "author": "Arizona Diamondbacks",
       "handle": "Dbacks",
       "avatar": "https://pbs.twimg.com/profile_images/2111127027185324032/B2TPbT_L_normal.jpg",
@@ -20,21 +34,22 @@
       "quoted_text": "",
       "quoted_author": "",
       "quoted_handle": ""
-    },
+    }
+  ],
+  "popular": [
     {
-      "id": "2127922895624229215",
-      "text": "Thank you for everything, Vargie ❤️ https://t.co/r8fLMnRIn4",
-      "url": "https://x.com/Dbacks/status/2127922895624229215",
-      "published": "2026-12-02T00:28:47+00:00",
-      "likes": 1071,
+      "id": "2129013882123665713",
+      "text": "Happy Hanukkah to all who celebrate! https://t.co/gsdg7cM0vz",
+      "url": "https://x.com/Dbacks/status/2129013882123665713",
+      "published": "2026-12-05T00:43:59+00:00",
+      "likes": 219,
       "author": "Arizona Diamondbacks",
       "handle": "Dbacks",
       "avatar": "https://pbs.twimg.com/profile_images/2111127027185324032/B2TPbT_L_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HYflveNbQAAn8bR.jpg",
+      "media": "https://pbs.twimg.com/media/HYvF65rbIAE4w4X.jpg",
       "quoted_text": "",
       "quoted_author": "",
       "quoted_handle": ""
     }
-  ],
-  "popular": []
+  ]
 }

@@ -1,12 +1,26 @@
 {
-  "generated_at": "2026-12-05T00:10:03.637553+00:00",
+  "generated_at": "2026-12-05T07:25:03.500154+00:00",
   "source": "X",
   "source_kind": "syndication-lab",
   "source_url": "https://x.com/i/lists/2119141862766154154",
   "team_id": "18",
   "sport": "nba",
-  "likes_as_of": "2026-12-05T00:10:03.637553+00:00",
+  "likes_as_of": "2026-12-05T07:25:03.500154+00:00",
   "recent": [
+    {
+      "id": "2129019257987973200",
+      "text": "RT @wcknicks: Welcome to the County Center, Coach Brown 🤝 @nyknicks https://t.co/1RtZt1VIFd",
+      "url": "https://x.com/nyknicks/status/2129019257987973200",
+      "published": "2026-12-05T01:05:21+00:00",
+      "likes": 0,
+      "author": "NEW YORK KNICKS",
+      "handle": "nyknicks",
+      "avatar": "https://pbs.twimg.com/profile_images/1658870821010407426/oct0ADoq_normal.jpg",
+      "media": "https://pbs.twimg.com/media/HYvJrA0WsAA2osX.jpg",
+      "quoted_text": "",
+      "quoted_author": "",
+      "quoted_handle": ""
+    },
     {
       "id": "2128893269627306344",
       "text": "RT @7PMinBrooklyn: \"I've learned that being a leader, you need to understand your audience.\" Jalen Brunson breaks down what leading the Kn…",
@@ -138,7 +152,7 @@
       "text": "wiseman with the SLAM 💥 james wiseman is 3/3 in his first knicks start https://t.co/XD71wO9aGT",
       "url": "https://x.com/nyknicks/status/2128300224833880209",
       "published": "2026-12-03T01:28:10+00:00",
-      "likes": 302,
+      "likes": 301,
       "author": "NEW YORK KNICKS",
       "handle": "nyknicks",
       "avatar": "https://pbs.twimg.com/profile_images/1658870821010407426/oct0ADoq_normal.jpg",
@@ -166,7 +180,7 @@
       "text": "brunson gets us on the board 🫡 https://t.co/xpxkldnSEL",
       "url": "https://x.com/nyknicks/status/2128296853577846964",
       "published": "2026-12-03T01:14:46+00:00",
-      "likes": 184,
+      "likes": 185,
       "author": "NEW YORK KNICKS",
       "handle": "nyknicks",
       "avatar": "https://pbs.twimg.com/profile_images/1658870821010407426/oct0ADoq_normal.jpg",
@@ -303,6 +317,20 @@
     }
   ],
   "popular": [
+    {
+      "id": "2129019257987973200",
+      "text": "RT @wcknicks: Welcome to the County Center, Coach Brown 🤝 @nyknicks https://t.co/1RtZt1VIFd",
+      "url": "https://x.com/nyknicks/status/2129019257987973200",
+      "published": "2026-12-05T01:05:21+00:00",
+      "likes": 0,
+      "author": "NEW YORK KNICKS",
+      "handle": "nyknicks",
+      "avatar": "https://pbs.twimg.com/profile_images/1658870821010407426/oct0ADoq_normal.jpg",
+      "media": "https://pbs.twimg.com/media/HYvJrA0WsAA2osX.jpg",
+      "quoted_text": "",
+      "quoted_author": "",
+      "quoted_handle": ""
+    },
     {
       "id": "2128893269627306344",
       "text": "RT @7PMinBrooklyn: \"I've learned that being a leader, you need to understand your audience.\" Jalen Brunson breaks down what leading the Kn…",
