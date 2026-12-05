@@ -2,6 +2,13 @@
   "feed": {
     "articles": [
       {
+        "category": "Sunday basketball notes",
+        "description": "The departures of Brian Keefe from the Wizards and Doug Christie from the Kings do not solve the problems with their management.",
+        "published": "2026-12-05T16:25:40.633Z",
+        "title": "The Wizards and Kings fired their coaches, but have more work to do to develop a winning culture",
+        "url": "https://www.bostonglobe.com/2026/12/05/sports/sunday-basketball-notes-wizards-kings-coaches/"
+      },
+      {
         "category": "Celtics at Pistons | 7:30 p.m. (Amazon)",
         "description": "The Celtics, winners of two straight games, will face the Pistons in the quarterfinal round of the NBA Cup.",
         "published": "2026-12-05T15:31:54.986Z",
@@ -105,16 +112,9 @@
         "published": "2026-11-29T04:02:05Z",
         "title": "Wizards fire head coach Brian Keefe after 7-13 start, name Adam Caporn interim coach",
         "url": "https://www.bostonglobe.com/2026/11/28/sports/wizards-brian-keefe-fire-coach/"
-      },
-      {
-        "category": "Gary Washburn | On basketball",
-        "description": "Before the season, the Celtics envisioned a deep, productive bench, but the reality has been anything but that.",
-        "published": "2026-11-29T02:04:48.202Z",
-        "title": "Nothing in reserve: The Celtics’ bench is struggling",
-        "url": "https://www.bostonglobe.com/2026/11/28/sports/celtics-bench-not-productive/"
       }
     ],
-    "generated_at": "2026-12-05T15:41:25.070131+00:00",
+    "generated_at": "2026-12-05T16:31:40.071795+00:00",
     "source": "The Boston Globe",
     "source_url": "https://www.bostonglobe.com/sports/basketball/celtics/"
   },
