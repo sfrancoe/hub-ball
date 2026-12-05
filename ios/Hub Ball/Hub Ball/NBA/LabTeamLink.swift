@@ -17,11 +17,17 @@ struct LabTeamLink<Label: View>: View {
     let sport: LabSport
     let teamID: String
     var identifier: String? = nil
+    var gameAction: (() -> Void)? = nil
     @ViewBuilder var label: Label
     @Environment(\.labSelectTeam) private var selectTeam
 
     var body: some View {
-        if let selectTeam, let team = sport.team(teamID) {
+        if let gameAction {
+            Button(action: gameAction) { label.contentShape(Rectangle()) }
+                .buttonStyle(.plain)
+                .accessibilityHint("Opens game details")
+                .accessibilityIdentifier(identifier ?? "\(sport.key).gameTeam.\(teamID)")
+        } else if let selectTeam, let team = sport.team(teamID) {
             Button { selectTeam(sport, teamID) } label: { label.contentShape(Rectangle()) }
                 .buttonStyle(.plain)
                 .accessibilityHint("Selects \(team.fullName) and opens Home")

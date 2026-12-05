@@ -556,7 +556,8 @@ struct LabPadGameCard: View {
         let abbreviation = team?.abbreviation ?? side.abbreviation
         let logo: CGFloat = narrowCard ? 20 : compact ? 26 : 48
         let layout = compact ? AnyLayout(HStackLayout(spacing: narrowCard ? 2 : 4)) : AnyLayout(VStackLayout(spacing: 6))
-        return LabTeamLink(sport: session.sport, teamID: side.teamID) {
+        return LabTeamLink(sport: session.sport, teamID: side.teamID,
+                           gameAction: session.sport == .nfl ? open : nil) {
             layout {
                 if let team {
                     Image(team.logoAssetName).resizable().scaledToFit().frame(width: logo, height: logo).accessibilityHidden(true)

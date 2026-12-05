@@ -217,7 +217,8 @@ struct NBATodayView: View {
                 Text(location).fontWeight(isResult ? .bold : .regular)
                     .fixedSize(horizontal: true, vertical: false)
                     .frame(minWidth: scheduleLocationWidth, alignment: .leading)
-                LabTeamLink(sport: session.sport, teamID: opponent.teamID, identifier: "\(session.sport.key).homeOpponent.\(game.id)") {
+                LabTeamLink(sport: session.sport, teamID: opponent.teamID, identifier: "\(session.sport.key).homeOpponent.\(game.id)",
+                            gameAction: session.sport == .nfl ? { open(game) } : nil) {
                     Text(scheduleOpponent(opponent))
                         .foregroundStyle(HubBallTheme.accentBlue)
                         .fixedSize(horizontal: false, vertical: true)

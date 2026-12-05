@@ -168,7 +168,7 @@ private struct LabCompactGameRow: View {
         VStack(spacing: compactNFL ? 2 : 5) {
             ForEach([game.away, game.home], id: \.teamID) { side in
                 HStack(spacing: 8) {
-                    LabTeamLink(sport: sport, teamID: side.teamID) {
+                    LabTeamLink(sport: sport, teamID: side.teamID, gameAction: sport == .nfl ? open : nil) {
                         teamLabel(side)
                             .font(.subheadline.weight(side.teamID == favorite ? .bold : .regular))
                             .foregroundStyle(side.teamID == favorite ? AppColor.amber : AppColor.bone)

@@ -214,7 +214,8 @@ struct LabTeamCalendar: View {
                 let broadcast = sport == .nfl ? game.scheduleBroadcast(for: sport) : ""
                 VStack(alignment: .center, spacing: typeSize.isAccessibilitySize ? 5 : sport == .nfl ? 1 : 3) {
                     let opponent = game.opponent(teamID)
-                    LabTeamLink(sport: sport, teamID: opponent.teamID) {
+                    LabTeamLink(sport: sport, teamID: opponent.teamID,
+                                gameAction: sport == .nfl ? { open(game) } : nil) {
                         VStack(spacing: 1) {
                             Text((game.away.teamID == teamID ? "@ " : "") + (sport.team(opponent.teamID)?.name ?? opponent.name))
                                 .font(typeSize.isAccessibilitySize ? .body.weight(.semibold) : .system(size: 14, weight: .semibold))
