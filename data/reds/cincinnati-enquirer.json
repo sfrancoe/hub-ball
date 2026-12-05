@@ -2,6 +2,13 @@
   "articles": [
     {
       "category": "Reds",
+      "description": "The Reds ended up being more active in player acquisitions than anticipated prior to the MLB lockout, but there's more roster work to get done.",
+      "published": "2026-12-05T12:09:00+00:00",
+      "title": "The Reds were active prior to the lockout. Why there's more work to do",
+      "url": "https://www.cincinnati.com/story/sports/mlb/reds/2026/12/05/cincinnati-reds-player-moves-mlb-lockout-minor-leagues/93087974007/"
+    },
+    {
+      "category": "Reds",
       "description": "A potential MLB lockout could cost Cincinnati $337 million in economic impact and millions in city tax revenue.",
       "published": "2026-12-03T12:35:00+00:00",
       "title": "Canceled Reds season could cost region $337M. Here's where it would hurt most",
@@ -20,13 +27,6 @@
       "published": "2026-11-30T17:03:00+00:00",
       "title": "Cincinnati Reds join frenzied free agency race to beat MLB lockout",
       "url": "https://www.cincinnati.com/story/sports/mlb/reds/2026/11/30/reds-mlb-lockout-5-free-agent-deals/93020868007/"
-    },
-    {
-      "category": "Reds",
-      "description": "Veteran right-hander Enyel De Los Santos, who joins the Cincinnati Reds on a one-year deal, had his best seasons for Terry Francona in Cleveland.",
-      "published": "2026-11-29T10:59:00+00:00",
-      "title": "Cincinnati Reds add veteran reliever Enyel De Los Santos on $2.6M deal",
-      "url": "https://www.cincinnati.com/story/sports/mlb/reds/2026/11/29/cincinnati-reds-reliever-enyel-de-los-santos-agree-deal/93007399007/"
     },
     {
       "category": "Reds",
@@ -50,7 +50,7 @@
       "url": "https://www.cincinnati.com/story/opinion/contributors/2026/12/01/why-mlbs-labor-negotiations-matter-so-much-to-reds-fans/93024699007/"
     }
   ],
-  "generated_at": "2026-12-05T16:41:47.690726+00:00",
+  "generated_at": "2026-12-05T22:52:22.839713+00:00",
   "source": "Enquirer",
   "source_url": "https://www.cincinnati.com/sports/reds/"
 }
