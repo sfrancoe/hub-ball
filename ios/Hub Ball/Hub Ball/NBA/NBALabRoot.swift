@@ -18,6 +18,8 @@ struct NBALabLegacyRoot: View {
     @Environment(\.scenePhase) private var phase
     @State private var session = NBASession(team: .boston)
     @State private var showingNBASettings = false
+    @State private var showingMyTeams = false
+    @State private var myTeamsStore = MyTeamsStore()
     // Navigation survives replacement of the selected team's session.
     @State private var page = "today"
     @AppStorage("lab.mlb.team") private var mlbTeamID = ""
@@ -36,6 +38,7 @@ struct NBALabLegacyRoot: View {
         Group {
             if UIDevice.current.userInterfaceIdiom == .pad {
                 LabPadWorkspace(session: activeSession, sport: $sport, teamID: activeTeamID, page: $page,
+                                showingMyTeams: $showingMyTeams, myTeamsStore: myTeamsStore,
                                 showSettings: { showingNBASettings = true }, selectFavorite: selectFavorite)
             } else {
                 GeometryReader { window in
@@ -99,47 +102,74 @@ struct NBALabLegacyRoot: View {
 
     private var phoneContent: some View {
         VStack(spacing: 0) {
-            HStack(spacing: 10) {
+            HStack(spacing: 6) {
+                Button {
+                    showingMyTeams.toggle()
+                } label: {
+                    Image(systemName: showingMyTeams ? "star.fill" : "star")
+                        .font(.system(size: 17, weight: .bold))
+                        .foregroundStyle(showingMyTeams ? HubBallTheme.accentBlue : HubBallTheme.textSecondary)
+                        .frame(width: 40, height: 44)
+                        .contentShape(Rectangle())
+                        .background(showingMyTeams ? AppColor.nightCell : .clear, in: RoundedRectangle(cornerRadius: 7))
+                        .overlay(alignment: .bottom) {
+                            if showingMyTeams { Capsule().fill(HubBallTheme.accentBlue).frame(height: 2).padding(.horizontal, 8) }
+                        }
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("My Teams")
+                .accessibilityAddTraits(showingMyTeams ? .isSelected : [])
+                .accessibilityIdentifier("hub.sport.myTeams")
+
                 ForEach([LabSport.mlb, .nhl, .nba, .nfl], id: \.self) { item in
+                    let isSelected = !showingMyTeams && activeSport == item
                     Button {
+                        showingMyTeams = false
                         if sport != item.rawValue { page = "today"; sport = item.rawValue }
                     } label: {
-                        HStack(spacing: 8) {
+                        HStack(spacing: 6) {
                             Group {
                                 if item == .nhl { LabHockeyPuck() }
-                                else { Text(item.emoji).font(.system(size: 22)) }
+                                else { Text(item.emoji).font(.system(size: 20)) }
                             }
-                            .frame(width: 26, height: 26)
+                            .frame(width: 24, height: 24)
                             .accessibilityHidden(true)
                             Text(item.rawValue).font(.system(size: 12, weight: .bold))
-                                .foregroundStyle(activeSport == item ? HubBallTheme.textPrimary : HubBallTheme.textSecondary)
+                                .foregroundStyle(isSelected ? HubBallTheme.textPrimary : HubBallTheme.textSecondary)
                         }
                         .frame(maxWidth: .infinity, minHeight: 44)
                         .contentShape(Rectangle())
-                        .background(activeSport == item ? AppColor.nightCell : .clear, in: RoundedRectangle(cornerRadius: 7))
+                        .background(isSelected ? AppColor.nightCell : .clear, in: RoundedRectangle(cornerRadius: 7))
                         .overlay(alignment: .bottom) {
-                            if activeSport == item { Capsule().fill(AppColor.amber).frame(height: 2).padding(.horizontal, 10) }
+                            if isSelected { Capsule().fill(AppColor.amber).frame(height: 2).padding(.horizontal, 10) }
                         }
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(item.rawValue)
-                    .accessibilityAddTraits(activeSport == item ? .isSelected : [])
+                    .accessibilityAddTraits(isSelected ? .isSelected : [])
                     .accessibilityIdentifier("lab.sport.\(item.key)")
                 }
             }
-            .padding(.horizontal, 12)
+            .padding(.horizontal, 10)
             .padding(.vertical, 4)
             Rectangle().fill(AppColor.rule).frame(height: 1)
             Group {
-                NBAHomeShell(session: activeSession, teamID: activeTeamID, page: $page)
-                    .id("\(sport)-\(activeSession.team.id)")
+                if showingMyTeams {
+                    MyTeamsView(store: myTeamsStore) { choice in
+                        showingMyTeams = false
+                        selectFavorite(choice)
+                    }
+                } else {
+                    NBAHomeShell(session: activeSession, teamID: activeTeamID, page: $page)
+                        .id("\(sport)-\(activeSession.team.id)")
+                }
                 LabFooter {
                     Button { showingNBASettings = true } label: {
                         LabSettingsIcon()
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel("\(activeSport.rawValue) settings")
-                    .accessibilityHint("Arrange pages and view app information")
+                    .accessibilityHint("Manage favorite teams and view app information")
                     .accessibilityIdentifier("\(activeSport.key).settings")
                 }
             }
@@ -158,6 +188,7 @@ struct NBALabLegacyRoot: View {
     }
 
     private func selectFavorite(_ choice: NBATeam) {
+        showingMyTeams = false
         switch choice.sport {
         case .nba: teamID = choice.id
         case .mlb: mlbTeamID = choice.id

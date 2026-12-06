@@ -7,6 +7,8 @@ struct LabPadWorkspace: View {
     @Binding var sport: String
     @Binding var teamID: String
     @Binding var page: String
+    @Binding var showingMyTeams: Bool
+    let myTeamsStore: MyTeamsStore
     let showSettings: () -> Void
     let selectFavorite: (NBATeam) -> Void
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -40,7 +42,14 @@ struct LabPadWorkspace: View {
         GeometryReader { window in
             VStack(spacing: 0) {
                 leagueBar(width: window.size.width)
-                navigation(viewport: window.size)
+                if showingMyTeams {
+                    MyTeamsView(store: myTeamsStore) { choice in
+                        showingMyTeams = false
+                        selectFavorite(choice)
+                    }
+                } else {
+                    navigation(viewport: window.size)
+                }
             }
             .background { TeamAmbientBackground(team: session.team, viewport: window.size) }
             .coordinateSpace(name: "hubPadWindow")
@@ -153,9 +162,40 @@ struct LabPadWorkspace: View {
         let layout = width < 560 || typeSize.usesExpandedReadingLayout
             ? AnyLayout(VStackLayout(spacing: 3)) : AnyLayout(HStackLayout(spacing: 10))
         return HStack(spacing: width < 560 ? 6 : 10) {
+            Button {
+                showingMyTeams.toggle()
+            } label: {
+                layout {
+                    Image(systemName: showingMyTeams ? "star.fill" : "star")
+                        .font(.system(size: width < 560 ? 20 : 22, weight: .bold))
+                        .foregroundStyle(showingMyTeams ? HubBallTheme.accentBlue : palette.secondary)
+                        .frame(width: 34, height: 34)
+                    Text("My Teams")
+                        .font(.subheadline.bold())
+                        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+                        .foregroundStyle(showingMyTeams ? palette.ink : palette.secondary)
+                        .lineLimit(1)
+                }
+                .padding(.vertical, 6)
+                .padding(.horizontal, 10)
+                .frame(maxWidth: .infinity, minHeight: 54)
+                .background(.white.opacity(showingMyTeams ? 0.16 : 0.06), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .overlay {
+                    RoundedRectangle(cornerRadius: 12, style: .continuous)
+                        .strokeBorder(showingMyTeams ? HubBallTheme.accentBlue.opacity(0.65) : .white.opacity(0.10))
+                        .allowsHitTesting(false)
+                }
+                .contentShape(RoundedRectangle(cornerRadius: 10))
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("My Teams")
+            .accessibilityAddTraits(showingMyTeams ? .isSelected : [])
+            .accessibilityIdentifier("hub.pad.sport.myTeams")
+
             ForEach(LabSport.leagueBarOrder, id: \.self) { league in
-                let selected = session.sport == league
+                let selected = !showingMyTeams && session.sport == league
                 Button {
+                    showingMyTeams = false
                     guard sport != league.rawValue else { return }
                     page = "today"
                     sport = league.rawValue
