@@ -1,0 +1,11 @@
+/var/log/nginx/hub-ball-nfl-careers.access {
+    daily
+    maxsize 1M
+    rotate 2
+    missingok
+    notifempty
+    create 0640 www-data hub-ball
+    postrotate
+        /usr/sbin/nginx -s reopen
+    endscript
+}

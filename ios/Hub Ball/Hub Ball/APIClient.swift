@@ -2,18 +2,10 @@ import Foundation
 import OSLog
 
 nonisolated enum Endpoint: Sendable {
-    case data(String, team: HubTeam)
-    case sharedData(String)
-    case api(String, team: HubTeam)
-    case sharedAPI(String)
     case url(URL)
 
     var url: URL {
         switch self {
-        case let .data(path, team): AppBackend.dataURL(path, team: team)
-        case let .sharedData(path): AppBackend.sharedDataURL(path)
-        case let .api(path, team): AppBackend.apiURL(path, team: team)
-        case let .sharedAPI(path): AppBackend.sharedAPIURL(path)
         case let .url(url): url
         }
     }
@@ -46,12 +38,9 @@ nonisolated struct APIClient: Sendable {
     }()
     private let session: URLSession
     private let decoder = APIDecoder()
-    let gameFeeds = MLBGameFeeds()
-    let cachesGameFeeds: Bool
 
-    init(session: URLSession = APIClient.session, cachesGameFeeds: Bool? = nil) {
+    init(session: URLSession = APIClient.session) {
         self.session = session
-        self.cachesGameFeeds = cachesGameFeeds ?? (session === APIClient.session)
     }
 
     @concurrent func get<T: Decodable & Sendable>(

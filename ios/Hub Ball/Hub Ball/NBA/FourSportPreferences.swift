@@ -1,5 +1,10 @@
 import Foundation
 
+/// Legacy 1.x favorites storage key, kept solely for one-time migration into four-sport favorites.
+enum TeamFavoritesStorage {
+    static let key = "hubFavoriteTeamIDs"
+}
+
 /// A one-time bridge for the original Hub Ball identity. Lab keeps its own
 /// defaults container and does not invoke this migration.
 @MainActor enum FourSportPreferences {

@@ -1,0 +1,14 @@
+[Unit]
+Description=Check published Hub Ball screens
+
+[Service]
+Type=oneshot
+User=hub-ball
+Group=hub-ball
+WorkingDirectory=/opt/hub-ball
+ExecStart=/usr/bin/node lab-stats/static/check.mjs /var/lib/hub-ball/public /var/lib/hub-ball/freshness.sqlite
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/hub-ball
+ProtectHome=yes

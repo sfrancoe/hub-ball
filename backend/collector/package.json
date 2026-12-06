@@ -1,0 +1,12 @@
+{
+  "name": "hub-ball-collector",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "test": "node --test static/test.mjs static/check.test.mjs",
+    "collect": "node static/collector.mjs"
+  }
+}

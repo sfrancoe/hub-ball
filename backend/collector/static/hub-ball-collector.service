@@ -1,0 +1,21 @@
+[Unit]
+Description=Hub Ball four-sport file collector
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=hub-ball
+Group=hub-ball
+StateDirectory=hub-ball
+WorkingDirectory=/opt/hub-ball
+EnvironmentFile=/etc/hub-ball/collector.env
+ExecStart=/usr/bin/node lab-stats/static/collector.mjs live /var/lib/hub-ball
+Restart=always
+RestartSec=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target

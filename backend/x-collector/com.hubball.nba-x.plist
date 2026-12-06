@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>Label</key><string>com.hubball.nba-x</string>
+  <key>ProgramArguments</key><array><string>/bin/bash</string><string>/Users/sfrancoe/Projects/Hub Ball NBA Prototype/scripts/nba_x/refresh.sh</string></array>
+  <key>StartInterval</key><integer>300</integer>
+  <key>StandardOutPath</key><string>/tmp/hubball-nba-x.log</string>
+  <key>StandardErrorPath</key><string>/tmp/hubball-nba-x-error.log</string>
+</dict></plist>

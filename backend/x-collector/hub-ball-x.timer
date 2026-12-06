@@ -1,0 +1,11 @@
+[Unit]
+Description=Check for the next eligible Hub Ball X refresh every five minutes
+
+[Timer]
+OnCalendar=*:0/5
+AccuracySec=10s
+Persistent=true
+Unit=hub-ball-x.service
+
+[Install]
+WantedBy=timers.target

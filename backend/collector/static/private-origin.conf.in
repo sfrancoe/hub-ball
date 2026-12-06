@@ -1,0 +1,12 @@
+# Install with a unique URL prefix shared only with the private device builds.
+server {
+    listen 443 ssl;
+    server_name private.hubballfeeds.app;
+    ssl_certificate /etc/letsencrypt/live/private.hubballfeeds.app/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/private.hubballfeeds.app/privkey.pem;
+    access_log off;
+    location ^~ /private/PRIVATE_FEED_TOKEN/v1/ {
+        proxy_pass http://127.0.0.1:8779/v1/;
+    }
+    location / { return 404; }
+}

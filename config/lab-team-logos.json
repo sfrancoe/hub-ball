@@ -1,0 +1,11 @@
+{
+  "description": "Original sport-equipment marks generated locally, plus the official X social-navigation logo.",
+  "generator": "scripts/generate_lab_team_marks.swift",
+  "social_logo": {
+    "asset": "Lab-X",
+    "source": "https://about.x.com/en/who-we-are/brand-toolkit",
+    "download": "https://cdn.sanity.io/files/kjy2lb0k/production/3bb3c110d1f6fc7c759ea7fafa18c4d7e21f380c.zip?dl=x-logo.zip",
+    "file": "logo-white.png",
+    "retrieved": "2026-11-11"
+  }
+}

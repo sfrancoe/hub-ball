@@ -1,0 +1,21 @@
+[Unit]
+Description=Refresh and publish the 124 Hub Ball X feeds
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=hub-ball-x
+Group=hub-ball-x
+StateDirectory=hub-ball-x
+WorkingDirectory=/opt/hub-ball-x
+Environment=HUB_LAB_ALLOW_UNOFFICIAL_X=1 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+EnvironmentFile=/etc/hub-ball/x-rosters.env
+ExecStart=/usr/bin/python3 /opt/hub-ball-x/scripts/nba_x/droplet.py
+SuccessExitStatus=75
+TimeoutStartSec=5min
+Nice=10
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
