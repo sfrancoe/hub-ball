@@ -2,17 +2,17 @@
   "articles": [
     {
       "category": "Cubs",
-      "description": "With MLB locked out, the Cubs and White Sox face a frozen winter after a banner year as owners chase a salary cap.",
-      "published": "2026-12-02T04:30:00+00:00",
-      "title": "In Chicago, home of the Cubs and White Sox, a baseball town prepares for a lockout",
-      "url": "https://www.nytimes.com/athletic/7829747/2026/12/02/mlb-lockout-chicago-cubs-white-sox-wrigleyville/"
-    },
-    {
-      "category": "Cubs",
       "description": "Teruaki Sato remembers when the Chicago Cubs opened the 2025 season in Japan against the Los Angeles Dodgers. Sato’s former team, the Hanshin Tigers, played exhibition games against both teams, with ...",
       "published": "2026-12-01T02:03:00+00:00",
       "title": "Slugger Teruaki Sato and the Chicago Cubs is a union years in the making",
       "url": "https://www.nytimes.com/athletic/7826331/2026/12/01/teruaki-sato-chicago-cubs-asia-scouting/"
+    },
+    {
+      "category": "Cubs",
+      "description": "With MLB locked out, the Cubs and White Sox face a frozen winter after a banner year as owners chase a salary cap.",
+      "published": "2026-12-02T04:30:00+00:00",
+      "title": "In Chicago, home of the Cubs and White Sox, a baseball town prepares for a lockout",
+      "url": "https://www.nytimes.com/athletic/7829747/2026/12/02/mlb-lockout-chicago-cubs-white-sox-wrigleyville/"
     },
     {
       "category": "Cubs",
@@ -71,7 +71,7 @@
       "url": "https://www.nytimes.com/athletic/7794145/2026/11/25/chicago-cubs-bears-bulls-pca-caleb-williams-wilson/"
     }
   ],
-  "generated_at": "2026-12-06T03:37:35.646961+00:00",
+  "generated_at": "2026-12-06T12:35:01.222183+00:00",
   "source": "The Athletic",
   "source_url": "https://www.nytimes.com/athletic/mlb/team/cubs/"
 }
