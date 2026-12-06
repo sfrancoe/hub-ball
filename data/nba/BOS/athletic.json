@@ -3,6 +3,13 @@
     "articles": [
       {
         "category": "Boston Celtics",
+        "description": "Pritchard's second straight big game could be a sign that he's finding his way out of a slow start to the season.",
+        "published": "2026-12-06T11:00:45+00:00",
+        "title": "Payton Pritchard lifts Celtics to another level in NBA Cup by finding his joy",
+        "url": "https://www.nytimes.com/athletic/7839647/2026/12/06/celtics-payton-pritchard-nba-cup-pistons-quarterfinal/"
+      },
+      {
+        "category": "Boston Celtics",
         "description": "After drawing a foul and as he was being helped up from the court, George stood up and pointed a finger in a fan’s face.",
         "published": "2026-12-06T06:09:15+00:00",
         "title": "Paul George has heated exchange with Detroit fan he says 'crossed the line'",
@@ -105,16 +112,9 @@
         "published": "2026-11-23T04:13:05+00:00",
         "title": "Jayson Tatum passes Bill Russell for No. 8 in Celtics all-time scoring: 'That's an honor'",
         "url": "https://www.nytimes.com/athletic/7805184/2026/11/22/jayson-tatum-celtics-points-no-8-bill-russell/"
-      },
-      {
-        "category": "Boston Celtics",
-        "description": "With Jayson Tatum and Derrick White out of the lineup, the Celtics needed another steady ball handler. Conley gave them much more than that.",
-        "published": "2026-11-22T15:09:29+00:00",
-        "title": "Even in Celtics' loss, Mike Conley savors chance to play key minutes again",
-        "url": "https://www.nytimes.com/athletic/7802126/2026/11/22/celtics-mike-conley-key-minutes-kings/"
       }
     ],
-    "generated_at": "2026-12-06T06:26:20.164837+00:00",
+    "generated_at": "2026-12-06T11:07:49.502073+00:00",
     "source": "The Athletic",
     "source_url": "https://www.nytimes.com/athletic/nba/team/celtics/"
   },

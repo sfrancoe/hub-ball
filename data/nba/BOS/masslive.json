@@ -3,6 +3,13 @@
     "articles": [
       {
         "category": "Boston Celtics",
+        "description": "Celtics player will have a chance to earn at least another $120,000 in prize money in their semifinal matchup against the Hawks.",
+        "published": "2026-12-06T10:51:50+00:00",
+        "title": "NBA announces start time for Celtics NBA Cup game vs. Hawks Tuesday",
+        "url": "https://www.masslive.com/celtics/2026/12/nba-announces-start-time-for-celtics-nba-cup-game-vs-hawks-tuesday.html"
+      },
+      {
+        "category": "Boston Celtics",
         "description": "Payton Pritchard looked more like himself in the Celtics' NBA Cup win over the Pistons, and he credited Joe Mazzulla partially for that.",
         "published": "2026-12-06T10:00:00+00:00",
         "title": "Payton Pritchard credits Joe Mazzulla challenge for recent resurgence",
@@ -105,16 +112,9 @@
         "published": "2026-12-03T11:00:00+00:00",
         "title": "Celtics trade addition shares telling revelation after win over Hornets",
         "url": "https://www.masslive.com/celtics/2026/12/celtics-trade-addition-shares-telling-revelation-after-win-over-hornets.html"
-      },
-      {
-        "category": "Boston Celtics",
-        "description": "Payton Pritchard was taken out early in the first half after taking just one field goal, and he used that as motivation to look more like himself Wednesday against the Hornets.",
-        "published": "2026-12-03T10:00:00+00:00",
-        "title": "Celtics guard gives candid reason for 2nd half scoring explosion in Hornets win",
-        "url": "https://www.masslive.com/celtics/2026/12/celtics-guard-gives-candid-reason-for-2nd-half-scoring-explosion-in-hornets-win.html"
       }
     ],
-    "generated_at": "2026-12-06T10:07:30.266239+00:00",
+    "generated_at": "2026-12-06T11:07:49.166366+00:00",
     "source": "MassLive",
     "source_url": "https://www.masslive.com/celtics/"
   },
