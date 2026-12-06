@@ -142,4 +142,49 @@ struct BlueskySocialTests {
         let popular = NBASocial.select(recent, team: celtics.id, mode: .popular, now: now)
         #expect(popular.map(\.id) == ["cid-2", "cid-1"])
     }
+
+    @Test func filtersCommonEnglishWordNoiseForTeamsLikeBills() throws {
+        let bills = try #require(LabSport.nfl.teams.first { $0.name == "Bills" })
+        let now = ISO8601DateFormatter().date(from: "2026-12-06T18:00:00Z")!
+        let payload = """
+        {
+          "feed": [
+            {
+              "post": {
+                "uri": "at://did:plc:1/app.bsky.feed.post/congress",
+                "cid": "cid-congress",
+                "author": {"handle": "pol.bsky.social", "displayName": "Politics"},
+                "record": {"text": "Over four decades in Congress, he sponsored several major bills in the Senate.", "createdAt": "2026-12-06T17:55:00Z"},
+                "likeCount": 12
+              }
+            },
+            {
+              "post": {
+                "uri": "at://did:plc:2/app.bsky.feed.post/car",
+                "cid": "cid-car",
+                "author": {"handle": "budget.bsky.social", "displayName": "Budget"},
+                "record": {"text": "Employed full time again! Take that bills and car payments!", "createdAt": "2026-12-06T17:50:00Z"},
+                "likeCount": 4
+              }
+            },
+            {
+              "post": {
+                "uri": "at://did:plc:3/app.bsky.feed.post/nfl",
+                "cid": "cid-nfl",
+                "author": {"handle": "buffalobeat.bsky.social", "displayName": "Buffalo Beat"},
+                "record": {"text": "Josh Allen and the Buffalo Bills kick off in Foxborough at 4:25 PM. Go Bills!", "createdAt": "2026-12-06T17:45:00Z"},
+                "likeCount": 88
+              }
+            }
+          ]
+        }
+        """
+        let feed = try BlueskySocialProvider.parseFeed(
+            Data(payload.utf8),
+            team: bills,
+            feedURI: "at://did:plc:test/app.bsky.feed.generator/bills",
+            now: now
+        )
+        #expect(feed.recent.map(\.id) == ["cid-nfl"])
+    }
 }

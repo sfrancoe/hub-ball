@@ -52,6 +52,18 @@ nonisolated struct BlueskySocialProvider: Sendable {
         return URL(string: "https://bsky.app/profile/\(cleanHandle)/post/\(rkey)")
     }
 
+    /// Mascots that are common everyday English words and MUST appear with city, hashtag, or sport context.
+    private static let commonWordMascots: Set<String> = [
+        "bills", "patriots", "heat", "magic", "jazz", "nets", "jets", "bears", "stars",
+        "kings", "wild", "blues", "reds", "giants", "angels", "athletics", "rays",
+        "guardians", "browns", "dolphins", "panthers", "eagles", "lions", "rams",
+        "saints", "titans", "flames", "sharks", "ducks", "lightning", "hurricanes",
+        "devils", "senators", "suns", "spurs", "bucks", "bulls", "hawks", "thunder",
+        "wolves", "rockets", "wizards", "tigers", "cubs", "twins", "pirates", "cardinals",
+        "nationals", "rockies", "commanders", "raiders", "vikings", "chargers", "colts",
+        "ravens", "falcons", "rangers", "penguins", "capitals", "predators", "avalanche"
+    ]
+
     /// Queries to try when dynamically discovering a public Bluesky feed for a team.
     static func discoveryQueries(for team: NBATeam) -> [String] {
         var queries: [String] = []
@@ -59,11 +71,11 @@ nonisolated struct BlueskySocialProvider: Sendable {
         let mascot = team.name
         let sportTag = team.sport.rawValue
         let ambiguousMascots: Set<String> = [
-            "Athletics", "Giants", "Cardinals", "Panthers", "Kings", "Jets", "Rangers", "Celtics"
+            "Athletics", "Giants", "Cardinals", "Panthers", "Kings", "Jets", "Rangers", "Celtics", "Bills"
         ]
-        if ambiguousMascots.contains(mascot) {
-            queries.append("\(mascot) \(sportTag)")
+        if ambiguousMascots.contains(mascot) || commonWordMascots.contains(mascot.lowercased()) {
             queries.append(full)
+            queries.append("\(mascot) \(sportTag)")
         } else {
             queries.append(full)
             queries.append(mascot)
@@ -97,6 +109,13 @@ nonisolated struct BlueskySocialProvider: Sendable {
 
             if !cityLower.isEmpty && combined.contains(cityLower) { score += 18 }
             if sportKeywords.contains(where: { combined.contains($0) }) { score += 22 }
+            if commonWordMascots.contains(mascotLower) {
+                let hasContext = (!cityLower.isEmpty && combined.contains(cityLower))
+                    || sportKeywords.contains(where: { combined.contains($0) })
+                    || combined.contains("\(mascotLower)mafia")
+                    || combined.contains("go \(mascotLower)")
+                if !hasContext { continue }
+            }
             if team.sport == .mlb && team.name == "Athletics" && !sportKeywords.contains(where: { combined.contains($0) }) && !combined.contains("oakland") && !combined.contains("sacramento") {
                 continue
             }
@@ -252,19 +271,38 @@ nonisolated struct BlueskySocialProvider: Sendable {
         let full = team.fullName.lowercased()
         let city = full.replacingOccurrences(of: mascot, with: "").trimmingCharacters(in: .whitespaces)
         let sportTerms = sportKeywords(for: team.sport)
+        let generalSportsTerms = [
+            "game", "win", "loss", "season", "playoff", "coach", "roster", "draft",
+            "trade", "injury", "score", "defense", "offense", "stadium", "arena",
+            "gameday", "go \(mascot)", "#go\(mascot.replacingOccurrences(of: " ", with: ""))",
+            "#\(mascot.replacingOccurrences(of: " ", with: ""))",
+            "\(mascot)mafia", "vs ", "vs.", "beat ", "defeat"
+        ]
 
-        // Common nickname aliases
-        var aliases = [full, mascot, "#\(mascot.replacingOccurrences(of: " ", with: ""))"]
-        if team.abbreviation.count >= 2 { aliases.append("#\(team.abbreviation.lowercased())") }
-        if mascot == "patriots" { aliases += ["pats", "gopats", "nepatriots", "gillette", "foxborough", "drake maye", "vrabel"] }
-        if mascot == "celtics" { aliases += ["c's", "td garden", "tatum", "jaylen brown", "mazzulla", "pritchard"] }
-        if mascot == "bruins" { aliases += ["b's", "nhlbruins", "pastrnak", "swayman", "mcavoy", "td garden"] }
-        if mascot == "red sox" { aliases += ["redsox", "fenway", "sox"] }
+        // Strong unambiguous team identifiers (never need extra disambiguation)
+        var strongAliases = [full, "#\(mascot.replacingOccurrences(of: " ", with: ""))", "go \(mascot)"]
+        if mascot == "patriots" { strongAliases += ["gopats", "nepatriots", "gillette", "foxborough", "drake maye", "vrabel"] }
+        if mascot == "bills" { strongAliases += ["billsmafia", "gobills", "josh allen", "highmark", "orchard park"] }
+        if mascot == "celtics" { strongAliases += ["td garden", "tatum", "jaylen brown", "mazzulla", "pritchard"] }
+        if mascot == "bruins" { strongAliases += ["nhlbruins", "pastrnak", "swayman", "mcavoy", "td garden"] }
+        if mascot == "red sox" { strongAliases += ["redsox", "fenway"] }
 
-        if aliases.contains(where: { blob.contains($0) }) {
-            // For "Patriots", guard against generic US political usage by requiring football/team context if only "patriots" appeared
-            if mascot == "patriots" && !blob.contains("new england") && !blob.contains("#patriots") && !blob.contains("gopats") && !blob.contains("pats") {
-                return sportTerms.contains(where: { blob.contains($0) }) || blob.contains("game") || blob.contains("coach") || blob.contains("defense") || blob.contains("offense") || blob.contains("yard") || blob.contains("draft") || blob.contains("roster")
+        if strongAliases.contains(where: { blob.contains($0) }) {
+            return true
+        }
+
+        // Bare mascot match (or abbreviation hashtag)
+        var bareAliases = [mascot]
+        if team.abbreviation.count >= 2 { bareAliases.append("#\(team.abbreviation.lowercased())") }
+        if mascot == "patriots" { bareAliases.append("pats") }
+        if mascot == "red sox" { bareAliases.append("sox") }
+
+        if bareAliases.contains(where: { blob.contains($0) }) {
+            if commonWordMascots.contains(mascot) {
+                let hasCity = !city.isEmpty && blob.contains(city)
+                let hasSport = sportTerms.contains(where: { blob.contains($0) })
+                    || generalSportsTerms.contains(where: { blob.contains($0) })
+                return hasCity || hasSport
             }
             return true
         }

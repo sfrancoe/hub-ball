@@ -238,7 +238,7 @@ import Observation
         leagueLeadersSnapshotCache = NBAFileCache(name: "nba-\(prefix)leaders-table-v2-league.json", directory: leaderCacheDirectory)
         conferenceLeaders = NBASection(key: "\(prefix)leaders-table-v2-conference-\(team.conference)", directory: leaderCacheDirectory, requiresValidity: requiresSharedValidity, expectedTeamID: self.sharedStats?.teamID)
         news = NBASection(key: "\(prefix)news-summary-v2-\(team.id)", directory: newsCacheDirectory)
-        social = NBASection(key: "bsky-social-v2-\(team.sport.key)-\(team.id)")
+        social = NBASection(key: "bsky-social-v3-\(team.sport.key)-\(team.id)")
         for section in ["schedule", "scoreboard", "games-day", "standings", "stats", "leaders", "conference-leaders", "news", "social", "players", "player-stats", "fantasy", "fantasy-live"] {
             scheduler.register(section, isLive: { [weak self] in
                 if section == "fantasy-live" {
