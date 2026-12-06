@@ -3,6 +3,13 @@
     "articles": [
       {
         "category": "Boston Celtics",
+        "description": "Payton Pritchard looked more like himself in the Celtics' NBA Cup win over the Pistons, and he credited Joe Mazzulla partially for that.",
+        "published": "2026-12-06T10:00:00+00:00",
+        "title": "Payton Pritchard credits Joe Mazzulla challenge for recent resurgence",
+        "url": "https://www.masslive.com/celtics/2026/12/payton-pritchard-credits-joe-mazzulla-challenge-for-recent-resurgence.html"
+      },
+      {
+        "category": "Boston Celtics",
         "description": "The Celtics are onto the NBA Cup semifinals for the first time in franchise history after beating the Pistons on Saturday.",
         "published": "2026-12-06T04:51:00+00:00",
         "title": "Celtics make NBA Cup history with win over Pistons (What we learned)",
@@ -105,16 +112,9 @@
         "published": "2026-12-03T10:00:00+00:00",
         "title": "Celtics guard gives candid reason for 2nd half scoring explosion in Hornets win",
         "url": "https://www.masslive.com/celtics/2026/12/celtics-guard-gives-candid-reason-for-2nd-half-scoring-explosion-in-hornets-win.html"
-      },
-      {
-        "category": "Boston Celtics",
-        "description": "Both Payton Pritchard and Derrick White had big nights as the Celtics beat the Hornets on Wednesday.",
-        "published": "2026-12-03T04:12:02+00:00",
-        "title": "Are Derrick White, Payton Pritchard back? What we learned from Celtics’ win over Hornets",
-        "url": "https://www.masslive.com/celtics/2026/12/are-derrick-white-payton-pritchard-back-what-we-learned-from-celtics-win-over-hornets.html"
       }
     ],
-    "generated_at": "2026-12-06T05:05:50.467515+00:00",
+    "generated_at": "2026-12-06T10:07:30.266239+00:00",
     "source": "MassLive",
     "source_url": "https://www.masslive.com/celtics/"
   },
