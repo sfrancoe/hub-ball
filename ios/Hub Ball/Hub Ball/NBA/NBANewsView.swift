@@ -207,7 +207,7 @@ struct TeamXLink: View {
     var body: some View {
         if let url = team.socialSourceURL {
             Link(destination: url) {
-                Label("Open \(team.name) on X", systemImage: "arrow.up.right")
+                Label("Go to curated Hub Ball feed on X", systemImage: "arrow.up.right")
                     .font(.headline)
                     .frame(minHeight: 44)
             }
@@ -253,9 +253,11 @@ struct NBASocialView: View {
                     .foregroundStyle(HubBallTheme.textTertiary)
                 Spacer()
                 Link(destination: xDestination) {
-                    Label("See more on X", systemImage: "arrow.up.right")
+                    Label("Curated Hub Ball feed on X", systemImage: "arrow.up.right")
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(HubBallTheme.accentBlue)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.85)
                 }
                 .accessibilityIdentifier("lab.social.moreOnX")
             }
@@ -286,7 +288,7 @@ struct NBASocialView: View {
                     }
                     Link(destination: xDestination) {
                         HStack {
-                            Text("See more \(session.team.name) posts on X")
+                            Text("Go to curated Hub Ball feed on X")
                                 .font(.subheadline.weight(.semibold))
                             Spacer()
                             Image(systemName: "arrow.up.right")

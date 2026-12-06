@@ -53,9 +53,11 @@ struct LabPadHomeReading: View {
                                 .font(.caption)
                                 .foregroundStyle(HubBallTheme.textTertiary)
                             Spacer()
-                            Label("See more on X", systemImage: "arrow.up.right")
+                            Label("Go to curated Hub Ball feed on X", systemImage: "arrow.up.right")
                                 .font(.caption.weight(.semibold))
                                 .foregroundStyle(HubBallTheme.accentBlue)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.85)
                         }
                         .padding(.horizontal, 12)
                         .frame(height: 35)
@@ -338,7 +340,7 @@ struct LabPadSocial: View {
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(HubBallTheme.textTertiary)
             Link(destination: session.team.socialSourceURL ?? NBASocial.searchURL(team: session.team, recent: true)) {
-                Label("See more on X", systemImage: "arrow.up.right")
+                Label("Go to curated Hub Ball feed on X", systemImage: "arrow.up.right")
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(HubBallTheme.accentBlue)
                     .padding(.horizontal, 12)
