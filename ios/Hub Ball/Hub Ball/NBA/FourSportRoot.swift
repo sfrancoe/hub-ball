@@ -21,6 +21,17 @@ struct FourSportRoot: View {
         }
         .background(HubBallTheme.canvasBackground).foregroundStyle(HubBallTheme.textPrimary)
         .preferredColorScheme(.dark)
+        #if DEBUG && targetEnvironment(simulator)
+        .onAppear {
+            let env = ProcessInfo.processInfo.environment
+            if env["HUB_SCREENSHOT_ROUTE"] != nil {
+                if let favs = env["HUB_SCREENSHOT_FAVORITES"] {
+                    UserDefaults.standard.set(favs, forKey: "lab.favoriteTeams")
+                }
+                completedOnboarding = true
+            }
+        }
+        #endif
     }
 }
 

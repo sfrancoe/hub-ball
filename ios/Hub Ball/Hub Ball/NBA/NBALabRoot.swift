@@ -52,6 +52,33 @@ struct NBALabLegacyRoot: View {
         .background(AppColor.cream).foregroundStyle(AppColor.ink).font(AppFont.body)
         .preferredColorScheme(.dark)
         .onAppear {
+            #if DEBUG && targetEnvironment(simulator)
+            let env = ProcessInfo.processInfo.environment
+            if let favs = env["HUB_SCREENSHOT_FAVORITES"] {
+                UserDefaults.standard.set(favs, forKey: "lab.favoriteTeams")
+            }
+            if let envSport = env["HUB_SCREENSHOT_SPORT"], let parsedSport = LabSport(rawValue: envSport.uppercased()) {
+                sport = parsedSport.rawValue
+                if let envTeam = env["HUB_SCREENSHOT_TEAM"], parsedSport.team(envTeam) != nil {
+                    switch parsedSport {
+                    case .nba: teamID = envTeam
+                    case .mlb: mlbTeamID = envTeam
+                    case .nfl: nflTeamID = envTeam
+                    case .nhl: nhlTeamID = envTeam
+                    }
+                }
+            }
+            if let route = env["HUB_SCREENSHOT_ROUTE"] {
+                Task { @MainActor in
+                    if route == "my-teams" {
+                        showingMyTeams = true
+                    } else {
+                        showingMyTeams = false
+                        page = route
+                    }
+                }
+            }
+            #endif
             if session.team.id != teamID { session = NBASession(team: team) }
             if nflSession.team.id != nflTeamID { nflSession = NBASession(team: LabSport.nfl.team(nflTeamID) ?? LabSport.nfl.defaultTeam) }
             if nhlSession.team.id != nhlTeamID { nhlSession = NBASession(team: LabSport.nhl.team(nhlTeamID) ?? LabSport.nhl.defaultTeam) }
