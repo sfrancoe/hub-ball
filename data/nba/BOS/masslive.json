@@ -3,6 +3,13 @@
     "articles": [
       {
         "category": "Boston Celtics",
+        "description": "The Celtics are onto the NBA Cup semifinals for the first time in franchise history after beating the Pistons on Saturday.",
+        "published": "2026-12-06T04:51:00+00:00",
+        "title": "Celtics make NBA Cup history with win over Pistons (What we learned)",
+        "url": "https://www.masslive.com/celtics/2026/12/celtics-make-nba-cup-history-with-win-over-pistons-what-we-learned.html"
+      },
+      {
+        "category": "Boston Celtics",
         "description": "Paul George and a Pistons fan got into an altercation midway through the fourth quarter Saturday in Detroit.",
         "published": "2026-12-06T04:45:42+00:00",
         "title": "Paul George on altercation with Pistons fan: ‘He crossed a line’",
@@ -105,16 +112,9 @@
         "published": "2026-12-03T04:12:02+00:00",
         "title": "Are Derrick White, Payton Pritchard back? What we learned from Celtics’ win over Hornets",
         "url": "https://www.masslive.com/celtics/2026/12/are-derrick-white-payton-pritchard-back-what-we-learned-from-celtics-win-over-hornets.html"
-      },
-      {
-        "category": "Boston Celtics",
-        "description": "The Celtics won their second straight game on Wednesday night in their return to TD Garden.",
-        "published": "2026-12-03T02:57:11+00:00",
-        "title": "4 takeaways as Celtics beat Hornets as guard snaps out of slump",
-        "url": "https://www.masslive.com/celtics/2026/12/4-takeaways-as-celtics-beat-hornets-as-guard-snaps-out-of-slump.html"
       }
     ],
-    "generated_at": "2026-12-06T04:55:46.384430+00:00",
+    "generated_at": "2026-12-06T05:05:50.467515+00:00",
     "source": "MassLive",
     "source_url": "https://www.masslive.com/celtics/"
   },
