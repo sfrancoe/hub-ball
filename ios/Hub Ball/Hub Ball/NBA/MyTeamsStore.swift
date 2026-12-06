@@ -239,5 +239,18 @@ nonisolated enum MyTeamsSorting {
             )
         }
         MyTeamsSnapshotBridge.save(MyTeamsWidgetSnapshot(generatedAt: now, teams: items))
+        HubBallLiveActivityManager.shared.reloadWidgets()
+
+        #if canImport(ActivityKit)
+        // Refresh any already-pinned Live Activities with the latest score.
+        for team in orderedTeams {
+            guard let session = sessions[LabFavorites.key(team)],
+                  let next = session.homeUpcomingGames(limit: 1).first,
+                  HubBallLiveActivityManager.shared.hasActiveActivity(for: next.id) else { continue }
+            Task {
+                await HubBallLiveActivityManager.shared.startOrUpdate(game: next, sport: team.sport)
+            }
+        }
+        #endif
     }
 }

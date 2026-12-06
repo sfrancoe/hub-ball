@@ -36,6 +36,66 @@
             SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) HUB_FOUR_SPORTS HUB_X_TEAM_LINKS HUB_TESTFLIGHT_X_FEEDS";
         }; };
 
+/* HubBallWidgets extension target & shared ActivityAttributes */
+        B0D170000000000000000001 = { isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = HubBallWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+        B0D170000000000000000002 = { isa = PBXFileSystemSynchronizedRootGroup; exceptions = (B0D170000000000000000012); path = HubBallWidgets; sourceTree = "<group>"; };
+        B0D170000000000000000012 = { isa = PBXFileSystemSynchronizedBuildFileExceptionSet; membershipExceptions = (Info.plist, HubBallWidgets.entitlements); target = B0D170000000000000000008; };
+        B0D170000000000000000003 = { isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (B0D170000000000000000015); runOnlyForDeploymentPostprocessing = 0; };
+        B0D170000000000000000004 = { isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+        B0D170000000000000000005 = { isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+        B0D170000000000000000006 = { isa = PBXContainerItemProxy; containerPortal = 8128DADB30464115004B3947; proxyType = 1; remoteGlobalIDString = B0D170000000000000000008; remoteInfo = HubBallWidgets; };
+        B0D170000000000000000007 = { isa = PBXTargetDependency; target = B0D170000000000000000008; targetProxy = B0D170000000000000000006; };
+        B0D170000000000000000008 = {
+            isa = PBXNativeTarget; name = HubBallWidgets; productName = HubBallWidgets;
+            productReference = B0D170000000000000000001; productType = "com.apple.product-type.app-extension";
+            buildConfigurationList = B0D170000000000000000009; buildPhases = (B0D170000000000000000003, B0D170000000000000000004, B0D170000000000000000005);
+            buildRules = (); dependencies = (); fileSystemSynchronizedGroups = (B0D170000000000000000002);
+        };
+        B0D170000000000000000009 = { isa = XCConfigurationList; buildConfigurations = (B0D17000000000000000000A, B0D17000000000000000000B); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+        B0D17000000000000000000A = { isa = XCBuildConfiguration; name = Debug; buildSettings = {
+            CODE_SIGN_ENTITLEMENTS = HubBallWidgets/HubBallWidgets.entitlements;
+            CODE_SIGN_STYLE = Automatic;
+            CURRENT_PROJECT_VERSION = 158;
+            DEVELOPMENT_TEAM = NTY8T25W6K;
+            GENERATE_INFOPLIST_FILE = NO;
+            INFOPLIST_FILE = HubBallWidgets/Info.plist;
+            IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+            LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks");
+            MARKETING_VERSION = 2.0;
+            PRODUCT_BUNDLE_IDENTIFIER = com.sfrancoe.HubBall.Widgets;
+            PRODUCT_NAME = "$(TARGET_NAME)";
+            SKIP_INSTALL = YES;
+            SWIFT_APPROACHABLE_CONCURRENCY = YES;
+            SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+            SWIFT_EMIT_LOC_STRINGS = YES;
+            SWIFT_VERSION = 6.0;
+            TARGETED_DEVICE_FAMILY = "1,2";
+        }; };
+        B0D17000000000000000000B = { isa = XCBuildConfiguration; name = Release; buildSettings = {
+            CODE_SIGN_ENTITLEMENTS = HubBallWidgets/HubBallWidgets.entitlements;
+            CODE_SIGN_STYLE = Automatic;
+            CURRENT_PROJECT_VERSION = 158;
+            DEVELOPMENT_TEAM = NTY8T25W6K;
+            GENERATE_INFOPLIST_FILE = NO;
+            INFOPLIST_FILE = HubBallWidgets/Info.plist;
+            IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+            LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks");
+            MARKETING_VERSION = 2.0;
+            PRODUCT_BUNDLE_IDENTIFIER = com.sfrancoe.HubBall.Widgets;
+            PRODUCT_NAME = "$(TARGET_NAME)";
+            SKIP_INSTALL = YES;
+            SWIFT_APPROACHABLE_CONCURRENCY = YES;
+            SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+            SWIFT_EMIT_LOC_STRINGS = YES;
+            SWIFT_VERSION = 6.0;
+            TARGETED_DEVICE_FAMILY = "1,2";
+        }; };
+        B0D170000000000000000010 = { isa = PBXBuildFile; fileRef = B0D170000000000000000001; settings = { ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+        B0D170000000000000000011 = { isa = PBXCopyFilesBuildPhase; buildActionMask = 2147483647; dstPath = ""; dstSubfolderSpec = 13; files = (B0D170000000000000000010); name = "Embed Foundation Extensions"; runOnlyForDeploymentPostprocessing = 0; };
+        B0D170000000000000000013 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = HubBallGameAttributes.swift; path = Shared/HubBallGameAttributes.swift; sourceTree = "<group>"; };
+        B0D170000000000000000014 = { isa = PBXBuildFile; fileRef = B0D170000000000000000013; };
+        B0D170000000000000000015 = { isa = PBXBuildFile; fileRef = B0D170000000000000000013; };
+
 
 /* Begin PBXFileReference section */
 		8128DAE330464115004B3947 /* Hub Ball.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Hub Ball.app"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -46,6 +106,7 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
+				HubBall.entitlements,
 			);
 			target = 8128DAE230464115004B3947 /* Hub Ball */;
 		};
@@ -77,6 +138,8 @@
 			isa = PBXGroup;
 			children = (
 				A0D170000000000000000002 /* HubBallTests */,
+				B0D170000000000000000002 /* HubBallWidgets */,
+				B0D170000000000000000013 /* HubBallGameAttributes.swift */,
 				8128DAE530464115004B3947 /* Hub Ball */,
 				8128DAE430464115004B3947 /* Products */,
 			);
@@ -87,6 +150,7 @@
 			children = (
 				8128DAE330464115004B3947 /* Hub Ball.app */,
                 A0D170000000000000000001,
+				B0D170000000000000000001 /* HubBallWidgets.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -101,10 +165,12 @@
 				8128DADF30464115004B3947 /* Sources */,
 				8128DAE030464115004B3947 /* Frameworks */,
 				8128DAE130464115004B3947 /* Resources */,
+				B0D170000000000000000011 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				B0D170000000000000000007 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				8128DAE530464115004B3947 /* Hub Ball */,
@@ -147,6 +213,7 @@
 			targets = (
                 A0D170000000000000000008,
 				8128DAE230464115004B3947 /* Hub Ball */,
+				B0D170000000000000000008 /* HubBallWidgets */,
 			);
 		};
 /* End PBXProject section */
@@ -166,6 +233,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B0D170000000000000000014 /* HubBallGameAttributes.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -296,6 +364,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "Hub Ball/HubBall.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 158;
 				DEVELOPMENT_TEAM = NTY8T25W6K;
@@ -333,6 +402,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "Hub Ball/HubBall.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 158;
 				DEVELOPMENT_TEAM = NTY8T25W6K;

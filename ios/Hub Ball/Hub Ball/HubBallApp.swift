@@ -27,6 +27,7 @@ struct HubBallApp: App {
         if Bundle.main.bundleIdentifier == "com.sfrancoe.HubBall",
            ProcessInfo.processInfo.environment["HUB_UNIT_TESTS"] != "1" {
             FourSportPreferences.migrate(.standard)
+            HubBallSubscriptionStore.shared.start()
         }
         #endif
         #if HUB_NBA_PROTOTYPE

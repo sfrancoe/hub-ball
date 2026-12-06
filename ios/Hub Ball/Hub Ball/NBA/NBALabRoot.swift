@@ -98,6 +98,9 @@ struct NBALabLegacyRoot: View {
         .sheet(isPresented: $showingNBASettings) {
             NBAPageOrderSettings(teamID: activeTeamID, sport: activeSport, selectFavorite: selectFavorite)
         }
+        .onOpenURL { url in
+            handleDeepLink(url)
+        }
     }
 
     private var phoneContent: some View {
@@ -197,6 +200,17 @@ struct NBALabLegacyRoot: View {
         }
         sport = choice.sport.rawValue
         page = "today"
+    }
+
+    private func handleDeepLink(_ url: URL) {
+        guard let link = HubBallDeepLink.parse(url) else { return }
+        switch link {
+        case .myTeams:
+            showingMyTeams = true
+        case .team(let linkedSport, let linkedID):
+            guard let choice = linkedSport.team(linkedID) else { return }
+            selectFavorite(choice)
+        }
     }
 
 }
@@ -370,6 +384,8 @@ struct NBAPageOrderSettings: View {
     @Environment(\.dismiss) private var dismiss
     @State private var showingAbout = false
     @State private var showingTeams = false
+    @State private var showingPaywall = false
+    private var subscriptions: HubBallSubscriptionStore { .shared }
     init(teamID: Binding<String>, sport: LabSport = .nba, selectFavorite: ((NBATeam) -> Void)? = nil) {
         self._teamID = teamID
         self.sport = sport
@@ -434,12 +450,49 @@ struct NBAPageOrderSettings: View {
                     }
                 }
 
+                Section("Hub Ball Pro") {
+                    Button { showingPaywall = true } label: {
+                        HStack(spacing: 12) {
+                            Image(systemName: subscriptions.isPro ? "checkmark.seal.fill" : "sparkles")
+                                .font(.title3)
+                                .foregroundStyle(subscriptions.isPro ? HubBallTheme.winText : HubBallTheme.accentBlue)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(subscriptions.isPro ? "Hub Ball Pro Active" : "Upgrade to Hub Ball Pro")
+                                    .font(.body.weight(.semibold))
+                                    .foregroundStyle(HubBallTheme.textPrimary)
+                                Text(subscriptions.isPro ? "All 4 leagues, My Teams, Widgets & Fantasy unlocked" : "7-day free trial · All 4 leagues, Widgets & Fantasy")
+                                    .font(.caption)
+                                    .foregroundStyle(HubBallTheme.textSecondary)
+                            }
+                            Spacer()
+                            Image(systemName: "chevron.right")
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(HubBallTheme.textTertiary)
+                        }
+                    }
+                    .accessibilityIdentifier("hub.settings.pro")
+
+                    Button("Restore Purchases") {
+                        Task { await subscriptions.restorePurchases() }
+                    }
+                    .accessibilityIdentifier("hub.settings.restorePurchases")
+
+                    if subscriptions.isPro {
+                        Link(destination: HubBallSubscriptionPolicy.manageSubscriptionsURL) {
+                            Label("Manage Subscription", systemImage: "creditcard")
+                        }
+                    }
+                }
+
                 Section("Hub Ball") {
                     Button { showingAbout = true } label: {
                         Label("About Hub Ball", systemImage: "info.circle")
                     }.accessibilityIdentifier("lab.about")
-                    Link(destination: URL(string: "https://hubball.app/privacy/")!) {
+                    Link(destination: HubBallSubscriptionPolicy.privacyURL) {
                         Label("Privacy Policy", systemImage: "hand.raised")
+                    }
+                    Link(destination: HubBallSubscriptionPolicy.termsURL) {
+                        Label("Terms of Use (EULA)", systemImage: "doc.text")
                     }
                     Link(destination: URL(string: "https://hubball.app/support/")!) {
                         Label("Support & Feedback", systemImage: "envelope")
@@ -450,6 +503,7 @@ struct NBAPageOrderSettings: View {
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
         }.tint(HubBallTheme.accentBlue)
             .sheet(isPresented: $showingTeams) { NBATeamPicker(sport: sport, selected: $teamID) }
+            .sheet(isPresented: $showingPaywall) { HubBallPaywallView() }
             .sheet(isPresented: $showingAbout) {
                 NavigationStack {
                     NBALabAboutView()

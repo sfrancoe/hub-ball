@@ -114,6 +114,7 @@ private struct MyTeamCard: View {
     let team: NBATeam
     let session: NBASession?
     let onTap: () -> Void
+    @State private var liveActivityPinned = false
 
     private var standing: NBAStanding? { session?.standing }
     private var nextGame: NBAGame? { session?.homeUpcomingGames(limit: 1).first }
@@ -124,97 +125,134 @@ private struct MyTeamCard: View {
     private var recentFinals: [NBAGame] { Array((session?.homeFinalGames ?? []).suffix(5)) }
 
     var body: some View {
-        Button(action: onTap) {
-            VStack(alignment: .leading, spacing: 12) {
-                // Header: Crest + Team Name + League Badge + Record/Rank
-                HStack(spacing: 12) {
-                    LabTeamLogo(teamID: team.id, size: 42, sport: team.sport)
-                    VStack(alignment: .leading, spacing: 2) {
-                        HStack(spacing: 6) {
-                            Text(team.fullName)
-                                .font(.headline.weight(.bold))
-                                .foregroundStyle(HubBallTheme.textPrimary)
-                                .lineLimit(1)
-                            Text(team.sport.rawValue)
-                                .font(.caption2.weight(.bold))
-                                .foregroundStyle(HubBallTheme.textSecondary)
-                                .padding(.horizontal, 6)
-                                .padding(.vertical, 2)
-                                .background(Color.white.opacity(0.08), in: Capsule())
-                        }
-                        if let standing {
-                            let rec = team.sport.record(standing, omitZeroTies: true)
-                            let streak = standing.streak.isEmpty ? "" : " · \(standing.streak)"
-                            Text("\(rec) · #\(standing.rank) \(team.conference)\(streak)")
-                                .font(.caption.weight(.semibold).monospacedDigit())
-                                .foregroundStyle(HubBallTheme.textSecondary)
-                                .lineLimit(1)
-                        } else if session?.standings.loading == true {
-                            Text("Loading record…")
-                                .font(.caption)
-                                .foregroundStyle(HubBallTheme.textTertiary)
-                        } else {
-                            Text(team.division ?? team.conference)
-                                .font(.caption)
-                                .foregroundStyle(HubBallTheme.textTertiary)
-                        }
-                    }
-                    Spacer(minLength: 4)
-                    Image(systemName: "chevron.right")
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(HubBallTheme.textTertiary)
-                }
-
-                // Featured Game Banner (Live or Next Game)
-                gameBanner
-
-                // Bottom Strip: Last Result + 5-Game Form Pills
-                if !recentFinals.isEmpty {
-                    HStack(spacing: 8) {
-                        if let last = recentFinals.last {
-                            lastResultBadge(last)
+        VStack(alignment: .leading, spacing: 10) {
+            Button(action: onTap) {
+                VStack(alignment: .leading, spacing: 12) {
+                    // Header: Crest + Team Name + League Badge + Record/Rank
+                    HStack(spacing: 12) {
+                        LabTeamLogo(teamID: team.id, size: 42, sport: team.sport)
+                        VStack(alignment: .leading, spacing: 2) {
+                            HStack(spacing: 6) {
+                                Text(team.fullName)
+                                    .font(.headline.weight(.bold))
+                                    .foregroundStyle(HubBallTheme.textPrimary)
+                                    .lineLimit(1)
+                                Text(team.sport.rawValue)
+                                    .font(.caption2.weight(.bold))
+                                    .foregroundStyle(HubBallTheme.textSecondary)
+                                    .padding(.horizontal, 6)
+                                    .padding(.vertical, 2)
+                                    .background(Color.white.opacity(0.08), in: Capsule())
+                            }
+                            if let standing {
+                                let rec = team.sport.record(standing, omitZeroTies: true)
+                                let streak = standing.streak.isEmpty ? "" : " · \(standing.streak)"
+                                Text("\(rec) · #\(standing.rank) \(team.conference)\(streak)")
+                                    .font(.caption.weight(.semibold).monospacedDigit())
+                                    .foregroundStyle(HubBallTheme.textSecondary)
+                                    .lineLimit(1)
+                            } else if session?.standings.loading == true {
+                                Text("Loading record…")
+                                    .font(.caption)
+                                    .foregroundStyle(HubBallTheme.textTertiary)
+                            } else {
+                                Text(team.division ?? team.conference)
+                                    .font(.caption)
+                                    .foregroundStyle(HubBallTheme.textTertiary)
+                            }
                         }
                         Spacer(minLength: 4)
-                        HStack(spacing: 4) {
-                            ForEach(recentFinals) { game in
-                                let myPts = (game.home.teamID == team.id ? game.home.score : game.away.score) ?? 0
-                                let oppPts = game.opponent(team.id).score ?? 0
-                                let won = myPts > oppPts
-                                Text(won ? "W" : "L")
-                                    .font(.system(size: 10, weight: .bold))
-                                    .foregroundStyle(won ? HubBallTheme.winText : HubBallTheme.lossText)
-                                    .frame(width: 20, height: 20)
-                                    .background(won ? HubBallTheme.winBackground : HubBallTheme.lossBackground, in: RoundedRectangle(cornerRadius: 5, style: .continuous))
-                                    .overlay(RoundedRectangle(cornerRadius: 5, style: .continuous).strokeBorder(won ? HubBallTheme.winBorder : HubBallTheme.lossBorder, lineWidth: 0.75))
+                        Image(systemName: "chevron.right")
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(HubBallTheme.textTertiary)
+                    }
+
+                    // Featured Game Banner (Live or Next Game)
+                    gameBanner
+
+                    // Bottom Strip: Last Result + 5-Game Form Pills
+                    if !recentFinals.isEmpty {
+                        HStack(spacing: 8) {
+                            if let last = recentFinals.last {
+                                lastResultBadge(last)
+                            }
+                            Spacer(minLength: 4)
+                            HStack(spacing: 4) {
+                                ForEach(recentFinals) { game in
+                                    let myPts = (game.home.teamID == team.id ? game.home.score : game.away.score) ?? 0
+                                    let oppPts = game.opponent(team.id).score ?? 0
+                                    let won = myPts > oppPts
+                                    Text(won ? "W" : "L")
+                                        .font(.system(size: 10, weight: .bold))
+                                        .foregroundStyle(won ? HubBallTheme.winText : HubBallTheme.lossText)
+                                        .frame(width: 20, height: 20)
+                                        .background(won ? HubBallTheme.winBackground : HubBallTheme.lossBackground, in: RoundedRectangle(cornerRadius: 5, style: .continuous))
+                                        .overlay(RoundedRectangle(cornerRadius: 5, style: .continuous).strokeBorder(won ? HubBallTheme.winBorder : HubBallTheme.lossBorder, lineWidth: 0.75))
+                                }
                             }
                         }
                     }
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
             }
-            .padding(.horizontal, 14)
-            .padding(.vertical, 13)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background {
-                ZStack {
-                    RadialGradient(
-                        colors: [team.primaryGlow.opacity(0.24), .clear],
-                        center: .topLeading,
-                        startRadius: 8,
-                        endRadius: 260
-                    )
-                    RadialGradient(
-                        colors: [team.secondaryGlow.opacity(0.16), .clear],
-                        center: .bottomTrailing,
-                        startRadius: 8,
-                        endRadius: 220
-                    )
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("hub.myTeams.card.\(team.sport.key).\(team.id)")
+
+            #if canImport(ActivityKit)
+            if isLive, let game = nextGame, HubBallLiveActivityManager.shared.canStartLiveActivities {
+                Button {
+                    Task {
+                        if liveActivityPinned {
+                            await HubBallLiveActivityManager.shared.end(gameID: game.id)
+                            liveActivityPinned = false
+                        } else {
+                            liveActivityPinned = await HubBallLiveActivityManager.shared.startOrUpdate(game: game, sport: team.sport)
+                        }
+                    }
+                } label: {
+                    HStack(spacing: 6) {
+                        Image(systemName: liveActivityPinned ? "pin.fill" : "pin")
+                            .font(.caption2.weight(.bold))
+                        Text(liveActivityPinned ? "Pinned to Lock Screen" : "Pin Live Score to Lock Screen")
+                            .font(.caption.weight(.semibold))
+                        Spacer()
+                        Text(liveActivityPinned ? "Stop" : "Live Activity")
+                            .font(.caption2.weight(.semibold))
+                            .foregroundStyle(HubBallTheme.textTertiary)
+                    }
+                    .foregroundStyle(liveActivityPinned ? HubBallTheme.winText : HubBallTheme.accentBlue)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 7)
+                    .background(Color.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 9, style: .continuous))
+                }
+                .buttonStyle(.plain)
+                .onAppear {
+                    liveActivityPinned = HubBallLiveActivityManager.shared.hasActiveActivity(for: game.id)
                 }
             }
-            .hubBallGlassCard(cornerRadius: 16)
-            .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+            #endif
         }
-        .buttonStyle(.plain)
-        .accessibilityIdentifier("hub.myTeams.card.\(team.sport.key).\(team.id)")
+        .padding(.horizontal, 14)
+        .padding(.vertical, 13)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background {
+            ZStack {
+                RadialGradient(
+                    colors: [team.primaryGlow.opacity(0.24), .clear],
+                    center: .topLeading,
+                    startRadius: 8,
+                    endRadius: 260
+                )
+                RadialGradient(
+                    colors: [team.secondaryGlow.opacity(0.16), .clear],
+                    center: .bottomTrailing,
+                    startRadius: 8,
+                    endRadius: 220
+                )
+            }
+        }
+        .hubBallGlassCard(cornerRadius: 16)
     }
 
     @ViewBuilder

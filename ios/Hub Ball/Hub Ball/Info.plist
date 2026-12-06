@@ -30,6 +30,19 @@
 	<string>$(CURRENT_PROJECT_VERSION)</string>
     <key>ITSAppUsesNonExemptEncryption</key>
     <false/>
+    <key>NSSupportsLiveActivities</key>
+    <true/>
+    <key>CFBundleURLTypes</key>
+    <array>
+        <dict>
+            <key>CFBundleURLName</key>
+            <string>com.sfrancoe.HubBall</string>
+            <key>CFBundleURLSchemes</key>
+            <array>
+                <string>hubball</string>
+            </array>
+        </dict>
+    </array>
     <key>UILaunchScreen</key>
     <dict/>
 	<key>UIApplicationSceneManifest</key>
