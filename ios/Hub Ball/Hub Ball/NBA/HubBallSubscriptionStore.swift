@@ -62,7 +62,7 @@ nonisolated enum HubBallSubscriptionPolicy {
     var savingsBadge: String? {
         guard let monthly = monthlyProduct, let yearly = yearlyProduct,
               let pct = HubBallSubscriptionPolicy.savingsPercent(monthlyPrice: monthly.price, yearlyPrice: yearly.price) else {
-            return "Save 44%"
+            return "Save 37%"
         }
         return "Save \(pct)%"
     }

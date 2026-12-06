@@ -67,14 +67,14 @@ struct HubBallPaywallView: View {
                         planCard(
                             id: .yearly,
                             title: "Annual Pro",
-                            price: store.yearlyProduct?.displayPrice ?? "$19.99",
+                            price: store.yearlyProduct?.displayPrice ?? "$14.99",
                             cadence: "/ year · 7-day free trial",
                             badge: store.savingsBadge ?? "Best Value"
                         )
                         planCard(
                             id: .monthly,
                             title: "Monthly Pro",
-                            price: store.monthlyProduct?.displayPrice ?? "$2.99",
+                            price: store.monthlyProduct?.displayPrice ?? "$1.99",
                             cadence: "/ month · 7-day free trial",
                             badge: nil
                         )

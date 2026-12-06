@@ -14,8 +14,8 @@ struct HubBallSubscriptionTests {
     }
 
     @Test func savingsPercentMatchesMonthlyVsAnnualPricing() {
-        let pct = HubBallSubscriptionPolicy.savingsPercent(monthlyPrice: Decimal(string: "2.99")!, yearlyPrice: Decimal(string: "19.99")!)
-        #expect(pct == 44)
+        let pct = HubBallSubscriptionPolicy.savingsPercent(monthlyPrice: Decimal(string: "1.99")!, yearlyPrice: Decimal(string: "14.99")!)
+        #expect(pct == 37)
         #expect(HubBallSubscriptionPolicy.savingsPercent(monthlyPrice: 2, yearlyPrice: 24) == nil)
         #expect(HubBallSubscriptionPolicy.savingsPercent(monthlyPrice: 0, yearlyPrice: 10) == nil)
     }

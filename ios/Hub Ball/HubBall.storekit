@@ -25,7 +25,7 @@
         {
           "adHocOffers" : [],
           "codeOffers" : [],
-          "displayPrice" : "2.99",
+          "displayPrice" : "1.99",
           "familyShareable" : true,
           "groupNumber" : 1,
           "internalID" : "PRO_MONTHLY_01",
@@ -51,7 +51,7 @@
         {
           "adHocOffers" : [],
           "codeOffers" : [],
-          "displayPrice" : "19.99",
+          "displayPrice" : "14.99",
           "familyShareable" : true,
           "groupNumber" : 1,
           "internalID" : "PRO_YEARLY_01",
@@ -63,7 +63,7 @@
           },
           "localizations" : [
             {
-              "description" : "Save 44% with annual access to all four leagues, My Teams, Widgets, and Fantasy.",
+              "description" : "Save 37% with annual access to all four leagues, My Teams, Widgets, and Fantasy.",
               "displayName" : "Hub Ball Pro Annual",
               "locale" : "en_US"
             }
