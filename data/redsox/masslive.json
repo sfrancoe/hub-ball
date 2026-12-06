@@ -2,6 +2,13 @@
   "articles": [
     {
       "category": "Red Sox",
+      "description": "The Fenway Bowl will take place Saturday, Dec. 26 at 2 p.m.",
+      "published": "2026-12-06T19:40:22+00:00",
+      "title": "Teams announced for 5th annual Fenway Bowl",
+      "url": "https://www.masslive.com/sports/2026/12/teams-announced-for-5th-annual-fenway-bowl.html"
+    },
+    {
+      "category": "Red Sox",
       "description": "The Red Sox can't make major league signings during the lockout but added two depth arms on minor league deals in recent days.",
       "published": "2026-12-04T22:14:00+00:00",
       "title": "Red Sox sign two non-roster pitchers despite MLB lockout restrictions",
@@ -58,17 +65,17 @@
     },
     {
       "category": "Red Sox",
-      "description": "Jarren Duran's time in Boston was complicated. His impact on those struggling with their mental health was not.",
-      "published": "2026-12-02T10:00:00+00:00",
-      "title": "What is Jarren Duran's legacy with the Red Sox? | The Fenway Rundown",
-      "url": "https://www.masslive.com/redsox/2026/12/what-is-jarren-durans-legacy-with-the-red-sox-after-trade-to-san-diego-the-fenway-rundown.html"
-    },
-    {
-      "category": "Red Sox",
       "description": "Chris Cotillo will be filling in for Sean McAdam on this week's Fenway Insider Live. What Red Sox questions do you have? Drop them in the comments or send them to fenwayinsider@masslive.com",
       "published": "2026-12-02T10:00:00+00:00",
       "title": "Fenway Insider: Submit questions for MassLive’s Chris Cotillo",
       "url": "https://www.masslive.com/redsox/2026/12/fenway-insider-submit-questions-for-masslives-chris-cotillo.html"
+    },
+    {
+      "category": "Red Sox",
+      "description": "Jarren Duran's time in Boston was complicated. His impact on those struggling with their mental health was not.",
+      "published": "2026-12-02T10:00:00+00:00",
+      "title": "What is Jarren Duran's legacy with the Red Sox? | The Fenway Rundown",
+      "url": "https://www.masslive.com/redsox/2026/12/what-is-jarren-durans-legacy-with-the-red-sox-after-trade-to-san-diego-the-fenway-rundown.html"
     },
     {
       "category": "Red Sox",
@@ -104,16 +111,9 @@
       "published": "2026-12-01T10:00:00+00:00",
       "title": "As lockout looms, MLB owners about to deal sport a body blow | Matt Vautour",
       "url": "https://www.masslive.com/redsox/2026/12/as-mlb-lockout-looms-at-midnight-baseball-owners-about-to-deal-sport-a-body-blow.html"
-    },
-    {
-      "category": "Red Sox",
-      "description": "Will the Red Sox make a move before the lockout goes into effect Tuesday night? Here's what we're hearing.",
-      "published": "2026-12-01T03:34:03+00:00",
-      "title": "What we’re hearing on Red Sox free agent pursuits ahead of lockout deadline",
-      "url": "https://www.masslive.com/redsox/2026/12/what-were-hearing-on-red-sox-free-agent-pursuits-ahead-of-lockout-deadline.html"
     }
   ],
-  "generated_at": "2026-12-06T03:37:19.468877+00:00",
+  "generated_at": "2026-12-06T20:53:10.781042+00:00",
   "source": "MassLive",
   "source_url": "https://www.masslive.com/redsox/"
 }

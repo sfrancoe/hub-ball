@@ -2,17 +2,17 @@
   "articles": [
     {
       "category": "Orioles",
-      "description": "Baltimore announced Friday afternoon the signing of left-hander Angel Perdomo to a minor league contract. While major league activity is prohibited during the lockout — including all communication ...",
-      "published": "2026-12-04T11:14:00+00:00",
-      "title": "Orioles make minor league signing in first move of MLB lockout",
-      "url": "https://www.baltimoresun.com/2026/12/04/orioles-minor-league-signing-angel-perdomo-mlb-lockout/"
-    },
-    {
-      "category": "Orioles",
       "description": "The Baltimore Sun’s Matt Weyrich and Sam Cohn discuss what a cap would mean for the Orioles, which of their prospects will be allowed to play in the minors if the 2027 season is cancelled and the ...",
       "published": "2026-12-03T15:23:00+00:00",
       "title": "WATCH: What does MLB’s lockout mean for Orioles? | Early Birds Podcast",
       "url": "https://www.baltimoresun.com/2026/12/03/watch-orioles-mlb-lockout-impact/"
+    },
+    {
+      "category": "Orioles",
+      "description": "Baltimore announced Friday afternoon the signing of left-hander Angel Perdomo to a minor league contract. While major league activity is prohibited during the lockout — including all communication ...",
+      "published": "2026-12-04T11:14:00+00:00",
+      "title": "Orioles make minor league signing in first move of MLB lockout",
+      "url": "https://www.baltimoresun.com/2026/12/04/orioles-minor-league-signing-angel-perdomo-mlb-lockout/"
     },
     {
       "category": "Orioles",
@@ -50,7 +50,7 @@
       "url": "https://www.baltimoresun.com/2026/11/29/orioles-taxpayer-subsidies/"
     }
   ],
-  "generated_at": "2026-12-06T03:37:29.419152+00:00",
+  "generated_at": "2026-12-06T20:53:19.696374+00:00",
   "source": "Baltimore Sun",
   "source_url": "https://www.baltimoresun.com/sports/orioles/"
 }
