@@ -104,9 +104,13 @@ struct NBALabLegacyRoot: View {
                     Button {
                         if sport != item.rawValue { page = "today"; sport = item.rawValue }
                     } label: {
-                        HStack(spacing: 7) {
-                            LabSportIcon(sport: item, selected: activeSport == item)
-                                .frame(width: 24, height: 24)
+                        HStack(spacing: 8) {
+                            Group {
+                                if item == .nhl { LabHockeyPuck() }
+                                else { Text(item.emoji).font(.system(size: 22)) }
+                            }
+                            .frame(width: 26, height: 26)
+                            .accessibilityHidden(true)
                             Text(item.rawValue).font(.system(size: 12, weight: .bold))
                                 .foregroundStyle(activeSport == item ? HubBallTheme.textPrimary : HubBallTheme.textSecondary)
                         }
