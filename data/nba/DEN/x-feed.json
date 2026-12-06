@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-05T13:10:02.136598+00:00",
+  "generated_at": "2026-12-05T21:35:02.068246+00:00",
   "source": "X",
   "source_kind": "syndication-lab",
   "source_url": "https://x.com/i/lists/2119450628728438883",
   "team_id": "7",
   "sport": "nba",
-  "likes_as_of": "2026-12-05T13:10:02.136598+00:00",
+  "likes_as_of": "2026-12-05T21:35:02.068246+00:00",
   "recent": [
     {
       "id": "2128944173541937191",
       "text": "“This is it,” Julian Strawther told @DenverPost. “Like, I’m playing for my NBA career.” Nuggets passed on an extension with Strawther. But they need him to be a big part of their struggling bench right now: https://t.co/0HNP0N7pIN",
       "url": "https://x.com/BennettDurando/status/2128944173541937191",
       "published": "2026-12-04T20:06:59+00:00",
-      "likes": 104,
+      "likes": 112,
       "author": "Bennett Durando",
       "handle": "BennettDurando",
       "avatar": "https://pbs.twimg.com/profile_images/1795154218078072832/-zCYtqw4_normal.jpg",
@@ -258,50 +258,7 @@
       "quoted_text": "",
       "quoted_author": "",
       "quoted_handle": ""
-    },
-    {
-      "id": "2127580521899139544",
-      "text": "Cam Whitmore minutes here after Denver played a nine-man rotation in the first half.",
-      "url": "https://x.com/BennettDurando/status/2127580521899139544",
-      "published": "2026-12-01T01:48:19+00:00",
-      "likes": 3,
-      "author": "Bennett Durando",
-      "handle": "BennettDurando",
-      "avatar": "https://pbs.twimg.com/profile_images/1795154218078072832/-zCYtqw4_normal.jpg",
-      "media": "",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
-    },
-    {
-      "id": "2127566229397184559",
-      "text": "Every shot that Trevon Brazile contests, I think its not going in.",
-      "url": "https://x.com/BennettDurando/status/2127566229397184559",
-      "published": "2026-12-01T00:51:32+00:00",
-      "likes": 89,
-      "author": "Bennett Durando",
-      "handle": "BennettDurando",
-      "avatar": "https://pbs.twimg.com/profile_images/1795154218078072832/-zCYtqw4_normal.jpg",
-      "media": "",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
     }
   ],
-  "popular": [
-    {
-      "id": "2128944173541937191",
-      "text": "“This is it,” Julian Strawther told @DenverPost. “Like, I’m playing for my NBA career.” Nuggets passed on an extension with Strawther. But they need him to be a big part of their struggling bench right now: https://t.co/0HNP0N7pIN",
-      "url": "https://x.com/BennettDurando/status/2128944173541937191",
-      "published": "2026-12-04T20:06:59+00:00",
-      "likes": 104,
-      "author": "Bennett Durando",
-      "handle": "BennettDurando",
-      "avatar": "https://pbs.twimg.com/profile_images/1795154218078072832/-zCYtqw4_normal.jpg",
-      "media": "",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
-    }
-  ]
+  "popular": []
 }
