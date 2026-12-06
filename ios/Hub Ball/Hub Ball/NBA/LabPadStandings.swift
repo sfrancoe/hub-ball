@@ -320,7 +320,10 @@ struct LabPadStandingTable: View {
                         } else {
                             HStack(spacing: 8) {
                                 teamName(row, rank: division ? index + 1 : row.rank).frame(maxWidth: .infinity, alignment: .leading)
-                                Text(session.sport.record(row)).frame(width: recordWidth)
+                                Text(session.sport.record(row))
+                                    .lineLimit(1)
+                                    .minimumScaleFactor(0.85)
+                                    .frame(width: recordWidth)
                                 Text(metric(row)).foregroundStyle(palette.secondary).frame(width: metricWidth)
                                 Text(row.streak).foregroundStyle(row.streak.hasPrefix("W") ? palette.accent : palette.secondary).frame(width: streakWidth)
                             }.font(.subheadline.monospacedDigit())
@@ -335,7 +338,7 @@ struct LabPadStandingTable: View {
             }
         }
     }
-    private var recordWidth: CGFloat { narrowDivision ? 60 : 80 }
+    private var recordWidth: CGFloat { narrowDivision ? (session.sport == .nhl ? 74 : 60) : 82 }
     private var metricWidth: CGFloat { narrowDivision ? 42 : 50 }
     private var streakWidth: CGFloat { narrowDivision ? 32 : 44 }
 

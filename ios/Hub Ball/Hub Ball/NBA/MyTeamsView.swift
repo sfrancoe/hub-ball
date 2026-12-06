@@ -22,8 +22,7 @@ struct MyTeamsView: View {
 
     var body: some View {
         GeometryReader { geo in
-            let expanded = HubBallAdaptiveLayout.usesExpandedWorkspace(size: geo.size)
-            let columnsCount = expanded ? (geo.size.width >= 1060 ? 3 : (geo.size.width >= 580 ? 2 : 1)) : 1
+            let columnsCount = geo.size.width >= 1060 ? 3 : (geo.size.width >= 580 ? 2 : 1)
             let columns = Array(repeating: GridItem(.flexible(), spacing: HubBallTheme.gridSpacing, alignment: .top), count: columnsCount)
 
             ScrollView {
@@ -46,7 +45,7 @@ struct MyTeamsView: View {
                             .padding(.top, 2)
                     }
                 }
-                .padding(.horizontal, expanded ? 24 : 14)
+                .padding(.horizontal, columnsCount > 1 ? 24 : 14)
                 .padding(.vertical, 14)
                 .frame(maxWidth: 1380)
                 .frame(maxWidth: .infinity)
