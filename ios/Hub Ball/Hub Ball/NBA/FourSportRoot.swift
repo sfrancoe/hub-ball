@@ -8,8 +8,8 @@ struct FourSportRoot: View {
             if Bundle.main.bundleIdentifier != "com.sfrancoe.HubBall" {
                 ContentUnavailableView("Statistics unavailable", systemImage: "sportscourt")
             } else if !completedOnboarding {
-                FourSportWelcome { team in
-                    FourSportPreferences.choose(team, defaults: .standard)
+                FourSportWelcome { teams in
+                    FourSportPreferences.chooseMany(teams, defaults: .standard)
                     completedOnboarding = true
                 }
             } else if HubStatsConfiguration.enabled, HubStatsConfiguration.origin != nil {
@@ -19,60 +19,184 @@ struct FourSportRoot: View {
                     description: Text("Sports updates are temporarily unavailable. Please try again later."))
             }
         }
-        .background(AppColor.night).foregroundStyle(AppColor.bone)
+        .background(HubBallTheme.canvasBackground).foregroundStyle(HubBallTheme.textPrimary)
         .preferredColorScheme(.dark)
     }
 }
 
 private struct FourSportWelcome: View {
-    let choose: (NBATeam) -> Void
+    let choose: ([NBATeam]) -> Void
     @State private var sport = LabSport.mlb
-    @State private var selected: NBATeam?
+    @State private var selectedTeams: [NBATeam] = []
+    @State private var search = ""
     @Environment(\.dynamicTypeSize) private var typeSize
+
+    private var ambientTeam: NBATeam {
+        selectedTeams.last ?? sport.defaultTeam
+    }
+
+    private var filteredTeams: [NBATeam] {
+        let all = sport.teams.sorted { $0.fullName < $1.fullName }
+        let query = search.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !query.isEmpty else { return all }
+        return all.filter {
+            $0.fullName.localizedCaseInsensitiveContains(query)
+                || $0.abbreviation.localizedCaseInsensitiveContains(query)
+        }
+    }
+
+    private func isSelected(_ team: NBATeam) -> Bool {
+        selectedTeams.contains { $0.sport == team.sport && $0.id == team.id }
+    }
+
+    private func toggle(_ team: NBATeam) {
+        if let idx = selectedTeams.firstIndex(where: { $0.sport == team.sport && $0.id == team.id }) {
+            selectedTeams.remove(at: idx)
+        } else {
+            selectedTeams.append(team)
+        }
+    }
 
     private var sportPicker: some View {
         Picker("Sport", selection: $sport) {
-            ForEach(LabSport.allCases, id: \.self) { item in Text(item.rawValue).tag(item) }
+            ForEach(LabSport.leagueBarOrder, id: \.self) { item in
+                Text(item.rawValue).tag(item)
+            }
         }
     }
 
     var body: some View {
-        List {
-            Section {
-            VStack(spacing: 8) {
-                Text("Hub Ball").font(.largeTitle.bold())
-                Text("Choose your team").font(.title2.bold())
-                Text("Start with a favorite. You can switch teams and sports anytime.")
-                    .font(.body).multilineTextAlignment(.center)
-                    .foregroundStyle(AppColor.boneMuted)
-            }.frame(maxWidth: .infinity).padding(.vertical, 12)
-            Group {
-                if typeSize.isAccessibilitySize {
-                    sportPicker.pickerStyle(.menu)
-                } else { sportPicker.pickerStyle(.segmented) }
-            }.frame(minHeight: 44).accessibilityIdentifier("hub.onboarding.sport")
+        GeometryReader { window in
+            ZStack {
+                TeamAmbientBackground(team: ambientTeam, viewport: window.size)
+                List {
+                    Section {
+                        VStack(spacing: 8) {
+                            HStack(spacing: 6) {
+                                Text("HUB")
+                                Text("BALL").foregroundStyle(HubBallTheme.accentBlue)
+                            }
+                            .font(.custom("BarlowCondensed-SemiBold", size: 42, relativeTo: .largeTitle))
+                            .accessibilityElement(children: .ignore)
+                            .accessibilityLabel("Hub Ball")
+
+                            Text("Pick your favorite teams")
+                                .font(.title3.bold())
+                                .foregroundStyle(HubBallTheme.textPrimary)
+
+                            Text("Choose teams across MLB, NHL, NBA and NFL. You can add or switch anytime.")
+                                .font(.subheadline)
+                                .multilineTextAlignment(.center)
+                                .foregroundStyle(HubBallTheme.textSecondary)
+                        }
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 10)
+                        .listRowBackground(Color.clear)
+
+                        Group {
+                            if typeSize.isAccessibilitySize {
+                                sportPicker.pickerStyle(.menu)
+                            } else {
+                                sportPicker.pickerStyle(.segmented)
+                            }
+                        }
+                        .frame(minHeight: 44)
+                        .accessibilityIdentifier("hub.onboarding.sport")
+                        .listRowBackground(Color.clear)
+
+                        HStack(spacing: 8) {
+                            Image(systemName: "magnifyingglass")
+                                .foregroundStyle(HubBallTheme.textTertiary)
+                            TextField("Search \(sport.rawValue) teams", text: $search)
+                                .textInputAutocapitalization(.never)
+                                .autocorrectionDisabled()
+                            if !search.isEmpty {
+                                Button { search = "" } label: {
+                                    Image(systemName: "xmark.circle.fill")
+                                        .foregroundStyle(HubBallTheme.textTertiary)
+                                }.buttonStyle(.plain)
+                            }
+                        }
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 9)
+                        .background(HubBallTheme.elevatedSurface, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                        .listRowBackground(Color.clear)
+                    }
+
+                    Section {
+                        ForEach(filteredTeams) { team in
+                            let picked = isSelected(team)
+                            Button { toggle(team) } label: {
+                                HStack(spacing: 12) {
+                                    LabTeamLogo(teamID: team.id, size: 38, sport: sport)
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        Text(team.fullName)
+                                            .font(.body.weight(picked ? .semibold : .regular))
+                                            .foregroundStyle(HubBallTheme.textPrimary)
+                                        Text((team.division ?? "").isEmpty ? team.conference : (team.division ?? ""))
+                                            .font(.caption)
+                                            .foregroundStyle(HubBallTheme.textTertiary)
+                                    }
+                                    Spacer()
+                                    Image(systemName: picked ? "checkmark.circle.fill" : "circle")
+                                        .font(.title3)
+                                        .foregroundStyle(picked ? HubBallTheme.accentBlue : HubBallTheme.textTertiary)
+                                }
+                                .frame(minHeight: 44)
+                                .contentShape(Rectangle())
+                            }
+                            .buttonStyle(.plain)
+                            .listRowBackground(picked ? HubBallTheme.activeRowHighlight : HubBallTheme.cardTint)
+                            .accessibilityIdentifier("hub.onboarding.team.\(sport.key).\(team.id)")
+                            .accessibilityAddTraits(picked ? .isSelected : [])
+                        }
+                    }
+                }
+                .scrollContentBackground(.hidden)
+                .safeAreaInset(edge: .bottom) {
+                    VStack(spacing: 10) {
+                        if !selectedTeams.isEmpty {
+                            ScrollView(.horizontal, showsIndicators: false) {
+                                HStack(spacing: 8) {
+                                    ForEach(selectedTeams, id: \.logoAssetName) { team in
+                                        HStack(spacing: 5) {
+                                            LabTeamLogo(teamID: team.id, size: 20, sport: team.sport)
+                                            Text(team.abbreviation)
+                                                .font(.caption.bold())
+                                                .foregroundStyle(HubBallTheme.textPrimary)
+                                        }
+                                        .padding(.horizontal, 9)
+                                        .padding(.vertical, 5)
+                                        .background(HubBallTheme.elevatedSurface, in: Capsule())
+                                    }
+                                }
+                                .padding(.horizontal, 16)
+                            }
+                        }
+
+                        Button {
+                            if !selectedTeams.isEmpty { choose(selectedTeams) }
+                        } label: {
+                            Text(selectedTeams.count > 1 ? "Continue with \(selectedTeams.count) teams" : "Continue")
+                                .font(.headline)
+                                .frame(maxWidth: .infinity, minHeight: 46)
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .disabled(selectedTeams.isEmpty)
+                        .accessibilityIdentifier("hub.onboarding.continue")
+                        .padding(.horizontal, 16)
+                    }
+                    .padding(.top, 10)
+                    .padding(.bottom, 12)
+                    .background(.ultraThinMaterial)
+                    .overlay(alignment: .top) {
+                        Rectangle().fill(HubBallTheme.cardBorder).frame(height: 1)
+                    }
+                }
             }
-            ForEach(sport.teams.sorted { $0.fullName < $1.fullName }) { team in
-                Button { selected = team } label: {
-                    HStack(spacing: 12) {
-                        LabTeamLogo(teamID: team.id, sport: sport)
-                        Text(team.fullName).foregroundStyle(AppColor.bone)
-                        Spacer()
-                        if selected?.id == team.id { Image(systemName: "checkmark.circle.fill") }
-                    }.frame(minHeight: 44).contentShape(Rectangle())
-                }.buttonStyle(.plain)
-                    .accessibilityIdentifier("hub.onboarding.team.\(sport.key).\(team.id)")
-                    .accessibilityAddTraits(selected?.id == team.id ? .isSelected : [])
-            }
-        }.scrollContentBackground(.hidden)
-        .safeAreaInset(edge: .bottom) {
-            Button("Continue") { if let selected { choose(selected) } }
-                .font(.headline).frame(maxWidth: .infinity, minHeight: 44)
-                .buttonStyle(.borderedProminent).disabled(selected == nil)
-                .accessibilityIdentifier("hub.onboarding.continue")
-                .padding().background(AppColor.night)
+            .coordinateSpace(name: "hubPadWindow")
         }
-        .onChange(of: sport) { _, _ in selected = nil }
-        .tint(AppColor.amber)
+        .onChange(of: sport) { _, _ in search = "" }
+        .tint(HubBallTheme.accentBlue)
     }
 }

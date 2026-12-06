@@ -39,11 +39,20 @@ enum TeamFavoritesStorage {
     }
 
     static func choose(_ team: NBATeam, defaults: UserDefaults) {
-        guard team.sport.teams.contains(where: { $0.id == team.id }) else { return }
-        defaults.set(team.id, forKey: "lab.\(team.sport.key).team")
-        defaults.set(team.sport.rawValue, forKey: "lab.sport")
-        if let hubID = team.hubTeamID { defaults.set(hubID, forKey: HubPreferences.selectedTeamKey) }
-        addFavorite(team, defaults: defaults)
+        chooseMany([team], defaults: defaults)
+    }
+
+    static func chooseMany(_ teams: [NBATeam], defaults: UserDefaults) {
+        let valid = teams.filter { team in team.sport.teams.contains(where: { $0.id == team.id }) }
+        guard let primary = valid.first else { return }
+        for team in valid.reversed() {
+            defaults.set(team.id, forKey: "lab.\(team.sport.key).team")
+            if let hubID = team.hubTeamID { defaults.set(hubID, forKey: HubPreferences.selectedTeamKey) }
+        }
+        for team in valid { addFavorite(team, defaults: defaults) }
+        defaults.set(primary.id, forKey: "lab.\(primary.sport.key).team")
+        defaults.set(primary.sport.rawValue, forKey: "lab.sport")
+        if let hubID = primary.hubTeamID { defaults.set(hubID, forKey: HubPreferences.selectedTeamKey) }
         defaults.set(true, forKey: onboardingKey)
         defaults.set(1, forKey: migrationKey)
     }

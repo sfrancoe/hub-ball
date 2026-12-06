@@ -103,4 +103,22 @@ struct FourSportUpgradeTests {
             #expect(defaults.bool(forKey: FourSportPreferences.onboardingKey))
         }
     }
+
+    @Test func multiTeamOnboardingSavesAllFavoritesAndActivatesFirstPick() throws {
+        try withDefaults { defaults in
+            let celtics = try #require(LabSport.nba.team("2"))
+            let patriots = try #require(LabSport.nfl.team("17"))
+            let bruins = try #require(LabSport.nhl.team("1"))
+            FourSportPreferences.chooseMany([celtics, patriots, bruins], defaults: defaults)
+            #expect(defaults.string(forKey: "lab.sport") == "NBA")
+            #expect(defaults.string(forKey: "lab.nba.team") == "2")
+            #expect(defaults.string(forKey: "lab.nfl.team") == "17")
+            #expect(defaults.string(forKey: "lab.nhl.team") == "1")
+            let stored = try #require(defaults.string(forKey: "lab.favoriteTeams"))
+            #expect(LabFavorites.contains(celtics, stored: stored))
+            #expect(LabFavorites.contains(patriots, stored: stored))
+            #expect(LabFavorites.contains(bruins, stored: stored))
+            #expect(defaults.bool(forKey: FourSportPreferences.onboardingKey))
+        }
+    }
 }

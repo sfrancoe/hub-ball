@@ -161,12 +161,8 @@ struct LabPadWorkspace: View {
                     sport = league.rawValue
                 } label: {
                     layout {
-                        Group {
-                            if league == .nhl { LabHockeyPuck() }
-                            else { Text(league.emoji).font(.system(size: 32)) }
-                        }
-                        .frame(width: 38, height: 38)
-                        .accessibilityHidden(true)
+                        LabSportIcon(sport: league, selected: selected)
+                            .frame(width: 34, height: 34)
 
                         Text(league.rawValue)
                             .font(.subheadline.bold())

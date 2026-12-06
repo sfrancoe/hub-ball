@@ -92,7 +92,9 @@ struct NBALabLegacyRoot: View {
             if value != .inactive { updateSchedulers() }
             if value == .background { Task { await BDLProvider.shared.cancelPending(); await BDLNFLProvider.shared.cancelPending(); await BDLMLBProvider.shared.cancelPending(); await BDLNHLProvider.shared.cancelPending() } }
         }
-        .sheet(isPresented: $showingNBASettings) { NBAPageOrderSettings(teamID: activeTeamID, sport: activeSport) }
+        .sheet(isPresented: $showingNBASettings) {
+            NBAPageOrderSettings(teamID: activeTeamID, sport: activeSport, selectFavorite: selectFavorite)
+        }
     }
 
     private var phoneContent: some View {
@@ -102,14 +104,11 @@ struct NBALabLegacyRoot: View {
                     Button {
                         if sport != item.rawValue { page = "today"; sport = item.rawValue }
                     } label: {
-                        HStack(spacing: 8) {
-                            Group {
-                                if item == .nhl { LabHockeyPuck() }
-                                else { Text(item.emoji).font(.system(size: 22)) }
-                            }
-                            .frame(width: 26, height: 26)
-                            .accessibilityHidden(true)
+                        HStack(spacing: 7) {
+                            LabSportIcon(sport: item, selected: activeSport == item)
+                                .frame(width: 24, height: 24)
                             Text(item.rawValue).font(.system(size: 12, weight: .bold))
+                                .foregroundStyle(activeSport == item ? HubBallTheme.textPrimary : HubBallTheme.textSecondary)
                         }
                         .frame(maxWidth: .infinity, minHeight: 44)
                         .contentShape(Rectangle())
@@ -173,7 +172,7 @@ struct LabFooter<Settings: View>: View {
     var body: some View {
         HStack(spacing: 4) {
             Text("HUB")
-            Text("BALL").foregroundStyle(AppColor.amber)
+            Text("BALL").foregroundStyle(HubBallTheme.accentBlue)
         }
         .font(.custom("BarlowCondensed-SemiBold", size: 25, relativeTo: .title2))
         .dynamicTypeSize(...DynamicTypeSize.large)
@@ -200,36 +199,26 @@ struct LabSettingsIcon: View {
 }
 
 struct NBALabAboutView: View {
-    private var version: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "" }
+    private var version: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "2.0" }
+    private var build: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "" }
     var body: some View {
         List {
-            #if HUB_FOUR_SPORTS
-            Section("Hub Ball · \(version)") {
+            Section("Hub Ball · \(version)\(build.isEmpty ? "" : " (\(build))")") {
                 Text("Four sports. One daily ritual.").font(.title2.bold())
-                Text("Follow your teams across MLB, NBA, NFL and NHL.")
+                Text("Follow your teams across MLB, NBA, NFL and NHL — fast, focused, and free of ads or betting clutter.")
             }
-            #else
-            Section("Hub Ball Lab · 0.1") {
-                Text("Four sports. One daily ritual.").font(.title2.bold())
-                Text("A separate private prototype. Your original Hub Ball app and preferences stay separate.")
+            Section("Data & Sources") {
+                Text("MLB, NBA, NFL and NHL statistics are delivered by Hub Ball via BALLDONTLIE. Updates can be delayed; saved data retains its observed timestamp when offline.")
+                Link("BALLDONTLIE", destination: URL(string: "https://www.balldontlie.io/")!)
             }
-            #endif
-            Section("Data") {
-                Text("MLB, NBA, NFL and NHL statistics: BALLDONTLIE. News and X use separate sources. Updates can be delayed; saved data retains its observed date when a refresh fails.")
-                if HubStatsConfiguration.enabled {
-                    Text("Statistics are delivered by Hub Ball. No API key is needed.")
-                } else {
-                    Text("All four sports share request pacing and a securely stored API key. Subscription access and limits depend on your BALLDONTLIE plan.")
-                }
-                Link("BALLDONTLIE source", destination: URL(string: "https://www.balldontlie.io/")!)
+            Section("Legal & Disclaimer") {
+                Text("Hub Ball is an independent, unofficial sports companion. It is not affiliated with, endorsed by, or sponsored by MLB, NBA, NFL, NHL, or any member club.")
+                    .font(.footnote)
+                    .foregroundStyle(HubBallTheme.textSecondary)
+                Link("Privacy Policy", destination: URL(string: "https://hubball.app/privacy/")!)
             }
-            Section("X") { Text("Published team snapshots retain original text, timestamps and observed like counts. Search links open X directly. The app does not make paid X or xAI calls.") }
         }
-        #if HUB_FOUR_SPORTS
         .navigationTitle("About Hub Ball")
-        #else
-        .navigationTitle("About the lab")
-        #endif
         .navigationBarTitleDisplayMode(.inline)
     }
 }
@@ -289,8 +278,6 @@ struct LabTeamLogo: View {
                     .renderingMode(.original)
                     .resizable()
                     .scaledToFit()
-                    // The former monogram filled its frame. Allow for the logo asset's transparent inset.
-                    .scaleEffect(1.15)
             } else {
                 Text(sport.rawValue)
                     .font(.system(size: size * 0.27, weight: .black, design: .rounded))
@@ -343,51 +330,90 @@ nonisolated enum NBAPage: String, CaseIterable, Identifiable {
 struct NBAPageOrderSettings: View {
     let sport: LabSport
     @Binding var teamID: String
-    @AppStorage(NBAPage.preferenceKey) private var storedOrder = NBAPage.defaultOrder
+    var selectFavorite: ((NBATeam) -> Void)? = nil
+    @AppStorage("lab.favoriteTeams") private var favorites = ""
     @Environment(\.dismiss) private var dismiss
     @State private var showingAbout = false
     @State private var showingTeams = false
-    init(teamID: Binding<String>, sport: LabSport = .nba) {
+    init(teamID: Binding<String>, sport: LabSport = .nba, selectFavorite: ((NBATeam) -> Void)? = nil) {
         self._teamID = teamID
         self.sport = sport
-        self._storedOrder = AppStorage(wrappedValue: NBAPage.defaultOrder, "lab.\(sport.key).pageOrder")
+        self.selectFavorite = selectFavorite
     }
-    private var pages: [NBAPage] { NBAPage.ordered(from: storedOrder, sport: sport) }
+
+    private var favoriteTeams: [NBATeam] {
+        LabSport.leagueBarOrder.flatMap { league in
+            league.teams
+                .filter { LabFavorites.contains($0, stored: favorites) }
+                .sorted { $0.fullName < $1.fullName }
+        }
+    }
 
     var body: some View {
         NavigationStack {
             List {
-                #if HUB_NBA_PROTOTYPE || HUB_FOUR_SPORTS
-                if LabSport.allCases.contains(sport) { BDLSettingsView(sport: sport) }
-                #endif
-                Section {
+                Section("Current Team") {
                     Button { showingTeams = true } label: {
-                        HStack {
-                            Text("Switch team")
+                        HStack(spacing: 12) {
+                            LabTeamLogo(teamID: teamID, size: 32, sport: sport)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Switch \(sport.rawValue) team")
+                                    .foregroundStyle(HubBallTheme.textPrimary)
+                                Text(sport.team(teamID)?.fullName ?? sport.rawValue)
+                                    .font(.caption)
+                                    .foregroundStyle(HubBallTheme.textSecondary)
+                            }
                             Spacer()
-                            Text(sport.team(teamID)?.fullName ?? sport.rawValue)
-                                .foregroundStyle(AppColor.boneMuted)
+                            Image(systemName: "chevron.right")
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(HubBallTheme.textTertiary)
                         }
                     }.accessibilityIdentifier("\(sport.key).settingsTeam")
                 }
-                Section {
-                    ForEach(pages) { page in
-                        Label(page.title, systemImage: page.icon)
+
+                if !favoriteTeams.isEmpty {
+                    Section("My Favorite Teams") {
+                        ForEach(favoriteTeams, id: \.logoAssetName) { fav in
+                            HStack(spacing: 12) {
+                                Button {
+                                    selectFavorite?(fav)
+                                    dismiss()
+                                } label: {
+                                    HStack(spacing: 10) {
+                                        LabTeamLogo(teamID: fav.id, size: 28, sport: fav.sport)
+                                        VStack(alignment: .leading, spacing: 1) {
+                                            Text(fav.fullName)
+                                                .foregroundStyle(HubBallTheme.textPrimary)
+                                            Text(fav.sport.rawValue)
+                                                .font(.caption2.weight(.semibold))
+                                                .foregroundStyle(HubBallTheme.textTertiary)
+                                        }
+                                        Spacer()
+                                    }
+                                    .contentShape(Rectangle())
+                                }
+                                .buttonStyle(.plain)
+                                LabFavoriteButton(team: fav)
+                            }
+                        }
                     }
-                } header: { Text("Pages") }
-                Section {
+                }
+
+                Section("Hub Ball") {
                     Button { showingAbout = true } label: {
-                        #if HUB_FOUR_SPORTS
                         Label("About Hub Ball", systemImage: "info.circle")
-                        #else
-                        Label("About the lab", systemImage: "info.circle")
-                        #endif
                     }.accessibilityIdentifier("lab.about")
+                    Link(destination: URL(string: "https://hubball.app/privacy/")!) {
+                        Label("Privacy Policy", systemImage: "hand.raised")
+                    }
+                    Link(destination: URL(string: "https://hubball.app/support/")!) {
+                        Label("Support & Feedback", systemImage: "envelope")
+                    }
                 }
             }
-            .navigationTitle("\(sport.rawValue) Settings")
+            .navigationTitle("Settings")
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
-        }.tint(AppColor.amber)
+        }.tint(HubBallTheme.accentBlue)
             .sheet(isPresented: $showingTeams) { NBATeamPicker(sport: sport, selected: $teamID) }
             .sheet(isPresented: $showingAbout) {
                 NavigationStack {
@@ -397,11 +423,9 @@ struct NBAPageOrderSettings: View {
                                 Button("Done") { showingAbout = false }
                             }
                         }
-                }.tint(AppColor.amber)
+                }.tint(HubBallTheme.accentBlue)
             }
     }
-
-
 }
 
 struct LabTopFiveFrameKey: PreferenceKey {
@@ -544,8 +568,8 @@ struct NBAHomeShell: View {
                 case .today: Image(systemName: "house.fill").font(.system(size: 24))
                 case .games: Image(systemName: "calendar").font(.system(size: 24, weight: .semibold))
                 case .social:
-                    Image("Lab-X").renderingMode(.original).resizable().scaledToFit()
-                        .frame(width: 26, height: 26)
+                    Image(systemName: selected ? "bubble.left.and.bubble.right.fill" : "bubble.left.and.bubble.right")
+                        .font(.system(size: 21, weight: .semibold))
                 default: Text(inGrid && item == .standings ? "Stand." : item.title)
                     .lineLimit(1).minimumScaleFactor(inGrid ? 0.75 : 1)
                 }
