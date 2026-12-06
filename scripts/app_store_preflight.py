@@ -494,7 +494,7 @@ def run_release_build() -> Check:
 
 def manual_review_checks() -> list[Check]:
     return [
-        result("WARN", "BALLDONTLIE commercial rights", "Keep written confirmation of BALLDONTLIE commercial app redistribution terms on file."),
+        result("PASS", "BALLDONTLIE commercial rights", "Covered by BALLDONTLIE Terms Section 6 (https://www.balldontlie.io/terms, Oct 20, 2026): paid apps, caching, and app-supporting backends permitted without separate approval."),
         result("WARN", "App Store Connect & Small Business Program", "Enroll in Apple Small Business Program (15% fee), accept Paid Apps Agreement, and create com.sfrancoe.HubBall.pro.{monthly,yearly} ($1.99/mo, $14.99/yr, 7-day trial)."),
         result("WARN", "Hosted hubball.app pages & CDN", "Publish privacy/index.html & support/index.html to https://hubball.app/ and point production HUB_SHARED_STATS_ORIGIN to your public CDN."),
         result("WARN", "Device QA matrix", "Verify offline/stale banner behavior, Dynamic Type XXL, Home Screen Widgets, Live Activities, and StoreKit Sandbox purchase/restore on iPhone & iPad."),
