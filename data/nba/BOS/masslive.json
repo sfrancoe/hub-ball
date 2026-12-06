@@ -3,6 +3,13 @@
     "articles": [
       {
         "category": "Boston Celtics",
+        "description": "Jordan Walsh matched his season-high with 17 points in Saturday's win over the Pistons.",
+        "published": "2026-12-06T03:11:56+00:00",
+        "title": "Jordan Walsh is Celtics ‘Name to Know’ Player of the Game in win over Pistons",
+        "url": "https://www.masslive.com/celtics/2026/12/jordan-walsh-is-celtics-name-to-know-player-of-the-game-in-win-over-pistons.html"
+      },
+      {
+        "category": "Boston Celtics",
         "description": "The Celtics will rematch the Hawks in the semifinals of the NBA Cup for a chance to advance to the finals.",
         "published": "2026-12-06T03:10:06+00:00",
         "title": "4 takeaways as Celtics beat Pistons, advance to NBA Cup semifinals for 1st time",
@@ -105,16 +112,9 @@
         "published": "2026-12-03T02:56:41+00:00",
         "title": "Payton Pritchard is Celtics ‘Name to Know’ Player of the Game in win over Hornets",
         "url": "https://www.masslive.com/celtics/2026/12/payton-pritchard-is-celtics-name-to-know-player-of-the-game-in-win-over-hornets.html"
-      },
-      {
-        "category": "Boston Celtics",
-        "description": "The Celtics will be back at full strength for the first time in December for their game against the Hornets Wednesday night.",
-        "published": "2026-12-02T17:45:03+00:00",
-        "title": "Celtics injury report: Starter returns for Wednesday’s game vs. Hornets",
-        "url": "https://www.masslive.com/celtics/2026/12/celtics-injury-report-starter-returns-for-wednesdays-game-vs-hornets.html"
       }
     ],
-    "generated_at": "2026-12-06T03:15:09.958924+00:00",
+    "generated_at": "2026-12-06T03:25:14.440621+00:00",
     "source": "MassLive",
     "source_url": "https://www.masslive.com/celtics/"
   },
