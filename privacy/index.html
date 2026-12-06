@@ -3,82 +3,127 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Privacy Policy | Hub Ball</title>
-<meta name="description" content="Privacy policy for Hub Ball, a multi-team baseball companion.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14'>&#9918;</text></svg>">
-<link rel="stylesheet" href="../src/legal.css?v=20260902">
+<title>Privacy Policy — Hub Ball</title>
+<meta name="description" content="Privacy Policy for Hub Ball, an independent four-sport companion for MLB, NBA, NFL, and NHL on iPhone and iPad.">
+<style>
+  :root {
+    --bg: #0b0d12;
+    --surface: #141821;
+    --border: rgba(255, 255, 255, 0.11);
+    --text: #f3f6fb;
+    --muted: #a1acbf;
+    --accent: #3b9eff;
+    --win: #4ade80;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(circle at 12% 0%, rgba(59,158,255,0.16), transparent 40%), var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  header, main, footer { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 28px; padding-bottom: 20px; border-bottom: 1px solid var(--border);
+  }
+  .brand { font-weight: 800; letter-spacing: 0.04em; font-size: 1.25rem; text-decoration: none; color: var(--text); }
+  .brand span { color: var(--accent); }
+  nav a { color: var(--muted); text-decoration: none; margin-left: 18px; font-size: 0.92rem; font-weight: 600; }
+  nav a:hover { color: var(--text); }
+  main { padding-top: 34px; padding-bottom: 56px; }
+  .eyebrow { color: var(--accent); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; margin: 0 0 8px; }
+  h1 { font-size: 2.1rem; margin: 0 0 10px; line-height: 1.15; }
+  .effective { color: var(--muted); font-size: 0.9rem; margin: 0 0 28px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    padding: 18px 20px; margin: 0 0 28px;
+  }
+  .card h2 { margin-top: 0; font-size: 1.05rem; color: var(--win); }
+  .card ul { margin: 8px 0 0; padding-left: 20px; }
+  section { margin-bottom: 26px; }
+  h2 { font-size: 1.22rem; margin: 0 0 8px; }
+  p { margin: 0 0 12px; color: #d6dde9; }
+  a { color: var(--accent); }
+  aside {
+    background: rgba(255,255,255,0.04); border-left: 3px solid var(--accent);
+    padding: 14px 16px; border-radius: 8px; color: var(--muted); font-size: 0.92rem; margin-top: 30px;
+  }
+  footer {
+    border-top: 1px solid var(--border); padding-top: 20px; padding-bottom: 36px;
+    display: flex; justify-content: space-between; color: var(--muted); font-size: 0.88rem;
+  }
+</style>
 </head>
 <body>
-<header class="legal-header">
-  <a class="brand" href="../recent-game/" aria-label="Return to Hub Ball">
-    <span class="brand-mark" aria-hidden="true">&#9918;</span>
-    <span>Hub Ball</span>
-  </a>
-  <span class="unofficial">Independent fan app</span>
+<header>
+  <a class="brand" href="https://hubball.app/">HUB <span>BALL</span></a>
+  <nav>
+    <a href="/privacy/">Privacy</a>
+    <a href="/support/">Support</a>
+  </nav>
 </header>
 
-<main class="legal-page">
-  <header class="legal-intro">
-    <p class="eyebrow">Your privacy, in plain language</p>
-    <h1>Privacy Policy</h1>
-    <p class="lede"><strong>Hub Ball</strong> is designed to help fans follow multiple baseball teams without creating an account or being tracked.</p>
-    <p class="effective">Effective September 6, 2026</p>
-  </header>
+<main>
+  <p class="eyebrow">Your privacy, in plain language</p>
+  <h1>Privacy Policy</h1>
+  <p class="effective">Effective December 6, 2026</p>
 
-  <section class="summary" aria-labelledby="summary-heading">
-    <h2 id="summary-heading">The short version</h2>
+  <section class="card" aria-labelledby="short-version">
+    <h2 id="short-version">The short version</h2>
     <ul>
-      <li>No account is required.</li>
-      <li>We do not sell personal information.</li>
-      <li>We do not use advertising or cross-app tracking.</li>
-      <li>We do not include third-party analytics.</li>
+      <li>No account or login is required.</li>
+      <li>We do not sell or share personal information.</li>
+      <li>No advertising SDKs, sportsbook trackers, or cross-app tracking.</li>
+      <li>No third-party analytics SDKs.</li>
     </ul>
   </section>
 
   <section>
-    <h2>Information we collect</h2>
-    <p>We do not ask for or intentionally collect your name, email address, precise location, contacts, photos, microphone recordings, health information, financial information, or advertising identifier. The app does not provide user accounts, personalized advertising, or user-generated public profiles.</p>
+    <h2>1. Information We Collect</h2>
+    <p>Hub Ball does not ask for or collect your name, email address, phone number, precise location, contacts, photos, microphone audio, health data, or advertising identifier. You can use Hub Ball across MLB, NBA, NFL, and NHL without creating an account.</p>
   </section>
 
   <section>
-    <h2>Live data and network requests</h2>
-    <p>The app uses an internet connection to retrieve scores, schedules, standings, player statistics, news summaries, public social posts, and related images. These requests are made to Hub Ball services, the MLB Stats API, and—in some cases—the publishers or platforms that host linked images and content.</p>
-    <p>Like ordinary website traffic, those services may receive standard technical information needed to deliver a response, such as an IP address, request time, and basic network headers. We do not use that information to build advertising profiles or track you across apps and websites.</p>
+    <h2>2. Subscriptions &amp; Payments (Hub Ball Pro)</h2>
+    <p>Optional Hub Ball Pro auto-renewable subscriptions are processed entirely by Apple through StoreKit and your Apple Account. Hub Ball never receives your payment card, billing address, or Apple Account credentials. Apple provides only an on-device cryptographic entitlement verifying whether Hub Ball Pro is active. You can manage or cancel your subscription at any time in <strong>Settings &rarr; Apple Account &rarr; Subscriptions</strong>.</p>
   </section>
 
   <section>
-    <h2>External articles and social posts</h2>
-    <p>Newspaper headlines open publisher websites in an in-app Safari browser. Social posts and other links may open websites or apps operated by MLB, X, or other third parties. Those websites and apps are governed by their own privacy policies and terms. Hub Ball does not control how third parties handle information while you view their content, whether within Hub Ball or after leaving it.</p>
+    <h2>3. Live Data &amp; Network Requests</h2>
+    <p>To display live scores, schedules, standings, player statistics, NFL Fantasy leaders, headlines, and public social posts, Hub Ball connects over HTTPS to:</p>
+    <p><strong>Hub Ball Statistics Service</strong> (powered by BALLDONTLIE data), <strong>official team and public RSS feeds</strong> (for headlines), and <strong>Bluesky's public AppView API</strong> (for public team social feeds). As with ordinary internet traffic, servers receive standard network metadata such as your IP address and request timestamp to deliver responses. Hub Ball does not use server logs to identify you or build tracking profiles.</p>
   </section>
 
   <section>
-    <h2>Information stored on your device</h2>
-    <p>iOS may temporarily cache app content to improve speed and reliability. Any system-managed cache remains under the control of your device and can be removed by deleting the app. We do not use this cache to identify you.</p>
+    <h2>4. External Articles &amp; Social Links</h2>
+    <p>Tapping a headline opens the publisher's article in an in-app Safari view. Tapping a social post or "See more on X" opens Bluesky or X in Safari or the respective app. Those external services operate under their own privacy policies and terms.</p>
   </section>
 
   <section>
-    <h2>Children's privacy</h2>
-    <p>The app does not knowingly collect personal information from children. Because it has no accounts, advertising, or user-submitted content, it does not ask children to provide personal information.</p>
+    <h2>5. On-Device Storage, Widgets &amp; Live Activities</h2>
+    <p>Your favorite teams, league preferences, and cached score snapshots are stored locally on your device—including inside the app's private App Group container so Hub Ball Home Screen Widgets and Lock Screen Live Activities stay up to date. Deleting Hub Ball removes all locally stored preferences and caches.</p>
   </section>
 
   <section>
-    <h2>Changes to this policy</h2>
-    <p>If the app's data practices change, this page will be updated before the new practices take effect. The effective date above identifies the current version.</p>
+    <h2>6. Children's Privacy</h2>
+    <p>Hub Ball does not knowingly collect personal information from children. Because the app has no user accounts, no advertising, and no user-submitted content, it does not request personal data from users of any age.</p>
   </section>
 
   <section>
-    <h2>Questions and feedback</h2>
-    <p>During the beta, use <strong>Send Beta Feedback</strong> on the app's TestFlight page. TestFlight will route your message and optional screenshot directly to the developer.</p>
+    <h2>7. Changes &amp; Contact</h2>
+    <p>If our privacy practices change, we will update this page and its effective date before the change takes effect. Questions? Contact us at <a href="mailto:support@hubball.app">support@hubball.app</a> or visit our <a href="/support/">Support page</a>.</p>
   </section>
 
-  <aside class="disclaimer">
-    Hub Ball is an independent, unofficial fan app. It is not affiliated with or endorsed by Major League Baseball, any MLB club, or any publisher or social platform referenced in the app.
+  <aside>
+    Hub Ball is an independent, unofficial sports companion. It is not affiliated with, endorsed by, or sponsored by MLB, NBA, NFL, NHL, any member club, or any news publisher or social platform.
   </aside>
 </main>
 
-<footer class="legal-footer">
+<footer>
   <span>&copy; 2026 Hub Ball</span>
-  <a href="../recent-game/">Return to the site</a>
+  <a href="/support/">Support &amp; FAQ</a>
 </footer>
 </body>
 </html>

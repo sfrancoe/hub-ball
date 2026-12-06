@@ -96,23 +96,28 @@ import Testing
         let montreal = try #require(LabNewsConfiguration.all["nhl:10"])
         #expect(!montreal.matches("De plus en plus de Canadiens sautent des repas"))
         #expect(montreal.matches("Canadiens de Montréal: les dernières nouvelles du hockey"))
+        let athletics = try #require(LabNewsConfiguration.all["mlb:11"])
+        #expect(!athletics.matches("Sacramento State hires new athletic director for university athletics"))
+        #expect(!athletics.matches("UC Davis Athletics announces NCAA facility upgrade"))
+        #expect(athletics.matches("Athletics sign veteran pitcher ahead of MLB season opener in Sacramento"))
     }
-    @Test func generalFeedUsesCorrectLeagueAndTeamAndHonorsForcedRefresh() async throws {
+    @Test func generalFeedUsesPublicRSSWithoutESPNAndHonorsForcedRefresh() async throws {
         let config = URLSessionConfiguration.ephemeral; config.protocolClasses = [LabNewsProbe.self]
         let session = URLSession(configuration: config)
         defer { session.invalidateAndCancel() }
         let provider = LabPressProvider(api: APIClient(session: session))
         for sport in LabSport.allCases {
             let team = sport.defaultTeam
-            let fixture = """
-            {"articles":[{"id":"1","headline":"Original headline","description":"Original summary","published":"2026-11-11T12:00:00Z","categories":[{"teamId":"\(team.id)"}],"links":{"web":{"href":"https://www.espn.com/story/1"}}}]}
-            """
-            LabNewsProbe.reset(Data(fixture.utf8))
+            let headline = "\(team.fullName) prepare for big matchup"
+            let url = sport == .mlb ? "https://www.mlb.com/redsox/news/1"
+                : sport == .nfl ? "https://www.patriots.com/news/1"
+                : "https://news.google.com/rss/articles/story1"
+            let sourceTag = (sport == .nba || sport == .nhl) ? "<source url=\"https://www.cbssports.com\">CBS Sports</source>" : ""
+            LabNewsProbe.reset(rss(item(title: headline + (sourceTag.isEmpty ? "" : " - CBS Sports"), url: url, source: sourceTag)))
             let stories = try await provider.news(team: team, force: true)
-            #expect(stories.first?.summary == "Original summary")
+            #expect(stories.first?.headline == headline)
             let request = try #require(LabNewsProbe.requests.first)
-            #expect(request.url?.path.contains(sport.path) == true)
-            #expect(URLComponents(url: request.url!, resolvingAgainstBaseURL: false)?.queryItems?.contains(URLQueryItem(name: "team", value: team.id)) == true)
+            #expect(request.url?.host != "site.api.espn.com")
             #expect(request.cachePolicy == .reloadIgnoringLocalCacheData)
         }
     }

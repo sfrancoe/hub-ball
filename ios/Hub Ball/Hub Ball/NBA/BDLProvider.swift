@@ -265,8 +265,9 @@ actor BDLProvider: NBADataProvider {
         return result.0
     }
     func news(team: String, force: Bool) async throws -> [NBANewsItem] {
-        // News is explicitly independent of the statistical provider.
-        try await ESPNResearchProvider(sport: .nba).news(team: team, force: force)
+        // News is explicitly independent of the statistical provider and uses public RSS.
+        guard let resolved = LabSport.nba.team(team) else { throw BDLError.invalidResponse }
+        return try await LabPressProvider().nationalRSS(team: resolved, force: force)
     }
     func box(game: String, force: Bool) async throws -> NBABoxScore {
         guard game.hasPrefix("bdl-"), let id = Int(game.dropFirst(4)) else { throw BDLError.invalidResponse }

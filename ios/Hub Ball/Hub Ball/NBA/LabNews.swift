@@ -21,6 +21,18 @@ nonisolated struct LabNewsConfiguration: Codable, Sendable {
            !["hockey", "nhl", "lnh", "montreal", "canadien/", "canadiens/", "habs"].contains(where: text.contains) {
             return false
         }
+        // “Athletics” collides with college/high-school athletic departments. Require baseball context.
+        if teamName == "Athletics" {
+            let excluded = ["athletic director", "ncaa", "college", "university", "high school",
+                            "sac state", "sacramento state", "uc davis", "hornet", "aggies",
+                            "stanford", "cal bears", "pac-12", "big sky", "track and field"]
+            if excluded.contains(where: text.contains) { return false }
+            let baseballContext = ["mlb", "baseball", "oakland", "las vegas", "sutter health", "a's",
+                                   "kotsay", "pitcher", "inning", "homer", "home run", "spring training",
+                                   "ballpark", "trade", "free agent", "draft", "opener", "series",
+                                   "roster", "lineup", "bullpen", "/mlb/", "/athletics"]
+            if !baseballContext.contains(where: text.contains) { return false }
+        }
         return terms.contains { term in
             let term = term.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: Locale(identifier: "en_US_POSIX"))
             return text.range(of: "\\b" + NSRegularExpression.escapedPattern(for: term) + "\\b", options: .regularExpression) != nil
@@ -59,9 +71,45 @@ nonisolated struct LabPressProvider: Sendable {
             return []
         }
         #endif
-        let url = URL(string: "https://site.api.espn.com/apis/site/v2/sports/\(team.sport.path)/news?team=\(team.id)&limit=50")!
-        let data = try await api.data(.url(url), cachePolicy: force ? .reloadIgnoringLocalCacheData : .reloadRevalidatingCacheData)
-        return try NBAParse.news(NBAParse.json(data), team: team.id)
+        if team.sport == .mlb, let stories = try? await MLBNewsProvider(api: api).news(team: team.id, force: force), !stories.isEmpty {
+            return stories
+        }
+        if team.sport == .nfl, let stories = try? await NFLNewsProvider(api: api).news(team: team.id, force: force), !stories.isEmpty {
+            return stories
+        }
+        return try await nationalRSS(team: team, force: force)
+    }
+
+    static func nationalSearchURL(team: NBATeam) -> URL {
+        var url = URLComponents(string: "https://news.google.com/rss/search")!
+        let query = team.sport == .mlb && team.name == "Athletics"
+            ? "\"Athletics\" MLB baseball"
+            : "\"\(team.fullName)\" \(team.sport.rawValue)"
+        url.queryItems = [
+            URLQueryItem(name: "q", value: query),
+            URLQueryItem(name: "hl", value: "en-US"),
+            URLQueryItem(name: "gl", value: "US"),
+            URLQueryItem(name: "ceid", value: "US:en")
+        ]
+        return url.url!
+    }
+
+    @concurrent func nationalRSS(team: NBATeam, force: Bool) async throws -> [NBANewsItem] {
+        let data = try await api.data(
+            .url(Self.nationalSearchURL(team: team)),
+            cachePolicy: force ? .reloadIgnoringLocalCacheData : .reloadRevalidatingCacheData
+        )
+        return try Self.parseNationalRSS(data, team: team)
+    }
+
+    static func parseNationalRSS(_ data: Data, team: NBATeam) throws -> [NBANewsItem] {
+        guard data.count <= 2_097_152 else { throw URLError(.dataLengthExceedsMaximum) }
+        let delegate = LabNationalRSSParser(team: team, configuration: LabNewsConfiguration.configuration(for: team))
+        let parser = XMLParser(data: data)
+        parser.shouldResolveExternalEntities = false
+        parser.delegate = delegate
+        guard parser.parse(), delegate.sawRSS else { throw URLError(.cannotParseResponse) }
+        return LabNewsContent.curate(delegate.items)
     }
 
     static func searchURL(configuration: LabNewsConfiguration, source: NBANewspaperSource, google: Bool) -> URL {
@@ -211,5 +259,47 @@ nonisolated private final class LabPressRSSParser: NSObject, XMLParserDelegate {
         guard let secure = parts.url else { return }
         items.append(NBANewsItem(id: LabNewsContent.identity(secure), headline: title, source: source.name, date: published.date, url: secure,
                                  summary: summary, publicationDateOnly: published.dayOnly))
+    }
+}
+
+nonisolated private final class LabNationalRSSParser: NSObject, XMLParserDelegate {
+    let team: NBATeam
+    let configuration: LabNewsConfiguration?
+    var items: [NBANewsItem] = []
+    var sawRSS = false
+    private var inside = false, element = "", fields: [String: String] = [:]
+    init(team: NBATeam, configuration: LabNewsConfiguration?) { self.team = team; self.configuration = configuration }
+    func parser(_ parser: XMLParser, didStartElement name: String, namespaceURI: String?, qualifiedName: String?, attributes: [String: String]) {
+        element = name
+        if name == "rss" { sawRSS = true }
+        if name == "item" { inside = true; fields = [:] }
+    }
+    func parser(_ parser: XMLParser, foundCharacters text: String) { if inside { fields[element, default: ""] += text } }
+    func parser(_ parser: XMLParser, foundCDATA data: Data) { if let text = String(data: data, encoding: .utf8), inside { fields[element, default: ""] += text } }
+    func parser(_ parser: XMLParser, didEndElement name: String, namespaceURI: String?, qualifiedName: String?) {
+        guard name == "item" else { return }
+        inside = false
+        guard let url = URL.safeWeb(fields["link", default: ""].trimmingCharacters(in: .whitespacesAndNewlines)) else { return }
+        let publisher = LabNewsContent.text(fields["source", default: ""])
+        var title = LabNewsContent.text(fields["title", default: ""])
+        if !publisher.isEmpty {
+            let suffix = " - " + publisher
+            if title.hasSuffix(suffix) { title = String(title.dropLast(suffix.count)) }
+        }
+        guard !title.isEmpty else { return }
+        if let configuration, !configuration.matches(title + " " + team.sport.rawValue) { return }
+        guard let published = LabNewsContent.publication(fields["pubDate", default: ""], rss: true) else { return }
+        var parts = URLComponents(url: url, resolvingAgainstBaseURL: false)!
+        parts.scheme = "https"
+        guard let secure = parts.url else { return }
+        items.append(NBANewsItem(
+            id: LabNewsContent.identity(secure),
+            headline: title,
+            source: publisher.isEmpty ? "\(team.sport.rawValue) News" : publisher,
+            date: published.date,
+            url: secure,
+            summary: "",
+            publicationDateOnly: published.dayOnly
+        ))
     }
 }

@@ -1,8 +1,24 @@
 {
   "app_name": "Hub Ball",
-  "subtitle": "Your teams. One baseball hub.",
-  "description": "Follow the teams you care about in one focused baseball companion. Hub Ball brings together live scores, box scores, schedules, standings, player statistics, curated headlines, public social posts, and visual stories built from baseball history. Choose a team and move between the information that matters without creating an account. Hub Ball is an independent, unofficial fan app and is not affiliated with or endorsed by Major League Baseball or any MLB club.",
-  "privacy_policy_url": "https://red-sox.netlify.app/privacy/",
-  "support_url": "https://red-sox.netlify.app/",
-  "review_notes": "Hub Ball is an unofficial multi-team baseball companion with live scores, box scores, schedules, standings, player statistics, curated headlines, public social posts, and visual historical stories. It is not affiliated with or endorsed by Major League Baseball or any MLB club. Live and published baseball data is delivered through the app's HTTPS backend. No account or login is required."
+  "subtitle": "MLB, NHL, NBA & NFL Live Hub",
+  "promotional_text": "Four sports. One daily ritual. Follow every team across MLB, NHL, NBA, and NFL—live scores, My Teams dashboard, widgets, stats, news, and social with zero ads or betting clutter.",
+  "keywords": "mlb,nba,nfl,nhl,sports,scores,standings,stats,fantasy,widgets,baseball,hockey,football,basketball",
+  "category_primary": "Sports",
+  "description": "Four sports. One daily ritual.\n\nHub Ball is a fast, distraction-free sports companion for iPhone and iPad built for fans who follow teams across MLB, NHL, NBA, and NFL—with zero banner ads, zero pop-ups, and zero sportsbook clutter.\n\nMY TEAMS MULTI-SPORT DASHBOARD\n- Track all your favorite teams across all four leagues in one live, priority-sorted view (Live games first, then Today's matchups, then Upcoming).\n- See current scores, start times, TV broadcasts, standings rank, and 5-game win/loss form at a glance.\n\nHOME SCREEN WIDGETS & LIVE ACTIVITIES\n- Add Small, Medium, or Large My Teams widgets right to your Home Screen.\n- Pin live games to your Lock Screen and Dynamic Island with one tap.\n\nDEEP SCORES, BOX SCORES, STANDINGS & STATS\n- Full live scoreboards, team schedules, division and conference standings, and sortable team & league player leaderboards.\n- Dedicated NFL Fantasy tab with live and season scoring.\n- Custom obsidian dark design with per-team ambient color accents, native iPad multi-panel dashboard, and Dynamic Type support.\n\nCURATED LOCAL & NATIONAL NEWS + LIVE SOCIAL\n- Read local beat coverage alongside national headlines without leaving the app.\n- Browse live Bluesky team conversation (Recent & Most Liked) with one-tap links to see more on X.\n\nHUB BALL PRO\n- Start with a 7-day free trial ($1.99/month or $14.99/year — save 37%).\n- Payment is charged to your Apple Account at confirmation of purchase or after the free trial ends. Subscriptions automatically renew unless canceled at least 24 hours before the end of the current period. Manage or cancel anytime in App Store Account Settings.\n\nPrivacy Policy: https://hubball.app/privacy/\nTerms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\n\nHub Ball is an independent, unofficial sports companion. It is not affiliated with, endorsed by, or sponsored by MLB, NBA, NFL, NHL, or any member club.",
+  "privacy_policy_url": "https://hubball.app/privacy/",
+  "support_url": "https://hubball.app/support/",
+  "subscriptions": {
+    "group": "Hub Ball Pro",
+    "monthly": {
+      "product_id": "com.sfrancoe.HubBall.pro.monthly",
+      "price_usd": "1.99",
+      "trial_days": 7
+    },
+    "yearly": {
+      "product_id": "com.sfrancoe.HubBall.pro.yearly",
+      "price_usd": "14.99",
+      "trial_days": 7
+    }
+  },
+  "review_notes": "Hub Ball 2.0 is an independent, unofficial four-sport companion for MLB, NHL, NBA, and NFL on iPhone and iPad. No account or login is required. Live scores, schedules, standings, player statistics, and NFL Fantasy data are served through Hub Ball's HTTPS backend powered by BALLDONTLIE. Headlines use official team and public RSS feeds and open external publisher pages in SFSafariViewController. Social streams live public Bluesky feeds (unauthenticated AppView API) plus optional links to open X in Safari. All 124 team crests are custom original geometric badges (no league or team trademarks). Hub Ball Pro subscriptions ($1.99/mo or $14.99/yr with 7-day free trial) use StoreKit 2 and can be reviewed via Settings -> Hub Ball Pro (including Restore Purchases, Privacy Policy, and Apple Standard EULA links)."
 }
