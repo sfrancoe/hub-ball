@@ -3,6 +3,13 @@
     "articles": [
       {
         "category": "Boston Celtics",
+        "description": "The Celtics will rematch the Hawks in the semifinals of the NBA Cup for a chance to advance to the finals.",
+        "published": "2026-12-06T03:10:06+00:00",
+        "title": "4 takeaways as Celtics beat Pistons, advance to NBA Cup semifinals for 1st time",
+        "url": "https://www.masslive.com/celtics/2026/12/4-takeaways-as-celtics-beat-pistons-advance-to-nba-cup-semifinals-for-1st-time.html"
+      },
+      {
+        "category": "Boston Celtics",
         "description": "The Pelicans have other notable trade pieces, though it remains to be seen if they make another deal this season.",
         "published": "2026-12-05T10:00:00+00:00",
         "title": "Could Pelicans explore other trades after dealing Dejounte Murray?",
@@ -105,16 +112,9 @@
         "published": "2026-12-02T17:45:03+00:00",
         "title": "Celtics injury report: Starter returns for Wednesday’s game vs. Hornets",
         "url": "https://www.masslive.com/celtics/2026/12/celtics-injury-report-starter-returns-for-wednesdays-game-vs-hornets.html"
-      },
-      {
-        "category": "Boston Celtics",
-        "description": "Dusty May took aim at some of Boston's tactics after the Celtics blowout win over the Mavericks this week.",
-        "published": "2026-12-02T17:28:25+00:00",
-        "title": "Dusty May subtly calls out Celtics tactics after win over Mavericks",
-        "url": "https://www.masslive.com/celtics/2026/12/dusty-may-subtly-calls-out-celtics-tactics-after-win-over-mavericks.html"
       }
     ],
-    "generated_at": "2026-12-05T10:09:53.425603+00:00",
+    "generated_at": "2026-12-06T03:15:09.958924+00:00",
     "source": "MassLive",
     "source_url": "https://www.masslive.com/celtics/"
   },
