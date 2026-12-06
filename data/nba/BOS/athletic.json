@@ -3,6 +3,13 @@
     "articles": [
       {
         "category": "Boston Celtics",
+        "description": "\"He said something that he wouldn’t dare to say to me in another situation. He crossed a line,\" George said.",
+        "published": "2026-12-06T06:09:15+00:00",
+        "title": "Paul George has heated exchange with Detroit fan he says 'crossed the line'",
+        "url": "https://www.nytimes.com/athletic/7839663/2026/12/06/paul-george-detroit-pistons-fan-nba/"
+      },
+      {
+        "category": "Boston Celtics",
         "description": "The Celtics star came back quickly from his injury. He thinks his return to peak form could take a little longer because of it.",
         "published": "2026-12-04T16:40:42+00:00",
         "title": "Jayson Tatum says feeling like his pre-injury self ‘takes a little time’",
@@ -105,16 +112,9 @@
         "published": "2026-11-22T15:09:29+00:00",
         "title": "Even in Celtics' loss, Mike Conley savors chance to play key minutes again",
         "url": "https://www.nytimes.com/athletic/7802126/2026/11/22/celtics-mike-conley-key-minutes-kings/"
-      },
-      {
-        "category": "Boston Celtics",
-        "description": "“We've got some things that we really need to work on, and that's pretty evident,” Stevens said.",
-        "published": "2026-11-21T22:28:36+00:00",
-        "title": "Brad Stevens optimistic about Celtics start, believes Mitchell Robinson will find rhythm",
-        "url": "https://www.nytimes.com/athletic/7800956/2026/11/21/boston-celtics-brad-stevens-mitchell-robinson/"
       }
     ],
-    "generated_at": "2026-12-04T17:04:15.961421+00:00",
+    "generated_at": "2026-12-06T06:16:14.774946+00:00",
     "source": "The Athletic",
     "source_url": "https://www.nytimes.com/athletic/nba/team/celtics/"
   },
