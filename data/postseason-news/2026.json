@@ -1,36 +1,11 @@
 {
   "schemaVersion": 1,
   "season": 2026,
-  "generatedAt": "2026-12-06T01:01:22.506773+00:00",
+  "generatedAt": "2026-12-06T17:59:25.923885+00:00",
   "windowHours": 12,
   "source": "Configured team newspapers and The Athletic via Bing News RSS",
   "sourceURL": "https://www.bing.com/news/search",
   "teamCount": 12,
-  "coveredTeamCount": 2,
-  "articles": [
-    {
-      "title": "Nick Canepa: Fernando Tatis Jr. can play shortstop for the Padres, but should he?",
-      "description": "In right field, Fernando is Laurence Olivier. At shortstop, he’s not doing slapstick, but he also isn’t Garry Templeton, who made plays standing up for which Ozzie Smith had to dive. It is true Tatis ...",
-      "url": "https://www.sandiegouniontribune.com/2026/12/05/nick-canepa-fernando-tatis-jr-can-play-shortstop-for-the-padres-but-should-he/",
-      "published": "2026-12-05T22:51:34+00:00",
-      "source": "Union-Tribune",
-      "teamId": 135,
-      "teamName": "San Diego Padres",
-      "teamAbbreviation": "SD",
-      "league": "NL",
-      "publishedSource": "publisher"
-    },
-    {
-      "title": "The flurry of roster moves ahead of the lockout is proof that MLB needs an offseason transaction deadline",
-      "description": "Between Nov. 17 and Dec. 1, 71 free agents signed major-league contracts, and there were 19 trades involving major-league players.",
-      "url": "https://www.bostonglobe.com/2026/12/05/sports/sunday-baseball-notes-offseason-transactions/",
-      "published": "2026-12-05T22:51:08.557000+00:00",
-      "source": "The Boston Globe",
-      "teamId": 111,
-      "teamName": "Boston Red Sox",
-      "teamAbbreviation": "BOS",
-      "league": "AL",
-      "publishedSource": "publisher"
-    }
-  ]
+  "coveredTeamCount": 0,
+  "articles": []
 }
