@@ -8,8 +8,9 @@ struct NBAGamesView: View {
     @State private var calendarOffset: CGFloat = 70
     @State private var scope = 0
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
-    private var weeklyNFL: Bool { session.sport == .nfl && UIDevice.current.userInterfaceIdiom == .phone }
+    private var weeklyNFL: Bool { session.sport == .nfl && horizontalSizeClass != .regular }
 
     private var teamGames: [NBAGame] {
         NBASession.mergeSchedule(session.schedule.value?.games ?? [],
@@ -135,7 +136,8 @@ private struct LabCompactGameRow: View {
     let teamRecords: [String: String]
     let open: () -> Void
     @Environment(\.dynamicTypeSize) private var typeSize
-    private var compactNFL: Bool { sport == .nfl && UIDevice.current.userInterfaceIdiom == .phone && !typeSize.isAccessibilitySize }
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    private var compactNFL: Bool { sport == .nfl && horizontalSizeClass != .regular && !typeSize.isAccessibilitySize }
     private var broadcast: String { game.scheduleBroadcast(for: sport) }
     private var status: String {
         if game.isFinal && (game.home.teamID == favorite || game.away.teamID == favorite) {

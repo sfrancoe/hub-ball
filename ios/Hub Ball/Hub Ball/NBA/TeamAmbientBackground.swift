@@ -24,11 +24,11 @@ struct TeamAmbientBackground: View {
     var body: some View {
         GeometryReader { geo in
             let rect = geo.frame(in: .named("hubPadWindow"))
-            let isPhone = UIDevice.current.userInterfaceIdiom == .phone
+            let compact = !HubBallAdaptiveLayout.usesExpandedWorkspace(size: viewport)
             ZStack {
                 HubBallTheme.canvasBackground
-                wash(team.primaryGlow.opacity(0.36), x: 0.15, y: 0.08, radius: isPhone ? min(520, viewport.width * 0.92) : 520, rect: rect)
-                wash(team.secondaryGlow.opacity(0.38), x: 0.85, y: 0.10, radius: isPhone ? min(560, viewport.width * 1.05) : 560, rect: rect)
+                wash(team.primaryGlow.opacity(0.36), x: 0.15, y: 0.08, radius: compact ? min(520, viewport.width * 0.92) : 520, rect: rect)
+                wash(team.secondaryGlow.opacity(0.38), x: 0.85, y: 0.10, radius: compact ? min(560, viewport.width * 1.05) : 560, rect: rect)
             }
         }
         .ignoresSafeArea()

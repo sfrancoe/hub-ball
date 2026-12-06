@@ -18,7 +18,7 @@ struct NFLFantasyView: View {
     @ScaledMetric(relativeTo: .subheadline) private var fontSize = LabStatTableStyle.fontSize
     @ScaledMetric(relativeTo: .caption) private var columnWidth: CGFloat = 53
     @ScaledMetric(relativeTo: .caption) private var headerHeight = LabStatTableStyle.headerHeight
-    private var isPad: Bool { UIDevice.current.userInterfaceIdiom == .pad }
+    private var isPad: Bool { tabletSize != nil || UIDevice.current.userInterfaceIdiom == .pad }
     private var columns: [String] {
         let latestWeek = session.displayedFantasy?.players.flatMap { $0.weeks.keys }.max() ?? 0
         let weeks = latestWeek > 0 ? (1...latestWeek).reversed().map(String.init) : []

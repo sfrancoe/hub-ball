@@ -105,6 +105,9 @@ nonisolated enum MyTeamsSorting {
     private(set) var isRefreshing = false
     private(set) var lastUpdated: Date?
 
+    /// Always reflects the latest live/today/upcoming priority as sessions refresh or stream live updates.
+    var displayedTeams: [NBATeam] { sortedTeams(orderedTeams) }
+
     func sync(favoritesRaw: String, defaults: UserDefaults = .standard) {
         let resolved = MyTeamsSorting.resolveTeams(favoritesRaw: favoritesRaw, defaults: defaults)
         let keys = Set(resolved.map(LabFavorites.key))

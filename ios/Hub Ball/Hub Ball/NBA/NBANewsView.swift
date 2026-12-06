@@ -5,7 +5,8 @@ struct NBANewsView: View {
     @Binding var teamID: String
     let navigate: (Int) -> Void
     @State private var showsLocal = true
-    private var isPhone: Bool { UIDevice.current.userInterfaceIdiom == .phone }
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    private var isPhone: Bool { horizontalSizeClass != .regular }
     @State private var articleURL: URL?
     @Environment(\.dynamicTypeSize) private var typeSize
 

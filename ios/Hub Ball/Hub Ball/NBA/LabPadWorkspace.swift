@@ -159,25 +159,27 @@ struct LabPadWorkspace: View {
     }
 
     private func leagueBar(width: CGFloat) -> some View {
+        let compactBar = width < 820
         let layout = width < 560 || typeSize.usesExpandedReadingLayout
-            ? AnyLayout(VStackLayout(spacing: 3)) : AnyLayout(HStackLayout(spacing: 10))
-        return HStack(spacing: width < 560 ? 6 : 10) {
+            ? AnyLayout(VStackLayout(spacing: 3)) : AnyLayout(HStackLayout(spacing: compactBar ? 6 : 10))
+        return HStack(spacing: width < 560 ? 6 : (compactBar ? 8 : 10)) {
             Button {
                 showingMyTeams.toggle()
             } label: {
                 layout {
                     Image(systemName: showingMyTeams ? "star.fill" : "star")
-                        .font(.system(size: width < 560 ? 20 : 22, weight: .bold))
+                        .font(.system(size: compactBar ? 18 : 22, weight: .bold))
                         .foregroundStyle(showingMyTeams ? HubBallTheme.accentBlue : palette.secondary)
-                        .frame(width: 34, height: 34)
+                        .frame(width: compactBar ? 24 : 34, height: compactBar ? 24 : 34)
                     Text("My Teams")
                         .font(.subheadline.bold())
                         .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                         .foregroundStyle(showingMyTeams ? palette.ink : palette.secondary)
                         .lineLimit(1)
+                        .minimumScaleFactor(0.8)
                 }
                 .padding(.vertical, 6)
-                .padding(.horizontal, 10)
+                .padding(.horizontal, compactBar ? 6 : 10)
                 .frame(maxWidth: .infinity, minHeight: 54)
                 .background(.white.opacity(showingMyTeams ? 0.16 : 0.06), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                 .overlay {

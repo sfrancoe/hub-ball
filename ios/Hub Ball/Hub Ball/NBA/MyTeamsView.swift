@@ -22,15 +22,15 @@ struct MyTeamsView: View {
 
     var body: some View {
         GeometryReader { geo in
-            let isPad = UIDevice.current.userInterfaceIdiom == .pad
-            let columnsCount = isPad ? (geo.size.width >= 1060 ? 3 : (geo.size.width >= 620 ? 2 : 1)) : 1
+            let expanded = HubBallAdaptiveLayout.usesExpandedWorkspace(size: geo.size)
+            let columnsCount = expanded ? (geo.size.width >= 1060 ? 3 : (geo.size.width >= 580 ? 2 : 1)) : 1
             let columns = Array(repeating: GridItem(.flexible(), spacing: HubBallTheme.gridSpacing, alignment: .top), count: columnsCount)
 
             ScrollView {
                 VStack(alignment: .leading, spacing: HubBallTheme.gridSpacing) {
                     header
                     LazyVGrid(columns: columns, alignment: .leading, spacing: HubBallTheme.gridSpacing) {
-                        ForEach(store.orderedTeams, id: \.logoAssetName) { team in
+                        ForEach(store.displayedTeams, id: \.logoAssetName) { team in
                             MyTeamCard(
                                 team: team,
                                 session: store.session(for: team),
@@ -46,7 +46,7 @@ struct MyTeamsView: View {
                             .padding(.top, 2)
                     }
                 }
-                .padding(.horizontal, isPad ? 24 : 14)
+                .padding(.horizontal, expanded ? 24 : 14)
                 .padding(.vertical, 14)
                 .frame(maxWidth: 1380)
                 .frame(maxWidth: .infinity)

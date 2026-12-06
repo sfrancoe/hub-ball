@@ -1,5 +1,19 @@
 import SwiftUI
 
+nonisolated enum HubBallAdaptiveLayout {
+    /// Uses the multi-panel workspace on iPad and on unfolded foldable displays (such as iPhone Duo's
+    /// 7.6-inch inner canvas), while keeping standard iPhones (portrait or landscape) and folded outer
+    /// screens in the compact single-column phone layout.
+    static func usesExpandedWorkspace(size: CGSize, idiom: UIUserInterfaceIdiom) -> Bool {
+        if idiom == .pad { return true }
+        return size.width >= 580 && size.height >= 580
+    }
+
+    @MainActor static func usesExpandedWorkspace(size: CGSize) -> Bool {
+        usesExpandedWorkspace(size: size, idiom: UIDevice.current.userInterfaceIdiom)
+    }
+}
+
 struct NBALabRoot: View {
     var body: some View {
         if LabStatsConfiguration.enabled { LabStatsPilotRoot() }
@@ -35,13 +49,14 @@ struct NBALabLegacyRoot: View {
         }
     }
     var body: some View {
-        Group {
-            if UIDevice.current.userInterfaceIdiom == .pad {
-                LabPadWorkspace(session: activeSession, sport: $sport, teamID: activeTeamID, page: $page,
-                                showingMyTeams: $showingMyTeams, myTeamsStore: myTeamsStore,
-                                showSettings: { showingNBASettings = true }, selectFavorite: selectFavorite)
-            } else {
-                GeometryReader { window in
+        GeometryReader { window in
+            let expanded = HubBallAdaptiveLayout.usesExpandedWorkspace(size: window.size)
+            Group {
+                if expanded {
+                    LabPadWorkspace(session: activeSession, sport: $sport, teamID: activeTeamID, page: $page,
+                                    showingMyTeams: $showingMyTeams, myTeamsStore: myTeamsStore,
+                                    showSettings: { showingNBASettings = true }, selectFavorite: selectFavorite)
+                } else {
                     phoneContent
                         .tint(HubBallTheme.accentBlue)
                         .background { TeamAmbientBackground(team: activeSession.team, viewport: window.size) }
