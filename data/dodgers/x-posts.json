@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T20:41:10.642465+00:00",
+  "generated_at": "2026-12-06T07:48:26.184369+00:00",
   "source": "X",
   "source_url": "https://x.com/Dodgers",
   "recent": [
@@ -8,7 +8,7 @@
       "text": "Happy Hanukkah! https://t.co/94OMCXEawj",
       "url": "https://x.com/Dodgers/status/2129011038922461616",
       "published": "2026-12-05T00:32:41+00:00",
-      "likes": 1501,
+      "likes": 1635,
       "author": "Los Angeles Dodgers",
       "handle": "Dodgers",
       "avatar": "https://pbs.twimg.com/profile_images/2114813215645532161/Rjun4izs_normal.jpg",
@@ -18,20 +18,5 @@
       "quoted_handle": ""
     }
   ],
-  "popular": [
-    {
-      "id": "2129011038922461616",
-      "text": "Happy Hanukkah! https://t.co/94OMCXEawj",
-      "url": "https://x.com/Dodgers/status/2129011038922461616",
-      "published": "2026-12-05T00:32:41+00:00",
-      "likes": 1501,
-      "author": "Los Angeles Dodgers",
-      "handle": "Dodgers",
-      "avatar": "https://pbs.twimg.com/profile_images/2114813215645532161/Rjun4izs_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HYvEQFaaoAAq-su.jpg",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
-    }
-  ]
+  "popular": []
 }

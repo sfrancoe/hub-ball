@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T20:41:10.639714+00:00",
+  "generated_at": "2026-12-06T07:48:26.182528+00:00",
   "source": "X",
   "source_url": "https://x.com/Cubs",
   "recent": [
@@ -8,7 +8,7 @@
       "text": "Wishing you all a bright and beautiful Hanukkah! https://t.co/hGfSTqUQIC",
       "url": "https://x.com/Cubs/status/2128972620494446841",
       "published": "2026-12-04T22:00:01+00:00",
-      "likes": 967,
+      "likes": 1001,
       "author": "Chicago Cubs",
       "handle": "Cubs",
       "avatar": "https://pbs.twimg.com/profile_images/2105644976331780096/xSR-IbHD_normal.jpg",
@@ -18,20 +18,5 @@
       "quoted_handle": ""
     }
   ],
-  "popular": [
-    {
-      "id": "2128972620494446841",
-      "text": "Wishing you all a bright and beautiful Hanukkah! https://t.co/hGfSTqUQIC",
-      "url": "https://x.com/Cubs/status/2128972620494446841",
-      "published": "2026-12-04T22:00:01+00:00",
-      "likes": 967,
-      "author": "Chicago Cubs",
-      "handle": "Cubs",
-      "avatar": "https://pbs.twimg.com/profile_images/2105644976331780096/xSR-IbHD_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HYkGHCqXIAA0jug.jpg",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
-    }
-  ]
+  "popular": []
 }

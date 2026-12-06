@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T20:41:10.638480+00:00",
+  "generated_at": "2026-12-06T07:48:26.181638+00:00",
   "source": "X",
   "source_url": "https://x.com/Marlins",
   "recent": [
@@ -8,7 +8,7 @@
       "text": "Still processing 2.4 miles of Machete quesadillas consumed in a single season https://t.co/snmk0HOVHp",
       "url": "https://x.com/Marlins/status/2128994032055705829",
       "published": "2026-12-04T23:25:06+00:00",
-      "likes": 113,
+      "likes": 119,
       "author": "Miami Marlins",
       "handle": "Marlins",
       "avatar": "https://pbs.twimg.com/profile_images/2104518018248155136/mK2fKgdU_normal.jpg",
@@ -22,7 +22,7 @@
       "text": "Happy Hanukkah from the #FightinFish 🕎 https://t.co/XyeWdzWCvy",
       "url": "https://x.com/Marlins/status/2128972717818843476",
       "published": "2026-12-04T22:00:24+00:00",
-      "likes": 232,
+      "likes": 242,
       "author": "Miami Marlins",
       "handle": "Marlins",
       "avatar": "https://pbs.twimg.com/profile_images/2104518018248155136/mK2fKgdU_normal.jpg",
@@ -32,34 +32,5 @@
       "quoted_handle": ""
     }
   ],
-  "popular": [
-    {
-      "id": "2128972717818843476",
-      "text": "Happy Hanukkah from the #FightinFish 🕎 https://t.co/XyeWdzWCvy",
-      "url": "https://x.com/Marlins/status/2128972717818843476",
-      "published": "2026-12-04T22:00:24+00:00",
-      "likes": 232,
-      "author": "Miami Marlins",
-      "handle": "Marlins",
-      "avatar": "https://pbs.twimg.com/profile_images/2104518018248155136/mK2fKgdU_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HYuhZ2BW4AAWRTY.jpg",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
-    },
-    {
-      "id": "2128994032055705829",
-      "text": "Still processing 2.4 miles of Machete quesadillas consumed in a single season https://t.co/snmk0HOVHp",
-      "url": "https://x.com/Marlins/status/2128994032055705829",
-      "published": "2026-12-04T23:25:06+00:00",
-      "likes": 113,
-      "author": "Miami Marlins",
-      "handle": "Marlins",
-      "avatar": "https://pbs.twimg.com/profile_images/2104518018248155136/mK2fKgdU_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HYu0yKqWUAAJrXi.jpg",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
-    }
-  ]
+  "popular": []
 }
