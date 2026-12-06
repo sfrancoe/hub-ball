@@ -164,7 +164,7 @@ import Observation
     private let pressProvider: LabPressProvider
     private let newspaperProvider: NBANewspaperProvider
     let social: NBASection<NBASocialFeed>
-    private let socialProvider = NBASocialSnapshotProvider()
+    private let blueskyProvider: BlueskySocialProvider
     private let provider: any NBADataProvider
     private let scheduleSnapshotCache: NBAFileCache
     private var scheduleRestoreTask: Task<Void, Never>?
@@ -180,7 +180,8 @@ import Observation
     private var bdlLeadersLoading = false
     private let sharedStats: LabStatsTransport?
     private var boxes: [String: NBASection<NBABoxScore>] = [:]
-    init(team: NBATeam, provider: (any NBADataProvider)? = nil, newspaperProvider: NBANewspaperProvider = NBANewspaperProvider(), pressProvider: LabPressProvider = LabPressProvider(), newsCacheDirectory: URL? = nil, leaderCacheDirectory: URL? = nil, scheduleCacheDirectory: URL? = nil, standingsCacheDirectory: URL? = nil, playerProvider: BDLPlayers = .forLab, nflPlayerProvider: NFLPlayers = .forLab, mlbPlayerProvider: MLBPlayers = .forLab, nhlPlayerProvider: NHLPlayers = .forLab, sharedStats: LabStatsTransport? = nil, fantasyProvider: NFLFantasyProvider = .shared, screenService: HubStatsTransport? = nil) {
+    init(team: NBATeam, provider: (any NBADataProvider)? = nil, newspaperProvider: NBANewspaperProvider = NBANewspaperProvider(), pressProvider: LabPressProvider = LabPressProvider(), blueskyProvider: BlueskySocialProvider = BlueskySocialProvider(), newsCacheDirectory: URL? = nil, leaderCacheDirectory: URL? = nil, scheduleCacheDirectory: URL? = nil, standingsCacheDirectory: URL? = nil, playerProvider: BDLPlayers = .forLab, nflPlayerProvider: NFLPlayers = .forLab, mlbPlayerProvider: MLBPlayers = .forLab, nhlPlayerProvider: NHLPlayers = .forLab, sharedStats: LabStatsTransport? = nil, fantasyProvider: NFLFantasyProvider = .shared, screenService: HubStatsTransport? = nil) {
+        self.blueskyProvider = blueskyProvider
         self.sharedStats = sharedStats ?? (LabStatsConfiguration.enabled && team.sport == .nba ? .shared : nil)
         self.screenService = screenService ?? (provider == nil && HubStatsConfiguration.enabled ? .shared : nil)
         self.team = team
@@ -237,7 +238,7 @@ import Observation
         leagueLeadersSnapshotCache = NBAFileCache(name: "nba-\(prefix)leaders-table-v2-league.json", directory: leaderCacheDirectory)
         conferenceLeaders = NBASection(key: "\(prefix)leaders-table-v2-conference-\(team.conference)", directory: leaderCacheDirectory, requiresValidity: requiresSharedValidity, expectedTeamID: self.sharedStats?.teamID)
         news = NBASection(key: "\(prefix)news-summary-v2-\(team.id)", directory: newsCacheDirectory)
-        social = NBASection(key: "\(prefix)social-\(team.id)")
+        social = NBASection(key: "bsky-social-v2-\(team.sport.key)-\(team.id)")
         for section in ["schedule", "scoreboard", "games-day", "standings", "stats", "leaders", "conference-leaders", "news", "social", "players", "player-stats", "fantasy", "fantasy-live"] {
             scheduler.register(section, isLive: { [weak self] in
                 if section == "fantasy-live" {
@@ -363,18 +364,9 @@ import Observation
             return screenService == nil ? ["fantasy"] : ["fantasy", "fantasy-live"]
         case "stats": return fullRosterVisible ? ["leaders", "players"] : ["leaders", "conference-leaders"]
         case "home-reading":
-            #if HUB_TESTFLIGHT_X_FEEDS
-            return team.hasSocialSource ? ["news", "social"] : ["news"]
-            #else
-            return ["news"]
-            #endif
+            return ["news", "social"]
         case "social":
-            guard !NBASocial.opensTeamOnX && team.hasSocialSource else { return [] }
-            #if HUB_TESTFLIGHT_X_FEEDS
             return ["social", "scoreboard"]
-            #else
-            return ["social"]
-            #endif
         default: return [screen]
         }
     }
@@ -576,17 +568,12 @@ import Observation
         case "standings": return await standings.load { try await provider.standings(force: force) }
         case "stats": return await stats.load { try await provider.stats(team: team.id, force: force) }
         case "social":
-            guard !NBASocial.opensTeamOnX else { return true }
-            if sport == .mlb {
-                var observed: Date?
-                return await social.load(observedAt: { observed }) {
-                    let feed = try await MLBSocialSnapshotProvider().feed(team: team, force: force)
-                    observed = feed.generatedDate
-                    return feed
-                }
+            var observed: Date?
+            return await social.load(observedAt: { observed }) {
+                let feed = try await blueskyProvider.feed(team: team, force: force)
+                observed = feed.generatedDate
+                return feed
             }
-            guard team.hasSocialSource else { return true }
-            return await social.load { try await socialProvider.feed(team: team, force: force) }
         case "news":
             return await withTaskGroup(of: Bool.self) { group in
                 group.addTask { [self] in

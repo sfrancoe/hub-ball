@@ -218,12 +218,6 @@ struct TeamXLink: View {
     }
 }
 
-private enum XPostColor {
-    static let card = Color(hubHex: "#E0E3E6")
-    static let inset = Color(hubHex: "#CCD1D6")
-    static let metadata = Color(hubHex: "#394149")
-}
-
 struct NBASocialView: View {
     let session: NBASession
     @Binding var teamID: String
@@ -236,9 +230,13 @@ struct NBASocialView: View {
         return value
     }
 
+    private var xDestination: URL {
+        session.team.socialSourceURL ?? NBASocial.searchURL(team: session.team, recent: mode == .recent)
+    }
+
     var body: some View {
         let posts = feed?.posts(mode: mode, team: session.team.id) ?? []
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: 8) {
             LabTeamScopePicker(team: session.team, teamID: $teamID, scope: .constant(0), identifier: "social", showsScopes: false) {
                 Picker("Post order", selection: $mode) {
                     Text("Recent").tag(NBASocial.Mode.recent)
@@ -248,22 +246,60 @@ struct NBASocialView: View {
                 .accessibilityHint("Most liked shows posts from the past 24 hours")
                 .accessibilityIdentifier("lab.social.order")
             }
-            if session.social.loading && feed == nil { ProgressView("Loading posts…") }
+
+            HStack {
+                Label("Bluesky", systemImage: "cloud.fill")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(HubBallTheme.textTertiary)
+                Spacer()
+                Link(destination: xDestination) {
+                    Label("See more on X", systemImage: "arrow.up.right")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(HubBallTheme.accentBlue)
+                }
+                .accessibilityIdentifier("lab.social.moreOnX")
+            }
+            .padding(.horizontal, 4)
+
+            if session.social.loading && feed == nil {
+                HStack(spacing: 8) {
+                    ProgressView()
+                    Text("Loading Bluesky posts…")
+                        .font(.subheadline)
+                        .foregroundStyle(HubBallTheme.textSecondary)
+                }
+                .padding(.vertical, 12)
+            }
             if let error = session.social.error {
                 Text(error).font(.caption).foregroundStyle(AppColor.amber)
             }
             ScrollView {
-                LazyVStack(alignment: .leading, spacing: 3) {
+                LazyVStack(alignment: .leading, spacing: 8) {
                     ForEach(posts) { post in postCard(post, likesDate: feed?.likesDate) }
                     if posts.isEmpty && !session.social.loading && session.social.error == nil {
-                        Text(mode == .recent ? "No posts available." : "No posts with verified likes in the past 24 hours.")
-                            .font(.caption).foregroundStyle(AppColor.boneDim)
+                        Text(mode == .recent
+                             ? "No recent Bluesky posts found for \(session.team.name)."
+                             : "No Bluesky posts with likes in the past 24 hours.")
+                            .font(.subheadline)
+                            .foregroundStyle(HubBallTheme.textSecondary)
+                            .padding(.vertical, 8)
                     }
-                    if mode == .recent, let url = session.team.socialSourceURL {
-                        Link("Open team on X", destination: url)
-                            .font(.caption.weight(.semibold)).foregroundStyle(AppColor.amber)
-                            .frame(minHeight: 44)
+                    Link(destination: xDestination) {
+                        HStack {
+                            Text("See more \(session.team.name) posts on X")
+                                .font(.subheadline.weight(.semibold))
+                            Spacer()
+                            Image(systemName: "arrow.up.right")
+                                .font(.footnote.weight(.semibold))
+                        }
+                        .foregroundStyle(HubBallTheme.accentBlue)
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 12)
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                        .hubBallGlassCard(cornerRadius: 12)
                     }
+                    .padding(.top, 4)
+                    .accessibilityIdentifier("lab.social.footerMoreOnX")
                 }.frame(maxWidth: .infinity, alignment: .leading)
             }
             .accessibilityIdentifier("lab.social.scroll.\(mode.rawValue)")
@@ -274,21 +310,27 @@ struct NBASocialView: View {
 
     private func postCard(_ post: NBASocialPost, likesDate: Date?) -> some View {
         Link(destination: post.url) {
-            VStack(alignment: .leading, spacing: 4) {
-                HStack(spacing: 5) {
+            VStack(alignment: .leading, spacing: 6) {
+                HStack(spacing: 6) {
                     authorAvatar(post)
-                    Text(post.author).font(.caption.bold()).foregroundStyle(.black)
-                        .lineLimit(expanded ? nil : 1).layoutPriority(1)
+                    Text(post.author)
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(HubBallTheme.textPrimary)
+                        .lineLimit(expanded ? nil : 1)
+                        .layoutPriority(1)
                     if !post.handle.isEmpty {
-                        Text("@\(post.handle)").font(.caption2).foregroundStyle(XPostColor.metadata)
+                        Text("@\(post.handle)")
+                            .font(.caption)
+                            .foregroundStyle(HubBallTheme.textTertiary)
                             .lineLimit(expanded ? nil : 1)
                     }
                 }
-                HStack(alignment: .top, spacing: 8) {
-                    VStack(alignment: .leading, spacing: 4) {
+                HStack(alignment: .top, spacing: 10) {
+                    VStack(alignment: .leading, spacing: 6) {
                         Text(post.text)
                             .font(expanded ? .body : .subheadline)
-                            .lineLimit(expanded ? nil : 3)
+                            .foregroundStyle(HubBallTheme.textPrimary)
+                            .lineLimit(expanded ? nil : 4)
                             .fixedSize(horizontal: false, vertical: true)
                         if let quote = post.quotedText, !quote.isEmpty {
                             quotedPost(post, text: quote)
@@ -297,26 +339,29 @@ struct NBASocialView: View {
                     if let media = post.media, let url = URL.safeWeb(media) {
                         AsyncImage(url: url) { image in
                             image.resizable().scaledToFill()
-                        } placeholder: { XPostColor.inset }
-                        .frame(width: 52, height: 52)
-                        .clipped()
+                        } placeholder: { HubBallTheme.elevatedSurface }
+                        .frame(width: 56, height: 56)
+                        .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
                         .accessibilityHidden(true)
                     }
                 }
-                HStack(spacing: 10) {
-                    Text(post.published, format: .dateTime.month(.abbreviated).day().year().hour().minute())
-                        .foregroundStyle(XPostColor.metadata)
+                HStack(spacing: 12) {
+                    Text(post.published, format: .dateTime.month(.abbreviated).day().hour().minute())
+                        .foregroundStyle(HubBallTheme.textTertiary)
                         .accessibilityIdentifier("lab.social.postDate.\(post.id)")
                     if let likes = post.likes, likesDate != nil {
                         Label(likes == 1 ? "1 like" : "\(likes.formatted()) likes", systemImage: "heart.fill")
-                            .foregroundStyle(XPostColor.metadata)
+                            .foregroundStyle(HubBallTheme.textSecondary)
                     }
+                    Spacer()
+                    Image(systemName: "arrow.up.right")
+                        .font(.caption2)
+                        .foregroundStyle(HubBallTheme.accentBlue)
                 }.font(.caption2)
             }
-            .foregroundStyle(.black)
-            .padding(.horizontal, 8).padding(.vertical, 6)
+            .padding(.horizontal, 12).padding(.vertical, 10)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(XPostColor.card, in: RoundedRectangle(cornerRadius: 7))
+            .hubBallGlassCard(cornerRadius: 12)
             .contentShape(Rectangle())
         }
         .buttonStyle(SwipeSafeLinkStyle())
@@ -327,9 +372,11 @@ struct NBASocialView: View {
         AsyncImage(url: URL.safeWeb(post.avatar ?? "")) { image in
             image.resizable().scaledToFill()
         } placeholder: {
-            Image(systemName: "person.fill").foregroundStyle(XPostColor.metadata)
+            Image(systemName: "person.crop.circle.fill")
+                .resizable()
+                .foregroundStyle(HubBallTheme.textTertiary)
         }
-        .frame(width: expanded ? 28 : 20, height: expanded ? 28 : 20)
+        .frame(width: expanded ? 28 : 22, height: expanded ? 28 : 22)
         .clipShape(Circle())
         .accessibilityHidden(true)
     }
@@ -338,13 +385,16 @@ struct NBASocialView: View {
         VStack(alignment: .leading, spacing: 2) {
             if let author = post.quotedAuthor, !author.isEmpty {
                 Text(author + (post.quotedHandle.flatMap { $0.isEmpty ? nil : "  @\($0)" } ?? ""))
-                    .font(.caption2.bold()).foregroundStyle(XPostColor.metadata)
+                    .font(.caption2.bold())
+                    .foregroundStyle(HubBallTheme.textSecondary)
             }
-            Text(text).font(expanded ? .subheadline : .caption)
+            Text(text)
+                .font(expanded ? .subheadline : .caption)
+                .foregroundStyle(HubBallTheme.textSecondary)
                 .lineLimit(expanded ? nil : 2)
         }
-        .padding(.horizontal, 6).padding(.vertical, 3)
+        .padding(.horizontal, 8).padding(.vertical, 5)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(XPostColor.inset, in: RoundedRectangle(cornerRadius: 4))
+        .background(HubBallTheme.elevatedSurface, in: RoundedRectangle(cornerRadius: 6, style: .continuous))
     }
 }

@@ -99,7 +99,7 @@ struct LabPadWorkspace: View {
                         sectionBar(width: geometry.size.width, canShowSidebar: isLandscape && viewport.width >= 1170)
                     }
                     let picker = LabPadTeamPicker(team: session.team, teamID: $teamID, availableSize: geometry.size)
-                    if page == "social" && !NBASocial.opensTeamOnX {
+                    if page == "social" {
                         LabPadSocial(session: session, width: width, teamPicker: picker)
                             .id(session.team.logoAssetName)
                             .frame(maxWidth: width)
@@ -312,7 +312,7 @@ struct LabPadWorkspace: View {
     }
     private func sectionButton(_ item: NBAPage) -> some View {
         Button { page = item.rawValue } label: {
-            Label(item == .games ? "Calendar" : item == .social ? "X" : item.title, systemImage: item == .stats ? "chart.bar.fill" : item.icon)
+            Label(item == .games ? "Calendar" : item.title, systemImage: item == .stats ? "chart.bar.fill" : item.icon)
                 .font(.subheadline.weight(page == item.rawValue ? .semibold : .regular))
                 .symbolRenderingMode(.hierarchical)
                 .fixedSize().padding(.horizontal, session.sport == .nfl ? 7 : 12).frame(minHeight: 44)

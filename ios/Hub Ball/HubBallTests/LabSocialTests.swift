@@ -214,21 +214,12 @@ import Testing
                 #expect(url.scheme == "https" && url.host == "x.com")
                 #expect(url.path.count > 1 && url.query == nil)
                 #expect(urls.insert(url).inserted)
-                #if HUB_TESTFLIGHT_X_FEEDS
                 let session = NBASession(team: team)
                 #expect(session.jobs("social") == ["social", "scoreboard"])
                 #expect(session.jobs("home-reading") == ["news", "social"])
-                #elseif HUB_X_TEAM_LINKS
-                #expect(NBASession(team: team).jobs("social").isEmpty)
-                #else
-                #expect(NBASession(team: team).jobs("social") == ["social"])
-                #endif
             }
         }
         #expect(urls.count == 124)
-        var unmapped = LabSport.nfl.defaultTeam
-        unmapped.x = nil
-        #expect(NBASession(team: unmapped).jobs("social").isEmpty)
     }
     @Test @MainActor func everyNFLTeamHasItsOwnValidatedFeed() throws {
         let teams = LabSport.nfl.teams

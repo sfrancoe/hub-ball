@@ -307,7 +307,7 @@ nonisolated enum NBAPage: String, CaseIterable, Identifiable {
         case .stats: "Stats"
         case .fantasy: "Fantasy"
         case .news: "News"
-        case .social: NBASocial.opensTeamOnX ? "X" : "X Posts"
+        case .social: "Social"
         }
     }
     var icon: String {
@@ -502,7 +502,7 @@ struct NBAHomeShell: View {
                     .padding(.top, topInset)
                     .padding(.bottom, 8)
                     .frame(maxWidth: 900).frame(maxWidth: .infinity)
-            } else if page == "social" && !NBASocial.opensTeamOnX {
+            } else if page == "social" {
                 NBASocialView(session: session, teamID: $teamID)
                     .padding(.horizontal, 12)
                     .padding(.vertical, 8)

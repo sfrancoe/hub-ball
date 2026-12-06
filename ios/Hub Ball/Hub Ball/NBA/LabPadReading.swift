@@ -37,14 +37,33 @@ struct LabPadHomeReading: View {
             readingPanel("Headlines", key: "headlines", choices: ("Local", "National"), first: $showsLocal,
                          fillsHeight: sideBySide) { headlines.frame(height: listHeight, alignment: .topLeading) }
                 .frame(width: columnWidth)
-            readingPanel("X Posts", key: "posts", choices: ("Recent", "Most Liked"), first: $showsRecent,
+            readingPanel("Social", key: "posts", choices: ("Recent", "Most Liked"), first: $showsRecent,
                          fillsHeight: sideBySide) {
-                ScrollView {
-                    posts.padding(.horizontal, 12).padding(.vertical, compactFeed ? 3 : 12)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                }
+                VStack(spacing: 0) {
+                    ScrollView {
+                        posts.padding(.horizontal, 12).padding(.vertical, compactFeed ? 3 : 12)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    }
                     .scrollBounceBehavior(.basedOnSize)
-                    .frame(height: listHeight)
+                    .frame(height: max(120, listHeight - 36))
+                    Divider()
+                    Link(destination: session.team.socialSourceURL ?? NBASocial.searchURL(team: session.team, recent: showsRecent)) {
+                        HStack(spacing: 6) {
+                            Label("Bluesky", systemImage: "cloud.fill")
+                                .font(.caption)
+                                .foregroundStyle(HubBallTheme.textTertiary)
+                            Spacer()
+                            Label("See more on X", systemImage: "arrow.up.right")
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(HubBallTheme.accentBlue)
+                        }
+                        .padding(.horizontal, 12)
+                        .frame(height: 35)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("lab.pad.home.posts.moreOnX")
+                }
             }
                 .frame(width: columnWidth)
         }
@@ -128,14 +147,12 @@ struct LabPadHomeReading: View {
         let posts = feed?.posts(mode: postMode, team: session.team.id) ?? []
         return VStack(alignment: .leading, spacing: compactFeed ? 3 : 10) {
             if posts.isEmpty {
-                if session.social.loading { ProgressView("Loading posts…") }
+                if session.social.loading { ProgressView("Loading Bluesky posts…") }
                 else if let error = session.social.error {
                     Text(error).font(.subheadline).foregroundStyle(palette.secondary)
                         .accessibilityIdentifier("lab.pad.home.posts.error")
-                    Link("Open on X", destination: session.team.socialSourceURL
-                         ?? NBASocial.searchURL(team: session.team, recent: postMode == .recent))
                 } else {
-                    Text(postMode == .recent ? "No recent posts available." : "No verified likes from the last 24 hours.")
+                    Text(postMode == .recent ? "No recent Bluesky posts available." : "No Bluesky posts with likes from the last 24 hours.")
                         .font(.subheadline).foregroundStyle(palette.secondary)
                 }
             }
@@ -316,8 +333,20 @@ struct LabPadSocial: View {
     }
 
     private var moreLink: some View {
-        Link(destination: session.team.socialSourceURL ?? NBASocial.searchURL(team: session.team, recent: true)) {
-            Label("More on X", systemImage: "arrow.up.right").font(.subheadline).frame(minHeight: 44)
+        HStack(spacing: 12) {
+            Label("Live via Bluesky", systemImage: "cloud.fill")
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(HubBallTheme.textTertiary)
+            Link(destination: session.team.socialSourceURL ?? NBASocial.searchURL(team: session.team, recent: true)) {
+                Label("See more on X", systemImage: "arrow.up.right")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(HubBallTheme.accentBlue)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 6)
+                    .background(HubBallTheme.elevatedSurface, in: Capsule())
+                    .frame(minHeight: 44)
+            }
+            .accessibilityIdentifier("lab.pad.social.moreOnX")
         }
     }
 
@@ -333,9 +362,7 @@ struct LabPadSocial: View {
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 0) {
                     if posts.isEmpty && !session.social.loading {
-                        Text(session.team.hasSocialSource
-                             ? (mode == .recent ? "No recent posts available." : "No posts with verified likes in the past 24 hours.")
-                             : "Your team’s X list is not connected yet.")
+                        Text(mode == .recent ? "No recent Bluesky posts available." : "No Bluesky posts with likes in the past 24 hours.")
                             .font(.subheadline).foregroundStyle(palette.secondary).padding(10)
                     }
                     ForEach(posts) { item in

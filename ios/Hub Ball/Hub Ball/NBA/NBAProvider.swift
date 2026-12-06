@@ -148,7 +148,7 @@ nonisolated enum NBASocial {
     static func select(_ posts: [NBASocialPost], team: String, mode: Mode, now: Date = .now) -> [NBASocialPost] {
         var unique: [String: NBASocialPost] = [:]
         for p in posts where p.teamID == team && p.published <= now && p.url.scheme == "https"
-            && ["x.com", "www.x.com", "twitter.com", "www.twitter.com"].contains(p.url.host ?? "") {
+            && ["x.com", "www.x.com", "twitter.com", "www.twitter.com", "bsky.app", "www.bsky.app"].contains(p.url.host ?? "") {
             if let old = unique[p.id], (old.likes ?? -1) > (p.likes ?? -1) { continue }
             unique[p.id] = p
         }
