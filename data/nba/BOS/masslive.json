@@ -3,6 +3,13 @@
     "articles": [
       {
         "category": "Boston Celtics",
+        "description": "Paul George and a Pistons fan got into an altercation midway through the fourth quarter Saturday in Detroit.",
+        "published": "2026-12-06T04:45:42+00:00",
+        "title": "Paul George on altercation with Pistons fan: ‘He crossed a line’",
+        "url": "https://www.masslive.com/celtics/2026/12/paul-george-on-altercation-with-pistons-fan-he-crossed-a-line.html"
+      },
+      {
+        "category": "Boston Celtics",
         "description": "Jordan Walsh matched his season-high with 17 points in Saturday's win over the Pistons.",
         "published": "2026-12-06T03:11:56+00:00",
         "title": "Jordan Walsh is Celtics ‘Name to Know’ Player of the Game in win over Pistons",
@@ -105,16 +112,9 @@
         "published": "2026-12-03T02:57:11+00:00",
         "title": "4 takeaways as Celtics beat Hornets as guard snaps out of slump",
         "url": "https://www.masslive.com/celtics/2026/12/4-takeaways-as-celtics-beat-hornets-as-guard-snaps-out-of-slump.html"
-      },
-      {
-        "category": "Boston Celtics",
-        "description": "Payton Pritchard scored all of his points in the second half to help lead the Celtics to the win over the Hornets.",
-        "published": "2026-12-03T02:56:41+00:00",
-        "title": "Payton Pritchard is Celtics ‘Name to Know’ Player of the Game in win over Hornets",
-        "url": "https://www.masslive.com/celtics/2026/12/payton-pritchard-is-celtics-name-to-know-player-of-the-game-in-win-over-hornets.html"
       }
     ],
-    "generated_at": "2026-12-06T03:25:14.440621+00:00",
+    "generated_at": "2026-12-06T04:55:46.384430+00:00",
     "source": "MassLive",
     "source_url": "https://www.masslive.com/celtics/"
   },
