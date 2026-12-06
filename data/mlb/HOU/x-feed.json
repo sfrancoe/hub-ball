@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-05T08:50:03.440776+00:00",
+  "generated_at": "2026-12-06T09:00:02.139700+00:00",
   "source": "X",
   "source_kind": "syndication-lab",
   "source_url": "https://x.com/astros",
   "team_id": "18",
   "sport": "mlb",
-  "likes_as_of": "2026-12-05T08:50:03.440776+00:00",
+  "likes_as_of": "2026-12-06T09:00:02.139700+00:00",
   "recent": [
     {
       "id": "2129048981510701521",
       "text": "The lights are on, H-Town. 🎄 From the sparkling lights to the holiday fun around every corner, opening night delivered. 🎟️ Join us at Daikin Park: https://t.co/dnJejCF06O https://t.co/sl94pWG9pA",
       "url": "https://x.com/astros/status/2129048981510701521",
       "published": "2026-12-05T03:03:27+00:00",
-      "likes": 90,
+      "likes": 133,
       "author": "Houston Astros",
       "handle": "astros",
       "avatar": "https://pbs.twimg.com/profile_images/2105751822740639744/iBz_OazD_normal.jpg",
@@ -40,72 +40,15 @@
       "text": "Every brick tells a story. 🧱 Leave your mark at Daikin Park and become a permanent part of Astros history. 🔗 https://t.co/daGM9XRF5j https://t.co/Jn0JkYn8Kx",
       "url": "https://x.com/astros/status/2128904943960735987",
       "published": "2026-12-04T17:31:06+00:00",
-      "likes": 42,
+      "likes": 44,
       "author": "Houston Astros",
       "handle": "astros",
       "avatar": "https://pbs.twimg.com/profile_images/2105751822740639744/iBz_OazD_normal.jpg",
       "media": "https://pbs.twimg.com/media/HYtgQn5XcAAxBV0.jpg",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
-    },
-    {
-      "id": "2127969226694545679",
-      "text": "We have made the following trade: https://t.co/y8RiPXIgin",
-      "url": "https://x.com/astros/status/2127969226694545679",
-      "published": "2026-12-02T03:32:54+00:00",
-      "likes": 460,
-      "author": "Houston Astros",
-      "handle": "astros",
-      "avatar": "https://pbs.twimg.com/profile_images/2105751822740639744/iBz_OazD_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HYgQu7sWEAAuzpg.jpg",
       "quoted_text": "",
       "quoted_author": "",
       "quoted_handle": ""
     }
   ],
-  "popular": [
-    {
-      "id": "2129048981510701521",
-      "text": "The lights are on, H-Town. 🎄 From the sparkling lights to the holiday fun around every corner, opening night delivered. 🎟️ Join us at Daikin Park: https://t.co/dnJejCF06O https://t.co/sl94pWG9pA",
-      "url": "https://x.com/astros/status/2129048981510701521",
-      "published": "2026-12-05T03:03:27+00:00",
-      "likes": 90,
-      "author": "Houston Astros",
-      "handle": "astros",
-      "avatar": "https://pbs.twimg.com/profile_images/2105751822740639744/iBz_OazD_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HYvmwqAWMAAA4bZ.jpg",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
-    },
-    {
-      "id": "2128904943960735987",
-      "text": "Every brick tells a story. 🧱 Leave your mark at Daikin Park and become a permanent part of Astros history. 🔗 https://t.co/daGM9XRF5j https://t.co/Jn0JkYn8Kx",
-      "url": "https://x.com/astros/status/2128904943960735987",
-      "published": "2026-12-04T17:31:06+00:00",
-      "likes": 42,
-      "author": "Houston Astros",
-      "handle": "astros",
-      "avatar": "https://pbs.twimg.com/profile_images/2105751822740639744/iBz_OazD_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HYtgQn5XcAAxBV0.jpg",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
-    },
-    {
-      "id": "2128948842632786240",
-      "text": "RT @DaikinPark: Tonight's the night! 🎄 Light Up the Park presented by @MethodistHosp is back. See Daikin Park transformed into a holiday w…",
-      "url": "https://x.com/astros/status/2128948842632786240",
-      "published": "2026-12-04T20:25:32+00:00",
-      "likes": 0,
-      "author": "Houston Astros",
-      "handle": "astros",
-      "avatar": "https://pbs.twimg.com/profile_images/2105751822740639744/iBz_OazD_normal.jpg",
-      "media": "",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
-    }
-  ]
+  "popular": []
 }

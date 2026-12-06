@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-05T08:50:03.440776+00:00",
+  "generated_at": "2026-12-06T09:00:02.139700+00:00",
   "source": "X",
   "source_kind": "syndication-lab",
   "source_url": "https://x.com/Phillies",
   "team_id": "22",
   "sport": "mlb",
-  "likes_as_of": "2026-12-05T08:50:03.440776+00:00",
+  "likes_as_of": "2026-12-06T09:00:02.139700+00:00",
   "recent": [
     {
       "id": "2128996943951261859",
       "text": "Wishing a very Happy Hanukkah to all beginning celebrations this evening! 🕎 https://t.co/8qpjSoFpGI",
       "url": "https://x.com/Phillies/status/2128996943951261859",
       "published": "2026-12-04T23:36:40+00:00",
-      "likes": 516,
+      "likes": 735,
       "author": "Philadelphia Phillies",
       "handle": "Phillies",
       "avatar": "https://pbs.twimg.com/profile_images/2116277055369211904/hj9yGL5s_normal.jpg",
@@ -22,20 +22,5 @@
       "quoted_handle": ""
     }
   ],
-  "popular": [
-    {
-      "id": "2128996943951261859",
-      "text": "Wishing a very Happy Hanukkah to all beginning celebrations this evening! 🕎 https://t.co/8qpjSoFpGI",
-      "url": "https://x.com/Phillies/status/2128996943951261859",
-      "published": "2026-12-04T23:36:40+00:00",
-      "likes": 516,
-      "author": "Philadelphia Phillies",
-      "handle": "Phillies",
-      "avatar": "https://pbs.twimg.com/profile_images/2116277055369211904/hj9yGL5s_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HYu27kqXwAAl68Y.jpg",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
-    }
-  ]
+  "popular": []
 }

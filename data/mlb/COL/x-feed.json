@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-05T08:50:03.440776+00:00",
+  "generated_at": "2026-12-06T09:00:02.139700+00:00",
   "source": "X",
   "source_kind": "syndication-lab",
   "source_url": "https://x.com/Rockies",
   "team_id": "27",
   "sport": "mlb",
-  "likes_as_of": "2026-12-05T08:50:03.440776+00:00",
+  "likes_as_of": "2026-12-06T09:00:02.139700+00:00",
   "recent": [
     {
       "id": "2129029237197910463",
       "text": "Happy Hanukkah, Rockies fans! We're sending light and love to all those who celebrate. https://t.co/ZIlrh9OI6L",
       "url": "https://x.com/Rockies/status/2129029237197910463",
       "published": "2026-12-05T01:45:00+00:00",
-      "likes": 164,
+      "likes": 356,
       "author": "Colorado Rockies",
       "handle": "Rockies",
       "avatar": "https://pbs.twimg.com/profile_images/1916167715200634881/QPsdtkda_normal.jpg",
@@ -26,7 +26,7 @@
       "text": "JUST ANNOUNCED! Forrest Frank: THE JESUS GENERATION WORLD TOUR! An all-new live experience featuring new music from THE JESUS GENERATION. More info here: https://t.co/kNLhUM88CQ. https://t.co/snXWnjG9Fj",
       "url": "https://x.com/Rockies/status/2128873346205172197",
       "published": "2026-12-04T15:25:32+00:00",
-      "likes": 622,
+      "likes": 646,
       "author": "Colorado Rockies",
       "handle": "Rockies",
       "avatar": "https://pbs.twimg.com/profile_images/1916167715200634881/QPsdtkda_normal.jpg",
@@ -36,34 +36,5 @@
       "quoted_handle": ""
     }
   ],
-  "popular": [
-    {
-      "id": "2128873346205172197",
-      "text": "JUST ANNOUNCED! Forrest Frank: THE JESUS GENERATION WORLD TOUR! An all-new live experience featuring new music from THE JESUS GENERATION. More info here: https://t.co/kNLhUM88CQ. https://t.co/snXWnjG9Fj",
-      "url": "https://x.com/Rockies/status/2128873346205172197",
-      "published": "2026-12-04T15:25:32+00:00",
-      "likes": 622,
-      "author": "Colorado Rockies",
-      "handle": "Rockies",
-      "avatar": "https://pbs.twimg.com/profile_images/1916167715200634881/QPsdtkda_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HYtFMeaaQAAtw3A.jpg",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
-    },
-    {
-      "id": "2129029237197910463",
-      "text": "Happy Hanukkah, Rockies fans! We're sending light and love to all those who celebrate. https://t.co/ZIlrh9OI6L",
-      "url": "https://x.com/Rockies/status/2129029237197910463",
-      "published": "2026-12-05T01:45:00+00:00",
-      "likes": 164,
-      "author": "Colorado Rockies",
-      "handle": "Rockies",
-      "avatar": "https://pbs.twimg.com/profile_images/1916167715200634881/QPsdtkda_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HYux13eaAAAqgPj.jpg",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
-    }
-  ]
+  "popular": []
 }

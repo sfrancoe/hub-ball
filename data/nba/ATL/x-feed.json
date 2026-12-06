@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-06T08:00:02.444327+00:00",
+  "generated_at": "2026-12-06T15:30:02.059034+00:00",
   "source": "X",
   "source_kind": "syndication-lab",
   "source_url": "https://x.com/i/lists/2119449951423852993",
   "team_id": "1",
   "sport": "nba",
-  "likes_as_of": "2026-12-06T08:00:02.444327+00:00",
+  "likes_as_of": "2026-12-06T15:30:02.059034+00:00",
   "recent": [
     {
       "id": "2129199395413397814",
       "text": "Start your day with a Jalen Johnson Jam ™️ https://t.co/zuGRwiROf4",
       "url": "https://x.com/ATLHawks/status/2129199395413397814",
       "published": "2026-12-05T13:01:09+00:00",
-      "likes": 322,
+      "likes": 340,
       "author": "Atlanta Hawks",
       "handle": "ATLHawks",
       "avatar": "https://pbs.twimg.com/profile_images/2002806932290105344/iJa0vtAL_normal.jpg",
@@ -26,7 +26,7 @@
       "text": "On a number of plays, Jalen Johnson played through contact in the 4th quarter on plays that easily could have been called fouls. Didn't let it phase him.",
       "url": "https://x.com/KLChouinard/status/2129074162895360483",
       "published": "2026-12-05T04:43:31+00:00",
-      "likes": 189,
+      "likes": 197,
       "author": "Kevin Chouinard",
       "handle": "KLChouinard",
       "avatar": "https://pbs.twimg.com/profile_images/1879589257104257024/KkcbB0XZ_normal.jpg",
@@ -82,7 +82,7 @@
       "text": "Aaron Wiggins saved basketball and went NUCLEAR in the 4th 😱😱😱 https://t.co/jghTS0fcJC",
       "url": "https://x.com/ATLHawks/status/2129063886527607277",
       "published": "2026-12-05T04:02:41+00:00",
-      "likes": 2209,
+      "likes": 2246,
       "author": "Atlanta Hawks",
       "handle": "ATLHawks",
       "avatar": "https://pbs.twimg.com/profile_images/2002806932290105344/iJa0vtAL_normal.jpg",
@@ -110,7 +110,7 @@
       "text": "Dyson Daniels and Jalen Johnson did their presser together, with Dyson walking in about ten seconds before Jalen. When Dyson heard the PR staff communicating to get a 2nd chair on the podium, without a beat, he said flatly, \"I can stand.\" Of course, they put out the chair.",
       "url": "https://x.com/KLChouinard/status/2129055357167145330",
       "published": "2026-12-05T03:28:47+00:00",
-      "likes": 347,
+      "likes": 351,
       "author": "Kevin Chouinard",
       "handle": "KLChouinard",
       "avatar": "https://pbs.twimg.com/profile_images/1879589257104257024/KkcbB0XZ_normal.jpg",
@@ -152,7 +152,7 @@
       "text": "how is this stuff even real",
       "url": "https://x.com/BTRowland/status/2129049689836171432",
       "published": "2026-12-05T03:06:16+00:00",
-      "likes": 855,
+      "likes": 862,
       "author": "Brad Rowland",
       "handle": "BTRowland",
       "avatar": "https://pbs.twimg.com/profile_images/1463002494636896261/JCFTsIJj_normal.jpg",
@@ -306,7 +306,7 @@
       "text": "Aaron Wiggins has SIXTEEN in the 4th quarter https://t.co/spsqkxK7jf",
       "url": "https://x.com/ATLHawks/status/2129039804847317120",
       "published": "2026-12-05T02:26:59+00:00",
-      "likes": 343,
+      "likes": 347,
       "author": "Atlanta Hawks",
       "handle": "ATLHawks",
       "avatar": "https://pbs.twimg.com/profile_images/2002806932290105344/iJa0vtAL_normal.jpg",
@@ -320,7 +320,7 @@
       "text": "Blocked by Okongwu ☝️ https://t.co/k4sRQsH6VW",
       "url": "https://x.com/ATLHawks/status/2129039573942448539",
       "published": "2026-12-05T02:26:04+00:00",
-      "likes": 174,
+      "likes": 179,
       "author": "Atlanta Hawks",
       "handle": "ATLHawks",
       "avatar": "https://pbs.twimg.com/profile_images/2002806932290105344/iJa0vtAL_normal.jpg",
@@ -344,20 +344,5 @@
       "quoted_handle": "BTRowland"
     }
   ],
-  "popular": [
-    {
-      "id": "2129199395413397814",
-      "text": "Start your day with a Jalen Johnson Jam ™️ https://t.co/zuGRwiROf4",
-      "url": "https://x.com/ATLHawks/status/2129199395413397814",
-      "published": "2026-12-05T13:01:09+00:00",
-      "likes": 322,
-      "author": "Atlanta Hawks",
-      "handle": "ATLHawks",
-      "avatar": "https://pbs.twimg.com/profile_images/2002806932290105344/iJa0vtAL_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HYxvkP4WMAAIiHe.jpg",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
-    }
-  ]
+  "popular": []
 }

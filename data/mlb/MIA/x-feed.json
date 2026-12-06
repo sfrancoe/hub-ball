@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-05T08:50:03.440776+00:00",
+  "generated_at": "2026-12-06T09:00:02.139700+00:00",
   "source": "X",
   "source_kind": "syndication-lab",
   "source_url": "https://x.com/Marlins",
   "team_id": "28",
   "sport": "mlb",
-  "likes_as_of": "2026-12-05T08:50:03.440776+00:00",
+  "likes_as_of": "2026-12-06T09:00:02.139700+00:00",
   "recent": [
     {
       "id": "2128994032055705829",
       "text": "Still processing 2.4 miles of Machete quesadillas consumed in a single season https://t.co/snmk0HOVHp",
       "url": "https://x.com/Marlins/status/2128994032055705829",
       "published": "2026-12-04T23:25:06+00:00",
-      "likes": 90,
+      "likes": 120,
       "author": "Miami Marlins",
       "handle": "Marlins",
       "avatar": "https://pbs.twimg.com/profile_images/2104518018248155136/mK2fKgdU_normal.jpg",
@@ -26,58 +26,15 @@
       "text": "Happy Hanukkah from the #FightinFish 🕎 https://t.co/XyeWdzWCvy",
       "url": "https://x.com/Marlins/status/2128972717818843476",
       "published": "2026-12-04T22:00:24+00:00",
-      "likes": 171,
+      "likes": 242,
       "author": "Miami Marlins",
       "handle": "Marlins",
       "avatar": "https://pbs.twimg.com/profile_images/2104518018248155136/mK2fKgdU_normal.jpg",
       "media": "https://pbs.twimg.com/media/HYuhZ2BW4AAWRTY.jpg",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
-    },
-    {
-      "id": "2127961483929628778",
-      "text": ".@CraigMish joined @Jack_McMullen11 to discuss how Javier Sanoja embodies the identity of the team and why securing his future was a priority. Full Episode → https://t.co/KMu25OTokQ https://t.co/79XJIXABwK",
-      "url": "https://x.com/Marlins/status/2127961483929628778",
-      "published": "2026-12-02T03:02:08+00:00",
-      "likes": 66,
-      "author": "Miami Marlins",
-      "handle": "Marlins",
-      "avatar": "https://pbs.twimg.com/profile_images/2104518018248155136/mK2fKgdU_normal.jpg",
-      "media": "https://pbs.twimg.com/amplify_video_thumb/2127961135085244416/img/CnFKh_VuwSsHTz5U.jpg",
       "quoted_text": "",
       "quoted_author": "",
       "quoted_handle": ""
     }
   ],
-  "popular": [
-    {
-      "id": "2128972717818843476",
-      "text": "Happy Hanukkah from the #FightinFish 🕎 https://t.co/XyeWdzWCvy",
-      "url": "https://x.com/Marlins/status/2128972717818843476",
-      "published": "2026-12-04T22:00:24+00:00",
-      "likes": 171,
-      "author": "Miami Marlins",
-      "handle": "Marlins",
-      "avatar": "https://pbs.twimg.com/profile_images/2104518018248155136/mK2fKgdU_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HYuhZ2BW4AAWRTY.jpg",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
-    },
-    {
-      "id": "2128994032055705829",
-      "text": "Still processing 2.4 miles of Machete quesadillas consumed in a single season https://t.co/snmk0HOVHp",
-      "url": "https://x.com/Marlins/status/2128994032055705829",
-      "published": "2026-12-04T23:25:06+00:00",
-      "likes": 90,
-      "author": "Miami Marlins",
-      "handle": "Marlins",
-      "avatar": "https://pbs.twimg.com/profile_images/2104518018248155136/mK2fKgdU_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HYu0yKqWUAAJrXi.jpg",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
-    }
-  ]
+  "popular": []
 }

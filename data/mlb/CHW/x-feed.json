@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-05T08:50:03.440776+00:00",
+  "generated_at": "2026-12-06T09:00:02.139700+00:00",
   "source": "X",
   "source_kind": "syndication-lab",
   "source_url": "https://x.com/whitesox",
   "team_id": "4",
   "sport": "mlb",
-  "likes_as_of": "2026-12-05T08:50:03.440776+00:00",
+  "likes_as_of": "2026-12-06T09:00:02.139700+00:00",
   "recent": [
     {
       "id": "2128986764341551356",
       "text": "Happy First Night of Hanukkah, Sox fans! https://t.co/q8WLsn3rYw",
       "url": "https://x.com/whitesox/status/2128986764341551356",
       "published": "2026-12-04T22:56:13+00:00",
-      "likes": 389,
+      "likes": 623,
       "author": "Chicago White Sox",
       "handle": "whitesox",
       "avatar": "https://pbs.twimg.com/profile_images/2111134500121960448/C_EBwZBI_normal.jpg",
@@ -22,20 +22,5 @@
       "quoted_handle": ""
     }
   ],
-  "popular": [
-    {
-      "id": "2128986764341551356",
-      "text": "Happy First Night of Hanukkah, Sox fans! https://t.co/q8WLsn3rYw",
-      "url": "https://x.com/whitesox/status/2128986764341551356",
-      "published": "2026-12-04T22:56:13+00:00",
-      "likes": 389,
-      "author": "Chicago White Sox",
-      "handle": "whitesox",
-      "avatar": "https://pbs.twimg.com/profile_images/2111134500121960448/C_EBwZBI_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HYuuLSiWIAA7PJW.jpg",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
-    }
-  ]
+  "popular": []
 }

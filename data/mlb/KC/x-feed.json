@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-05T08:50:03.440776+00:00",
+  "generated_at": "2026-12-06T09:00:02.139700+00:00",
   "source": "X",
   "source_kind": "syndication-lab",
   "source_url": "https://x.com/Royals",
   "team_id": "7",
   "sport": "mlb",
-  "likes_as_of": "2026-12-05T08:50:03.440776+00:00",
+  "likes_as_of": "2026-12-06T09:00:02.139700+00:00",
   "recent": [
     {
       "id": "2128987725063737641",
       "text": "Wishing a Happy Hanukkah to all who celebrate! 🕎 https://t.co/0PgG0ZORdp",
       "url": "https://x.com/Royals/status/2128987725063737641",
       "published": "2026-12-04T23:00:02+00:00",
-      "likes": 246,
+      "likes": 349,
       "author": "Kansas City Royals",
       "handle": "Royals",
       "avatar": "https://pbs.twimg.com/profile_images/2103838200795983872/BbF-GFOZ_normal.jpg",
@@ -26,7 +26,7 @@
       "text": "JUST ANNOUNCED! Forrest Frank: THE JESUS GENERATION WORLD TOUR! An all-new live experience featuring new music from THE JESUS GENERATION. For more information: https://t.co/L26cEejqhE and https://t.co/NjfHrjK1Lo https://t.co/uPWfObbh3j",
       "url": "https://x.com/Royals/status/2128867147908804702",
       "published": "2026-12-04T15:00:55+00:00",
-      "likes": 673,
+      "likes": 698,
       "author": "Kansas City Royals",
       "handle": "Royals",
       "avatar": "https://pbs.twimg.com/profile_images/2103838200795983872/BbF-GFOZ_normal.jpg",
@@ -40,7 +40,7 @@
       "text": "Foo Fighters are bringing the TAKE COVER TOUR 2027 to The K on May 14th! Tickets on sale Thursday, Dec 10th at 10:00 am CT. https://t.co/0aTNemCP7q https://t.co/yCnniEi3iz",
       "url": "https://x.com/Royals/status/2128519637440868381",
       "published": "2026-12-03T16:00:02+00:00",
-      "likes": 186,
+      "likes": 189,
       "author": "Kansas City Royals",
       "handle": "Royals",
       "avatar": "https://pbs.twimg.com/profile_images/2103838200795983872/BbF-GFOZ_normal.jpg",
@@ -50,34 +50,5 @@
       "quoted_handle": ""
     }
   ],
-  "popular": [
-    {
-      "id": "2128867147908804702",
-      "text": "JUST ANNOUNCED! Forrest Frank: THE JESUS GENERATION WORLD TOUR! An all-new live experience featuring new music from THE JESUS GENERATION. For more information: https://t.co/L26cEejqhE and https://t.co/NjfHrjK1Lo https://t.co/uPWfObbh3j",
-      "url": "https://x.com/Royals/status/2128867147908804702",
-      "published": "2026-12-04T15:00:55+00:00",
-      "likes": 673,
-      "author": "Kansas City Royals",
-      "handle": "Royals",
-      "avatar": "https://pbs.twimg.com/profile_images/2103838200795983872/BbF-GFOZ_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HYs_PaVXsAA7Xc6.jpg",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
-    },
-    {
-      "id": "2128987725063737641",
-      "text": "Wishing a Happy Hanukkah to all who celebrate! 🕎 https://t.co/0PgG0ZORdp",
-      "url": "https://x.com/Royals/status/2128987725063737641",
-      "published": "2026-12-04T23:00:02+00:00",
-      "likes": 246,
-      "author": "Kansas City Royals",
-      "handle": "Royals",
-      "avatar": "https://pbs.twimg.com/profile_images/2103838200795983872/BbF-GFOZ_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HYphbjaXgAAyhik.jpg",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
-    }
-  ]
+  "popular": []
 }

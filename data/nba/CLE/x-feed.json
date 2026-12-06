@@ -1,12 +1,26 @@
 {
-  "generated_at": "2026-12-06T07:35:02.368753+00:00",
+  "generated_at": "2026-12-06T15:15:02.189588+00:00",
   "source": "X",
   "source_kind": "syndication-lab",
   "source_url": "https://x.com/i/lists/2119450516421841029",
   "team_id": "5",
   "sport": "nba",
-  "likes_as_of": "2026-12-06T07:35:02.368753+00:00",
+  "likes_as_of": "2026-12-06T15:15:02.189588+00:00",
   "recent": [
+    {
+      "id": "2129592373743096203",
+      "text": "Why was #Cavs Mario Hezonja taken out of the rotation the other night? Will he get another chance? Hey, Chris! https://t.co/1cChSJ4M4B",
+      "url": "https://x.com/ChrisFedor/status/2129592373743096203",
+      "published": "2026-12-06T15:02:42+00:00",
+      "likes": 2,
+      "author": "Chris Fedor",
+      "handle": "ChrisFedor",
+      "avatar": "https://pbs.twimg.com/profile_images/1119012155800600579/gBDA4wf7_normal.png",
+      "media": "",
+      "quoted_text": "",
+      "quoted_author": "",
+      "quoted_handle": ""
+    },
     {
       "id": "2128948701406343629",
       "text": "RT @NBAKicks: 11th player in history wearing Harden Vol. 11! @JHarden13 wearing the adidas Harden Vol. 11 “Royalty” as he becomes the 11th…",
@@ -328,21 +342,22 @@
       "quoted_text": "",
       "quoted_author": "",
       "quoted_handle": ""
-    },
+    }
+  ],
+  "popular": [
     {
-      "id": "2128010275349827724",
-      "text": "Diving deeper into Cavs 124-107 loss to Pacers: Cleveland’s defense is broken https://t.co/d5ZRZCKpvQ",
-      "url": "https://x.com/FearTheSword/status/2128010275349827724",
-      "published": "2026-12-02T06:16:00+00:00",
-      "likes": 1,
-      "author": "FearTheSword",
-      "handle": "FearTheSword",
-      "avatar": "https://pbs.twimg.com/profile_images/859037428325199872/rvQZgaop_normal.jpg",
+      "id": "2129592373743096203",
+      "text": "Why was #Cavs Mario Hezonja taken out of the rotation the other night? Will he get another chance? Hey, Chris! https://t.co/1cChSJ4M4B",
+      "url": "https://x.com/ChrisFedor/status/2129592373743096203",
+      "published": "2026-12-06T15:02:42+00:00",
+      "likes": 2,
+      "author": "Chris Fedor",
+      "handle": "ChrisFedor",
+      "avatar": "https://pbs.twimg.com/profile_images/1119012155800600579/gBDA4wf7_normal.png",
       "media": "",
       "quoted_text": "",
       "quoted_author": "",
       "quoted_handle": ""
     }
-  ],
-  "popular": []
+  ]
 }

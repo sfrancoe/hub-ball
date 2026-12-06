@@ -1,97 +1,26 @@
 {
-  "generated_at": "2026-12-05T08:50:03.440776+00:00",
+  "generated_at": "2026-12-06T09:00:02.139700+00:00",
   "source": "X",
   "source_kind": "syndication-lab",
   "source_url": "https://x.com/Cubs",
   "team_id": "16",
   "sport": "mlb",
-  "likes_as_of": "2026-12-05T08:50:03.440776+00:00",
+  "likes_as_of": "2026-12-06T09:00:02.139700+00:00",
   "recent": [
     {
       "id": "2128972620494446841",
       "text": "Wishing you all a bright and beautiful Hanukkah! https://t.co/hGfSTqUQIC",
       "url": "https://x.com/Cubs/status/2128972620494446841",
       "published": "2026-12-04T22:00:01+00:00",
-      "likes": 761,
+      "likes": 1001,
       "author": "Chicago Cubs",
       "handle": "Cubs",
       "avatar": "https://pbs.twimg.com/profile_images/2105644976331780096/xSR-IbHD_normal.jpg",
       "media": "https://pbs.twimg.com/media/HYkGHCqXIAA0jug.jpg",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
-    },
-    {
-      "id": "2127954077954801763",
-      "text": "Well, hello there, Ryan. 👋 https://t.co/wEvX1pUWlX",
-      "url": "https://x.com/Cubs/status/2127954077954801763",
-      "published": "2026-12-02T02:32:42+00:00",
-      "likes": 2037,
-      "author": "Chicago Cubs",
-      "handle": "Cubs",
-      "avatar": "https://pbs.twimg.com/profile_images/2105644976331780096/xSR-IbHD_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HYfvooXWAAAV5M3.jpg",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
-    },
-    {
-      "id": "2127954045424013765",
-      "text": "The Cubs today agreed to terms with LHP Ryan Yarbrough on a one-year major league contract. In a corresponding move, OF Justin Dean has been designated for assignment. The Cubs 40-man roster currently stands at 40 players.",
-      "url": "https://x.com/Cubs/status/2127954045424013765",
-      "published": "2026-12-02T02:32:34+00:00",
-      "likes": 978,
-      "author": "Chicago Cubs",
-      "handle": "Cubs",
-      "avatar": "https://pbs.twimg.com/profile_images/2105644976331780096/xSR-IbHD_normal.jpg",
-      "media": "",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
-    },
-    {
-      "id": "2127946691894513672",
-      "text": "Everybody say “Hi, Hiromi!” 👋 https://t.co/YKBnYD0JR9",
-      "url": "https://x.com/Cubs/status/2127946691894513672",
-      "published": "2026-12-02T02:03:21+00:00",
-      "likes": 17782,
-      "author": "Chicago Cubs",
-      "handle": "Cubs",
-      "avatar": "https://pbs.twimg.com/profile_images/2105644976331780096/xSR-IbHD_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HYfuGJDWAAAvWcj.jpg",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
-    },
-    {
-      "id": "2127946505306919312",
-      "text": "The Cubs today agreed to terms with RHP Hiromi Itoh on a one-year major league contract with a club option for 2028.",
-      "url": "https://x.com/Cubs/status/2127946505306919312",
-      "published": "2026-12-02T02:02:36+00:00",
-      "likes": 4788,
-      "author": "Chicago Cubs",
-      "handle": "Cubs",
-      "avatar": "https://pbs.twimg.com/profile_images/2105644976331780096/xSR-IbHD_normal.jpg",
-      "media": "",
       "quoted_text": "",
       "quoted_author": "",
       "quoted_handle": ""
     }
   ],
-  "popular": [
-    {
-      "id": "2128972620494446841",
-      "text": "Wishing you all a bright and beautiful Hanukkah! https://t.co/hGfSTqUQIC",
-      "url": "https://x.com/Cubs/status/2128972620494446841",
-      "published": "2026-12-04T22:00:01+00:00",
-      "likes": 761,
-      "author": "Chicago Cubs",
-      "handle": "Cubs",
-      "avatar": "https://pbs.twimg.com/profile_images/2105644976331780096/xSR-IbHD_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HYkGHCqXIAA0jug.jpg",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
-    }
-  ]
+  "popular": []
 }
