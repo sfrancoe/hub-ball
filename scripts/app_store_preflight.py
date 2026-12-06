@@ -56,8 +56,9 @@ PUBLIC_WEB_PAGES = {
     "https://x.com/search",
     "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
     "https://apps.apple.com/account/subscriptions",
-    "https://hubball.app/privacy/",
-    "https://hubball.app/support/",
+    "https://autumnlane.io/",
+    "https://autumnlane.io/privacy/",
+    "https://autumnlane.io/support/",
 }
 JSON_PROBE_OVERRIDES = {
     "https://public.api.bsky.app": "https://public.api.bsky.app/xrpc/app.bsky.unspecced.getPopularFeedGenerators?query=Boston+Celtics&limit=3",
@@ -346,8 +347,8 @@ def check_metadata() -> list[Check]:
         value = str(data.get(key, "")).strip()
         if not value or "TODO" in value.upper():
             checks.append(result("FAIL", label, "Missing or contains TODO."))
-        elif "red-sox.netlify.app" in value:
-            checks.append(result("FAIL", label, "Still references legacy red-sox.netlify.app URL."))
+        elif "red-sox.netlify.app" in value or "hubball.app" in value:
+            checks.append(result("FAIL", label, "References legacy red-sox.netlify.app or third-party hubball.app URL."))
         else:
             checks.append(result("PASS", label, "Provided."))
 
@@ -440,9 +441,6 @@ def check_live_endpoints() -> list[Check]:
         if url in LOCAL_SENTINELS or url == "https://api.balldontlie.io":
             checks.append(result("SKIP", "Endpoint", f"Skipped sentinel/metered host: {url}"))
             continue
-        if url.startswith("https://hubball.app/"):
-            checks.append(result("WARN", "Hosted web page", f"Confirm DNS/hosting is live before App Review: {url}"))
-            continue
         probe_url = JSON_PROBE_OVERRIDES.get(url, url)
         if url in RSS_PROBES:
             probe_url = f"{url}?{RSS_PROBES[url]}"
@@ -496,7 +494,7 @@ def manual_review_checks() -> list[Check]:
     return [
         result("PASS", "BALLDONTLIE commercial rights", "Covered by BALLDONTLIE Terms Section 6 (https://www.balldontlie.io/terms, Oct 20, 2026): paid apps, caching, and app-supporting backends permitted without separate approval."),
         result("WARN", "App Store Connect & Small Business Program", "Enroll in Apple Small Business Program (15% fee), accept Paid Apps Agreement, and create com.sfrancoe.HubBall.pro.{monthly,yearly} ($1.99/mo, $14.99/yr, 7-day trial)."),
-        result("WARN", "Hosted hubball.app pages & CDN", "Publish privacy/index.html & support/index.html to https://hubball.app/ and point production HUB_SHARED_STATS_ORIGIN to your public CDN."),
+        result("WARN", "Autumn Lane LLC website privacy update", "Update https://autumnlane.io/privacy/ to replace the old MLB Stats API note with BALLDONTLIE, Bluesky, Widgets, and StoreKit 2 Pro subscriptions."),
         result("WARN", "Device QA matrix", "Verify offline/stale banner behavior, Dynamic Type XXL, Home Screen Widgets, Live Activities, and StoreKit Sandbox purchase/restore on iPhone & iPad."),
     ]
 

@@ -15,7 +15,8 @@ nonisolated enum HubBallTier: String, Codable, Sendable, Equatable {
 }
 
 nonisolated enum HubBallSubscriptionPolicy {
-    static let privacyURL = URL(string: "https://hubball.app/privacy/")!
+    static let privacyURL = URL(string: "https://autumnlane.io/privacy/")!
+    static let supportURL = URL(string: "https://autumnlane.io/support/")!
     static let termsURL = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
     static let manageSubscriptionsURL = URL(string: "https://apps.apple.com/account/subscriptions")!
     static let freeMaxFavoriteTeams = 1

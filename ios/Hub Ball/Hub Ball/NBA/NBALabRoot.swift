@@ -261,10 +261,11 @@ struct NBALabAboutView: View {
                 Link("BALLDONTLIE", destination: URL(string: "https://www.balldontlie.io/")!)
             }
             Section("Legal & Disclaimer") {
-                Text("Hub Ball is an independent, unofficial sports companion. It is not affiliated with, endorsed by, or sponsored by MLB, NBA, NFL, NHL, or any member club.")
+                Text("Published by Autumn Lane LLC. Hub Ball is an independent, unofficial sports companion. It is not affiliated with, endorsed by, or sponsored by MLB, NBA, NFL, NHL, or any member club.")
                     .font(.footnote)
                     .foregroundStyle(HubBallTheme.textSecondary)
-                Link("Privacy Policy", destination: URL(string: "https://hubball.app/privacy/")!)
+                Link("Autumn Lane", destination: URL(string: "https://autumnlane.io/")!)
+                Link("Privacy Policy", destination: HubBallSubscriptionPolicy.privacyURL)
             }
         }
         .navigationTitle("About Hub Ball")
@@ -494,7 +495,7 @@ struct NBAPageOrderSettings: View {
                     Link(destination: HubBallSubscriptionPolicy.termsURL) {
                         Label("Terms of Use (EULA)", systemImage: "doc.text")
                     }
-                    Link(destination: URL(string: "https://hubball.app/support/")!) {
+                    Link(destination: HubBallSubscriptionPolicy.supportURL) {
                         Label("Support & Feedback", systemImage: "envelope")
                     }
                 }
