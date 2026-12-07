@@ -55,7 +55,7 @@
         B0D17000000000000000000A = { isa = XCBuildConfiguration; name = Debug; buildSettings = {
             CODE_SIGN_ENTITLEMENTS = HubBallWidgets/HubBallWidgets.entitlements;
             CODE_SIGN_STYLE = Automatic;
-            CURRENT_PROJECT_VERSION = 159;
+            CURRENT_PROJECT_VERSION = 160;
             DEVELOPMENT_TEAM = NTY8T25W6K;
             GENERATE_INFOPLIST_FILE = NO;
             INFOPLIST_FILE = HubBallWidgets/Info.plist;
@@ -74,7 +74,7 @@
         B0D17000000000000000000B = { isa = XCBuildConfiguration; name = Release; buildSettings = {
             CODE_SIGN_ENTITLEMENTS = HubBallWidgets/HubBallWidgets.entitlements;
             CODE_SIGN_STYLE = Automatic;
-            CURRENT_PROJECT_VERSION = 159;
+            CURRENT_PROJECT_VERSION = 160;
             DEVELOPMENT_TEAM = NTY8T25W6K;
             GENERATE_INFOPLIST_FILE = NO;
             INFOPLIST_FILE = HubBallWidgets/Info.plist;
@@ -366,7 +366,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = "Hub Ball/HubBall.entitlements";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 159;
+				CURRENT_PROJECT_VERSION = 160;
 				DEVELOPMENT_TEAM = NTY8T25W6K;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -404,7 +404,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = "Hub Ball/HubBall.entitlements";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 159;
+				CURRENT_PROJECT_VERSION = 160;
 				DEVELOPMENT_TEAM = NTY8T25W6K;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;

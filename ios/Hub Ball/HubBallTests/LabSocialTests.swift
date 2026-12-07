@@ -115,6 +115,8 @@ import Testing
     @Test @MainActor func patriotsDefaultTeamHasPublishedFeedRouteAndLabOnlyBootstrap() throws {
         let team = LabSport.nfl.defaultTeam
         #expect(team.abbreviation == "NE")
+        #expect(team.curatedXFeedTitle == "Curated Patriots feed on X")
+        #expect(NBATeam.boston.curatedXFeedTitle == "Curated Celtics feed on X")
         #expect(team.x?.listURL?.absoluteString == "https://x.com/i/lists/1574085879840342016")
         #expect(try NBASocialSnapshotProvider.snapshotURL(team: team).path.hasSuffix("/data/nfl/NE/x-feed.json"))
         #expect(NBASocialFeed.permits("browser-lab", labBuild: true))

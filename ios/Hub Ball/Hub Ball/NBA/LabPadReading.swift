@@ -53,11 +53,15 @@ struct LabPadHomeReading: View {
                                 .font(.caption)
                                 .foregroundStyle(HubBallTheme.textTertiary)
                             Spacer()
-                            Label("Go to curated Hub Ball feed on X", systemImage: "arrow.up.right")
-                                .font(.caption.weight(.semibold))
-                                .foregroundStyle(HubBallTheme.accentBlue)
-                                .lineLimit(1)
-                                .minimumScaleFactor(0.85)
+                            HStack(spacing: 4) {
+                                Text(session.team.curatedXFeedTitle)
+                                    .lineLimit(1)
+                                    .minimumScaleFactor(0.8)
+                                Image(systemName: "arrow.right")
+                                    .accessibilityHidden(true)
+                            }
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(HubBallTheme.accentBlue)
                         }
                         .padding(.horizontal, 12)
                         .frame(height: 35)
@@ -340,13 +344,17 @@ struct LabPadSocial: View {
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(HubBallTheme.textTertiary)
             Link(destination: session.team.socialSourceURL ?? NBASocial.searchURL(team: session.team, recent: true)) {
-                Label("Go to curated Hub Ball feed on X", systemImage: "arrow.up.right")
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(HubBallTheme.accentBlue)
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 6)
-                    .background(HubBallTheme.elevatedSurface, in: Capsule())
-                    .frame(minHeight: 44)
+                HStack(spacing: 5) {
+                    Text(session.team.curatedXFeedTitle)
+                    Image(systemName: "arrow.right")
+                        .accessibilityHidden(true)
+                }
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(HubBallTheme.accentBlue)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 6)
+                .background(HubBallTheme.elevatedSurface, in: Capsule())
+                .frame(minHeight: 44)
             }
             .accessibilityIdentifier("lab.pad.social.moreOnX")
         }

@@ -30,6 +30,7 @@ nonisolated struct NBATeam: Codable, Hashable, Identifiable, Sendable {
         guard let id = hubTeamID, let hub = HubTeam(rawValue: id) else { return nil }
         return id == "boston" ? URL(string: "https://x.com/i/lists/1431748439818346496") : URL(string: "https://x.com/\(hub.xHandle)")
     }
+    var curatedXFeedTitle: String { "Curated \(name) feed on X" }
     var hasSocialSource: Bool { sport == .nba || (sport == .mlb && hubTeamID != nil) || x?.listURL != nil }
     var fullName: String { displayName ?? "\(city) \(name)" }
     var logoAssetName: String { "LabTeam-\(sport.key)-\(id)" }

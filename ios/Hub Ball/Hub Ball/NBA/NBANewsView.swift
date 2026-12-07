@@ -208,9 +208,13 @@ struct TeamXLink: View {
     var body: some View {
         if let url = team.socialSourceURL {
             Link(destination: url) {
-                Label("Go to curated Hub Ball feed on X", systemImage: "arrow.up.right")
-                    .font(.headline)
-                    .frame(minHeight: 44)
+                HStack(spacing: 6) {
+                    Text(team.curatedXFeedTitle)
+                    Image(systemName: "arrow.right")
+                        .accessibilityHidden(true)
+                }
+                .font(.headline)
+                .frame(minHeight: 44)
             }
             .accessibilityIdentifier("\(team.sport.key).social.teamLink")
         } else {
@@ -254,11 +258,15 @@ struct NBASocialView: View {
                     .foregroundStyle(HubBallTheme.textTertiary)
                 Spacer()
                 Link(destination: xDestination) {
-                    Label("Curated Hub Ball feed on X", systemImage: "arrow.up.right")
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(HubBallTheme.accentBlue)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.85)
+                    HStack(spacing: 4) {
+                        Text(session.team.curatedXFeedTitle)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.8)
+                        Image(systemName: "arrow.right")
+                            .accessibilityHidden(true)
+                    }
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(HubBallTheme.accentBlue)
                 }
                 .accessibilityIdentifier("lab.social.moreOnX")
             }
@@ -289,11 +297,12 @@ struct NBASocialView: View {
                     }
                     Link(destination: xDestination) {
                         HStack {
-                            Text("Go to curated Hub Ball feed on X")
+                            Text(session.team.curatedXFeedTitle)
                                 .font(.subheadline.weight(.semibold))
                             Spacer()
-                            Image(systemName: "arrow.up.right")
+                            Image(systemName: "arrow.right")
                                 .font(.footnote.weight(.semibold))
+                                .accessibilityHidden(true)
                         }
                         .foregroundStyle(HubBallTheme.accentBlue)
                         .padding(.horizontal, 14)
