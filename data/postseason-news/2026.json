@@ -1,11 +1,24 @@
 {
   "schemaVersion": 1,
   "season": 2026,
-  "generatedAt": "2026-12-06T17:59:25.923885+00:00",
+  "generatedAt": "2026-12-07T00:22:58.544110+00:00",
   "windowHours": 12,
   "source": "Configured team newspapers and The Athletic via Bing News RSS",
   "sourceURL": "https://www.bing.com/news/search",
   "teamCount": 12,
-  "coveredTeamCount": 0,
-  "articles": []
+  "coveredTeamCount": 1,
+  "articles": [
+    {
+      "title": "Teams announced for 5th annual Fenway Bowl",
+      "description": "The Fenway Bowl will take place Saturday, Dec. 26 at 2 p.m.",
+      "url": "https://www.masslive.com/sports/2026/12/teams-announced-for-5th-annual-fenway-bowl.html",
+      "published": "",
+      "source": "MassLive",
+      "teamId": 111,
+      "teamName": "Boston Red Sox",
+      "teamAbbreviation": "BOS",
+      "league": "AL",
+      "publishedSource": "unverified"
+    }
+  ]
 }
