@@ -1,18 +1,32 @@
 {
-  "generated_at": "2026-12-06T09:00:02.139700+00:00",
+  "generated_at": "2026-12-07T09:05:02.064537+00:00",
   "source": "X",
   "source_kind": "syndication-lab",
   "source_url": "https://x.com/BlueJays",
   "team_id": "14",
   "sport": "mlb",
-  "likes_as_of": "2026-12-06T09:00:02.139700+00:00",
+  "likes_as_of": "2026-12-07T09:05:02.064537+00:00",
   "recent": [
+    {
+      "id": "2129620624972874053",
+      "text": "Good luck this season, @PWHL_Toronto 🏒 https://t.co/MENqt37Vpa",
+      "url": "https://x.com/BlueJays/status/2129620624972874053",
+      "published": "2026-12-06T16:54:58+00:00",
+      "likes": 917,
+      "author": "Toronto Blue Jays",
+      "handle": "BlueJays",
+      "avatar": "https://pbs.twimg.com/profile_images/2072887653272584192/OusrTaFo_normal.jpg",
+      "media": "https://pbs.twimg.com/media/HY3uq4oWwAAvWsN.jpg",
+      "quoted_text": "",
+      "quoted_author": "",
+      "quoted_handle": ""
+    },
     {
       "id": "2129392481292939749",
       "text": "CONGRATULATIONS, CHAMPS 🏆🇨🇦 https://t.co/w7TpB8jSgG",
       "url": "https://x.com/BlueJays/status/2129392481292939749",
       "published": "2026-12-06T01:48:24+00:00",
-      "likes": 1578,
+      "likes": 2646,
       "author": "Toronto Blue Jays",
       "handle": "BlueJays",
       "avatar": "https://pbs.twimg.com/profile_images/2072887653272584192/OusrTaFo_normal.jpg",
@@ -20,36 +34,22 @@
       "quoted_text": "QUEENS OF CONCACAF 👑 #CANWNT https://t.co/Fw7AJR9cAt",
       "quoted_author": "CANWNT",
       "quoted_handle": "CANWNT"
-    },
-    {
-      "id": "2128960579612139726",
-      "text": "Happy #Hanukkah! 🕎 https://t.co/UjsIzZpuqm",
-      "url": "https://x.com/BlueJays/status/2128960579612139726",
-      "published": "2026-12-04T21:12:11+00:00",
-      "likes": 1690,
-      "author": "Toronto Blue Jays",
-      "handle": "BlueJays",
-      "avatar": "https://pbs.twimg.com/profile_images/2072887653272584192/OusrTaFo_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HYuWXVgXcAAPWPu.jpg",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
     }
   ],
   "popular": [
     {
-      "id": "2129392481292939749",
-      "text": "CONGRATULATIONS, CHAMPS 🏆🇨🇦 https://t.co/w7TpB8jSgG",
-      "url": "https://x.com/BlueJays/status/2129392481292939749",
-      "published": "2026-12-06T01:48:24+00:00",
-      "likes": 1578,
+      "id": "2129620624972874053",
+      "text": "Good luck this season, @PWHL_Toronto 🏒 https://t.co/MENqt37Vpa",
+      "url": "https://x.com/BlueJays/status/2129620624972874053",
+      "published": "2026-12-06T16:54:58+00:00",
+      "likes": 917,
       "author": "Toronto Blue Jays",
       "handle": "BlueJays",
       "avatar": "https://pbs.twimg.com/profile_images/2072887653272584192/OusrTaFo_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HY0fLM1WsAALPpd.jpg",
-      "quoted_text": "QUEENS OF CONCACAF 👑 #CANWNT https://t.co/Fw7AJR9cAt",
-      "quoted_author": "CANWNT",
-      "quoted_handle": "CANWNT"
+      "media": "https://pbs.twimg.com/media/HY3uq4oWwAAvWsN.jpg",
+      "quoted_text": "",
+      "quoted_author": "",
+      "quoted_handle": ""
     }
   ]
 }

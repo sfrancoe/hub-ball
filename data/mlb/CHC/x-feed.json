@@ -1,18 +1,32 @@
 {
-  "generated_at": "2026-12-06T09:00:02.139700+00:00",
+  "generated_at": "2026-12-07T09:05:02.064537+00:00",
   "source": "X",
   "source_kind": "syndication-lab",
   "source_url": "https://x.com/Cubs",
   "team_id": "16",
   "sport": "mlb",
-  "likes_as_of": "2026-12-06T09:00:02.139700+00:00",
+  "likes_as_of": "2026-12-07T09:05:02.064537+00:00",
   "recent": [
+    {
+      "id": "2129748104941289917",
+      "text": "A baseball lifer. A Hall of Famer. https://t.co/7rfNGgPXjB",
+      "url": "https://x.com/Cubs/status/2129748104941289917",
+      "published": "2026-12-07T01:21:31+00:00",
+      "likes": 3648,
+      "author": "Chicago Cubs",
+      "handle": "Cubs",
+      "avatar": "https://pbs.twimg.com/profile_images/2105644976331780096/xSR-IbHD_normal.jpg",
+      "media": "https://pbs.twimg.com/media/HY5inS1XAAAes0i.jpg",
+      "quoted_text": "",
+      "quoted_author": "",
+      "quoted_handle": ""
+    },
     {
       "id": "2128972620494446841",
       "text": "Wishing you all a bright and beautiful Hanukkah! https://t.co/hGfSTqUQIC",
       "url": "https://x.com/Cubs/status/2128972620494446841",
       "published": "2026-12-04T22:00:01+00:00",
-      "likes": 1001,
+      "likes": 1015,
       "author": "Chicago Cubs",
       "handle": "Cubs",
       "avatar": "https://pbs.twimg.com/profile_images/2105644976331780096/xSR-IbHD_normal.jpg",
@@ -22,5 +36,20 @@
       "quoted_handle": ""
     }
   ],
-  "popular": []
+  "popular": [
+    {
+      "id": "2129748104941289917",
+      "text": "A baseball lifer. A Hall of Famer. https://t.co/7rfNGgPXjB",
+      "url": "https://x.com/Cubs/status/2129748104941289917",
+      "published": "2026-12-07T01:21:31+00:00",
+      "likes": 3648,
+      "author": "Chicago Cubs",
+      "handle": "Cubs",
+      "avatar": "https://pbs.twimg.com/profile_images/2105644976331780096/xSR-IbHD_normal.jpg",
+      "media": "https://pbs.twimg.com/media/HY5inS1XAAAes0i.jpg",
+      "quoted_text": "",
+      "quoted_author": "",
+      "quoted_handle": ""
+    }
+  ]
 }

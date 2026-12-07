@@ -1,18 +1,60 @@
 {
-  "generated_at": "2026-12-06T09:00:02.139700+00:00",
+  "generated_at": "2026-12-07T09:05:02.064537+00:00",
   "source": "X",
   "source_kind": "syndication-lab",
   "source_url": "https://x.com/Dodgers",
   "team_id": "19",
   "sport": "mlb",
-  "likes_as_of": "2026-12-06T09:00:02.139700+00:00",
+  "likes_as_of": "2026-12-07T09:05:02.064537+00:00",
   "recent": [
+    {
+      "id": "2129761445495869652",
+      "text": "RT @DodgerInsider: Former Dodger All-Star outfielder and Legend of Dodger Baseball Dusty Baker is elected to the Baseball Hall of Fame on S…",
+      "url": "https://x.com/Dodgers/status/2129761445495869652",
+      "published": "2026-12-07T02:14:32+00:00",
+      "likes": 0,
+      "author": "Los Angeles Dodgers",
+      "handle": "Dodgers",
+      "avatar": "https://pbs.twimg.com/profile_images/2114813215645532161/Rjun4izs_normal.jpg",
+      "media": "",
+      "quoted_text": "",
+      "quoted_author": "",
+      "quoted_handle": ""
+    },
+    {
+      "id": "2129753943014306124",
+      "text": "Congratulations Dusty Baker on being elected to the Hall of Fame as part of the Class of 2027! https://t.co/ffHkGk2fUU",
+      "url": "https://x.com/Dodgers/status/2129753943014306124",
+      "published": "2026-12-07T01:44:43+00:00",
+      "likes": 4496,
+      "author": "Los Angeles Dodgers",
+      "handle": "Dodgers",
+      "avatar": "https://pbs.twimg.com/profile_images/2114813215645532161/Rjun4izs_normal.jpg",
+      "media": "https://pbs.twimg.com/media/HY5nJ8TbAAAl_6U.jpg",
+      "quoted_text": "",
+      "quoted_author": "",
+      "quoted_handle": ""
+    },
+    {
+      "id": "2129688332674466077",
+      "text": "Happy birthday, Joe! https://t.co/R0zGTHqk07",
+      "url": "https://x.com/Dodgers/status/2129688332674466077",
+      "published": "2026-12-06T21:24:00+00:00",
+      "likes": 2532,
+      "author": "Los Angeles Dodgers",
+      "handle": "Dodgers",
+      "avatar": "https://pbs.twimg.com/profile_images/2114813215645532161/Rjun4izs_normal.jpg",
+      "media": "https://pbs.twimg.com/media/HY4sQGGbkAAp8vV.jpg",
+      "quoted_text": "",
+      "quoted_author": "",
+      "quoted_handle": ""
+    },
     {
       "id": "2129011038922461616",
       "text": "Happy Hanukkah! https://t.co/94OMCXEawj",
       "url": "https://x.com/Dodgers/status/2129011038922461616",
       "published": "2026-12-05T00:32:41+00:00",
-      "likes": 1638,
+      "likes": 1675,
       "author": "Los Angeles Dodgers",
       "handle": "Dodgers",
       "avatar": "https://pbs.twimg.com/profile_images/2114813215645532161/Rjun4izs_normal.jpg",
@@ -22,5 +64,48 @@
       "quoted_handle": ""
     }
   ],
-  "popular": []
+  "popular": [
+    {
+      "id": "2129753943014306124",
+      "text": "Congratulations Dusty Baker on being elected to the Hall of Fame as part of the Class of 2027! https://t.co/ffHkGk2fUU",
+      "url": "https://x.com/Dodgers/status/2129753943014306124",
+      "published": "2026-12-07T01:44:43+00:00",
+      "likes": 4496,
+      "author": "Los Angeles Dodgers",
+      "handle": "Dodgers",
+      "avatar": "https://pbs.twimg.com/profile_images/2114813215645532161/Rjun4izs_normal.jpg",
+      "media": "https://pbs.twimg.com/media/HY5nJ8TbAAAl_6U.jpg",
+      "quoted_text": "",
+      "quoted_author": "",
+      "quoted_handle": ""
+    },
+    {
+      "id": "2129688332674466077",
+      "text": "Happy birthday, Joe! https://t.co/R0zGTHqk07",
+      "url": "https://x.com/Dodgers/status/2129688332674466077",
+      "published": "2026-12-06T21:24:00+00:00",
+      "likes": 2532,
+      "author": "Los Angeles Dodgers",
+      "handle": "Dodgers",
+      "avatar": "https://pbs.twimg.com/profile_images/2114813215645532161/Rjun4izs_normal.jpg",
+      "media": "https://pbs.twimg.com/media/HY4sQGGbkAAp8vV.jpg",
+      "quoted_text": "",
+      "quoted_author": "",
+      "quoted_handle": ""
+    },
+    {
+      "id": "2129761445495869652",
+      "text": "RT @DodgerInsider: Former Dodger All-Star outfielder and Legend of Dodger Baseball Dusty Baker is elected to the Baseball Hall of Fame on S…",
+      "url": "https://x.com/Dodgers/status/2129761445495869652",
+      "published": "2026-12-07T02:14:32+00:00",
+      "likes": 0,
+      "author": "Los Angeles Dodgers",
+      "handle": "Dodgers",
+      "avatar": "https://pbs.twimg.com/profile_images/2114813215645532161/Rjun4izs_normal.jpg",
+      "media": "",
+      "quoted_text": "",
+      "quoted_author": "",
+      "quoted_handle": ""
+    }
+  ]
 }
