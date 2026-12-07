@@ -34,7 +34,18 @@ struct NBATodayView: View {
             if session.schedule.value?.games.contains(where: \.isFinal) == true {
                 recentResults
                 if let game = latestGame {
-                    scheduleRow(game, isResult: true).padding(.top, 20)
+                    VStack(alignment: .leading, spacing: 0) {
+                        scheduleRow(game, isResult: true)
+                        if supportsLastGameHighlight,
+                           let highlight = LabLastGameHighlight.summary(game: game, box: session.box(game.id).value, team: session.team) {
+                            latestGameHighlightRow(highlight, game: game)
+                        }
+                    }
+                    .padding(.top, 20)
+                    .task(id: supportsLastGameHighlight ? "\(session.team.id):\(game.id)" : "") {
+                        guard supportsLastGameHighlight else { return }
+                        await session.loadHomeBox(game.id)
+                    }
                 }
                 Spacer(minLength: 14)
             }
@@ -172,6 +183,55 @@ struct NBATodayView: View {
 
     private var latestGame: NBAGame? {
         session.homeFinalGames.last
+    }
+
+    private var supportsLastGameHighlight: Bool {
+        !LabStatsConfiguration.enabled && [.nba, .nfl, .nhl].contains(session.sport)
+    }
+
+    private func latestGameHighlightRow(_ highlight: LabLastGameHighlight, game: NBAGame) -> some View {
+        Button { open(game) } label: {
+            Group {
+                if typeSize.usesExpandedReadingLayout {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(highlight.playerName)
+                            .fontWeight(.semibold)
+                            .foregroundStyle(AppColor.bone)
+                            .fixedSize(horizontal: false, vertical: true)
+                        Text(highlight.statLine)
+                            .monospacedDigit()
+                            .foregroundStyle(AppColor.boneDim)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                } else {
+                    HStack(alignment: .firstTextBaseline, spacing: 8) {
+                        ViewThatFits(in: .horizontal) {
+                            Text(highlight.playerName).fixedSize(horizontal: true, vertical: false)
+                            Text(LabLeaderTable.shortName(highlight.playerName))
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.8)
+                        }
+                        .fontWeight(.semibold)
+                        .foregroundStyle(AppColor.bone)
+                        Spacer(minLength: 4)
+                        Text(highlight.statLine)
+                            .monospacedDigit()
+                            .foregroundStyle(AppColor.boneDim)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.85)
+                            .layoutPriority(1)
+                    }
+                }
+            }
+            .font(.footnote)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.top, 4)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("\(highlight.playerName), \(highlight.accessibilityStatLine)")
+        .accessibilityHint("Opens game details")
+        .accessibilityIdentifier("\(session.sport.key).latestGameHighlight")
     }
 
     @ViewBuilder private var upcomingSchedule: some View {

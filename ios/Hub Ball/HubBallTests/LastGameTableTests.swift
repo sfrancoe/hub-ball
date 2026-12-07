@@ -79,4 +79,86 @@ import Testing
         #expect(table.columns == ["R", "H", "E"])
         #expect(table.rows.map(\.values) == [["7", "9", "0"], ["0", "—", "—"]])
     }
+
+    @Test func nbaHighlightPicksTopScorerWithTiebreakers() throws {
+        let team = NBATeam.boston
+        let finalGame = game(team)
+        let players = [
+            NBAPlayerLine(id: "dnp", name: "Inactive Star", position: "F", starter: false, didNotPlay: true,
+                          stats: ["PTS": "40", "REB": "10", "AST": "5"]),
+            NBAPlayerLine(id: "p1", name: "Jaylen Brown", position: "G", starter: true, didNotPlay: false,
+                          stats: ["PTS": "27", "REB": "4", "AST": "3"]),
+            NBAPlayerLine(id: "p2", name: "Jayson Tatum", position: "F", starter: true, didNotPlay: false,
+                          stats: ["PTS": "27", "REB": "6", "AST": "6"]),
+        ]
+        let opponent = NBABoxTeam(id: "other", stats: [], players: [
+            NBAPlayerLine(id: "opp", name: "Opposing Scorer", position: "G", starter: true, didNotPlay: false,
+                          stats: ["PTS": "35", "REB": "5", "AST": "4"]),
+        ])
+        let box = NBABoxScore(game: finalGame, teams: [NBABoxTeam(id: team.id, stats: [], players: players), opponent])
+        let highlight = try #require(LabLastGameHighlight.summary(game: finalGame, box: box, team: team))
+        #expect(highlight.playerName == "Jayson Tatum")
+        #expect(highlight.athleteID == "p2")
+        #expect(highlight.statLine == "27 PTS, 6 REB, 6 AST")
+        #expect(highlight.accessibilityStatLine == "27 points, 6 rebounds, 6 assists")
+    }
+
+    @Test func nhlHighlightPicksTopScorerAndSkipsShutouts() throws {
+        let team = LabSport.nhl.defaultTeam
+        let finalGame = game(team)
+        let players = [
+            NBAPlayerLine(id: "g1", name: "Jeremy Swayman", position: "G", starter: true, didNotPlay: false,
+                          stats: ["SV": "32", "GA": "1"]),
+            NBAPlayerLine(id: "s1", name: "Brad Marchand", position: "LW", starter: true, didNotPlay: false,
+                          stats: ["G": "0", "A": "2", "PTS": "2", "SOG": "4"]),
+            NBAPlayerLine(id: "s2", name: "David Pastrnak", position: "RW", starter: true, didNotPlay: false,
+                          stats: ["G": "2", "A": "0", "PTS": "2", "SOG": "5"]),
+        ]
+        let box = NBABoxScore(game: finalGame, teams: [NBABoxTeam(id: team.id, stats: [], players: players)])
+        let highlight = try #require(LabLastGameHighlight.summary(game: finalGame, box: box, team: team))
+        #expect(highlight.playerName == "David Pastrnak")
+        #expect(highlight.statLine == "2 PTS (2G, 0A)")
+        #expect(highlight.accessibilityStatLine == "2 points, 2 goals, 0 assists")
+
+        let shutoutBox = NBABoxScore(game: finalGame, teams: [NBABoxTeam(id: team.id, stats: [], players: [
+            NBAPlayerLine(id: "s3", name: "Charlie McAvoy", position: "D", starter: true, didNotPlay: false,
+                          stats: ["G": "0", "A": "0", "PTS": "0", "SOG": "6"]),
+        ])])
+        #expect(LabLastGameHighlight.summary(game: finalGame, box: shutoutBox, team: team) == nil)
+    }
+
+    @Test func nflHighlightShowsPrimaryQuarterbackLine() throws {
+        let team = LabSport.nfl.defaultTeam
+        let finalGame = game(team)
+        let players = [
+            NBAPlayerLine(id: "wr", name: "Trick Receiver", position: "WR", starter: true, didNotPlay: false,
+                          stats: ["C/ATT": "1/1", "PASS": "42", "P TD": "1", "P INT": "0"]),
+            NBAPlayerLine(id: "qb", name: "Drake Maye", position: "QB", starter: true, didNotPlay: false,
+                          stats: ["C/ATT": "22/30", "PASS": "285", "P TD": "3", "P INT": "1", "R TD": "1"]),
+        ]
+        let box = NBABoxScore(game: finalGame, teams: [NBABoxTeam(id: team.id, stats: [], players: players)])
+        let highlight = try #require(LabLastGameHighlight.summary(game: finalGame, box: box, team: team))
+        #expect(highlight.playerName == "Drake Maye")
+        #expect(highlight.athleteID == "qb")
+        #expect(highlight.statLine == "22/30, 285 YDS, 3 TD, 1 INT")
+        #expect(highlight.accessibilityStatLine == "22 of 30 completions, 285 passing yards, 3 touchdowns, 1 interception")
+    }
+
+    @Test func highlightIgnoresBaseballAndMismatchedBoxes() {
+        let mlbTeam = LabSport.mlb.defaultTeam
+        let mlbGame = game(mlbTeam)
+        let mlbBox = NBABoxScore(game: mlbGame, teams: [NBABoxTeam(id: mlbTeam.id, stats: [], players: [
+            NBAPlayerLine(id: "b1", name: "Rafael Devers", position: "3B", starter: true, didNotPlay: false,
+                          stats: ["bat-H": "3", "bat-HR": "2"]),
+        ])])
+        #expect(LabLastGameHighlight.summary(game: mlbGame, box: mlbBox, team: mlbTeam) == nil)
+
+        let nbaTeam = NBATeam.boston
+        let otherGame = NBAGame(id: "other-game", date: .now, home: mlbGame.home, away: mlbGame.away,
+                                state: "post", status: "Final", completed: true, venue: "", broadcast: "")
+        let mismatchedBox = NBABoxScore(game: otherGame, teams: [NBABoxTeam(id: nbaTeam.id, stats: [], players: [
+            NBAPlayerLine(id: "p1", name: "Jayson Tatum", position: "F", starter: true, didNotPlay: false, stats: ["PTS": "30"]),
+        ])])
+        #expect(LabLastGameHighlight.summary(game: game(nbaTeam), box: mismatchedBox, team: nbaTeam) == nil)
+    }
 }

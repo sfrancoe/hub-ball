@@ -243,6 +243,151 @@ struct LabLastGameTable {
     }
 }
 
+nonisolated struct LabLastGameHighlight: Equatable, Sendable {
+    let playerName: String
+    let athleteID: String
+    let statLine: String
+    let accessibilityStatLine: String
+
+    static func summary(game: NBAGame, box: NBABoxScore?, team: NBATeam) -> Self? {
+        guard game.isFinal,
+              let box, box.game.id == game.id, box.game.isFinal,
+              let players = box.teams.first(where: { $0.id == team.id })?.players else { return nil }
+        let active = players.filter { !$0.didNotPlay }
+        switch team.sport {
+        case .nba: return nbaTopScorer(active)
+        case .nhl: return nhlTopScorer(active)
+        case .nfl: return nflQuarterback(active)
+        case .mlb: return nil
+        }
+    }
+
+    private static func statText(_ raw: String?) -> String? {
+        guard let trimmed = raw?.trimmingCharacters(in: .whitespacesAndNewlines),
+              !trimmed.isEmpty, !["-", "–", "—"].contains(trimmed) else { return nil }
+        return trimmed
+    }
+
+    private static func statInt(_ raw: String?) -> Int? {
+        guard let text = statText(raw),
+              let value = LabBoxSort.value(text, key: "")?.first else { return nil }
+        return Int(value.rounded())
+    }
+
+    private static func plural(_ count: Int, singular: String, plural: String) -> String {
+        "\(count) \(count == 1 ? singular : plural)"
+    }
+
+    private static func nbaTopScorer(_ players: [NBAPlayerLine]) -> Self? {
+        let ranked = players.compactMap { player -> (NBAPlayerLine, Int, Int, Int)? in
+            guard let pts = statInt(player.stats["PTS"]), pts > 0 else { return nil }
+            return (player, pts, statInt(player.stats["REB"]) ?? 0, statInt(player.stats["AST"]) ?? 0)
+        }.sorted { lhs, rhs in
+            if lhs.1 != rhs.1 { return lhs.1 > rhs.1 }
+            if lhs.2 != rhs.2 { return lhs.2 > rhs.2 }
+            if lhs.3 != rhs.3 { return lhs.3 > rhs.3 }
+            return lhs.0.name < rhs.0.name
+        }
+        guard let (player, pts, _, _) = ranked.first else { return nil }
+        var parts = ["\(pts) \(pts == 1 ? "PT" : "PTS")"]
+        var spoken = [plural(pts, singular: "point", plural: "points")]
+        if let reb = statInt(player.stats["REB"]) {
+            parts.append("\(reb) REB")
+            spoken.append(plural(reb, singular: "rebound", plural: "rebounds"))
+        }
+        if let ast = statInt(player.stats["AST"]) {
+            parts.append("\(ast) AST")
+            spoken.append(plural(ast, singular: "assist", plural: "assists"))
+        }
+        return Self(playerName: player.name, athleteID: player.id,
+                    statLine: parts.joined(separator: ", "),
+                    accessibilityStatLine: spoken.joined(separator: ", "))
+    }
+
+    private static func nhlTopScorer(_ players: [NBAPlayerLine]) -> Self? {
+        let ranked = players.compactMap { player -> (NBAPlayerLine, Int, Int?, Int?, Int)? in
+            guard player.position.uppercased() != "G" else { return nil }
+            let goals = statInt(player.stats["G"])
+            let assists = statInt(player.stats["A"])
+            let points = statInt(player.stats["PTS"]) ?? ((goals != nil || assists != nil) ? (goals ?? 0) + (assists ?? 0) : nil)
+            guard let pts = points, pts > 0 else { return nil }
+            return (player, pts, goals, assists, statInt(player.stats["SOG"]) ?? 0)
+        }.sorted { lhs, rhs in
+            if lhs.1 != rhs.1 { return lhs.1 > rhs.1 }
+            if (lhs.2 ?? 0) != (rhs.2 ?? 0) { return (lhs.2 ?? 0) > (rhs.2 ?? 0) }
+            if (lhs.3 ?? 0) != (rhs.3 ?? 0) { return (lhs.3 ?? 0) > (rhs.3 ?? 0) }
+            if lhs.4 != rhs.4 { return lhs.4 > rhs.4 }
+            return lhs.0.name < rhs.0.name
+        }
+        guard let (player, pts, goals, assists, _) = ranked.first else { return nil }
+        let ptsText = "\(pts) \(pts == 1 ? "PT" : "PTS")"
+        var breakdown: [String] = []
+        var spoken = [plural(pts, singular: "point", plural: "points")]
+        if let goals {
+            breakdown.append("\(goals)G")
+            spoken.append(plural(goals, singular: "goal", plural: "goals"))
+        }
+        if let assists {
+            breakdown.append("\(assists)A")
+            spoken.append(plural(assists, singular: "assist", plural: "assists"))
+        }
+        let statLine = breakdown.isEmpty ? ptsText : "\(ptsText) (\(breakdown.joined(separator: ", ")))"
+        return Self(playerName: player.name, athleteID: player.id,
+                    statLine: statLine,
+                    accessibilityStatLine: spoken.joined(separator: ", "))
+    }
+
+    private static func nflQuarterback(_ players: [NBAPlayerLine]) -> Self? {
+        let ranked = players.compactMap { player -> (NBAPlayerLine, Int, Int, Int?)? in
+            guard let pair = statText(player.stats["C/ATT"]) else { return nil }
+            let parts = pair.split(separator: "/", omittingEmptySubsequences: false)
+            guard parts.count == 2,
+                  let completions = Int(parts[0].trimmingCharacters(in: .whitespaces)),
+                  let attempts = Int(parts[1].trimmingCharacters(in: .whitespaces)),
+                  attempts > 0, completions >= 0, completions <= attempts else { return nil }
+            return (player, completions, attempts, statInt(player.stats["PASS"]))
+        }.sorted { lhs, rhs in
+            if lhs.2 != rhs.2 { return lhs.2 > rhs.2 }
+            if (lhs.3 ?? Int.min) != (rhs.3 ?? Int.min) { return (lhs.3 ?? Int.min) > (rhs.3 ?? Int.min) }
+            if lhs.1 != rhs.1 { return lhs.1 > rhs.1 }
+            let lhsQB = lhs.0.position.uppercased() == "QB"
+            let rhsQB = rhs.0.position.uppercased() == "QB"
+            if lhsQB != rhsQB { return lhsQB }
+            return lhs.0.name < rhs.0.name
+        }
+        guard let (player, completions, attempts, _) = ranked.first else { return nil }
+        var parts = ["\(completions)/\(attempts)"]
+        var spoken = ["\(completions) of \(attempts) completions"]
+        if let yards = statText(player.stats["PASS"]) {
+            parts.append("\(yards) YDS")
+            if let yardValue = statInt(yards) {
+                spoken.append(plural(yardValue, singular: "passing yard", plural: "passing yards"))
+            } else {
+                spoken.append("\(yards) passing yards")
+            }
+        }
+        if let tds = statText(player.stats["P TD"]) {
+            parts.append("\(tds) TD")
+            if let tdValue = statInt(tds) {
+                spoken.append(plural(tdValue, singular: "touchdown", plural: "touchdowns"))
+            } else {
+                spoken.append("\(tds) touchdowns")
+            }
+        }
+        if let ints = statText(player.stats["P INT"]) {
+            parts.append("\(ints) INT")
+            if let intValue = statInt(ints) {
+                spoken.append(plural(intValue, singular: "interception", plural: "interceptions"))
+            } else {
+                spoken.append("\(ints) interceptions")
+            }
+        }
+        return Self(playerName: player.name, athleteID: player.id,
+                    statLine: parts.joined(separator: ", "),
+                    accessibilityStatLine: spoken.joined(separator: ", "))
+    }
+}
+
 struct LabLastGameTableView: View {
     let table: LabLastGameTable
     var narrowCard = false
