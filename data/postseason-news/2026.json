@@ -1,24 +1,60 @@
 {
   "schemaVersion": 1,
   "season": 2026,
-  "generatedAt": "2026-12-07T00:22:58.544110+00:00",
+  "generatedAt": "2026-12-07T09:03:32.563369+00:00",
   "windowHours": 12,
   "source": "Configured team newspapers and The Athletic via Bing News RSS",
   "sourceURL": "https://www.bing.com/news/search",
   "teamCount": 12,
-  "coveredTeamCount": 1,
+  "coveredTeamCount": 4,
   "articles": [
     {
-      "title": "Teams announced for 5th annual Fenway Bowl",
-      "description": "The Fenway Bowl will take place Saturday, Dec. 26 at 2 p.m.",
-      "url": "https://www.masslive.com/sports/2026/12/teams-announced-for-5th-annual-fenway-bowl.html",
-      "published": "",
-      "source": "MassLive",
+      "title": "Managers Bruce Bochy, Dusty Baker earn a spot in Cooperstown",
+      "description": "Baker and Bochy emerged from an eight-person ballot voted on by a 16-member panel that met in San Diego to consider four managers and four executives whose biggest impact on the game came after 1980.",
+      "url": "https://www.bostonglobe.com/2026/12/06/sports/hall-of-fame-dusty-baker-bruce-bochy/",
+      "published": "2026-12-07T04:17:44.215000+00:00",
+      "source": "The Boston Globe",
       "teamId": 111,
       "teamName": "Boston Red Sox",
       "teamAbbreviation": "BOS",
       "league": "AL",
-      "publishedSource": "unverified"
+      "publishedSource": "publisher"
+    },
+    {
+      "title": "Former Chicago Cubs manager Dusty Baker and manager Bruce Bochy elected to baseball’s Hall of Fame",
+      "description": "Dusty Baker and Bruce Bochy received all 16 votes from a Hall of Fame committee that can consider managers, umpires and executives.",
+      "url": "https://www.chicagotribune.com/2026/12/06/dusty-baker-bruce-bochy-baseball-hall-of-fame/",
+      "published": "2026-12-07T02:03:35+00:00",
+      "source": "Chicago Tribune",
+      "teamId": 112,
+      "teamName": "Chicago Cubs",
+      "teamAbbreviation": "CHC",
+      "league": "NL",
+      "publishedSource": "publisher"
+    },
+    {
+      "title": "Managers Bruce Bochy, Dusty Baker elected to baseball’s Hall of Fame",
+      "description": "Former Rays managers Lou Piniella and Joe Maddon don’t make the cut.",
+      "url": "https://www.tampabay.com/sports/rays/2026/12/06/managers-bruce-bochy-dusty-baker-elected-baseballs-hall-fame/",
+      "published": "2026-12-07T01:51:30.807000+00:00",
+      "source": "Tampa Bay Times",
+      "teamId": 139,
+      "teamName": "Tampa Bay Rays",
+      "teamAbbreviation": "TB",
+      "league": "AL",
+      "publishedSource": "publisher"
+    },
+    {
+      "title": "Former Padres manager Bruce Bochy a unanimous choice for Baseball Hall of Fame",
+      "description": "The former Padres manager on Sunday received a unanimous vote from the Contemporary Baseball Era Committee for induction into the Hall of Fame next summer as part of the class of 2027. Dusty Baker was ...",
+      "url": "https://www.sandiegouniontribune.com/2026/12/06/former-padres-manager-bruce-bochy-officially-headed-to-baseballs-hall-of-fame/",
+      "published": "2026-12-07T01:34:34+00:00",
+      "source": "Union-Tribune",
+      "teamId": 135,
+      "teamName": "San Diego Padres",
+      "teamAbbreviation": "SD",
+      "league": "NL",
+      "publishedSource": "publisher"
     }
   ]
 }
