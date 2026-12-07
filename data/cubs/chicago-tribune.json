@@ -2,6 +2,13 @@
   "articles": [
     {
       "category": "Cubs",
+      "description": "Dusty Baker and Bruce Bochy received all 16 votes from a Hall of Fame committee that can consider managers, umpires and executives.",
+      "published": "2026-12-06T18:18:00+00:00",
+      "title": "Former Chicago Cubs manager Dusty Baker and manager Bruce Bochy elected to baseball’s Hall of Fame",
+      "url": "https://www.chicagotribune.com/2026/12/06/dusty-baker-bruce-bochy-baseball-hall-of-fame/"
+    },
+    {
+      "category": "Cubs",
       "description": "The Chicago Cubs added some key pieces before the MLB lockout, namely outfielder Teruaki Sato and lefty Trevor Rogers. Here’s a look at where the roster stands.",
       "published": "2026-12-04T04:00:00+00:00",
       "title": "Chicago Cubs filled some needs before the MLB lockout. Where the roster stands — and what’s still missing.",
@@ -43,7 +50,7 @@
       "url": "https://www.chicagotribune.com/2026/11/23/chicago-cubs-sign-lhp-trevor-rogers/"
     }
   ],
-  "generated_at": "2026-12-06T03:37:35.486871+00:00",
+  "generated_at": "2026-12-07T11:37:03.805797+00:00",
   "source": "Chicago Tribune",
   "source_url": "https://www.chicagotribune.com/sports/cubs/"
 }

@@ -2,6 +2,13 @@
   "articles": [
     {
       "category": "Boston Red Sox",
+      "description": "How do the Red Sox measure up against their division rivals? Here’s a look at every move each AL East club made heading into the lockout.",
+      "published": "2026-12-07T10:30:29Z",
+      "title": "MLB notes: Breaking down AL East after pre-lockout offseason window",
+      "url": "https://www.bostonherald.com/2026/12/07/mlb-notes-breaking-down-al-east-after-pre-lockout-offseason-window/"
+    },
+    {
+      "category": "Boston Red Sox",
       "description": "The John Henry-led Fenway Sports Group tried to make a major power move recently that involved the Boston Bruins.",
       "published": "2026-12-04T14:10:09Z",
       "title": "John Henry’s Fenway Sports Group reportedly made offer to buy Bruins, TD Garden",
@@ -104,16 +111,9 @@
       "published": "2026-11-25T10:30:41Z",
       "title": "Starr’s 7 Questions: How can Red Sox balance lefty-heavy starting rotation?",
       "url": "https://www.bostonherald.com/2026/11/25/red-sox-mlb-offseason-lockout-cba-jarren-duran-masataka-yoshida-tanner-houck-kutter-crawford-johan-oviedo-kristian-campbell/"
-    },
-    {
-      "category": "Boston Red Sox",
-      "description": "Thanksgiving has been a bountiful time for the Red Sox over the years. Here are some of the most significant late-November deals the club has made over the last three decades.",
-      "published": "2026-11-24T10:30:13Z",
-      "title": "As Thanksgiving approaches, a look at Red Sox’s biggest late-November deals",
-      "url": "https://www.bostonherald.com/2026/11/24/as-thanksgiving-approaches-a-look-at-red-soxs-biggest-late-november-deals/"
     }
   ],
-  "generated_at": "2026-12-04T17:46:16.839321+00:00",
+  "generated_at": "2026-12-07T11:36:44.587118+00:00",
   "source": "The Boston Herald",
   "source_url": "https://www.bostonherald.com/sports/mlb/boston-red-sox/"
 }

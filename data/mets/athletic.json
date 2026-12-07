@@ -2,6 +2,13 @@
   "articles": [
     {
       "category": "Mets",
+      "description": "“Oh my gosh, I'm a completely different pitcher now,” Thompson said. “I don't even recognize the pitcher I was.”",
+      "published": "2026-12-07T11:00:37+00:00",
+      "title": "Riley Thompson hopes to solve Mets' rotation depth issue after makeover in KBO",
+      "url": "https://www.nytimes.com/athletic/7842141/2026/12/07/mets-riley-thompson-kbo-pitching-makeover/"
+    },
+    {
+      "category": "Mets",
       "description": "Scouts from multiple clubs liked Tseng’s upside but did not deem him major-league ready.",
       "published": "2026-12-03T20:35:41+00:00",
       "title": "Mets agree to minor-league deal with Taiwanese pitcher Jyun-Yue Tseng: Sources",
@@ -132,16 +139,9 @@
       "published": "2026-11-23T10:30:05+00:00",
       "title": "What does adding Tarik Skubal mean for the Mets' long-term finances?",
       "url": "https://www.nytimes.com/athletic/7804974/2026/11/23/tarik-skubal-mets-long-term-finances/"
-    },
-    {
-      "category": "Mets",
-      "description": "From Arizona to Seattle, from Detroit to Los Angeles to New York, Skubal is now the highest-paid pitcher in baseball history.",
-      "published": "2026-11-23T10:20:59+00:00",
-      "title": "How did Tarik Skubal get here? Retracing the journey to a record-setting contract",
-      "url": "https://www.nytimes.com/athletic/7803534/2026/11/23/tarik-skubal-mets-free-agency-history/"
     }
   ],
-  "generated_at": "2026-12-04T08:58:25.382811+00:00",
+  "generated_at": "2026-12-07T11:36:54.031709+00:00",
   "source": "The Athletic",
   "source_url": "https://www.nytimes.com/athletic/mlb/team/mets/"
 }
