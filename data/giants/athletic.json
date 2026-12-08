@@ -2,6 +2,13 @@
   "articles": [
     {
       "category": "Giants",
+      "description": "Two legendary managers, who steered the franchise through its most incandescent moments, will head to Cooperstown together.",
+      "published": "2026-12-08T06:00:00+00:00",
+      "title": "Giants legends and Hall of Famers Dusty Baker, Bruce Bochy: Finally together on the same team",
+      "url": "https://www.nytimes.com/athletic/7846729/2026/12/08/san-francisco-giants-dusty-baker-bruce-bochy-hall-of-fame/"
+    },
+    {
+      "category": "Giants",
       "description": "Two managers will go into the Hall, in large part because of their Giants careers. One GM was responsible for both Giants eras — Sabean.",
       "published": "2026-12-08T03:15:00+00:00",
       "title": "Brian Sabean should be in the Hall of Fame, even if it’s obvious why he isn’t",
@@ -9,17 +16,17 @@
     },
     {
       "category": "Giants",
-      "description": "The 49ers' pass catchers came up big Sunday for Brock Purdy, whose wife delivered a baby girl two days earlier.",
-      "published": "2026-12-07T04:00:00+00:00",
-      "title": "49ers’ Keenan Allen, Christian McCaffrey help turn Big Apple into Unc City",
-      "url": "https://www.nytimes.com/athletic/7843044/2026/12/07/49ers-giants-keenan-allen-christian-mccaffrey/"
-    },
-    {
-      "category": "Giants",
       "description": "Purdy missed the team's cross-country flight because of the birth of his son but arrived in time to help San Francisco improve to 11-1.",
       "published": "2026-12-06T13:09:00+00:00",
       "title": "No jet lag for Brock Purdy as 49ers beat Giants and stay on top in NFC",
       "url": "https://www.nytimes.com/athletic/7830826/2026/12/06/49ers-giants-takeaways-result-score/"
+    },
+    {
+      "category": "Giants",
+      "description": "The 49ers' pass catchers came up big Sunday for Brock Purdy, whose wife delivered a baby girl two days earlier.",
+      "published": "2026-12-07T04:00:00+00:00",
+      "title": "49ers’ Keenan Allen, Christian McCaffrey help turn Big Apple into Unc City",
+      "url": "https://www.nytimes.com/athletic/7843044/2026/12/07/49ers-giants-keenan-allen-christian-mccaffrey/"
     },
     {
       "category": "Giants",
@@ -37,13 +44,20 @@
     },
     {
       "category": "Giants",
+      "description": "The Giants' defense has some warts, and it became apparent Sunday against the 49ers how many of those Carter helps cover up.",
+      "published": "2026-12-08T06:13:00+00:00",
+      "title": "Abdul Carter’s return won’t fix all Giants’ problems, but pass rush is toothless without him",
+      "url": "https://www.nytimes.com/athletic/7846695/2026/12/08/new-york-giants-abdul-carter-49ers/"
+    },
+    {
+      "category": "Giants",
       "description": "These Giants can learn lessons from Sunday's game — and from their own franchise history — and apply them come playoff time.",
       "published": "2026-12-07T05:32:00+00:00",
       "title": "The Giants lost to the NFL’s best team Sunday. That doesn’t mean their biggest dream is dead",
       "url": "https://www.nytimes.com/athletic/7843376/2026/12/07/giants-49ers-best-team-big-dreams/"
     }
   ],
-  "generated_at": "2026-12-08T11:19:47.971568+00:00",
+  "generated_at": "2026-12-08T22:30:45.837017+00:00",
   "source": "The Athletic",
   "source_url": "https://www.nytimes.com/athletic/mlb/team/giants/"
 }

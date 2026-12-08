@@ -2,10 +2,24 @@
   "articles": [
     {
       "category": "Royals",
-      "description": "Here is a look at the one-of-a-kind baseball card featuring Park Hill native and Royals catcher Carter Jensen and teammate Jac Caglianone.",
-      "published": "2026-12-07T04:43:00+00:00",
-      "title": "Take a look at Topps’ 1 of 1 Debut Patch cards of Carter Jensen, Jac Caglianone",
-      "url": "https://www.kansascity.com/sports/spt-columns-blogs/for-petes-sake/article318438736.html"
+      "description": "Inside the week's biggest local stories: a ballpark meeting that left key questions unanswered, a midtown restaurant forced out of its new home, and a historic vote in Topeka.",
+      "published": "2026-12-08T03:48:00+00:00",
+      "title": "Drone deliveries grow, Royals urged to be good neighbors to locals: Top KC stories",
+      "url": "https://www.kansascity.com/news/local/article318454739.html"
+    },
+    {
+      "category": "Royals",
+      "description": "The Major League Baseball lockout is underway, but the players held a special Q&A session. It was moderated by Royals broadcaster Ryan Lefebvre. They also helped rally holiday donations while ...",
+      "published": "2026-12-08T04:26:00+00:00",
+      "title": "Royals support local initiatives with special community event at Union Station",
+      "url": "https://www.kansascity.com/sports/mlb/kansas-city-royals/article318455309.html"
+    },
+    {
+      "category": "Royals",
+      "description": "Longfellow residents met the Kansas City Royals to discuss concerns as a new downtown stadium is planned near Gillham Road.",
+      "published": "2026-12-08T01:28:00+00:00",
+      "title": "When the Royals move in, will they make good neighbors? Longfellow residents wonder",
+      "url": "https://www.kansascity.com/news/local/article318447372.html"
     },
     {
       "category": "Royals",
@@ -13,6 +27,13 @@
       "published": "2026-12-06T21:00:00+00:00",
       "title": "Amid Missouri’s ‘budget crisis,’ can the state afford new Royals stadium downtown?",
       "url": "https://www.kansascity.com/news/politics-government/article318401853.html"
+    },
+    {
+      "category": "Royals",
+      "description": "Here is a look at the one-of-a-kind baseball card featuring Park Hill native and Royals catcher Carter Jensen and teammate Jac Caglianone.",
+      "published": "2026-12-07T04:43:00+00:00",
+      "title": "Take a look at Topps’ 1 of 1 Debut Patch cards of Carter Jensen, Jac Caglianone",
+      "url": "https://www.kansascity.com/sports/spt-columns-blogs/for-petes-sake/article318438736.html"
     },
     {
       "category": "Royals",
@@ -27,13 +48,6 @@
       "published": "2026-12-03T21:00:00+00:00",
       "title": "Locked out: Why MLB’s labor impasse could threaten the Kansas City Royals’ 2027 season",
       "url": "https://www.kansascity.com/sports/mlb/kansas-city-royals/article318363777.html"
-    },
-    {
-      "category": "Royals",
-      "description": "The Royals see minor-league Carson Roccaforte as a possible replacement for Isbel at some point during the 2027 season. But for now, it seems Myles Straw will be penciled into the lineup as the ...",
-      "published": "2026-12-01T02:12:00+00:00",
-      "title": "Is new Royals outfielder Myles Straw really an upgrade over Kyle Isbel?",
-      "url": "https://www.kansascity.com/sports/spt-columns-blogs/for-petes-sake/article318336171.html"
     },
     {
       "category": "Royals",
@@ -55,16 +69,9 @@
       "published": "2026-12-02T11:09:00+00:00",
       "title": "Chiefs place rising WR, 2025 draft pick on injured reserve in Week 13",
       "url": "https://www.kansascity.com/sports/article318368017.html"
-    },
-    {
-      "category": "Royals",
-      "description": "Fans in Kansas City and across the country are confronting the gloomy prospect of an extended, baseball-less winter.",
-      "published": "2026-12-01T07:38:00+00:00",
-      "title": "Where things stand as MLB and baseball’s union face prospect of prolonged lockout",
-      "url": "https://www.kansascity.com/sports/mlb/kansas-city-royals/article318343650.html"
     }
   ],
-  "generated_at": "2026-12-08T11:19:35.676304+00:00",
+  "generated_at": "2026-12-08T22:30:34.029422+00:00",
   "source": "Kansas City Star",
   "source_url": "https://www.kansascity.com/sports/mlb/kansas-city-royals/"
 }

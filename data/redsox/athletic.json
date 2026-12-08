@@ -2,6 +2,13 @@
   "articles": [
     {
       "category": "Boston Red Sox",
+      "description": "Red Sox senior director of player development Brian Abraham discussed what Arias will work on during the next offseason training camp.",
+      "published": "2026-12-08T11:22:14+00:00",
+      "title": "Franklin Arias hit 25 homers at 20. How the Red Sox are getting him MLB-ready",
+      "url": "https://www.nytimes.com/athletic/7845741/2026/12/08/franklin-arias-prospect-red-sox/"
+    },
+    {
+      "category": "Boston Red Sox",
       "description": "FSG approached the Jacobs family before Thanksgiving with interest in buying the team and the NHL team's arena, but its offer was denied.",
       "published": "2026-12-04T20:45:39+00:00",
       "title": "Fenway Sports Group made unsolicited $4B bid to purchase Boston Bruins, TD Garden: Sources",
@@ -104,16 +111,9 @@
       "published": "2026-11-25T11:00:43+00:00",
       "title": "The Red Sox need back-end rotation depth. Here are 3 intriguing options",
       "url": "https://www.nytimes.com/athletic/7809940/2026/11/25/red-sox-starting-rotation-depth-options/"
-    },
-    {
-      "category": "Boston Red Sox",
-      "description": "Boston sends Oviedo to Arizona and gets left-hander Luke Dotson, an 11th-round draft pick in 2025, and a player to be named later.",
-      "published": "2026-11-21T00:36:04+00:00",
-      "title": "Red Sox trade Johan Oviedo; Jarren Duran, Triston Casas among 14 tendered",
-      "url": "https://www.nytimes.com/athletic/7799087/2026/11/20/red-sox-trade-johan-oviedo-jarren-duran-triston-casas-tendered/"
     }
   ],
-  "generated_at": "2026-12-05T00:14:40.148360+00:00",
+  "generated_at": "2026-12-08T22:30:18.556079+00:00",
   "source": "The Athletic",
   "source_url": "https://www.nytimes.com/athletic/mlb/team/red-sox/"
 }

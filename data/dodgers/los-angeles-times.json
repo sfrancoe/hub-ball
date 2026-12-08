@@ -2,6 +2,13 @@
   "articles": [
     {
       "category": "Dodgers",
+      "description": "The future is murky now that the owners have locked out the players, with the main sticking point being a salary cap.",
+      "published": "2026-12-08T04:55:00+00:00",
+      "title": "Dodgers Dugout: The lockout is here. Now what?",
+      "url": "https://www.latimes.com/sports/dodgers/newsletter/2026-12-08/baseball-lockout"
+    },
+    {
+      "category": "Dodgers",
       "description": "Dodgers fans are sick of their team being blamed for the MLB lockout, El Niño’s fury is hitting California with full force and more big stories.",
       "published": "2026-12-07T06:30:00+00:00",
       "title": "Dodgers have been blamed for the MLB lockout. Team’s fans have choice words for critics",
@@ -41,23 +48,9 @@
       "published": "2026-11-28T15:34:00+00:00",
       "title": "Former Dodgers reliever Alex Vesia agrees to three-year deal with Mets",
       "url": "https://www.latimes.com/sports/dodgers/story/2026-11-28/former-dodgers-reliever-alex-vesia-agrees-to-three-year-deal-with-mets"
-    },
-    {
-      "category": "Dodgers",
-      "description": "The staff recommendation is not binding upon the commissioners, who vote Wednesday, but the 30-page evaluation rebuts the objections of project opponents.",
-      "published": "2026-12-01T06:50:00+00:00",
-      "title": "Ahead of state parks commission vote, Dodger Stadium gondola endorsed by parks staff",
-      "url": "https://www.latimes.com/sports/dodgers/story/2026-12-01/ahead-of-state-parks-commission-vote-dodger-stadium-gondola-endorsed-by-parks-staff"
-    },
-    {
-      "category": "Dodgers",
-      "description": "This is read by an automated voice. Please report any issues or inconsistencies here. See more from the L.A. Times in Google Search. Set us as preferred The Mets signed Tarik Skubal to a record ...",
-      "published": "2026-11-23T03:00:00+00:00",
-      "title": "The Mets paid $450 million for Tarik Skubal. The Dodgers should be glad they didn’t",
-      "url": "https://www.latimes.com/sports/dodgers/story/2026-11-23/dodgers-tarik-skubal-overpaid-new-york-mets"
     }
   ],
-  "generated_at": "2026-12-08T11:19:45.941582+00:00",
+  "generated_at": "2026-12-08T22:30:43.427433+00:00",
   "source": "LA Times",
   "source_url": "https://www.latimes.com/sports/dodgers"
 }
