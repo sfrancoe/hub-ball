@@ -2,6 +2,13 @@
   "articles": [
     {
       "category": "Yankees",
+      "description": "With Ron Washington’s help, Luis Arraez turned himself into a respectable second baseman before signing...",
+      "published": "2026-12-07T23:28:57+00:00",
+      "title": "How a no-nonsense infield guru helped Yankees’ Luis Arraez improve his defense",
+      "url": "https://www.nydailynews.com/2026/12/07/yankees-luis-arraez-ron-washington-giants-defense/"
+    },
+    {
+      "category": "Yankees",
       "description": "President Donald Trump is keeping an eye on Major League Baseball’s latest labor war, and...",
       "published": "2026-12-04T18:37:21+00:00",
       "title": "Trump says he’ll get involved in MLB lockout if needed, will ‘let them fight’ for now",
@@ -132,16 +139,9 @@
       "published": "2026-11-24T13:32:18+00:00",
       "title": "Yankees’ bullpen moves shouldn’t prevent pursuit of Adrian Morejon",
       "url": "https://www.nydailynews.com/2026/11/24/yankees-bullpen-moves-shouldnt-prevent-pursuit-of-adrian-morejon/"
-    },
-    {
-      "category": "Yankees",
-      "description": "Suter gives the Yankees a third southpaw in their bullpen alongside Brent Headrick and Tim...",
-      "published": "2026-11-24T14:48:51+00:00",
-      "title": "Yankees agree to deal with Brent Suter, adding another lefty to their bullpen: source",
-      "url": "https://www.nydailynews.com/2026/11/23/yankees-agree-to-deal-with-brent-suter-adding-another-lefty-to-their-bullpen-source/"
     }
   ],
-  "generated_at": "2026-12-05T00:14:41.709522+00:00",
+  "generated_at": "2026-12-08T00:45:35.183956+00:00",
   "source": "New York Daily News",
   "source_url": "https://www.nydailynews.com/sports/mlb/new-york-yankees/"
 }

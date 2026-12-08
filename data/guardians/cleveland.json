@@ -2,17 +2,45 @@
   "articles": [
     {
       "category": "Guardians",
+      "description": "Originally scheduled to return in January 2027 after a two-year hiatus, Guards Fest has been postponed as baseball’s ongoing labor dispute disrupts offseason plans.",
+      "published": "2026-12-07T02:02:00+00:00",
+      "title": "Guardians postpone Guards Fest as MLB lockout claims another offseason casualty",
+      "url": "https://www.cleveland.com/guardians/2026/12/guardians-postpone-guards-fest-as-mlb-lockout-claims-another-offseason-casualty.html"
+    },
+    {
+      "category": "Guardians",
+      "description": "Paul Hoynes and Joe Noga discuss the Guards Fest postponement, MLB's lockout, Dusty Baker and Bruce Bochy's Hall of Fame elections ...",
+      "published": "2026-12-07T03:56:00+00:00",
+      "title": "Guardians fans are already paying the price for baseball’s labor dispute – Cleveland Baseball Talk Podcast",
+      "url": "https://www.cleveland.com/guardians/2026/12/guardians-fans-are-already-paying-the-price-for-baseballs-labor-dispute-cleveland-baseball-talk-podcast.html"
+    },
+    {
+      "category": "Guardians",
+      "description": "A federal jury found Guardians closer Emmanuel Clase guilty on all counts and pitcher Luis Ortiz guilty on three of four charges in a pitch-fixing trial.",
+      "published": "2026-12-07T04:40:00+00:00",
+      "title": "Federal jury convicts former Guardians Emmanuel Clase, Luis Ortiz in pitch-fixing scandal",
+      "url": "https://www.cleveland.com/guardians/2026/12/guilty-verdicts-for-ex-guardians-pitchers-emmanuel-clase-luis-ortiz-in-federal-baseball-gambling-case.html"
+    },
+    {
+      "category": "Guardians",
+      "description": "Commissioner Rob Manfred is monitoring what kind of sentences Guardians Emmanuel Clase and Luis Ortiz will receive after being found guilty Tuesday.",
+      "published": "2026-12-07T08:44:00+00:00",
+      "title": "What will MLB do about Emmanuel Clase and Luis Ortiz after guilty verdict? Paul Hoynes",
+      "url": "https://www.cleveland.com/guardians/2026/12/what-will-mlb-do-about-emmanuel-clase-and-luis-ortiz-after-guilty-verdict-paul-hoynes.html"
+    },
+    {
+      "category": "Guardians",
+      "description": "Former Cleveland All-Star Carlos Baerga earns induction into the Latino Baseball Hall of Fame, celebrating a career that inspired a generation of fans.",
+      "published": "2026-12-07T04:21:00+00:00",
+      "title": "Carlos Baerga’s latest Hall of Fame honor reminds Cleveland why he was so special",
+      "url": "https://www.cleveland.com/guardians/2026/12/carlos-baergas-latest-hall-of-fame-honor-reminds-cleveland-why-he-was-so-special.html"
+    },
+    {
+      "category": "Guardians",
       "description": "Cleveland did its offseason homework before the lockout froze everything — but the Guardians still face unresolved roster questions that can't be answered until a new basic agreement is in place.",
       "published": "2026-12-02T05:26:00+00:00",
       "title": "MLB’s lockout hits player-development franchises like the Guardians hardest",
       "url": "https://www.cleveland.com/guardians/2026/12/mlbs-lockout-hits-player-development-franchises-like-the-guardians-hardest.html"
-    },
-    {
-      "category": "Guardians",
-      "description": "With 40-man roster players locked out of camp, minor leaguers like Ralphy Velazquez could get the kind of focused coaching attention that launches careers.",
-      "published": "2026-12-04T05:40:00+00:00",
-      "title": "Could the MLB lockout actually accelerate certain Guardians prospects’ development?",
-      "url": "https://www.cleveland.com/guardians/2026/12/could-the-mlb-lockout-actually-accelerate-certain-guardians-prospects-development.html"
     },
     {
       "category": "Guardians",
@@ -23,17 +51,17 @@
     },
     {
       "category": "Guardians",
-      "description": "Federal prosecutors skipped key witnesses, a juror reported an impasse after just one day of deliberations, and baseball's uneasy relationship with sports betting looms over everything.",
-      "published": "2026-12-04T05:42:00+00:00",
-      "title": "The Emmanuel Clase-Luis Ortiz trial is getting messier — and the case against them looks weaker than expected",
-      "url": "https://www.cleveland.com/guardians/2026/12/the-emmanuel-clase-luis-ortiz-trial-is-getting-messier-and-the-case-against-them-looks-weaker-than-expected.html"
+      "description": "Former Guardians pitchers Luis Ortiz and Emmanuel Clase were found guilty Monday in their sports betting case.",
+      "published": "2026-12-07T10:06:00+00:00",
+      "title": "Why the guilty verdict in the Emmanuel Clase case is important – Terry Pluto",
+      "url": "https://www.cleveland.com/guardians/2026/12/why-the-guilty-verdict-in-the-emmanuel-clase-case-is-important-terry-pluto.html"
     },
     {
       "category": "Guardians",
-      "description": "The Guardians' back-to-back signings of Foster Griffin and Kris Bubic mark one of the franchise's biggest free-agent pitching commitments in decades — and now they have more starters than roster spots ...",
-      "published": "2026-11-30T04:42:00+00:00",
-      "title": "The Guardians’ surprising $65.5M pitching investment creates a rotation problem nobody expected",
-      "url": "https://www.cleveland.com/guardians/2026/11/the-guardians-surprising-655m-pitching-investment-creates-a-rotation-problem-nobody-expected.html"
+      "description": "With 40-man roster players locked out of camp, minor leaguers like Ralphy Velazquez could get the kind of focused coaching attention that launches careers.",
+      "published": "2026-12-04T05:40:00+00:00",
+      "title": "Could the MLB lockout actually accelerate certain Guardians prospects’ development?",
+      "url": "https://www.cleveland.com/guardians/2026/12/could-the-mlb-lockout-actually-accelerate-certain-guardians-prospects-development.html"
     },
     {
       "category": "Guardians",
@@ -44,48 +72,20 @@
     },
     {
       "category": "Guardians",
-      "description": "Hey, Bob: Lively signed a two-year minor-league deal with the Guardians in 2026 following Tommy John surgery on his right elbow. He made 11 starts last season, including seven at Triple-A Columbus ...",
-      "published": "2026-12-04T21:05:00+00:00",
-      "title": "Could Guardians players play in Japan if lockout threatens 2027 season? Hey, Hoynsie!",
-      "url": "https://www.cleveland.com/guardians/2026/12/could-guardians-players-play-in-japan-if-lockout-threatens-2027-season-hey-hoynsie.html"
+      "description": "The Guardians' back-to-back signings of Foster Griffin and Kris Bubic mark one of the franchise's biggest free-agent pitching commitments in decades — and now they have more starters than roster spots ...",
+      "published": "2026-11-30T04:42:00+00:00",
+      "title": "The Guardians’ surprising $65.5M pitching investment creates a rotation problem nobody expected",
+      "url": "https://www.cleveland.com/guardians/2026/11/the-guardians-surprising-655m-pitching-investment-creates-a-rotation-problem-nobody-expected.html"
     },
     {
       "category": "Guardians",
-      "description": "Minor league baseball can continue during the MLB lockout, but 40-man roster restrictions could cost some of Cleveland’s top prospects valuable development time.",
-      "published": "2026-12-02T21:03:00+00:00",
-      "title": "MLB lockout creates potential player development dilemma for Guardians prospects",
-      "url": "https://www.cleveland.com/guardians/2026/12/mlb-lockout-creates-potential-player-development-dilemma-for-guardians-prospects.html"
-    },
-    {
-      "category": "Guardians",
-      "description": "Did the Guardians do enough in November to improve their roster before the game potentially goes dark because of a December lockout.",
-      "published": "2026-11-28T03:10:00+00:00",
-      "title": "Guardians have been busy trying to stay ahead of the approaching lockout",
-      "url": "https://www.cleveland.com/guardians/2026/11/guardians-have-been-busy-trying-to-stay-ahead-of-the-lockout-deadline.html"
-    },
-    {
-      "category": "Guardians",
-      "description": "For minimum-salary players on a low-payroll roster, a deep postseason run is effectively a 22% raise, and that changes how young players think about playing in Cleveland.",
-      "published": "2026-11-25T23:54:00+00:00",
-      "title": "For Guardians making the minimum, a postseason run isn’t just glory — it’s a financial windfall",
-      "url": "https://www.cleveland.com/guardians/2026/11/for-guardians-making-the-minimum-a-postseason-run-isnt-just-glory-its-a-financial-windfall.html"
-    },
-    {
-      "category": "Guardians",
-      "description": "With José Ramírez in his prime and a contending roster in place, the 2027 Guardians could pay the same price the 1994 Indians did if the MLB lockout burns another irreplaceable season.",
-      "published": "2026-12-02T22:02:00+00:00",
-      "title": "What if 2027 is the year Cleveland puts it all together — and never gets to find out?",
-      "url": "https://www.cleveland.com/guardians/2026/12/what-if-2027-is-the-year-cleveland-puts-it-all-together-and-never-gets-to-find-out.html"
-    },
-    {
-      "category": "Guardians",
-      "description": "A Hall of Fame career still being built, a subpar 2026 season behind him, and his mid-30s ahead make Ramírez uniquely vulnerable while younger Guardians can afford to wait.",
-      "published": "2026-12-04T05:45:00+00:00",
-      "title": "José Ramírez stands to lose the most if the MLB lockout erases the 2027 season",
-      "url": "https://www.cleveland.com/guardians/2026/12/jose-ramirez-stands-to-lose-the-most-if-the-mlb-lockout-erases-the-2027-season.html"
+      "description": "Federal prosecutors skipped key witnesses, a juror reported an impasse after just one day of deliberations, and baseball's uneasy relationship with sports betting looms over everything.",
+      "published": "2026-12-04T05:42:00+00:00",
+      "title": "The Emmanuel Clase-Luis Ortiz trial is getting messier — and the case against them looks weaker than expected",
+      "url": "https://www.cleveland.com/guardians/2026/12/the-emmanuel-clase-luis-ortiz-trial-is-getting-messier-and-the-case-against-them-looks-weaker-than-expected.html"
     }
   ],
-  "generated_at": "2026-12-07T11:36:57.411534+00:00",
+  "generated_at": "2026-12-08T00:45:50.441387+00:00",
   "source": "Cleveland.com",
   "source_url": "https://www.cleveland.com/guardians/"
 }

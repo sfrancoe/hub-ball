@@ -2,6 +2,13 @@
   "articles": [
     {
       "category": "Dodgers",
+      "description": "Dodgers fans are sick of their team being blamed for the MLB lockout, El Niño’s fury is hitting California with full force and more big stories.",
+      "published": "2026-12-07T06:30:00+00:00",
+      "title": "Dodgers have been blamed for the MLB lockout. Team’s fans have choice words for critics",
+      "url": "https://www.latimes.com/california/newsletter/2026-12-07/dodgers-fans-tell-rival-fans-to-stop-being-jealous-and-cheap"
+    },
+    {
+      "category": "Dodgers",
       "description": "The California Transportation Commission unanimously and without discussion approved a lease between Caltrans and Los Angeles Aerial Rapid Transit.",
       "published": "2026-12-04T11:54:00+00:00",
       "title": "For the Dodger Stadium gondola project, two wins in three days",
@@ -41,16 +48,9 @@
       "published": "2026-12-01T06:50:00+00:00",
       "title": "Ahead of state parks commission vote, Dodger Stadium gondola endorsed by parks staff",
       "url": "https://www.latimes.com/sports/dodgers/story/2026-12-01/ahead-of-state-parks-commission-vote-dodger-stadium-gondola-endorsed-by-parks-staff"
-    },
-    {
-      "category": "Dodgers",
-      "description": "This is read by an automated voice. Please report any issues or inconsistencies here. See more from the L.A. Times in Google Search. Set us as preferred The Mets signed Tarik Skubal to a record ...",
-      "published": "2026-11-23T03:00:00+00:00",
-      "title": "The Mets paid $450 million for Tarik Skubal. The Dodgers should be glad they didn’t",
-      "url": "https://www.latimes.com/sports/dodgers/story/2026-11-23/dodgers-tarik-skubal-overpaid-new-york-mets"
     }
   ],
-  "generated_at": "2026-12-07T11:37:07.870495+00:00",
+  "generated_at": "2026-12-08T00:46:00.819625+00:00",
   "source": "LA Times",
   "source_url": "https://www.latimes.com/sports/dodgers"
 }

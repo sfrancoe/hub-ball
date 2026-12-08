@@ -2,9 +2,23 @@
   "articles": [
     {
       "category": "BASEBALL",
-      "description": "Baker and Bochy emerged from an eight-person ballot voted on by a 16-member panel that met in San Diego to consider four managers and four executives whose biggest impact on the game came after 1980.",
+      "description": "The case largely focused on 20 pitches thrown in games from 2023 to 2025. The wagers were mostly prop bets.",
+      "published": "2026-12-07T22:41:48.198Z",
+      "title": "Guardians pitchers Emmanuel Clase and Luis Ortiz convicted in gambling conspiracy",
+      "url": "https://www.bostonglobe.com/2026/12/07/sports/clase-ortiz-gambling-conviction/"
+    },
+    {
+      "category": "Red Sox",
+      "description": "As the roster stands, the Red could be ready to go whenever the 2027 season starts. But a few tweaks might help.",
+      "published": "2026-12-07T16:29:23.628Z",
+      "title": "Red Sox may be lined up for next season, and other observations",
+      "url": "https://www.bostonglobe.com/2026/12/07/sports/red-sox-2027-roster/"
+    },
+    {
+      "category": "BASEBALL",
+      "description": "The two managers were voted in by a committee and will be inducted alongside any players selected in January.",
       "published": "2026-12-07T03:08:36.423Z",
-      "title": "Managers Bruce Bochy, Dusty Baker earn a spot in Cooperstown",
+      "title": "Bruce Bochy, Dusty Baker elected to Baseball Hall of Fame",
       "url": "https://www.bostonglobe.com/2026/12/06/sports/hall-of-fame-dusty-baker-bruce-bochy/"
     },
     {
@@ -97,23 +111,9 @@
       "published": "2026-12-01T13:12:46.437Z",
       "title": "MLB lockout explained: Here’s how we got here, and what stands in the way for 2027",
       "url": "https://www.bostonglobe.com/2026/10/29/sports/mlb-labor-owners-players/"
-    },
-    {
-      "category": "BASEBALL",
-      "description": "The Warwick, R.I., native righthander allowed one run in three playoff appearances last season, including seven shutout innings against the Cubs in the NL Wild Card Series.",
-      "published": "2026-11-30T04:45:37.063Z",
-      "title": "Padres reportedly get busy in the free agent market, including re-signing former BC hurler Michael King",
-      "url": "https://www.bostonglobe.com/2026/11/29/sports/mlb-padres-michael-king/"
-    },
-    {
-      "category": "MLB",
-      "description": "Morejon’s deal is for the most dollars given to a relief pitcher, topping Edwin Díaz’s $102 million, five-year contract with the Mets.",
-      "published": "2026-11-29T00:49:43.527Z",
-      "title": "Blue Jays agree to record-setting five-year, $115 million deal with lefthanded reliever Adrian Morejon",
-      "url": "https://www.bostonglobe.com/2026/11/28/sports/adrian-morejon-blue-jays-al-east/"
     }
   ],
-  "generated_at": "2026-12-07T11:36:42.032827+00:00",
+  "generated_at": "2026-12-08T00:45:32.465902+00:00",
   "source": "The Boston Globe",
   "source_url": "https://www.bostonglobe.com/sports/red-sox/"
 }
