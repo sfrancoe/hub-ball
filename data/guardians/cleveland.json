@@ -2,10 +2,17 @@
   "articles": [
     {
       "category": "Guardians",
-      "description": "Originally scheduled to return in January 2027 after a two-year hiatus, Guards Fest has been postponed as baseball’s ongoing labor dispute disrupts offseason plans.",
-      "published": "2026-12-07T02:02:00+00:00",
-      "title": "Guardians postpone Guards Fest as MLB lockout claims another offseason casualty",
-      "url": "https://www.cleveland.com/guardians/2026/12/guardians-postpone-guards-fest-as-mlb-lockout-claims-another-offseason-casualty.html"
+      "description": "A federal jury found Guardians closer Emmanuel Clase guilty on all counts and pitcher Luis Ortiz guilty on three of four charges in a pitch-fixing trial.",
+      "published": "2026-12-07T04:40:00+00:00",
+      "title": "Federal jury convicts former Guardians Emmanuel Clase, Luis Ortiz in pitch-fixing scandal",
+      "url": "https://www.cleveland.com/guardians/2026/12/guilty-verdicts-for-ex-guardians-pitchers-emmanuel-clase-luis-ortiz-in-federal-baseball-gambling-case.html"
+    },
+    {
+      "category": "Guardians",
+      "description": "From his California upbringing to his injury-plagued breakthrough with Kansas City, Kris Bubic’s journey offers insight into why the Guardians believe in his potential for 2027.",
+      "published": "2026-12-07T21:03:00+00:00",
+      "title": "Why the Guardians invested $17.5 million in Kris Bubic’s unfinished journey",
+      "url": "https://www.cleveland.com/guardians/2026/12/why-the-guardians-invested-175-million-in-kris-bubics-unfinished-journey.html"
     },
     {
       "category": "Guardians",
@@ -16,17 +23,17 @@
     },
     {
       "category": "Guardians",
-      "description": "A federal jury found Guardians closer Emmanuel Clase guilty on all counts and pitcher Luis Ortiz guilty on three of four charges in a pitch-fixing trial.",
-      "published": "2026-12-07T04:40:00+00:00",
-      "title": "Federal jury convicts former Guardians Emmanuel Clase, Luis Ortiz in pitch-fixing scandal",
-      "url": "https://www.cleveland.com/guardians/2026/12/guilty-verdicts-for-ex-guardians-pitchers-emmanuel-clase-luis-ortiz-in-federal-baseball-gambling-case.html"
-    },
-    {
-      "category": "Guardians",
       "description": "Commissioner Rob Manfred is monitoring what kind of sentences Guardians Emmanuel Clase and Luis Ortiz will receive after being found guilty Tuesday.",
       "published": "2026-12-07T08:44:00+00:00",
       "title": "What will MLB do about Emmanuel Clase and Luis Ortiz after guilty verdict? Paul Hoynes",
       "url": "https://www.cleveland.com/guardians/2026/12/what-will-mlb-do-about-emmanuel-clase-and-luis-ortiz-after-guilty-verdict-paul-hoynes.html"
+    },
+    {
+      "category": "Guardians",
+      "description": "Originally scheduled to return in January 2027 after a two-year hiatus, Guards Fest has been postponed as baseball’s ongoing labor dispute disrupts offseason plans.",
+      "published": "2026-12-07T02:02:00+00:00",
+      "title": "Guardians postpone Guards Fest as MLB lockout claims another offseason casualty",
+      "url": "https://www.cleveland.com/guardians/2026/12/guardians-postpone-guards-fest-as-mlb-lockout-claims-another-offseason-casualty.html"
     },
     {
       "category": "Guardians",
@@ -41,13 +48,6 @@
       "published": "2026-12-02T05:26:00+00:00",
       "title": "MLB’s lockout hits player-development franchises like the Guardians hardest",
       "url": "https://www.cleveland.com/guardians/2026/12/mlbs-lockout-hits-player-development-franchises-like-the-guardians-hardest.html"
-    },
-    {
-      "category": "Guardians",
-      "description": "Chris Antonetti says the Guardians reinvested postseason revenue in Kris Bubic and Foster Griffin. Could their pitching depth help land an impact bat?",
-      "published": "2026-11-30T21:11:00+00:00",
-      "title": "Chris Antonetti reveals how the Guardians’ playoff run fueled their offseason spending",
-      "url": "https://www.cleveland.com/guardians/2026/12/chris-antonetti-reveals-how-the-guardians-playoff-run-fueled-their-offseason-spending.html"
     },
     {
       "category": "Guardians",
@@ -72,20 +72,20 @@
     },
     {
       "category": "Guardians",
-      "description": "The Guardians' back-to-back signings of Foster Griffin and Kris Bubic mark one of the franchise's biggest free-agent pitching commitments in decades — and now they have more starters than roster spots ...",
-      "published": "2026-11-30T04:42:00+00:00",
-      "title": "The Guardians’ surprising $65.5M pitching investment creates a rotation problem nobody expected",
-      "url": "https://www.cleveland.com/guardians/2026/11/the-guardians-surprising-655m-pitching-investment-creates-a-rotation-problem-nobody-expected.html"
-    },
-    {
-      "category": "Guardians",
       "description": "Federal prosecutors skipped key witnesses, a juror reported an impasse after just one day of deliberations, and baseball's uneasy relationship with sports betting looms over everything.",
       "published": "2026-12-04T05:42:00+00:00",
       "title": "The Emmanuel Clase-Luis Ortiz trial is getting messier — and the case against them looks weaker than expected",
       "url": "https://www.cleveland.com/guardians/2026/12/the-emmanuel-clase-luis-ortiz-trial-is-getting-messier-and-the-case-against-them-looks-weaker-than-expected.html"
+    },
+    {
+      "category": "Guardians",
+      "description": "The Guardians' back-to-back signings of Foster Griffin and Kris Bubic mark one of the franchise's biggest free-agent pitching commitments in decades — and now they have more starters than roster spots ...",
+      "published": "2026-11-30T04:42:00+00:00",
+      "title": "The Guardians’ surprising $65.5M pitching investment creates a rotation problem nobody expected",
+      "url": "https://www.cleveland.com/guardians/2026/11/the-guardians-surprising-655m-pitching-investment-creates-a-rotation-problem-nobody-expected.html"
     }
   ],
-  "generated_at": "2026-12-08T00:45:50.441387+00:00",
+  "generated_at": "2026-12-08T11:19:34.946445+00:00",
   "source": "Cleveland.com",
   "source_url": "https://www.cleveland.com/guardians/"
 }

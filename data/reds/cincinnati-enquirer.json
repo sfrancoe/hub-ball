@@ -2,6 +2,13 @@
   "articles": [
     {
       "category": "Reds",
+      "description": "The Reds ended up being more active in player acquisitions than anticipated prior to the MLB lockout, but there's more roster work to get done.",
+      "published": "2026-12-05T12:09:00+00:00",
+      "title": "The Reds were active prior to the lockout. Why there's more work to do",
+      "url": "https://www.cincinnati.com/story/sports/mlb/reds/2026/12/05/cincinnati-reds-player-moves-mlb-lockout-minor-leagues/93087974007/"
+    },
+    {
+      "category": "Reds",
       "description": "With the elections of Dusty Baker and Bruce Bochy the only manager among the top 14 in wins not elected to the Hall of Fame is Terry Francona.",
       "published": "2026-12-06T17:54:00+00:00",
       "title": "Former Reds manager Dusty Baker wins historic election to Hall of Fame",
@@ -13,13 +20,6 @@
       "published": "2026-12-06T19:07:00+00:00",
       "title": "Dusty Baker elected to Hall of Fame; Lou Piniella isn't - Reactions",
       "url": "https://www.cincinnati.com/story/sports/mlb/reds/2026/12/06/dusty-baker-earns-cooperstown-election-lou-piniella-falls-short/93115986007/"
-    },
-    {
-      "category": "Reds",
-      "description": "The Reds ended up being more active in player acquisitions than anticipated prior to the MLB lockout, but there's more roster work to get done.",
-      "published": "2026-12-05T12:09:00+00:00",
-      "title": "The Reds were active prior to the lockout. Why there's more work to do",
-      "url": "https://www.cincinnati.com/story/sports/mlb/reds/2026/12/05/cincinnati-reds-player-moves-mlb-lockout-minor-leagues/93087974007/"
     },
     {
       "category": "Reds",
@@ -37,20 +37,20 @@
     },
     {
       "category": "Reds",
-      "description": "Reliever Cole Sulser is the fifth free agent landed by Cincinnati in a week as the Reds spend $40.35 million on pre-lockout MLB contracts.",
-      "published": "2026-11-30T17:03:00+00:00",
-      "title": "Cincinnati Reds join frenzied free agency race to beat MLB lockout",
-      "url": "https://www.cincinnati.com/story/sports/mlb/reds/2026/11/30/reds-mlb-lockout-5-free-agent-deals/93020868007/"
-    },
-    {
-      "category": "Reds",
       "description": "For Cincinnati Reds fans, the negotiations over a new Major League Baseball collective bargaining agreement may be the most consequential in decades. At stake is not only whether baseball will be ...",
       "published": "2026-12-01T05:55:00+00:00",
       "title": "MLB's labor fight just got worse. Reds fans could pay the price | Opinion",
       "url": "https://www.cincinnati.com/story/opinion/contributors/2026/12/01/why-mlbs-labor-negotiations-matter-so-much-to-reds-fans/93024699007/"
+    },
+    {
+      "category": "Reds",
+      "description": "Reliever Cole Sulser is the fifth free agent landed by Cincinnati in a week as the Reds spend $40.35 million on pre-lockout MLB contracts.",
+      "published": "2026-11-30T17:03:00+00:00",
+      "title": "Cincinnati Reds join frenzied free agency race to beat MLB lockout",
+      "url": "https://www.cincinnati.com/story/sports/mlb/reds/2026/11/30/reds-mlb-lockout-5-free-agent-deals/93020868007/"
     }
   ],
-  "generated_at": "2026-12-08T00:45:57.668592+00:00",
+  "generated_at": "2026-12-08T11:19:43.716473+00:00",
   "source": "Enquirer",
   "source_url": "https://www.cincinnati.com/sports/reds/"
 }

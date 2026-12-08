@@ -2,6 +2,13 @@
   "articles": [
     {
       "category": "Tigers",
+      "description": "The Detroit Tigers signed multiple pitchers to minor league contracts before the MLB lockout. See what to know about them.",
+      "published": "2026-12-08T02:06:00+00:00",
+      "title": "Unpacking the Tigers' new minor league pitchers. Is there a breakout candidate?",
+      "url": "https://www.freep.com/story/sports/mlb/tigers/2026/12/08/detroit-tigers-pitchers-minor-league-contract-connor-brogdon-gregory-santos-julian-fernandez/93067223007/"
+    },
+    {
+      "category": "Tigers",
       "description": "I’m Stefan Krajisnik, the new Detroit Tigers beat writer for the Free Press. And the room around me is empty, as MLB owners have instituted a lockout, meaning there is no new baseball activity to ...",
       "published": "2026-12-06T02:06:00+00:00",
       "title": "Meet the Free Press' new Detroit Tigers beat reporter, Stefan Krajisnik",
@@ -57,7 +64,7 @@
       "url": "https://www.freep.com/story/sports/mlb/tigers/2026/11/30/detroit-tigers-offseason-signings-mlb-free-agency/93017671007/"
     }
   ],
-  "generated_at": "2026-12-08T00:45:50.958076+00:00",
+  "generated_at": "2026-12-08T11:19:35.317010+00:00",
   "source": "Detroit Free Press",
   "source_url": "https://www.freep.com/sports/tigers/"
 }

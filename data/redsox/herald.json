@@ -2,6 +2,13 @@
   "articles": [
     {
       "category": "Boston Red Sox",
+      "description": "Column: What will bring fans back to baseball when MLB lockout ends?",
+      "published": "2026-12-08T10:30:13Z",
+      "title": "Starr’s 7 Questions: What will bring fans back after MLB lockout ends?",
+      "url": "https://www.bostonherald.com/2026/12/08/red-sox-starr-7-questions-column-mlb-free-agents-lockout-news/"
+    },
+    {
+      "category": "Boston Red Sox",
       "description": "How do the Red Sox measure up against their division rivals? Here’s a look at every move each AL East club made heading into the lockout.",
       "published": "2026-12-07T10:30:29Z",
       "title": "MLB notes: Breaking down AL East after pre-lockout offseason window",
@@ -104,16 +111,9 @@
       "published": "2026-11-26T03:12:15Z",
       "title": "Ex-Red Sox pitcher signs multi-year deal after underwhelming Boston tenure",
       "url": "https://www.bostonherald.com/2026/11/25/red-sox-patrick-sandoval-new-contract-colorado-rockies-mlb-news/"
-    },
-    {
-      "category": "Boston Red Sox",
-      "description": "How will the Red Sox balance out their lefty-loaded starting rotation in 2027?",
-      "published": "2026-11-25T10:30:41Z",
-      "title": "Starr’s 7 Questions: How can Red Sox balance lefty-heavy starting rotation?",
-      "url": "https://www.bostonherald.com/2026/11/25/red-sox-mlb-offseason-lockout-cba-jarren-duran-masataka-yoshida-tanner-houck-kutter-crawford-johan-oviedo-kristian-campbell/"
     }
   ],
-  "generated_at": "2026-12-07T11:36:44.587118+00:00",
+  "generated_at": "2026-12-08T11:19:24.651133+00:00",
   "source": "The Boston Herald",
   "source_url": "https://www.bostonherald.com/sports/mlb/boston-red-sox/"
 }

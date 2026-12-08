@@ -2,17 +2,17 @@
   "articles": [
     {
       "category": "Mariners",
-      "description": "The most successful manager in Mariners history, Lou Piniella, has fallen five votes shy of being elected to the National Baseball Hall of Fame.",
-      "published": "2026-12-06T09:52:00+00:00",
-      "title": "Mariners’ Lou Piniella again comes up short in Hall of Fame voting",
-      "url": "https://www.seattletimes.com/sports/mariners/mariners-lou-piniella-again-comes-up-short-in-hall-of-fame-voting/"
-    },
-    {
-      "category": "Mariners",
       "description": "Lou Piniella's fervent intensity helped turn the Mariners into winners. Now, the Mariners are returning the favor with a Hall of Fame campaign ahead of Sunday's announcement.",
       "published": "2026-12-04T22:01:00+00:00",
       "title": "Is this the year Mariners’ Lou Piniella finally gets into the Hall of Fame?",
       "url": "https://www.seattletimes.com/sports/mariners/is-this-the-year-mariners-lou-piniella-finally-gets-into-the-hall-of-fame/"
+    },
+    {
+      "category": "Mariners",
+      "description": "The most successful manager in Mariners history, Lou Piniella, has fallen five votes shy of being elected to the National Baseball Hall of Fame.",
+      "published": "2026-12-06T09:52:00+00:00",
+      "title": "Mariners’ Lou Piniella again comes up short in Hall of Fame voting",
+      "url": "https://www.seattletimes.com/sports/mariners/mariners-lou-piniella-again-comes-up-short-in-hall-of-fame-voting/"
     },
     {
       "category": "Mariners",
@@ -30,17 +30,17 @@
     },
     {
       "category": "Mariners",
-      "description": "Major League Baseball has been halted to a standstill because of the lockout. But how did we get here, and what do the owners want? Here's what to know.",
-      "published": "2026-12-06T22:00:00+00:00",
-      "title": "Why did MLB lockout happen? And what do owners want? Here’s what to know",
-      "url": "https://www.seattletimes.com/sports/mariners/why-did-mlb-lockout-happen-and-what-do-owners-want-heres-what-to-know/"
-    },
-    {
-      "category": "Mariners",
       "description": "The Mariners can still significantly improve their roster when the MLB lockout ends. But for frustrated fans, the offseason (so far) should feel like a failure.",
       "published": "2026-12-03T07:32:00+00:00",
       "title": "Mariners skepticism fair as they enter MLB lockout with unfinished roster",
       "url": "https://www.seattletimes.com/sports/mariners/mariners-skepticism-fair-as-they-enter-mlb-lockout-with-unfinished-roster/"
+    },
+    {
+      "category": "Mariners",
+      "description": "Major League Baseball has been halted to a standstill because of the lockout. But how did we get here, and what do the owners want? Here's what to know.",
+      "published": "2026-12-06T22:00:00+00:00",
+      "title": "Why did MLB lockout happen? And what do owners want? Here’s what to know",
+      "url": "https://www.seattletimes.com/sports/mariners/why-did-mlb-lockout-happen-and-what-do-owners-want-heres-what-to-know/"
     },
     {
       "category": "Mariners",
@@ -55,9 +55,16 @@
       "published": "2026-11-29T10:49:00+00:00",
       "title": "Seiya Suzuki, Seattle Mariners’ No. 1 free-agent target, to sign with Padres",
       "url": "https://www.seattletimes.com/sports/mariners/seiya-suzuki-seattle-mariners-no-1-free-agent-target-to-sign-with-padres/"
+    },
+    {
+      "category": "Mariners",
+      "description": "The Mariners have agreed to a minor-league deal with 40-year-old Carlos Santana for what will technically be his third stint with the team.",
+      "published": "2026-11-24T12:22:00+00:00",
+      "title": "Mariners sign veteran slugger Carlos Santana to minor-league deal",
+      "url": "https://www.seattletimes.com/sports/mariners/mariners-sign-veteran-slugger-carlos-santana-to-minor-league-deal/"
     }
   ],
-  "generated_at": "2026-12-08T00:45:54.207792+00:00",
+  "generated_at": "2026-12-08T11:19:38.663051+00:00",
   "source": "Seattle Times",
   "source_url": "https://www.seattletimes.com/sports/mariners/"
 }
