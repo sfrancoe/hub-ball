@@ -228,6 +228,8 @@ struct NBASocialView: View {
     @Binding var teamID: String
     @SceneStorage("hub.social.postOrder") private var mode = NBASocial.Mode.recent
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.openURL) private var openURL
+    private var moderation: HubBallSocialModeration { .shared }
 
     private var expanded: Bool { typeSize.usesExpandedReadingLayout }
     private var feed: NBASocialFeed? {
@@ -240,7 +242,7 @@ struct NBASocialView: View {
     }
 
     var body: some View {
-        let posts = feed?.posts(mode: mode, team: session.team.id) ?? []
+        let posts = (feed?.posts(mode: mode, team: session.team.id) ?? []).filter { moderation.isVisible($0) }
         VStack(alignment: .leading, spacing: 8) {
             LabTeamScopePicker(team: session.team, teamID: $teamID, scope: .constant(0), identifier: "social", showsScopes: false) {
                 Picker("Post order", selection: $mode) {
@@ -377,6 +379,25 @@ struct NBASocialView: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(SwipeSafeLinkStyle())
+        .contextMenu {
+            Button(role: .destructive) {
+                moderation.hidePost(post.id)
+            } label: {
+                Label("Hide Post", systemImage: "eye.slash")
+            }
+            if !post.handle.isEmpty {
+                Button(role: .destructive) {
+                    moderation.muteAuthor(post.handle)
+                } label: {
+                    Label("Mute @\(post.handle)", systemImage: "speaker.slash")
+                }
+            }
+            Button {
+                openURL(post.url)
+            } label: {
+                Label("Report on Bluesky", systemImage: "flag")
+            }
+        }
         .accessibilityIdentifier("lab.social.post.\(post.id)")
     }
 

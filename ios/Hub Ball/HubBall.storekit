@@ -15,7 +15,7 @@
       "id" : "HUBBALL_PRO_GROUP",
       "localizations" : [
         {
-          "description" : "Unlock all 124 teams across MLB, NBA, NFL, and NHL, My Teams dashboard, Home Screen Widgets, Live Activities, and NFL Fantasy.",
+          "description" : "Unlock all 124 teams across MLB, NBA, NFL, and NHL, conference and league-wide stats, curated news, live social feeds, and NFL Fantasy.",
           "displayName" : "Hub Ball Pro",
           "locale" : "en_US"
         }
@@ -37,7 +37,7 @@
           },
           "localizations" : [
             {
-              "description" : "Full access to all four leagues, My Teams, Widgets, and Fantasy.",
+              "description" : "Full access to all 4 leagues, unlimited teams, league-wide stats, news, social, and NFL Fantasy.",
               "displayName" : "Hub Ball Pro Monthly",
               "locale" : "en_US"
             }
@@ -51,7 +51,7 @@
         {
           "adHocOffers" : [],
           "codeOffers" : [],
-          "displayPrice" : "14.99",
+          "displayPrice" : "12.99",
           "familyShareable" : true,
           "groupNumber" : 1,
           "internalID" : "PRO_YEARLY_01",
@@ -63,7 +63,7 @@
           },
           "localizations" : [
             {
-              "description" : "Save 37% with annual access to all four leagues, My Teams, Widgets, and Fantasy.",
+              "description" : "Save 46% with annual access to all 4 leagues, unlimited teams, league-wide stats, news, social, and NFL Fantasy.",
               "displayName" : "Hub Ball Pro Annual",
               "locale" : "en_US"
             }

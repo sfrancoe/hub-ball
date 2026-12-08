@@ -4,8 +4,10 @@ struct MyTeamsView: View {
     let store: MyTeamsStore
     let onSelectTeam: (NBATeam) -> Void
     @AppStorage("lab.favoriteTeams") private var favorites = ""
+    @AppStorage("lab.sport") private var activeSportRaw = "NBA"
     @State private var showingPicker = false
     @Environment(\.horizontalSizeClass) private var sizeClass
+    private var subscriptions: HubBallSubscriptionStore { .shared }
 
     private var subtitleText: String {
         let count = store.orderedTeams.count
@@ -37,6 +39,14 @@ struct MyTeamsView: View {
                             )
                         }
                     }
+                    if !subscriptions.isPro {
+                        HubBallProGateView(
+                            icon: "star.fill",
+                            title: "Follow Unlimited Teams Across All 4 Leagues",
+                            subtitle: "Free includes 1 team with Home Screen Widgets & Live Activities. Upgrade to Hub Ball Pro to track MLB, NHL, NBA, and NFL together.",
+                            compact: true
+                        )
+                    }
                     if let updated = store.lastUpdated {
                         Text("Updated \(updated.formatted(date: .omitted, time: .shortened))")
                             .font(.caption2)
@@ -54,10 +64,10 @@ struct MyTeamsView: View {
             .accessibilityIdentifier("hub.myTeams.scroll")
         }
         .onAppear {
-            store.sync(favoritesRaw: favorites)
+            store.sync(favoritesRaw: favorites, isPro: subscriptions.isPro)
         }
-        .task(id: favorites) {
-            store.sync(favoritesRaw: favorites)
+        .task(id: "\(favorites)|\(activeSportRaw)|\(subscriptions.isPro)") {
+            store.sync(favoritesRaw: favorites, isPro: subscriptions.isPro)
             await store.refreshAll(force: false)
         }
         .sheet(isPresented: $showingPicker) {
@@ -367,8 +377,26 @@ private struct MyTeamCard: View {
 struct MyTeamsPickerSheet: View {
     @State private var sport = LabSport.mlb
     @State private var search = ""
+    @State private var showingPaywall = false
     @AppStorage("lab.favoriteTeams") private var favorites = ""
+    @AppStorage("lab.sport") private var activeSportRaw = "NBA"
+    @AppStorage("lab.nba.team") private var nbaTeamID = "2"
+    @AppStorage("lab.nfl.team") private var nflTeamID = "17"
+    @AppStorage("lab.nhl.team") private var nhlTeamID = "1"
+    @AppStorage("lab.mlb.team") private var mlbTeamID = ""
     @Environment(\.dismiss) private var dismiss
+    private var subscriptions: HubBallSubscriptionStore { .shared }
+
+    private var activeFreeKey: String {
+        let activeSport = LabSport(rawValue: activeSportRaw) ?? .nba
+        let id: String = switch activeSport {
+        case .nba: nbaTeamID
+        case .nfl: nflTeamID
+        case .nhl: nhlTeamID
+        case .mlb: mlbTeamID.isEmpty ? LabSport.mlb.defaultTeamID : mlbTeamID
+        }
+        return "\(activeSport.key):\(id)"
+    }
 
     private var filtered: [NBATeam] {
         let all = LabFavorites.sorted(sport.teams, stored: favorites)
@@ -383,6 +411,23 @@ struct MyTeamsPickerSheet: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
+                if !subscriptions.isPro {
+                    HStack(spacing: 8) {
+                        Image(systemName: "sparkles")
+                            .foregroundStyle(HubBallTheme.accentBlue)
+                        Text("Free includes 1 team across all 4 leagues. Upgrade to Pro to follow multiple teams.")
+                            .font(.caption)
+                            .foregroundStyle(HubBallTheme.textSecondary)
+                        Spacer()
+                        Button("Upgrade") { showingPaywall = true }
+                            .font(.caption.weight(.bold))
+                            .foregroundStyle(HubBallTheme.accentBlue)
+                    }
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 9)
+                    .background(HubBallTheme.elevatedSurface)
+                }
+
                 Picker("League", selection: $sport) {
                     ForEach(LabSport.leagueBarOrder, id: \.self) { league in
                         Text(league.rawValue).tag(league)
@@ -394,17 +439,29 @@ struct MyTeamsPickerSheet: View {
 
                 List {
                     ForEach(filtered) { team in
-                        let saved = LabFavorites.contains(team, stored: favorites)
+                        let saved = subscriptions.isPro
+                            ? LabFavorites.contains(team, stored: favorites)
+                            : LabFavorites.key(team) == activeFreeKey
                         Button {
-                            favorites = LabFavorites.toggled(team, stored: favorites)
+                            if subscriptions.isPro {
+                                favorites = LabFavorites.toggled(team, stored: favorites)
+                            } else if !saved {
+                                showingPaywall = true
+                            }
                         } label: {
                             HStack(spacing: 12) {
                                 LabTeamLogo(teamID: team.id, size: 34, sport: sport)
                                 Text(team.fullName)
                                     .foregroundStyle(HubBallTheme.textPrimary)
                                 Spacer()
-                                Image(systemName: saved ? "star.fill" : "star")
-                                    .foregroundStyle(saved ? HubBallTheme.accentBlue : HubBallTheme.textTertiary)
+                                if subscriptions.isPro || saved {
+                                    Image(systemName: saved ? "star.fill" : "star")
+                                        .foregroundStyle(saved ? HubBallTheme.accentBlue : HubBallTheme.textTertiary)
+                                } else {
+                                    Image(systemName: "lock.fill")
+                                        .font(.caption)
+                                        .foregroundStyle(HubBallTheme.textTertiary)
+                                }
                             }
                             .frame(minHeight: 42)
                             .contentShape(Rectangle())
@@ -423,8 +480,14 @@ struct MyTeamsPickerSheet: View {
                     Button("Done") { dismiss() }
                 }
             }
+            .sheet(isPresented: $showingPaywall) { HubBallPaywallView() }
         }
         .tint(HubBallTheme.accentBlue)
         .preferredColorScheme(.dark)
+        .onAppear {
+            if !subscriptions.isPro, let active = LabSport(rawValue: activeSportRaw) {
+                sport = active
+            }
+        }
     }
 }

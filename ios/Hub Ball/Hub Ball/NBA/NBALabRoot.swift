@@ -37,6 +37,7 @@ struct NBALabLegacyRoot: View {
     // Navigation survives replacement of the selected team's session.
     @State private var page = "today"
     @AppStorage("lab.mlb.team") private var mlbTeamID = ""
+    private var subscriptions: HubBallSubscriptionStore { .shared }
     private var team: NBATeam { NBATeam.find(teamID) ?? .boston }
     private var activeSport: LabSport { LabSport(rawValue: sport) ?? .nba }
     private var activeSession: NBASession { activeSport == .mlb ? mlbSession : activeSport == .nfl ? nflSession : activeSport == .nhl ? nhlSession : session }
@@ -140,6 +141,12 @@ struct NBALabLegacyRoot: View {
         .sheet(isPresented: $showingNBASettings) {
             NBAPageOrderSettings(teamID: activeTeamID, sport: activeSport, selectFavorite: selectFavorite)
         }
+        .sheet(isPresented: Binding(
+            get: { subscriptions.presentingPaywall },
+            set: { subscriptions.presentingPaywall = $0 }
+        )) {
+            HubBallPaywallView()
+        }
         .onOpenURL { url in
             handleDeepLink(url)
         }
@@ -168,21 +175,33 @@ struct NBALabLegacyRoot: View {
 
                 ForEach([LabSport.mlb, .nhl, .nba, .nfl], id: \.self) { item in
                     let isSelected = !showingMyTeams && activeSport == item
+                    let isAllowed = HubBallSubscriptionPolicy.canAccessLeague(item, activeLeague: activeSport, isPro: subscriptions.isPro)
                     Button {
+                        if !isAllowed {
+                            subscriptions.presentingPaywall = true
+                            return
+                        }
                         showingMyTeams = false
                         if sport != item.rawValue { page = "today"; sport = item.rawValue }
                     } label: {
-                        HStack(spacing: 6) {
+                        HStack(spacing: 4) {
                             Group {
                                 if item == .nhl { LabHockeyPuck() }
-                                else { Text(item.emoji).font(.system(size: 20)) }
+                                else { Text(item.emoji).font(.system(size: 19)) }
                             }
-                            .frame(width: 24, height: 24)
+                            .frame(width: 22, height: 22)
                             .accessibilityHidden(true)
                             Text(item.rawValue).font(.system(size: 12, weight: .bold))
                                 .foregroundStyle(isSelected ? HubBallTheme.textPrimary : HubBallTheme.textSecondary)
+                            if !isAllowed {
+                                Image(systemName: "lock.fill")
+                                    .font(.system(size: 9, weight: .bold))
+                                    .foregroundStyle(HubBallTheme.textTertiary)
+                                    .accessibilityHidden(true)
+                            }
                         }
                         .frame(maxWidth: .infinity, minHeight: 44)
+                        .opacity(isAllowed ? 1 : 0.72)
                         .contentShape(Rectangle())
                         .background(isSelected ? AppColor.nightCell : .clear, in: RoundedRectangle(cornerRadius: 7))
                         .overlay(alignment: .bottom) {
@@ -190,7 +209,7 @@ struct NBALabLegacyRoot: View {
                         }
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel(item.rawValue)
+                    .accessibilityLabel(isAllowed ? item.rawValue : "\(item.rawValue), Hub Ball Pro")
                     .accessibilityAddTraits(isSelected ? .isSelected : [])
                     .accessibilityIdentifier("lab.sport.\(item.key)")
                 }
@@ -251,7 +270,17 @@ struct NBALabLegacyRoot: View {
             showingMyTeams = true
         case .team(let linkedSport, let linkedID):
             guard let choice = linkedSport.team(linkedID) else { return }
-            selectFavorite(choice)
+            if HubBallSubscriptionPolicy.canAccessTeam(
+                sport: linkedSport,
+                teamID: linkedID,
+                activeSport: activeSport,
+                activeTeamID: activeTeamID.wrappedValue,
+                isPro: subscriptions.isPro
+            ) {
+                selectFavorite(choice)
+            } else {
+                subscriptions.presentingPaywall = true
+            }
         }
     }
 
@@ -359,6 +388,91 @@ struct NBATeamPicker: View {
 
 }
 
+/// Cross-sport single-team switcher for Free users inside Settings so they can replace
+/// their 1 active team across MLB, NHL, NBA, or NFL without ever feeling trapped.
+struct HubFreeTeamSwitcher: View {
+    let currentSport: LabSport
+    let currentTeamID: String
+    let onChoose: (NBATeam) -> Void
+    @State private var sport: LabSport
+    @State private var search = ""
+    @Environment(\.dismiss) private var dismiss
+
+    init(currentSport: LabSport, currentTeamID: String, onChoose: @escaping (NBATeam) -> Void) {
+        self.currentSport = currentSport
+        self.currentTeamID = currentTeamID
+        self.onChoose = onChoose
+        _sport = State(initialValue: currentSport)
+    }
+
+    private var filtered: [NBATeam] {
+        let all = sport.teams.sorted { $0.fullName < $1.fullName }
+        let q = search.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !q.isEmpty else { return all }
+        return all.filter {
+            $0.fullName.localizedCaseInsensitiveContains(q)
+                || $0.abbreviation.localizedCaseInsensitiveContains(q)
+        }
+    }
+
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: 0) {
+                Picker("League", selection: $sport) {
+                    ForEach(LabSport.leagueBarOrder, id: \.self) { league in
+                        Text(league.rawValue).tag(league)
+                    }
+                }
+                .pickerStyle(.segmented)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 10)
+
+                List {
+                    Section {
+                        ForEach(filtered) { team in
+                            let isCurrent = team.sport == currentSport && team.id == currentTeamID
+                            Button {
+                                onChoose(team)
+                                dismiss()
+                            } label: {
+                                HStack(spacing: 12) {
+                                    LabTeamLogo(teamID: team.id, size: 36, sport: sport)
+                                    Text(team.fullName)
+                                        .font(AppFont.body)
+                                        .foregroundStyle(HubBallTheme.textPrimary)
+                                    Spacer()
+                                    if isCurrent {
+                                        Image(systemName: "checkmark.circle.fill")
+                                            .foregroundStyle(HubBallTheme.accentBlue)
+                                    }
+                                }
+                                .frame(minHeight: 42)
+                                .contentShape(Rectangle())
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityIdentifier("hub.freeSwitch.\(sport.key).\(team.id)")
+                        }
+                    } footer: {
+                        Text("Your Free plan includes 1 team at a time across all four leagues. Upgrade to Hub Ball Pro to follow unlimited teams.")
+                    }
+                }
+                .scrollContentBackground(.hidden)
+            }
+            .background(HubBallTheme.canvasBackground)
+            .searchable(text: $search, prompt: "Find your team")
+            .navigationTitle("Change My Team")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") { dismiss() }
+                }
+            }
+        }
+        .tint(HubBallTheme.accentBlue)
+        .preferredColorScheme(.dark)
+    }
+}
+
 struct LabTeamLogo: View {
     let teamID: String
     var size: CGFloat = 44
@@ -429,6 +543,7 @@ struct NBAPageOrderSettings: View {
     @State private var showingTeams = false
     @State private var showingPaywall = false
     private var subscriptions: HubBallSubscriptionStore { .shared }
+    private var moderation: HubBallSocialModeration { .shared }
     init(teamID: Binding<String>, sport: LabSport = .nba, selectFavorite: ((NBATeam) -> Void)? = nil) {
         self._teamID = teamID
         self.sport = sport
@@ -446,12 +561,12 @@ struct NBAPageOrderSettings: View {
     var body: some View {
         NavigationStack {
             List {
-                Section("Current Team") {
+                Section(subscriptions.isPro ? "Current Team" : "My Team (Free)") {
                     Button { showingTeams = true } label: {
                         HStack(spacing: 12) {
                             LabTeamLogo(teamID: teamID, size: 32, sport: sport)
                             VStack(alignment: .leading, spacing: 2) {
-                                Text("Switch \(sport.rawValue) team")
+                                Text(subscriptions.isPro ? "Switch \(sport.rawValue) team" : "Change My Team")
                                     .foregroundStyle(HubBallTheme.textPrimary)
                                 Text(sport.team(teamID)?.fullName ?? sport.rawValue)
                                     .font(.caption)
@@ -465,7 +580,7 @@ struct NBAPageOrderSettings: View {
                     }.accessibilityIdentifier("\(sport.key).settingsTeam")
                 }
 
-                if !favoriteTeams.isEmpty {
+                if subscriptions.isPro && !favoriteTeams.isEmpty {
                     Section("My Favorite Teams") {
                         ForEach(favoriteTeams, id: \.logoAssetName) { fav in
                             HStack(spacing: 12) {
@@ -503,7 +618,9 @@ struct NBAPageOrderSettings: View {
                                 Text(subscriptions.isPro ? "Hub Ball Pro Active" : "Upgrade to Hub Ball Pro")
                                     .font(.body.weight(.semibold))
                                     .foregroundStyle(HubBallTheme.textPrimary)
-                                Text(subscriptions.isPro ? "All 4 leagues, My Teams, Widgets & Fantasy unlocked" : "7-day free trial · All 4 leagues, Widgets & Fantasy")
+                                Text(subscriptions.isPro
+                                     ? "All 4 leagues, league stats, news, social & Fantasy unlocked"
+                                     : "All 4 leagues, league stats, news, social & Fantasy")
                                     .font(.caption)
                                     .foregroundStyle(HubBallTheme.textSecondary)
                             }
@@ -515,15 +632,46 @@ struct NBAPageOrderSettings: View {
                     }
                     .accessibilityIdentifier("hub.settings.pro")
 
-                    Button("Restore Purchases") {
+                    Button {
                         Task { await subscriptions.restorePurchases() }
+                    } label: {
+                        HStack {
+                            Text("Restore Purchases")
+                            Spacer()
+                            if subscriptions.isPurchasing {
+                                ProgressView().controlSize(.small)
+                            }
+                        }
                     }
+                    .disabled(subscriptions.isPurchasing)
                     .accessibilityIdentifier("hub.settings.restorePurchases")
+
+                    if let status = subscriptions.statusMessage {
+                        Text(status)
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(HubBallTheme.winText)
+                            .accessibilityIdentifier("hub.settings.subscriptionStatus")
+                    }
+                    if let error = subscriptions.errorMessage {
+                        Text(error)
+                            .font(.footnote)
+                            .foregroundStyle(AppColor.amber)
+                            .accessibilityIdentifier("hub.settings.subscriptionError")
+                    }
 
                     if subscriptions.isPro {
                         Link(destination: HubBallSubscriptionPolicy.manageSubscriptionsURL) {
                             Label("Manage Subscription", systemImage: "creditcard")
                         }
+                    }
+                }
+
+                if moderation.moderatedCount > 0 {
+                    Section("Social Moderation") {
+                        Button("Reset Hidden Posts & Muted Authors (\(moderation.moderatedCount))") {
+                            moderation.clearAll()
+                        }
+                        .foregroundStyle(HubBallTheme.accentBlue)
                     }
                 }
 
@@ -545,7 +693,16 @@ struct NBAPageOrderSettings: View {
             .navigationTitle("Settings")
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
         }.tint(HubBallTheme.accentBlue)
-            .sheet(isPresented: $showingTeams) { NBATeamPicker(sport: sport, selected: $teamID) }
+            .sheet(isPresented: $showingTeams) {
+                if subscriptions.isPro {
+                    NBATeamPicker(sport: sport, selected: $teamID)
+                } else {
+                    HubFreeTeamSwitcher(currentSport: sport, currentTeamID: teamID) { choice in
+                        selectFavorite?(choice)
+                        dismiss()
+                    }
+                }
+            }
             .sheet(isPresented: $showingPaywall) { HubBallPaywallView() }
             .sheet(isPresented: $showingAbout) {
                 NavigationStack {
@@ -577,6 +734,7 @@ struct NBAHomeShell: View {
     @State private var topFiveFrame: CGRect = .null
     @AppStorage(NBAPage.preferenceKey) private var storedPageOrder = NBAPage.defaultOrder
     @Environment(\.dynamicTypeSize) private var typeSize
+    private var subscriptions: HubBallSubscriptionStore { .shared }
     init(session: NBASession, teamID: Binding<String>, page: Binding<String>) {
         self.session = session
         self._teamID = teamID
@@ -621,20 +779,66 @@ struct NBAHomeShell: View {
             GeometryReader { geometry in
             let topInset: CGFloat = page == "today" ? 12 : 8
             if page == "news" {
-                NBANewsView(session: session, teamID: $teamID) { offset in
-                    guard let index = pages.firstIndex(where: { $0.rawValue == page }),
-                          pages.indices.contains(index + offset) else { return }
-                    withAnimation(.easeOut(duration: 0.2)) { page = pages[index + offset].rawValue }
+                if subscriptions.isPro {
+                    NBANewsView(session: session, teamID: $teamID) { offset in
+                        guard let index = pages.firstIndex(where: { $0.rawValue == page }),
+                              pages.indices.contains(index + offset) else { return }
+                        withAnimation(.easeOut(duration: 0.2)) { page = pages[index + offset].rawValue }
+                    }
+                        .padding(.horizontal, 16)
+                        .padding(.top, topInset)
+                        .padding(.bottom, 8)
+                        .frame(maxWidth: 900).frame(maxWidth: .infinity)
+                } else {
+                    ScrollView {
+                        HubBallProGateView(
+                            icon: "newspaper.fill",
+                            title: "Curated Local & National News",
+                            subtitle: "Read beat writers and national coverage for every team without leaving Hub Ball.",
+                            highlights: [
+                                "Local beat newspapers & national headlines",
+                                "All 124 teams across MLB, NHL, NBA & NFL",
+                                "Live Bluesky social feeds, league stats & NFL Fantasy"
+                            ]
+                        )
+                        .padding(.horizontal, 16)
+                    }
                 }
-                    .padding(.horizontal, 16)
-                    .padding(.top, topInset)
-                    .padding(.bottom, 8)
-                    .frame(maxWidth: 900).frame(maxWidth: .infinity)
             } else if page == "social" {
-                NBASocialView(session: session, teamID: $teamID)
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 8)
-                    .frame(maxWidth: 900).frame(maxWidth: .infinity)
+                if subscriptions.isPro {
+                    NBASocialView(session: session, teamID: $teamID)
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 8)
+                        .frame(maxWidth: 900).frame(maxWidth: .infinity)
+                } else {
+                    ScrollView {
+                        HubBallProGateView(
+                            icon: "bubble.left.and.bubble.right.fill",
+                            title: "Live Team Social Feeds",
+                            subtitle: "Follow real-time Bluesky conversation (Recent & Most Liked) and curated team feeds on X.",
+                            highlights: [
+                                "Live Bluesky posts filtered for each team",
+                                "One-tap access to curated Hub Ball feeds on X",
+                                "All 4 leagues, league stats, news & NFL Fantasy"
+                            ]
+                        )
+                        .padding(.horizontal, 16)
+                    }
+                }
+            } else if page == "fantasy" && !subscriptions.isPro {
+                ScrollView {
+                    HubBallProGateView(
+                        icon: "trophy.fill",
+                        title: "NFL Fantasy Scoring",
+                        subtitle: "Track live and season-long NFL Fantasy leaders with PPR, Half-PPR, and Standard scoring.",
+                        highlights: [
+                            "Live in-game Fantasy scoring estimates",
+                            "Weekly & full-season position leaderboards",
+                            "All 4 leagues, league stats, news & social"
+                        ]
+                    )
+                    .padding(.horizontal, 16)
+                }
             } else {
             ScrollView {
                 VStack(alignment: .leading, spacing: page == "today" ? 8 : ["standings", "games", "stats"].contains(page) ? 10 : 22) {
@@ -684,7 +888,10 @@ struct NBAHomeShell: View {
         .onAppear { reportVisiblePage(page) }
         .onDisappear { reportVisiblePage(nil) }
         .onChange(of: page) { _, new in
-            if reportedPage != nil { reportVisiblePage(new) }
+            if reportedPage != nil || !subscriptions.isPro { reportVisiblePage(new) }
+        }
+        .onChange(of: subscriptions.isPro) { _, _ in
+            reportVisiblePage(page)
         }
         .sheet(item: $selectedGame) { game in
             NBABoxView(session: session, game: game)
@@ -722,17 +929,22 @@ struct NBAHomeShell: View {
     }
     private func selectTeam(_ sport: LabSport, _ id: String) {
         guard sport == session.sport, sport.team(id) != nil else { return }
+        if !subscriptions.isPro && id != session.team.id {
+            subscriptions.presentingPaywall = true
+            return
+        }
         selectedGame = nil
         page = "today"
         teamID = id
     }
     private func reportVisiblePage(_ new: String?) {
-        guard reportedPage != new else { return }
+        let effective = (new.map { HubBallSubscriptionPolicy.isPageProOnly(rawValue: $0) } == true && !subscriptions.isPro) ? nil : new
+        guard reportedPage != effective else { return }
         // The shared page can change before this team/sport shell disappears.
         // Clear the page this shell actually registered, not the new selection.
         if let old = reportedPage { session.visible(old, false) }
-        reportedPage = new
-        if let new { session.visible(new, true) }
+        reportedPage = effective
+        if let effective { session.visible(effective, true) }
     }
 
 }

@@ -493,8 +493,8 @@ def run_release_build() -> Check:
 def manual_review_checks() -> list[Check]:
     return [
         result("PASS", "BALLDONTLIE commercial rights", "Covered by BALLDONTLIE Terms Section 6 (https://www.balldontlie.io/terms, Oct 20, 2026): paid apps, caching, and app-supporting backends permitted without separate approval."),
-        result("WARN", "App Store Connect & Small Business Program", "Enroll in Apple Small Business Program (15% fee), accept Paid Apps Agreement, and create com.sfrancoe.HubBall.pro.{monthly,yearly} ($1.99/mo, $14.99/yr, 7-day trial)."),
-        result("WARN", "Autumn Lane LLC website privacy update", "Update https://autumnlane.io/privacy/ to replace the old MLB Stats API note with BALLDONTLIE, Bluesky, Widgets, and StoreKit 2 Pro subscriptions."),
+        result("WARN", "App Store Connect & Small Business Program", "Enroll in Apple Small Business Program (15% fee), accept Paid Apps Agreement, and create com.sfrancoe.HubBall.pro.{monthly,yearly} ($1.99/mo, $12.99/yr, 7-day trial)."),
+        result("PASS", "Autumn Lane LLC website privacy update", "Live https://autumnlane.io/, /hub-ball/, /privacy/ (Dec 7, 2026), and /support/ verified with BALLDONTLIE, Bluesky, Widgets, and StoreKit 2 Pro ($1.99/mo, $12.99/yr)."),
         result("WARN", "Device QA matrix", "Verify offline/stale banner behavior, Dynamic Type XXL, Home Screen Widgets, Live Activities, and StoreKit Sandbox purchase/restore on iPhone & iPad."),
     ]
 

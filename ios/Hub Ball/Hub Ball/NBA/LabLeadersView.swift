@@ -9,6 +9,7 @@ struct LabLeadersView: View {
     @State private var sort: String
     @State private var ascending = false
     @Environment(\.dynamicTypeSize) private var typeSize
+    private var subscriptions: HubBallSubscriptionStore { .shared }
     @ScaledMetric(relativeTo: .subheadline) private var rowHeight = LabStatTableStyle.rowHeight
     @ScaledMetric(relativeTo: .subheadline) private var playerFontSize = LabStatTableStyle.fontSize
     @ScaledMetric(relativeTo: .caption) private var jerseyWidth: CGFloat = 32
@@ -42,6 +43,20 @@ struct LabLeadersView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             LabTeamScopePicker(team: session.team, teamID: $teamID, scope: $scope, identifier: "leaders", showsScopes: !allPlayers)
+            if !HubBallSubscriptionPolicy.canAccessStatsScope(scope, isPro: subscriptions.isPro) {
+                HubBallProGateView(
+                    icon: "chart.bar.xaxis",
+                    title: "League-Wide & Conference Stats",
+                    subtitle: "Team stats and rosters are included free. Upgrade to Hub Ball Pro to unlock full conference and league player leaderboards.",
+                    highlights: [
+                        "Sortable conference & league-wide leaderboards",
+                        "All 124 teams across MLB, NHL, NBA & NFL",
+                        "Curated News, live Bluesky Social & NFL Fantasy"
+                    ],
+                    secondaryActionTitle: "Back to \(session.team.name) Stats",
+                    secondaryAction: { scope = 0 }
+                )
+            } else {
             Picker("Stat group", selection: $group) {
                 ForEach(LabStatsGroup.groups(for: session.sport), id: \.self) { choice in
                     Text(choice.title(for: session.sport)).tag(choice)
@@ -66,6 +81,7 @@ struct LabLeadersView: View {
                 Text("Passes defended temporarily unavailable.").font(.caption).foregroundStyle(AppColor.boneDim)
             }
             Text(statNotes).font(.caption2).foregroundStyle(AppColor.boneDim)
+            }
         }
         .sheet(item: $selectedPlayer) { selection in LabPlayerProfileView(selection: selection, session: session) }
         .onAppear { session.setRosterVisible(allPlayers) }

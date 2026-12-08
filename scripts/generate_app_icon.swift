@@ -18,7 +18,7 @@ func renderIcon(_ variant: IconVariant, size: Int = 1024) -> Data {
     let cs = CGColorSpaceCreateDeviceRGB()
     guard let ctx = CGContext(
         data: nil, width: size, height: size, bitsPerComponent: 8, bytesPerRow: 0,
-        space: cs, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+        space: cs, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue
     ) else { fatalError("Failed to create CGContext") }
 
     ctx.setAllowsAntialiasing(true)

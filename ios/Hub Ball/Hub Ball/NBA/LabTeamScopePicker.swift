@@ -8,6 +8,7 @@ struct LabTeamScopePicker<Trailing: View>: View {
     let showsScopes: Bool
     private let trailing: Trailing
     @AppStorage("lab.favoriteTeams") private var favorites = ""
+    private var subscriptions: HubBallSubscriptionStore { .shared }
 
     init(team: NBATeam, teamID: Binding<String>, scope: Binding<Int>, identifier: String,
          showsScopes: Bool = true, @ViewBuilder trailing: () -> Trailing = { EmptyView() }) {
@@ -96,11 +97,17 @@ struct LabTeamScopePicker<Trailing: View>: View {
 
     private func teamChoice(_ choice: NBATeam) -> some View {
         let saved = LabFavorites.contains(choice, stored: favorites)
+        let allowed = subscriptions.isPro || choice.id == teamID
         return Button {
+            if !allowed {
+                subscriptions.presentingPaywall = true
+                return
+            }
             scope = 0
             teamID = choice.id
         } label: {
-            if saved { Label(choice.fullName, systemImage: "star.fill") }
+            if !allowed { Label(choice.fullName, systemImage: "lock.fill") }
+            else if saved { Label(choice.fullName, systemImage: "star.fill") }
             else if choice.id == teamID { Label(choice.fullName, systemImage: "checkmark") }
             else { Text(choice.fullName) }
         }

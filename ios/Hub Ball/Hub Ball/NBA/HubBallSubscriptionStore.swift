@@ -25,6 +25,48 @@ nonisolated enum HubBallSubscriptionPolicy {
         activeProductIDs.contains(where: { HubBallProductID(rawValue: $0) != nil }) ? .pro : .free
     }
 
+    static func isPageProOnly(_ page: NBAPage) -> Bool {
+        switch page {
+        case .news, .social, .fantasy: true
+        case .today, .games, .standings, .stats: false
+        }
+    }
+
+    static func isPageProOnly(rawValue: String) -> Bool {
+        NBAPage(rawValue: rawValue).map(isPageProOnly) ?? false
+    }
+
+    static func canAccessLeague(_ league: LabSport, activeLeague: LabSport, isPro: Bool) -> Bool {
+        isPro || league == activeLeague
+    }
+
+    static func canAccessTeam(
+        sport: LabSport,
+        teamID: String,
+        activeSport: LabSport,
+        activeTeamID: String,
+        isPro: Bool
+    ) -> Bool {
+        isPro || (sport == activeSport && teamID == activeTeamID)
+    }
+
+    static func canAccessStatsScope(_ scope: Int, isPro: Bool) -> Bool {
+        isPro || scope == 0
+    }
+
+    /// On Free, preserves saved multi-team preferences in storage while restricting active My Teams / Widget / Live Activity
+    /// coverage strictly to the user's single selected team across all four sports.
+    static func allowedMyTeams(
+        from resolved: [NBATeam],
+        activeSport: LabSport,
+        activeTeamID: String,
+        isPro: Bool
+    ) -> [NBATeam] {
+        if isPro { return resolved }
+        let primary = activeSport.team(activeTeamID) ?? resolved.first ?? activeSport.defaultTeam
+        return [primary]
+    }
+
     static func savingsPercent(monthlyPrice: Decimal, yearlyPrice: Decimal) -> Int? {
         let annualAtMonthly = monthlyPrice * 12
         guard annualAtMonthly > 0, yearlyPrice < annualAtMonthly else { return nil }
@@ -34,20 +76,70 @@ nonisolated enum HubBallSubscriptionPolicy {
     }
 }
 
+@MainActor @Observable final class HubBallSocialModeration {
+    static let shared = HubBallSocialModeration()
+
+    private static let hiddenPostsKey = "hub.social.hiddenPostIDs"
+    private static let mutedHandlesKey = "hub.social.mutedHandles"
+
+    private(set) var hiddenPostIDs: Set<String>
+    private(set) var mutedHandles: Set<String>
+
+    init(defaults: UserDefaults = .standard) {
+        self.hiddenPostIDs = Set(defaults.stringArray(forKey: Self.hiddenPostsKey) ?? [])
+        self.mutedHandles = Set((defaults.stringArray(forKey: Self.mutedHandlesKey) ?? []).map { $0.lowercased() })
+    }
+
+    func hidePost(_ postID: String, defaults: UserDefaults = .standard) {
+        guard !postID.isEmpty else { return }
+        hiddenPostIDs.insert(postID)
+        defaults.set(Array(hiddenPostIDs).sorted(), forKey: Self.hiddenPostsKey)
+    }
+
+    func muteAuthor(_ handle: String, defaults: UserDefaults = .standard) {
+        let normalized = handle.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        guard !normalized.isEmpty else { return }
+        mutedHandles.insert(normalized)
+        defaults.set(Array(mutedHandles).sorted(), forKey: Self.mutedHandlesKey)
+    }
+
+    func isVisible(_ post: NBASocialPost) -> Bool {
+        if hiddenPostIDs.contains(post.id) { return false }
+        let normalized = post.handle.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        if !normalized.isEmpty && mutedHandles.contains(normalized) { return false }
+        return true
+    }
+
+    var moderatedCount: Int { hiddenPostIDs.count + mutedHandles.count }
+
+    func clearAll(defaults: UserDefaults = .standard) {
+        hiddenPostIDs.removeAll()
+        mutedHandles.removeAll()
+        defaults.removeObject(forKey: Self.hiddenPostsKey)
+        defaults.removeObject(forKey: Self.mutedHandlesKey)
+    }
+}
+
 @MainActor @Observable final class HubBallSubscriptionStore {
     static let shared = HubBallSubscriptionStore()
 
     private(set) var products: [Product] = []
     private(set) var activeProductIDs: Set<String> = []
+    private(set) var isEligibleForIntroOffer = false
     private(set) var isLoading = false
     private(set) var isPurchasing = false
     private(set) var statusMessage: String?
     private(set) var errorMessage: String?
+    var presentingPaywall = false
 
     private var updatesTask: Task<Void, Never>?
 
     var tier: HubBallTier {
-        HubBallSubscriptionPolicy.tier(activeProductIDs: activeProductIDs)
+        #if DEBUG && targetEnvironment(simulator)
+        if ProcessInfo.processInfo.environment["HUB_UI_PRO_OVERRIDE"] == "1" { return .pro }
+        if ProcessInfo.processInfo.environment["HUB_SCREENSHOT_ROUTE"] != nil { return .pro }
+        #endif
+        return HubBallSubscriptionPolicy.tier(activeProductIDs: activeProductIDs)
     }
 
     var isPro: Bool { tier == .pro }
@@ -63,7 +155,7 @@ nonisolated enum HubBallSubscriptionPolicy {
     var savingsBadge: String? {
         guard let monthly = monthlyProduct, let yearly = yearlyProduct,
               let pct = HubBallSubscriptionPolicy.savingsPercent(monthlyPrice: monthly.price, yearlyPrice: yearly.price) else {
-            return "Save 37%"
+            return "Save 46%"
         }
         return "Save \(pct)%"
     }
@@ -78,6 +170,7 @@ nonisolated enum HubBallSubscriptionPolicy {
                 if case .verified(let transaction) = result {
                     await transaction.finish()
                     await self.refreshEntitlements()
+                    await self.refreshIntroOfferEligibility()
                 }
             }
         }
@@ -95,9 +188,23 @@ nonisolated enum HubBallSubscriptionPolicy {
         do {
             let loaded = try await Product.products(for: HubBallProductID.allIDs)
             products = loaded.sorted { $0.price < $1.price }
+            await refreshIntroOfferEligibility()
         } catch {
             errorMessage = "Subscriptions couldn’t be loaded right now. Check your connection and try again."
         }
+    }
+
+    func refreshIntroOfferEligibility() async {
+        var eligible = false
+        for product in products {
+            if let subscription = product.subscription,
+               subscription.introductoryOffer != nil,
+               await subscription.isEligibleForIntroOffer {
+                eligible = true
+                break
+            }
+        }
+        isEligibleForIntroOffer = eligible
     }
 
     func refreshEntitlements() async {
@@ -126,6 +233,7 @@ nonisolated enum HubBallSubscriptionPolicy {
                 case .verified(let transaction):
                     await transaction.finish()
                     await refreshEntitlements()
+                    await refreshIntroOfferEligibility()
                     statusMessage = "Welcome to Hub Ball Pro!"
                     return true
                 case .unverified:
@@ -154,6 +262,7 @@ nonisolated enum HubBallSubscriptionPolicy {
         do {
             try await AppStore.sync()
             await refreshEntitlements()
+            await refreshIntroOfferEligibility()
             statusMessage = isPro ? "Hub Ball Pro restored." : "No active Hub Ball Pro subscription found."
         } catch {
             errorMessage = "Couldn’t restore purchases. Please try again."

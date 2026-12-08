@@ -23,6 +23,7 @@ struct LabPadStats: View {
     @State private var search = ""
     @State private var sort = ""
     @State private var ascending = false
+    private var subscriptions: HubBallSubscriptionStore { .shared }
     private var palette: LabPadPalette { LabPadPalette() }
     private var group: LabStatsGroup {
         if basketball { return basketballPool == .roster ? .allPlayers : .offense }
@@ -68,6 +69,23 @@ struct LabPadStats: View {
                     searchField
                 }
             }
+            if !HubBallSubscriptionPolicy.canAccessStatsScope(scope, isPro: subscriptions.isPro) {
+                HubBallProGateView(
+                    icon: "chart.bar.xaxis",
+                    title: "League-Wide & Conference Stats",
+                    subtitle: "Team stats and rosters are included free. Upgrade to Hub Ball Pro to unlock full conference and league player leaderboards.",
+                    highlights: [
+                        "Sortable conference & league-wide leaderboards",
+                        "All 124 teams across MLB, NHL, NBA & NFL",
+                        "Curated News, live Bluesky Social & NFL Fantasy"
+                    ],
+                    secondaryActionTitle: "Back to \(session.team.name) Stats",
+                    secondaryAction: {
+                        if basketball { basketballPool = .team }
+                        else { sportScope = 0 }
+                    }
+                )
+            } else {
             LabPadSectionStatus(section: section)
             if group == .allPlayers { LabRosterStatus(session: session) }
             if group == .allPlayers ? session.rosterAvailable : section.value != nil {
@@ -82,6 +100,7 @@ struct LabPadStats: View {
                 }
             }
             Text(notes).font(.footnote).foregroundStyle(palette.secondary)
+            }
         }
         .onAppear { updateVisibility() }
         .onDisappear {

@@ -21,9 +21,18 @@ struct LabPadHomeReading: View {
     @ScaledMetric(relativeTo: .subheadline) private var baseListHeight: CGFloat = 216
     @ScaledMetric(relativeTo: .body) private var recoveredHeight: CGFloat = 60
     @ScaledMetric(relativeTo: .body) private var expandedRowHeight: CGFloat = 48
+    private var subscriptions: HubBallSubscriptionStore { .shared }
     private let palette = LabPadPalette()
 
     var body: some View {
+        if !subscriptions.isPro {
+            HubBallProGateView(
+                icon: "newspaper.fill",
+                title: "Local & National News + Live Social",
+                subtitle: "Unlock beat writers, national headlines, live Bluesky feeds, and curated X links across all four leagues with Hub Ball Pro.",
+                compact: true
+            )
+        } else {
         let sideBySide = width >= 640 && !typeSize.usesExpandedReadingLayout
         // Side-by-side feeds share the space freed by Player Stats. Stacked feeds divide it.
         let extraHeight = typeSize.usesExpandedReadingLayout ? expandedRowHeight : recoveredHeight
@@ -72,6 +81,7 @@ struct LabPadHomeReading: View {
                 }
             }
                 .frame(width: columnWidth)
+        }
         }
     }
 
@@ -311,6 +321,8 @@ struct LabPadSocial: View {
     let width: CGFloat
     let teamPicker: LabPadTeamPicker
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.openURL) private var openURL
+    private var moderation: HubBallSocialModeration { .shared }
     private let palette = LabPadPalette()
 
     private var feed: NBASocialFeed? {
@@ -362,7 +374,7 @@ struct LabPadSocial: View {
 
     private func column(_ mode: NBASocial.Mode) -> some View {
         let feed = self.feed
-        let posts = feed?.posts(mode: mode, team: session.team.id) ?? []
+        let posts = (feed?.posts(mode: mode, team: session.team.id) ?? []).filter { moderation.isVisible($0) }
         return VStack(alignment: .leading, spacing: 0) {
             Text(mode == .recent ? "Recent" : "Most Liked")
                 .font(.headline).accessibilityAddTraits(.isHeader)
@@ -432,6 +444,26 @@ struct LabPadSocial: View {
             .padding(.horizontal, 10).padding(.vertical, 5)
             .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
             .contentShape(Rectangle())
-        }.buttonStyle(.plain).accessibilityIdentifier("lab.pad.social.post.\(post.id)")
+        }.buttonStyle(.plain)
+            .contextMenu {
+                Button(role: .destructive) {
+                    moderation.hidePost(post.id)
+                } label: {
+                    Label("Hide Post", systemImage: "eye.slash")
+                }
+                if !post.handle.isEmpty {
+                    Button(role: .destructive) {
+                        moderation.muteAuthor(post.handle)
+                    } label: {
+                        Label("Mute @\(post.handle)", systemImage: "speaker.slash")
+                    }
+                }
+                Button {
+                    openURL(post.url)
+                } label: {
+                    Label("Report on Bluesky", systemImage: "flag")
+                }
+            }
+            .accessibilityIdentifier("lab.pad.social.post.\(post.id)")
     }
 }

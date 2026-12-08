@@ -49,7 +49,7 @@ struct MyTeamsTimelineProvider: TimelineProvider {
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<MyTeamsWidgetEntry>) -> Void) {
-        let teams = loadTeams() ?? Self.sampleTeams
+        let teams = loadTeams() ?? []
         let hasLive = teams.contains(where: \.isLive)
         let nextRefresh = Date().addingTimeInterval(hasLive ? 300 : 900)
         let entry = MyTeamsWidgetEntry(date: .now, teams: teams)
@@ -132,9 +132,24 @@ private struct MyTeamsWidgetView: View {
                     .foregroundStyle(.white.opacity(0.55))
             }
 
-            ForEach(entry.teams.prefix(rowLimit)) { team in
-                Link(destination: URL(string: "hubball://team/\(team.sport.lowercased())/\(team.teamID)")!) {
-                    widgetRow(team)
+            if entry.teams.isEmpty {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Open Hub Ball")
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(.white)
+                    Text("Visit My Teams to sync live scores and schedules.")
+                        .font(.caption2)
+                        .foregroundStyle(.white.opacity(0.68))
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .padding(10)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Color.white.opacity(0.07), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+            } else {
+                ForEach(entry.teams.prefix(rowLimit)) { team in
+                    Link(destination: URL(string: "hubball://team/\(team.sport.lowercased())/\(team.teamID)")!) {
+                        widgetRow(team)
+                    }
                 }
             }
             Spacer(minLength: 0)

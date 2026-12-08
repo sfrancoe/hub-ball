@@ -7,11 +7,26 @@ struct HubBallPaywallView: View {
     @Environment(\.dismiss) private var dismiss
 
     private let features: [(icon: String, title: String, subtitle: String)] = [
-        ("star.fill", "My Teams Multi-Sport Dashboard", "Follow all your MLB, NHL, NBA & NFL favorites in one unified live view."),
-        ("rectangle.3.group.fill", "Home Screen Widgets & Live Activities", "Live scores right on your Lock Screen, Dynamic Island, and Home Screen."),
-        ("chart.bar.xaxis", "Full League Stats & NFL Fantasy", "Sortable league-wide leaderboards, career splits, and live Fantasy scoring."),
-        ("sparkles", "100% Ad-Free & Gambling-Free", "Clean, fast, distraction-free daily sports coverage on iPhone and iPad.")
+        ("star.fill", "All 124 Teams & All 4 Leagues", "Follow unlimited teams across MLB, NHL, NBA & NFL in My Teams (Free includes 1 team, Widgets & Live Activities)."),
+        ("chart.bar.xaxis", "League-Wide & Conference Stats", "Full sortable conference and league-wide player leaderboards across every sport."),
+        ("newspaper.fill", "Local & National News + Live Social", "Curated beat writers, national headlines, live Bluesky feeds, and curated X links."),
+        ("trophy.fill", "NFL Fantasy & Zero Ads", "Live and season NFL Fantasy scoring with zero banner ads or sportsbook clutter.")
     ]
+
+    private var selectedProduct: Product? {
+        selectedPlan == .yearly ? store.yearlyProduct : store.monthlyProduct
+    }
+
+    private var primaryButtonTitle: String {
+        if store.isPro { return "Hub Ball Pro Active" }
+        guard let product = selectedProduct else {
+            return store.isLoading ? "Loading Plans…" : "Retry Loading Plans"
+        }
+        if store.isEligibleForIntroOffer {
+            return "Start 7-Day Free Trial"
+        }
+        return "Subscribe · \(product.displayPrice)"
+    }
 
     var body: some View {
         NavigationStack {
@@ -34,7 +49,9 @@ struct HubBallPaywallView: View {
                             .font(.title3.bold())
                             .foregroundStyle(HubBallTheme.textPrimary)
 
-                        Text("Start with a 7-day free trial. Cancel anytime in Apple Settings.")
+                        Text(store.isEligibleForIntroOffer
+                             ? "Start with a 7-day free trial. Cancel anytime in Apple Settings."
+                             : "Unlock all 4 leagues, league stats, news, social, and NFL Fantasy.")
                             .font(.subheadline)
                             .multilineTextAlignment(.center)
                             .foregroundStyle(HubBallTheme.textSecondary)
@@ -63,21 +80,47 @@ struct HubBallPaywallView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .hubBallGlassCard(cornerRadius: 16)
 
-                    VStack(spacing: 10) {
-                        planCard(
-                            id: .yearly,
-                            title: "Annual Pro",
-                            price: store.yearlyProduct?.displayPrice ?? "$14.99",
-                            cadence: "/ year · 7-day free trial",
-                            badge: store.savingsBadge ?? "Best Value"
-                        )
-                        planCard(
-                            id: .monthly,
-                            title: "Monthly Pro",
-                            price: store.monthlyProduct?.displayPrice ?? "$1.99",
-                            cadence: "/ month · 7-day free trial",
-                            badge: nil
-                        )
+                    if store.products.isEmpty {
+                        VStack(spacing: 10) {
+                            if store.isLoading {
+                                ProgressView("Loading subscription plans…")
+                                    .tint(HubBallTheme.accentBlue)
+                                    .foregroundStyle(HubBallTheme.textSecondary)
+                            } else {
+                                Text("Subscription plans are temporarily unavailable.")
+                                    .font(.subheadline.weight(.semibold))
+                                    .foregroundStyle(HubBallTheme.textPrimary)
+                                    .multilineTextAlignment(.center)
+                                Text("Check your connection and tap Retry to load App Store pricing.")
+                                    .font(.caption)
+                                    .foregroundStyle(HubBallTheme.textSecondary)
+                                    .multilineTextAlignment(.center)
+                            }
+                        }
+                        .padding(18)
+                        .frame(maxWidth: .infinity)
+                        .hubBallGlassCard(cornerRadius: 14)
+                    } else {
+                        VStack(spacing: 10) {
+                            if let yearly = store.yearlyProduct {
+                                planCard(
+                                    id: .yearly,
+                                    title: "Annual Pro",
+                                    price: yearly.displayPrice,
+                                    cadence: store.isEligibleForIntroOffer ? "7-day free trial, then \(yearly.displayPrice)/year" : "Billed \(yearly.displayPrice) annually",
+                                    badge: store.savingsBadge ?? "Best Value"
+                                )
+                            }
+                            if let monthly = store.monthlyProduct {
+                                planCard(
+                                    id: .monthly,
+                                    title: "Monthly Pro",
+                                    price: monthly.displayPrice,
+                                    cadence: store.isEligibleForIntroOffer ? "7-day free trial, then \(monthly.displayPrice)/month" : "Billed \(monthly.displayPrice) monthly",
+                                    badge: nil
+                                )
+                            }
+                        }
                     }
 
                     if let status = store.statusMessage {
@@ -95,23 +138,22 @@ struct HubBallPaywallView: View {
 
                     Button {
                         Task {
-                            let target = selectedPlan == .yearly ? store.yearlyProduct : store.monthlyProduct
-                            if let target {
+                            if let target = selectedProduct {
                                 if await store.purchase(target) { dismiss() }
                             } else {
                                 await store.loadProducts()
                             }
                         }
                     } label: {
-                        HStack {
-                            if store.isPurchasing { ProgressView().tint(.white) }
-                            Text(store.isPro ? "Hub Ball Pro Active" : "Start 7-Day Free Trial")
+                        HStack(spacing: 8) {
+                            if store.isPurchasing || store.isLoading { ProgressView().tint(.white) }
+                            Text(primaryButtonTitle)
                                 .font(.headline)
                         }
                         .frame(maxWidth: .infinity, minHeight: 50)
                     }
                     .buttonStyle(.borderedProminent)
-                    .disabled(store.isPurchasing || store.isPro)
+                    .disabled(store.isPurchasing || store.isLoading || store.isPro)
                     .accessibilityIdentifier("hub.paywall.subscribe")
 
                     VStack(spacing: 8) {
@@ -123,7 +165,9 @@ struct HubBallPaywallView: View {
                         .disabled(store.isPurchasing)
                         .accessibilityIdentifier("hub.paywall.restore")
 
-                        Text("Payment will be charged to your Apple Account at confirmation of purchase or after the 7-day free trial ends. Subscription automatically renews unless canceled at least 24 hours before the end of the current period. Manage or cancel anytime in App Store Account Settings.")
+                        Text(store.isEligibleForIntroOffer
+                             ? "Payment will be charged to your Apple Account at confirmation of purchase or after the 7-day free trial ends. Subscription automatically renews unless canceled at least 24 hours before the end of the current period. Manage or cancel anytime in App Store Account Settings."
+                             : "Payment will be charged to your Apple Account at confirmation of purchase. Subscription automatically renews unless canceled at least 24 hours before the end of the current period. Manage or cancel anytime in App Store Account Settings.")
                             .font(.caption2)
                             .foregroundStyle(HubBallTheme.textTertiary)
                             .multilineTextAlignment(.center)
@@ -159,6 +203,7 @@ struct HubBallPaywallView: View {
         .preferredColorScheme(.dark)
         .task {
             if store.products.isEmpty { await store.loadProducts() }
+            else { await store.refreshIntroOfferEligibility() }
         }
     }
 
@@ -205,5 +250,84 @@ struct HubBallPaywallView: View {
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("hub.paywall.plan.\(id.rawValue)")
+    }
+}
+
+/// Reusable inline upgrade card shown when a Free user taps a Pro-only tab or scope.
+struct HubBallProGateView: View {
+    let icon: String
+    let title: String
+    let subtitle: String
+    var highlights: [String] = []
+    var compact: Bool = false
+    var secondaryActionTitle: String? = nil
+    var secondaryAction: (() -> Void)? = nil
+    var onUpgrade: () -> Void = { HubBallSubscriptionStore.shared.presentingPaywall = true }
+
+    var body: some View {
+        VStack(spacing: compact ? 12 : 16) {
+            HStack(spacing: 8) {
+                Image(systemName: icon)
+                    .font(compact ? .title3 : .title2)
+                    .foregroundStyle(HubBallTheme.accentBlue)
+                Text("HUB BALL PRO")
+                    .font(.caption2.weight(.black))
+                    .tracking(0.8)
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 3)
+                    .background(HubBallTheme.accentBlue, in: Capsule())
+            }
+
+            VStack(spacing: 6) {
+                Text(title)
+                    .font(compact ? .headline : .title3.bold())
+                    .foregroundStyle(HubBallTheme.textPrimary)
+                    .multilineTextAlignment(.center)
+                Text(subtitle)
+                    .font(compact ? .caption : .subheadline)
+                    .foregroundStyle(HubBallTheme.textSecondary)
+                    .multilineTextAlignment(.center)
+            }
+
+            if !highlights.isEmpty {
+                VStack(alignment: .leading, spacing: 6) {
+                    ForEach(highlights, id: \.self) { point in
+                        HStack(alignment: .top, spacing: 8) {
+                            Image(systemName: "checkmark.circle.fill")
+                                .font(.caption)
+                                .foregroundStyle(HubBallTheme.winText)
+                                .padding(.top, 2)
+                            Text(point)
+                                .font(.caption)
+                                .foregroundStyle(HubBallTheme.textSecondary)
+                        }
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.top, 2)
+            }
+
+            VStack(spacing: 8) {
+                Button(action: onUpgrade) {
+                    Text("Unlock with Hub Ball Pro")
+                        .font(.subheadline.weight(.bold))
+                        .frame(maxWidth: .infinity, minHeight: compact ? 40 : 46)
+                }
+                .buttonStyle(.borderedProminent)
+                .accessibilityIdentifier("hub.proGate.unlock")
+
+                if let secondaryActionTitle, let secondaryAction {
+                    Button(secondaryActionTitle, action: secondaryAction)
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(HubBallTheme.accentBlue)
+                }
+            }
+        }
+        .padding(compact ? 16 : 22)
+        .frame(maxWidth: 460)
+        .hubBallGlassCard(cornerRadius: 18)
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, compact ? 4 : 16)
     }
 }

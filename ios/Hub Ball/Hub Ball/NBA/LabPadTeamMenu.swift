@@ -48,6 +48,7 @@ struct LabPadTeamMenu: View {
     let close: () -> Void
     let select: (String) -> Void
     @AppStorage("lab.favoriteTeams") private var favorites = ""
+    private var subscriptions: HubBallSubscriptionStore { .shared }
     @ScaledMetric(relativeTo: .body) private var rowHeight: CGFloat = 44
     @ScaledMetric(relativeTo: .subheadline) private var headerHeight: CGFloat = 44
     private var palette: LabPadPalette { LabPadPalette() }
@@ -120,8 +121,16 @@ struct LabPadTeamMenu: View {
         return LazyVStack(spacing: 0) {
             ForEach(teams) { team in
                 let selected = team.id == teamID
+                let allowed = subscriptions.isPro || selected
                 HStack(spacing: 0) {
-                    Button { select(team.id) } label: {
+                    Button {
+                        if allowed {
+                            select(team.id)
+                        } else {
+                            close()
+                            subscriptions.presentingPaywall = true
+                        }
+                    } label: {
                         HStack(spacing: usesShortNames ? 4 : 10) {
                             Image(team.logoAssetName).renderingMode(.original).resizable().scaledToFit()
                                 .frame(width: usesShortNames ? 17 : 24, height: usesShortNames ? 17 : 24)
@@ -129,6 +138,7 @@ struct LabPadTeamMenu: View {
                             Text(usesShortNames ? team.name : team.fullName).fixedSize(horizontal: false, vertical: true)
                             Spacer(minLength: 0)
                             if selected { Image(systemName: "checkmark").foregroundStyle(palette.accent) }
+                            else if !allowed { Image(systemName: "lock.fill").font(.caption).foregroundStyle(palette.secondary) }
                         }
                         .padding(.horizontal, usesShortNames ? 6 : 12)
                         .frame(maxWidth: .infinity, minHeight: minimumRowHeight, alignment: .leading)

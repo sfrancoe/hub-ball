@@ -20,6 +20,7 @@ struct LabPadWorkspace: View {
     @State private var selectedPlayer: LabPlayerSelection?
     @State private var reportedSession: NBASession?
     @State private var reportedPage: String?
+    private var subscriptions: HubBallSubscriptionStore { .shared }
     private var palette: LabPadPalette { LabPadPalette() }
     private var title: String { page == "games" ? "Calendar" : NBAPage(rawValue: page)?.title ?? "Home" }
     private var usesSectionBar: Bool { !isLandscape || columns == .detailOnly }
@@ -71,6 +72,9 @@ struct LabPadWorkspace: View {
                 selectedPlayer = nil; selectedGame = nil
                 reportVisibility()
             }
+            .onChange(of: subscriptions.isPro) { _, _ in
+                reportVisibility()
+            }
             .onDisappear { clearVisibility() }
             .sheet(item: $selectedGame) { game in
                 NBABoxView(session: session, game: game)
@@ -109,19 +113,53 @@ struct LabPadWorkspace: View {
                     }
                     let picker = LabPadTeamPicker(team: session.team, teamID: $teamID, availableSize: geometry.size)
                     if page == "social" {
-                        LabPadSocial(session: session, width: width, teamPicker: picker)
-                            .id(session.team.logoAssetName)
-                            .frame(maxWidth: width)
-                            .padding(.horizontal, inset)
-                            .padding(.vertical, 8)
-                            .frame(maxWidth: .infinity)
+                        if subscriptions.isPro {
+                            LabPadSocial(session: session, width: width, teamPicker: picker)
+                                .id(session.team.logoAssetName)
+                                .frame(maxWidth: width)
+                                .padding(.horizontal, inset)
+                                .padding(.vertical, 8)
+                                .frame(maxWidth: .infinity)
+                        } else {
+                            ScrollView {
+                                HubBallProGateView(
+                                    icon: "bubble.left.and.bubble.right.fill",
+                                    title: "Live Team Social Feeds",
+                                    subtitle: "Follow real-time Bluesky conversation (Recent & Most Liked) and curated team feeds on X.",
+                                    highlights: [
+                                        "Live Bluesky posts filtered for each team",
+                                        "One-tap access to curated Hub Ball feeds on X",
+                                        "All 4 leagues, league stats, news & NFL Fantasy"
+                                    ]
+                                )
+                                .padding(.horizontal, inset)
+                                .padding(.top, 24)
+                            }
+                        }
                     } else if page == "news" {
-                        LabPadNews(session: session, width: width, teamPicker: picker)
-                            .id(session.team.logoAssetName)
-                            .frame(maxWidth: width)
-                            .padding(.horizontal, inset)
-                            .padding(.vertical, 8)
-                            .frame(maxWidth: .infinity)
+                        if subscriptions.isPro {
+                            LabPadNews(session: session, width: width, teamPicker: picker)
+                                .id(session.team.logoAssetName)
+                                .frame(maxWidth: width)
+                                .padding(.horizontal, inset)
+                                .padding(.vertical, 8)
+                                .frame(maxWidth: .infinity)
+                        } else {
+                            ScrollView {
+                                HubBallProGateView(
+                                    icon: "newspaper.fill",
+                                    title: "Curated Local & National News",
+                                    subtitle: "Read beat writers and national coverage for every team without leaving Hub Ball.",
+                                    highlights: [
+                                        "Local beat newspapers & national headlines",
+                                        "All 124 teams across MLB, NHL, NBA & NFL",
+                                        "Live Bluesky social feeds, league stats & NFL Fantasy"
+                                    ]
+                                )
+                                .padding(.horizontal, inset)
+                                .padding(.top, 24)
+                            }
+                        }
                     } else {
                         ScrollView {
                             VStack(alignment: .leading, spacing: 14) {
@@ -196,7 +234,12 @@ struct LabPadWorkspace: View {
 
             ForEach(LabSport.leagueBarOrder, id: \.self) { league in
                 let selected = !showingMyTeams && session.sport == league
+                let isAllowed = HubBallSubscriptionPolicy.canAccessLeague(league, activeLeague: session.sport, isPro: subscriptions.isPro)
                 Button {
+                    if !isAllowed {
+                        subscriptions.presentingPaywall = true
+                        return
+                    }
                     showingMyTeams = false
                     guard sport != league.rawValue else { return }
                     page = "today"
@@ -210,13 +253,22 @@ struct LabPadWorkspace: View {
                         .frame(width: 38, height: 38)
                         .accessibilityHidden(true)
 
-                        Text(league.rawValue)
-                            .font(.subheadline.bold())
-                            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
-                            .foregroundStyle(selected ? palette.ink : palette.secondary)
+                        HStack(spacing: 4) {
+                            Text(league.rawValue)
+                                .font(.subheadline.bold())
+                                .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+                                .foregroundStyle(selected ? palette.ink : palette.secondary)
+                            if !isAllowed {
+                                Image(systemName: "lock.fill")
+                                    .font(.caption2.weight(.bold))
+                                    .foregroundStyle(HubBallTheme.textTertiary)
+                                    .accessibilityHidden(true)
+                            }
+                        }
                     }
                     .padding(.vertical, 6)
                     .frame(maxWidth: .infinity, minHeight: 54)
+                    .opacity(isAllowed ? 1 : 0.72)
                     .background(.white.opacity(selected ? 0.16 : 0.06), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                     .overlay {
                         RoundedRectangle(cornerRadius: 12, style: .continuous)
@@ -226,9 +278,28 @@ struct LabPadWorkspace: View {
                     .contentShape(RoundedRectangle(cornerRadius: 10))
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel(league.rawValue)
+                .accessibilityLabel(isAllowed ? league.rawValue : "\(league.rawValue), Hub Ball Pro")
                 .accessibilityAddTraits(selected ? .isSelected : [])
                 .accessibilityIdentifier("lab.pad.sport.\(league.key)")
+            }
+
+            if showingMyTeams {
+                Button(action: showSettings) {
+                    Image(systemName: "gearshape")
+                        .font(.system(size: 20, weight: .semibold))
+                        .foregroundStyle(palette.ink)
+                        .frame(width: 48, height: 54)
+                        .background(.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                        .overlay {
+                            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                                .strokeBorder(.white.opacity(0.10))
+                                .allowsHitTesting(false)
+                        }
+                        .contentShape(RoundedRectangle(cornerRadius: 12))
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Settings")
+                .accessibilityIdentifier("hub.pad.myTeams.settings")
             }
         }
         .padding(.horizontal, barInset(width))
@@ -272,7 +343,7 @@ struct LabPadWorkspace: View {
                     .accessibilityIdentifier("\(session.sport.key).pad.tab.\(item.rawValue)")
                 }
             }
-            if !savedTeams.isEmpty {
+            if subscriptions.isPro && !savedTeams.isEmpty {
                 Section("My teams") {
                     ForEach(savedTeams, id: \.logoAssetName) { choice in
                         Button { selectFavorite(choice) } label: {
@@ -384,7 +455,21 @@ struct LabPadWorkspace: View {
         case "today": LabPadHome(session: session, width: width, teamPicker: teamPicker,
                                  openGame: { selectedGame = $0 }, openPlayer: { selectedPlayer = $0 }, navigate: { page = $0 })
         case "stats": LabPadStats(session: session, width: width, openPlayer: { selectedPlayer = $0 })
-        case "fantasy": NFLFantasyView(session: session, teamID: $teamID, tabletSize: CGSize(width: width, height: height))
+        case "fantasy":
+            if subscriptions.isPro {
+                NFLFantasyView(session: session, teamID: $teamID, tabletSize: CGSize(width: width, height: height))
+            } else {
+                HubBallProGateView(
+                    icon: "trophy.fill",
+                    title: "NFL Fantasy Scoring",
+                    subtitle: "Track live and season-long NFL Fantasy leaders with PPR, Half-PPR, and Standard scoring.",
+                    highlights: [
+                        "Live in-game Fantasy scoring estimates",
+                        "Weekly & full-season position leaderboards",
+                        "All 4 leagues, league stats, news & social"
+                    ]
+                )
+            }
         case "standings": LabPadStandings(session: session, width: width, teamPicker: teamPicker)
         case "games": LabPadCalendar(session: session, width: width, height: height, open: { selectedGame = $0 })
         case "news": LabPadNews(session: session, width: width, teamPicker: teamPicker)
@@ -393,6 +478,10 @@ struct LabPadWorkspace: View {
     }
     private func selectTeam(_ sport: LabSport, _ id: String) {
         guard sport == session.sport, sport.team(id) != nil else { return }
+        if !subscriptions.isPro && id != session.team.id {
+            subscriptions.presentingPaywall = true
+            return
+        }
         selectedGame = nil; selectedPlayer = nil
         page = "today"; teamID = id
     }
@@ -402,11 +491,16 @@ struct LabPadWorkspace: View {
         reportedPage = nil; reportedSession = nil
     }
     private func reportVisibility() {
+        let gated = HubBallSubscriptionPolicy.isPageProOnly(rawValue: page) && !subscriptions.isPro
+        if gated {
+            clearVisibility()
+            return
+        }
         guard reportedSession !== session || reportedPage != page else { return }
         clearVisibility()
         reportedSession = session; reportedPage = page
         session.visible(page, true)
-        if page == "today" { session.visible("home-reading", true) }
+        if page == "today" && subscriptions.isPro { session.visible("home-reading", true) }
     }
 
     private func refreshPage() async {

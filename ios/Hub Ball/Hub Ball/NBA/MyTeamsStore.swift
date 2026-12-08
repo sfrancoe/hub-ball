@@ -108,8 +108,22 @@ nonisolated enum MyTeamsSorting {
     /// Always reflects the latest live/today/upcoming priority as sessions refresh or stream live updates.
     var displayedTeams: [NBATeam] { sortedTeams(orderedTeams) }
 
-    func sync(favoritesRaw: String, defaults: UserDefaults = .standard) {
-        let resolved = MyTeamsSorting.resolveTeams(favoritesRaw: favoritesRaw, defaults: defaults)
+    func sync(
+        favoritesRaw: String,
+        activeSport: LabSport? = nil,
+        activeTeamID: String? = nil,
+        isPro: Bool = HubBallSubscriptionStore.shared.isPro,
+        defaults: UserDefaults = .standard
+    ) {
+        let allResolved = MyTeamsSorting.resolveTeams(favoritesRaw: favoritesRaw, defaults: defaults)
+        let sport = activeSport ?? LabSport(rawValue: defaults.string(forKey: "lab.sport") ?? "") ?? .nba
+        let teamID = activeTeamID ?? defaults.string(forKey: "lab.\(sport.key).team") ?? sport.defaultTeamID
+        let resolved = HubBallSubscriptionPolicy.allowedMyTeams(
+            from: allResolved,
+            activeSport: sport,
+            activeTeamID: teamID,
+            isPro: isPro
+        )
         let keys = Set(resolved.map(LabFavorites.key))
 
         // Stop & prune removed teams

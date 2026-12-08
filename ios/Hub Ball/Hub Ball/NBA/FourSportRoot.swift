@@ -60,11 +60,15 @@ private struct FourSportWelcome: View {
         selectedTeams.contains { $0.sport == team.sport && $0.id == team.id }
     }
 
+    private var isPro: Bool { HubBallSubscriptionStore.shared.isPro }
+
     private func toggle(_ team: NBATeam) {
         if let idx = selectedTeams.firstIndex(where: { $0.sport == team.sport && $0.id == team.id }) {
             selectedTeams.remove(at: idx)
-        } else {
+        } else if isPro {
             selectedTeams.append(team)
+        } else {
+            selectedTeams = [team]
         }
     }
 
@@ -91,11 +95,13 @@ private struct FourSportWelcome: View {
                             .accessibilityElement(children: .ignore)
                             .accessibilityLabel("Hub Ball")
 
-                            Text("Pick your favorite teams")
+                            Text(isPro ? "Pick your favorite teams" : "Pick your favorite team")
                                 .font(.title3.bold())
                                 .foregroundStyle(HubBallTheme.textPrimary)
 
-                            Text("Choose teams across MLB, NHL, NBA and NFL. You can add or switch anytime.")
+                            Text(isPro
+                                 ? "Choose teams across MLB, NHL, NBA and NFL. You can add or switch anytime."
+                                 : "Pick 1 team across MLB, NHL, NBA, or NFL to start free (includes Widgets & Live Activities). Switch anytime in Settings, or unlock all 4 leagues with Pro.")
                                 .font(.subheadline)
                                 .multilineTextAlignment(.center)
                                 .foregroundStyle(HubBallTheme.textSecondary)
@@ -188,7 +194,9 @@ private struct FourSportWelcome: View {
                         Button {
                             if !selectedTeams.isEmpty { choose(selectedTeams) }
                         } label: {
-                            Text(selectedTeams.count > 1 ? "Continue with \(selectedTeams.count) teams" : "Continue")
+                            Text(selectedTeams.count > 1
+                                 ? "Continue with \(selectedTeams.count) teams"
+                                 : selectedTeams.first.map { "Continue with \($0.name)" } ?? "Continue")
                                 .font(.headline)
                                 .frame(maxWidth: .infinity, minHeight: 46)
                         }

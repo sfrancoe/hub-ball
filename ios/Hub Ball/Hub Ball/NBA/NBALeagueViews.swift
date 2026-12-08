@@ -48,10 +48,11 @@ struct NBAGamesView: View {
                 }
             }
             if scope == 0 {
+                let coordinateSpaceName = "\(session.sport.key).games.content"
                 LabTeamCalendar(games: games, sport: session.sport, teamID: session.team.id, open: open,
                                 availableHeight: availableHeight.map { max(0, $0 - calendarOffset) }, teamRecords: records)
                     .id("\(session.sport.key):\(session.team.id)")
-                    .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named("\(session.sport.key).games.content")).minY } action: { calendarOffset = $0 }
+                    .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named(coordinateSpaceName)).minY } action: { calendarOffset = $0 }
             } else {
             LazyVStack(alignment: .leading, spacing: weeklyNFL && !typeSize.isAccessibilitySize ? 8 : 12) {
                 ForEach(groups) { group in

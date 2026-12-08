@@ -21,9 +21,17 @@ nonisolated enum LabFavorites {
 struct LabFavoriteButton: View {
     let team: NBATeam
     @AppStorage("lab.favoriteTeams") private var favorites = ""
+    private var subscriptions: HubBallSubscriptionStore { .shared }
     var body: some View {
         let saved = LabFavorites.contains(team, stored: favorites)
-        Button { favorites = LabFavorites.toggled(team, stored: favorites) } label: {
+        let savedCount = favorites.split(separator: ",").count
+        Button {
+            if subscriptions.isPro || saved || savedCount < HubBallSubscriptionPolicy.freeMaxFavoriteTeams {
+                favorites = LabFavorites.toggled(team, stored: favorites)
+            } else {
+                subscriptions.presentingPaywall = true
+            }
+        } label: {
             Image(systemName: saved ? "star.fill" : "star")
                 .foregroundStyle(.white).frame(width: 44, height: 44)
         }.buttonStyle(.plain)
