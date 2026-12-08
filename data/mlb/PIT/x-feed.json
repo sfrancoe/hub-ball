@@ -1,26 +1,41 @@
 {
-  "generated_at": "2026-12-07T09:05:02.064537+00:00",
+  "generated_at": "2026-12-08T09:05:02.149194+00:00",
   "source": "X",
   "source_kind": "syndication-lab",
   "source_url": "https://x.com/Pirates",
   "team_id": "23",
   "sport": "mlb",
-  "likes_as_of": "2026-12-07T09:05:02.064537+00:00",
+  "likes_as_of": "2026-12-08T09:05:02.149194+00:00",
   "recent": [
     {
-      "id": "2129052482139529658",
-      "text": "Happy Hanukkah to all who celebrate! 🕯️ https://t.co/azxD9mwBYQ",
-      "url": "https://x.com/Pirates/status/2129052482139529658",
-      "published": "2026-12-05T03:17:22+00:00",
-      "likes": 430,
+      "id": "2130089717916164115",
+      "text": "New episode of Beyond the Bench with Pittsburgh sports content creator, 412 Meg, is out now! 📺 WATCH: https://t.co/uTAvr7Q7jc https://t.co/cjhurtL6q0",
+      "url": "https://x.com/Pirates/status/2130089717916164115",
+      "published": "2026-12-07T23:58:58+00:00",
+      "likes": 87,
       "author": "Pittsburgh Pirates",
       "handle": "Pirates",
       "avatar": "https://pbs.twimg.com/profile_images/2101201155447541760/QXbH4CWc_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HYvppa4X0AAgyRf.jpg",
+      "media": "https://pbs.twimg.com/amplify_video_thumb/2130089274028576768/img/HsoTv--7VhceEWeT.jpg",
       "quoted_text": "",
       "quoted_author": "",
       "quoted_handle": ""
     }
   ],
-  "popular": []
+  "popular": [
+    {
+      "id": "2130089717916164115",
+      "text": "New episode of Beyond the Bench with Pittsburgh sports content creator, 412 Meg, is out now! 📺 WATCH: https://t.co/uTAvr7Q7jc https://t.co/cjhurtL6q0",
+      "url": "https://x.com/Pirates/status/2130089717916164115",
+      "published": "2026-12-07T23:58:58+00:00",
+      "likes": 87,
+      "author": "Pittsburgh Pirates",
+      "handle": "Pirates",
+      "avatar": "https://pbs.twimg.com/profile_images/2101201155447541760/QXbH4CWc_normal.jpg",
+      "media": "https://pbs.twimg.com/amplify_video_thumb/2130089274028576768/img/HsoTv--7VhceEWeT.jpg",
+      "quoted_text": "",
+      "quoted_author": "",
+      "quoted_handle": ""
+    }
+  ]
 }

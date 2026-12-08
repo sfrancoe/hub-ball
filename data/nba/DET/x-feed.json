@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-07T14:30:02.282610+00:00",
+  "generated_at": "2026-12-08T10:35:01.879237+00:00",
   "source": "X",
   "source_kind": "syndication-lab",
   "source_url": "https://x.com/i/lists/2119450655966322840",
   "team_id": "8",
   "sport": "nba",
-  "likes_as_of": "2026-12-07T14:30:02.282610+00:00",
+  "likes_as_of": "2026-12-08T10:35:01.879237+00:00",
   "recent": [
     {
       "id": "2129619741429862756",
       "text": "The Pistons have four days off after getting knocked out of the NBA Cup – right on time as they wait for Cade Cunningham and Jalen Duren to heal https://t.co/e9AFCUy3sy",
       "url": "https://x.com/omarisankofa/status/2129619741429862756",
       "published": "2026-12-06T16:51:27+00:00",
-      "likes": 40,
+      "likes": 46,
       "author": "Omari Sankofa II",
       "handle": "omarisankofa",
       "avatar": "https://pbs.twimg.com/profile_images/1716521350007865346/ugW0SByW_normal.jpg",
@@ -40,7 +40,7 @@
       "text": "Ausar Thompson on his aggression: “I’m trying to do it every game.” https://t.co/lK0gaIb870",
       "url": "https://x.com/omarisankofa/status/2129427601085308963",
       "published": "2026-12-06T04:07:57+00:00",
-      "likes": 626,
+      "likes": 631,
       "author": "Omari Sankofa II",
       "handle": "omarisankofa",
       "avatar": "https://pbs.twimg.com/profile_images/1716521350007865346/ugW0SByW_normal.jpg",
@@ -110,7 +110,7 @@
       "text": "Ausar Thompson with his second career triple double.",
       "url": "https://x.com/CotyDavis_24/status/2129411477568102755",
       "published": "2026-12-06T03:03:53+00:00",
-      "likes": 11,
+      "likes": 12,
       "author": "Coty M. Davis",
       "handle": "CotyDavis_24",
       "avatar": "https://pbs.twimg.com/profile_images/2103917407488094208/u6_iJNnh_normal.jpg",
@@ -236,7 +236,7 @@
       "text": "Second quarter ✔️ ‣ Daniss Jenkins: 16 PTS - 2 AST - 2 REB - 2 STL ‣ John Collins: 11 PTS - 3 REB ‣ Isaiah Joe: 11 PTS ‣ Ausar Thompson: 8 PTS - 5 REB - 5 AST - 2 BK https://t.co/HtBBAiRJ1k",
       "url": "https://x.com/DetroitPistons/status/2129391380296511717",
       "published": "2026-12-06T01:44:01+00:00",
-      "likes": 247,
+      "likes": 250,
       "author": "Detroit Pistons",
       "handle": "DetroitPistons",
       "avatar": "https://pbs.twimg.com/profile_images/2059324858203242496/x5FrvZnB_normal.png",
@@ -344,20 +344,5 @@
       "quoted_handle": "CotyDavis_24"
     }
   ],
-  "popular": [
-    {
-      "id": "2129619741429862756",
-      "text": "The Pistons have four days off after getting knocked out of the NBA Cup – right on time as they wait for Cade Cunningham and Jalen Duren to heal https://t.co/e9AFCUy3sy",
-      "url": "https://x.com/omarisankofa/status/2129619741429862756",
-      "published": "2026-12-06T16:51:27+00:00",
-      "likes": 40,
-      "author": "Omari Sankofa II",
-      "handle": "omarisankofa",
-      "avatar": "https://pbs.twimg.com/profile_images/1716521350007865346/ugW0SByW_normal.jpg",
-      "media": "",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
-    }
-  ]
+  "popular": []
 }

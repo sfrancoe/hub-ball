@@ -1,26 +1,41 @@
 {
-  "generated_at": "2026-12-07T09:05:02.064537+00:00",
+  "generated_at": "2026-12-08T09:05:02.149194+00:00",
   "source": "X",
   "source_kind": "syndication-lab",
   "source_url": "https://x.com/Braves",
   "team_id": "15",
   "sport": "mlb",
-  "likes_as_of": "2026-12-07T09:05:02.064537+00:00",
+  "likes_as_of": "2026-12-08T09:05:02.149194+00:00",
   "recent": [
     {
-      "id": "2128972713368703446",
-      "text": "Happy Hanukkah, Braves Country! https://t.co/mu243lWoD2",
-      "url": "https://x.com/Braves/status/2128972713368703446",
-      "published": "2026-12-04T22:00:23+00:00",
-      "likes": 723,
+      "id": "2129999008592494900",
+      "text": "Congratulations to Dusty Baker on being elected to the @baseballhall! https://t.co/0JxZtmDEnD",
+      "url": "https://x.com/Braves/status/2129999008592494900",
+      "published": "2026-12-07T17:58:31+00:00",
+      "likes": 3136,
       "author": "Atlanta Braves",
       "handle": "Braves",
       "avatar": "https://pbs.twimg.com/profile_images/2036843909838491648/sy11GuAA_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HYuhFM5WoAAd6Oc.jpg",
+      "media": "https://pbs.twimg.com/media/HY9GEfzW8AAyLSd.jpg",
       "quoted_text": "",
       "quoted_author": "",
       "quoted_handle": ""
     }
   ],
-  "popular": []
+  "popular": [
+    {
+      "id": "2129999008592494900",
+      "text": "Congratulations to Dusty Baker on being elected to the @baseballhall! https://t.co/0JxZtmDEnD",
+      "url": "https://x.com/Braves/status/2129999008592494900",
+      "published": "2026-12-07T17:58:31+00:00",
+      "likes": 3136,
+      "author": "Atlanta Braves",
+      "handle": "Braves",
+      "avatar": "https://pbs.twimg.com/profile_images/2036843909838491648/sy11GuAA_normal.jpg",
+      "media": "https://pbs.twimg.com/media/HY9GEfzW8AAyLSd.jpg",
+      "quoted_text": "",
+      "quoted_author": "",
+      "quoted_handle": ""
+    }
+  ]
 }
