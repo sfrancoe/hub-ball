@@ -2,6 +2,20 @@
   "articles": [
     {
       "category": "Cardinals",
+      "description": "Cardinals first baseman Alec Burleson’s contract extension and his blend of seniority, performance and variety of experiences in the big leagues set him up for the leadership role many fans hoped to ...",
+      "published": "2026-12-05T04:00:00+00:00",
+      "title": "Worthy: Alec Burleson poised to take lead role for rebuilding Cardinals",
+      "url": "https://www.stltoday.com/sports/column/lynn-worthy/article_5edc6b2e-2ebd-4639-9e6c-41fc47031de9.html"
+    },
+    {
+      "category": "Cardinals",
+      "description": "With room to add minor league depth, the Cardinals drafted two right-handed pitchers and one utility defender during the minor league phase of Wednesday's Rule 5 draft.",
+      "published": "2026-12-09T12:25:00+00:00",
+      "title": "Cardinals add two righties, utilityman during minor league phase of Rule 5 draft",
+      "url": "https://www.stltoday.com/sports/professional/mlb/cardinals/article_ad4c5629-0c45-45a4-bd33-afb1e4e2d232.html"
+    },
+    {
+      "category": "Cardinals",
       "description": "In partnership with the St. Louis Police Foundation, the St. Louis Police Department and St. Louis Public Schools, St. Louis native and Arizona Cardinals running back Jeremiyah Love’s 4 Love ...",
       "published": "2026-12-08T11:17:00+00:00",
       "title": "Meramec Elementary students get new shoes, courtesy Jeremiyah Love, 4 Love Foundation",
@@ -9,10 +23,10 @@
     },
     {
       "category": "Cardinals",
-      "description": "Bruce Meyer, interim executive director for the Major League Baseball Players Association, said on Wednesday that the league-imposed lockout was \"no secret\" and had \"been coming for decades.\" ...",
-      "published": "2026-12-02T12:45:00+00:00",
-      "title": "MLBPA says league-imposed lockout was ‘basically no secret’ and ‘been coming for decades’",
-      "url": "https://www.stltoday.com/sports/professional/mlb/cardinals/article_f8c77eff-67de-4ad1-823a-91b318841f09.html"
+      "description": "Todd Thomas poses in the front yard of his home in south St. Louis County on Friday, March 29, 2024. Thomas is known by most Cardinals fans as “That One Guy” who appears on the big video board between ...",
+      "published": "2024-04-04T10:05:00+00:00",
+      "title": "Hochman: ‘That One Guy,’ the happiest man at Cardinals games, is grieving.",
+      "url": "https://www.stltoday.com/sports/column/benjamin-hochman/article_0214a1c6-f1fe-11ee-96a4-cb115305bb0e.html"
     },
     {
       "category": "Cardinals",
@@ -23,24 +37,10 @@
     },
     {
       "category": "Cardinals",
-      "description": "Dusty Blake is back for a seventh season as coach for the Cardinals, and St. Louis native Forresst Herrmann joins him with the same title, but a new role for ...",
-      "published": "2026-11-29T10:10:00+00:00",
-      "title": "Cardinals add 3 new members, including 2nd pitching coach, to Oli Marmol's staff",
-      "url": "https://www.stltoday.com/sports/professional/mlb/cardinals/article_70b24f17-756a-484f-917d-3a31ed5d15e5.html?mrfcid=202611296b0755f1ff60d9198d729e8c"
-    },
-    {
-      "category": "Cardinals",
-      "description": "Cardinals first baseman Burleson speaking about signing a four-year contract extension with the club during a news conference at Busch Stadium on December 1, 2026.",
-      "published": "2026-12-01T10:27:00+00:00",
-      "title": "Cardinals' Alec Burleson reacts to signing four-year contract extension",
-      "url": "https://www.stltoday.com/sports/professional/mlb/cardinals/video_5855daea-47e6-53fc-ba10-d3af2955b09a.html"
-    },
-    {
-      "category": "Cardinals",
-      "description": "Manchester starting pitcher Forrest Hermann comes to the plate on Wednesday night against Oakville at Heine Meine Field. (Rick Graefe | Suburban Journals) The Cardinals’ major league staff continues ...",
-      "published": "2026-11-25T07:50:00+00:00",
-      "title": "Cardinals adding Parkway South graduate Forrest Herrmann in new role on Oli Marmol's staff",
-      "url": "https://www.stltoday.com/sports/professional/mlb/cardinals/article_327ed80e-aca7-48e2-8b50-bae269893cdc.html"
+      "description": "Bruce Meyer, interim executive director for the Major League Baseball Players Association, said on Wednesday that the league-imposed lockout was \"no secret\" and had \"been coming for decades.\" ...",
+      "published": "2026-12-02T12:45:00+00:00",
+      "title": "MLBPA says league-imposed lockout was ‘basically no secret’ and ‘been coming for decades’",
+      "url": "https://www.stltoday.com/sports/professional/mlb/cardinals/article_f8c77eff-67de-4ad1-823a-91b318841f09.html"
     },
     {
       "category": "Cardinals",
@@ -51,13 +51,27 @@
     },
     {
       "category": "Cardinals",
+      "description": "Manchester starting pitcher Forrest Hermann comes to the plate on Wednesday night against Oakville at Heine Meine Field. (Rick Graefe | Suburban Journals) The Cardinals’ major league staff continues ...",
+      "published": "2026-11-25T07:50:00+00:00",
+      "title": "Cardinals adding Parkway South graduate Forrest Herrmann in new role on Oli Marmol's staff",
+      "url": "https://www.stltoday.com/sports/professional/mlb/cardinals/article_327ed80e-aca7-48e2-8b50-bae269893cdc.html"
+    },
+    {
+      "category": "Cardinals",
       "description": "Alec Burleson, center, is hugged by one of his agents, Tom Little, as his other agent, Scott Lonergan with the Ballengee Group, left, goes to shake hands with Cardinals president of baseball ...",
       "published": "2026-12-01T13:25:00+00:00",
       "title": "'We're not far off': What Alec Burleson's $55M deal reveals about Cardinals' core plan",
       "url": "https://www.stltoday.com/sports/professional/mlb/cardinals/article_627bf663-9f98-4ca1-aef4-341eae8066e8.html"
+    },
+    {
+      "category": "Cardinals",
+      "description": "The lockout imposed by MLB owners in December 2021 lasted 99 days. With another labor battle set for this winter, here’s a look at how the previous work stoppage transpired.",
+      "published": "2026-12-02T04:00:00+00:00",
+      "title": "A look at how Major League Baseball’s last lockout unfolded, over 99 days in 2021-22",
+      "url": "https://www.stltoday.com/sports/professional/mlb/cardinals/article_b26795c3-7a03-4d68-8db1-dcb668e0bf06.html"
     }
   ],
-  "generated_at": "2026-12-09T07:04:20.378022+00:00",
+  "generated_at": "2026-12-09T22:19:41.741048+00:00",
   "source": "Post-Dispatch",
   "source_url": "https://www.stltoday.com/sports/professional/mlb/cardinals/"
 }

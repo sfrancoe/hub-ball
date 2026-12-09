@@ -2,6 +2,20 @@
   "articles": [
     {
       "category": "Braves",
+      "description": "The minor league phase of the Rule 5 Draft was conducted Wednesday, and the Braves gained and lost a player during the selection process.",
+      "published": "2026-12-08T23:59:00+00:00",
+      "title": "How the Atlanta Braves fared in the minor league phase of the Rule 5 Draft",
+      "url": "https://www.ajc.com/sports/2026/12/braves-minor-league-rule-5-draft/"
+    },
+    {
+      "category": "Braves",
+      "description": "The Columbus Clingstones, Double-A affiliate of the Atlanta Braves, has a roster full of club's better prospects.",
+      "published": "2026-12-09T10:41:00+00:00",
+      "title": "A closer look at the Atlanta Braves’ Double-A affiliate Columbus Clingstones",
+      "url": "https://www.ajc.com/sports/2026/12/atlanta-braves-columbus-clingstones/"
+    },
+    {
+      "category": "Braves",
       "description": "Jordan Groshans, a righty, and David McCabe, a switch-hitter, are two names to watch. Groshans hit 33 homers and drove in 88 runs between Columbus and Gwinnett last season, while McCabe had 20 homers ...",
       "published": "2026-12-08T08:33:00+00:00",
       "title": "A closer look at the Triple-A Gwinnett Stripers",
@@ -9,17 +23,17 @@
     },
     {
       "category": "Braves",
-      "description": "Now that the MLB lockout has officially began, a look at how the Atlanta Braves roster has formed ahead of 2027.",
-      "published": "2026-12-02T08:18:00+00:00",
-      "title": "What the Atlanta Braves’ roster looks like at the start of the MLB lockout",
-      "url": "https://www.ajc.com/sports/2026/12/what-the-atlanta-braves-roster-looks-like-as-the-mlb-lockout-begins/"
-    },
-    {
-      "category": "Braves",
       "description": "Eddie Rosario, 35, played with five franchises across his 11-season career, but he's most remembered for his all-time great showing against the Dodgers in the 2021 NLCS.",
       "published": "2026-12-07T06:41:00+00:00",
       "title": "Braves 2021 postseason hero Eddie Rosario retires",
       "url": "https://www.ajc.com/sports/2026/12/braves-eddie-rosario-retires/"
+    },
+    {
+      "category": "Braves",
+      "description": "Now that the MLB lockout has officially began, a look at how the Atlanta Braves roster has formed ahead of 2027.",
+      "published": "2026-12-02T08:18:00+00:00",
+      "title": "What the Atlanta Braves’ roster looks like at the start of the MLB lockout",
+      "url": "https://www.ajc.com/sports/2026/12/what-the-atlanta-braves-roster-looks-like-as-the-mlb-lockout-begins/"
     },
     {
       "category": "Braves",
@@ -44,27 +58,13 @@
     },
     {
       "category": "Braves",
-      "description": "Blooper, the Atlanta Braves mascot, will host a Holiday Clubhouse Experience, including a behind-the-scenes tour of the Braves clubhouse, batting cages and dugout as well as photo opportunities with ...",
-      "published": "2026-12-08T03:01:00+00:00",
-      "title": "Va-Hi Winterfest and more — 15 things to do in metro Atlanta this weekend",
-      "url": "https://www.ajc.com/accessatl/2026/12/virginia-highland-winterfest-things-to-do-atlanta/"
-    },
-    {
-      "category": "Braves",
       "description": "“I told (Braves president of baseball operations) Alex (Anthopoulos), ‘There’s no ice in Honduras,’” Dubón said on 680 The Fan on Monday, taking a playful jab at former Braves’ shortstop Ha-Seong Kim.",
       "published": "2026-12-01T08:09:00+00:00",
       "title": "Mauricio Dubón says there will be no pressure after signing new contract",
       "url": "https://www.ajc.com/sports/2026/12/atlanta-braves-mauricio-dubon-contract/"
-    },
-    {
-      "category": "Braves",
-      "description": "Mauricio Dubón is staying in Atlanta after signing a three-year contract, the team announced Saturday, giving the Braves a Gold Glove winner and likely everyday shortstop.",
-      "published": "2026-11-28T14:38:00+00:00",
-      "title": "Braves bring back Dubón with three-year deal",
-      "url": "https://www.ajc.com/sports/2026/11/braves-mauricio-dubon-3-year-contract/"
     }
   ],
-  "generated_at": "2026-12-09T07:04:16.288626+00:00",
+  "generated_at": "2026-12-09T22:19:38.451070+00:00",
   "source": "AJC",
   "source_url": "https://www.ajc.com/sports/atlanta-braves/"
 }

@@ -2,6 +2,34 @@
   "articles": [
     {
       "category": "Guardians",
+      "description": "The annual event, complete with red carpet ceremony and multiple awards, will honor Northeast Ohio native Bob DiBiasio at the fundraiser at Rocket Arena in February.",
+      "published": "2026-12-09T08:26:00+00:00",
+      "title": "Longtime Guardians executive to be honored at Greater Cleveland Sports Awards",
+      "url": "https://www.cleveland.com/entertainment/2026/12/longtime-guardians-executive-to-be-honored-at-greater-cleveland-sports-awards.html"
+    },
+    {
+      "category": "Guardians",
+      "description": "Losing Clase and Ortiz didn't just hurt Cleveland on the field — it stripped the franchise of elite trade capital and forced millions in free-agent spending to plug the gaps.",
+      "published": "2026-12-09T04:30:00+00:00",
+      "title": "What the Guardians really lost in the Emmanuel Clase-Luis Ortiz scandal goes far beyond the mound",
+      "url": "https://www.cleveland.com/guardians/2026/12/what-the-guardians-really-lost-in-the-emmanuel-clase-luis-ortiz-scandal-goes-far-beyond-the-mound.html"
+    },
+    {
+      "category": "Guardians",
+      "description": "The Guardians took left-hander Justin Storm, 25, from the Marlins with the 20th pick in the first round. The 6-foot-7, 232-pound left-Storm was a combined 5-3 with a 4.36 ERA at Class A Beloit and ...",
+      "published": "2026-12-09T08:07:00+00:00",
+      "title": "Guardians pick three pitchers in minor league phase of Rule 5 Draft",
+      "url": "https://www.cleveland.com/guardians/2026/12/guardians-sign-three-pitchers-in-minor-league-phase-of-rule-5-draft.html"
+    },
+    {
+      "category": "Guardians",
+      "description": "The league's embrace of sports betting and prop wagers created the conditions for the Clase-Ortiz scandal, and now the Guardians are left asking whether MLB owes them something in return.",
+      "published": "2026-12-09T04:34:00+00:00",
+      "title": "Should MLB make the Guardians whole after the Emmanuel Clase-Luis Ortiz gambling scandal?",
+      "url": "https://www.cleveland.com/guardians/2026/12/should-mlb-make-the-guardians-whole-after-the-emmanuel-clase-luis-ortiz-gambling-scandal.html"
+    },
+    {
+      "category": "Guardians",
       "description": "Originally scheduled to return in January 2027 after a two-year hiatus, Guards Fest has been postponed as baseball’s ongoing labor dispute disrupts offseason plans.",
       "published": "2026-12-07T02:02:00+00:00",
       "title": "Guardians postpone Guards Fest as MLB lockout claims another offseason casualty",
@@ -37,34 +65,13 @@
     },
     {
       "category": "Guardians",
-      "description": "With 40-man roster players locked out of camp, minor leaguers like Ralphy Velazquez could get the kind of focused coaching attention that launches careers.",
-      "published": "2026-12-04T05:40:00+00:00",
-      "title": "Could the MLB lockout actually accelerate certain Guardians prospects’ development?",
-      "url": "https://www.cleveland.com/guardians/2026/12/could-the-mlb-lockout-actually-accelerate-certain-guardians-prospects-development.html"
-    },
-    {
-      "category": "Guardians",
-      "description": "The Guardians' back-to-back signings of Foster Griffin and Kris Bubic mark one of the franchise's biggest free-agent pitching commitments in decades — and now they have more starters than roster spots ...",
-      "published": "2026-11-30T04:42:00+00:00",
-      "title": "The Guardians’ surprising $65.5M pitching investment creates a rotation problem nobody expected",
-      "url": "https://www.cleveland.com/guardians/2026/11/the-guardians-surprising-655m-pitching-investment-creates-a-rotation-problem-nobody-expected.html"
-    },
-    {
-      "category": "Guardians",
-      "description": "Former Cleveland All-Star Carlos Baerga earns induction into the Latino Baseball Hall of Fame, celebrating a career that inspired a generation of fans.",
-      "published": "2026-12-07T04:21:00+00:00",
-      "title": "Carlos Baerga’s latest Hall of Fame honor reminds Cleveland why he was so special",
-      "url": "https://www.cleveland.com/guardians/2026/12/carlos-baergas-latest-hall-of-fame-honor-reminds-cleveland-why-he-was-so-special.html"
-    },
-    {
-      "category": "Guardians",
-      "description": "Hey, Hoynsie: I’m glad to see Guardians ownership spending money, but I think the distribution was questionable. They should have given Foster Griffin’s three-year deal to Jo Adell. Kris Bubic threw ...",
-      "published": "2026-11-27T21:29:00+00:00",
-      "title": "Did Guardians make best use of their surprising spending spree? Hey, Hoynsie!",
-      "url": "https://www.cleveland.com/guardians/2026/11/did-guardians-make-best-use-of-their-surprising-spending-spree-hey-hoynsie.html"
+      "description": "Cleveland did its offseason homework before the lockout froze everything — but the Guardians still face unresolved roster questions that can't be answered until a new basic agreement is in place.",
+      "published": "2026-12-02T05:26:00+00:00",
+      "title": "MLB’s lockout hits player-development franchises like the Guardians hardest",
+      "url": "https://www.cleveland.com/guardians/2026/12/mlbs-lockout-hits-player-development-franchises-like-the-guardians-hardest.html"
     }
   ],
-  "generated_at": "2026-12-09T07:04:12.228111+00:00",
+  "generated_at": "2026-12-09T22:19:34.469260+00:00",
   "source": "Cleveland.com",
   "source_url": "https://www.cleveland.com/guardians/"
 }

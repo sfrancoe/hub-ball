@@ -2,6 +2,13 @@
   "articles": [
     {
       "category": "Orioles",
+      "description": "The Orioles took pitcher Ernesto Mercedes from the Mets’ system and lost Alex Pham to the Marlins in the Triple-A phase of the Rule 5 draft.",
+      "published": "2026-12-09T12:40:00+00:00",
+      "title": "Orioles add a prospect, lose another in minor league Rule 5 draft",
+      "url": "https://www.baltimoresun.com/2026/12/09/orioles-minor-league-rule-5-draft/"
+    },
+    {
+      "category": "Orioles",
       "description": "While David Rubenstein and the city negotiate $3 billion development projects downtown, the Orioles’ talks with state officials are on hold.",
       "published": "2026-12-07T02:05:00+00:00",
       "title": "Orioles ground lease talks on hold amid Rubenstein’s downtown projects",
@@ -30,20 +37,13 @@
     },
     {
       "category": "Orioles",
-      "description": "Business owners surrounding Camden Yards have begun bracing for what a lengthy MLB lockout and potentially fewer or no Orioles games could mean.",
-      "published": "2026-12-02T03:30:00+00:00",
-      "title": "Businesses around Camden Yards brace for lengthy MLB lockout",
-      "url": "https://www.baltimoresun.com/2026/12/02/camden-yards-mlb-lockout-orioles-businesses/"
-    },
-    {
-      "category": "Orioles",
-      "description": "Three months doesn’t define my whole career,” new Orioles starting pitcher Freddy Peralta said about his challenging time with the Mets.",
-      "published": "2026-12-08T04:00:00+00:00",
-      "title": "Orioles believe Peralta’s Mets struggles were a blip: ‘Only one Freddy’",
-      "url": "https://www.baltimoresun.com/2026/12/08/orioles-freddy-peralta-mets-struggles/"
+      "description": "During an interview on 105.7 The Fan, Trevor Rogers addressed his contract discussions with the Orioles and why he signed with the Cubs.",
+      "published": "2026-12-09T04:00:00+00:00",
+      "title": "Trevor Rogers says he and Orioles ‘couldn’t see eye to eye’ in free agency",
+      "url": "https://www.baltimoresun.com/2026/12/09/trevor-rogers-orioles-free-agency-offer/"
     }
   ],
-  "generated_at": "2026-12-09T07:04:10.650421+00:00",
+  "generated_at": "2026-12-09T22:19:33.128751+00:00",
   "source": "Baltimore Sun",
   "source_url": "https://www.baltimoresun.com/sports/orioles/"
 }
