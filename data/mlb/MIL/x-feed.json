@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-08T09:05:02.149194+00:00",
+  "generated_at": "2026-12-09T09:15:02.374091+00:00",
   "source": "X",
   "source_kind": "syndication-lab",
   "source_url": "https://x.com/Brewers",
   "team_id": "8",
   "sport": "mlb",
-  "likes_as_of": "2026-12-08T09:05:02.149194+00:00",
+  "likes_as_of": "2026-12-09T09:15:02.374091+00:00",
   "recent": [
     {
       "id": "2129986031763992992",
       "text": "Another accolade for the 2026 World Champions Thank you, @BaseballAmerica https://t.co/eNlLxIszaM",
       "url": "https://x.com/Brewers/status/2129986031763992992",
       "published": "2026-12-07T17:06:57+00:00",
-      "likes": 2445,
+      "likes": 2764,
       "author": "Milwaukee Brewers",
       "handle": "Brewers",
       "avatar": "https://pbs.twimg.com/profile_images/2115706254546915328/fTKOK4v2_normal.jpg",
@@ -22,20 +22,5 @@
       "quoted_handle": ""
     }
   ],
-  "popular": [
-    {
-      "id": "2129986031763992992",
-      "text": "Another accolade for the 2026 World Champions Thank you, @BaseballAmerica https://t.co/eNlLxIszaM",
-      "url": "https://x.com/Brewers/status/2129986031763992992",
-      "published": "2026-12-07T17:06:57+00:00",
-      "likes": 2445,
-      "author": "Milwaukee Brewers",
-      "handle": "Brewers",
-      "avatar": "https://pbs.twimg.com/profile_images/2115706254546915328/fTKOK4v2_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HY87AgYXgAA0hoK.jpg",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
-    }
-  ]
+  "popular": []
 }

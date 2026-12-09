@@ -1,26 +1,41 @@
 {
-  "generated_at": "2026-12-07T09:05:02.064537+00:00",
+  "generated_at": "2026-12-09T09:15:02.374091+00:00",
   "source": "X",
   "source_kind": "syndication-lab",
   "source_url": "https://x.com/Rockies",
   "team_id": "27",
   "sport": "mlb",
-  "likes_as_of": "2026-12-07T09:05:02.064537+00:00",
+  "likes_as_of": "2026-12-09T09:15:02.374091+00:00",
   "recent": [
     {
-      "id": "2129029237197910463",
-      "text": "Happy Hanukkah, Rockies fans! We're sending light and love to all those who celebrate. https://t.co/ZIlrh9OI6L",
-      "url": "https://x.com/Rockies/status/2129029237197910463",
-      "published": "2026-12-05T01:45:00+00:00",
-      "likes": 362,
+      "id": "2130353498852335799",
+      "text": "We 🫶 Colorado For #ColoradoGivesDay, we’re shouting out three of our partners: @BGCMetroDenver, @ClothesToKids, and @GirlsIncDenver. To learn more, visit https://t.co/CbszxRdNST. https://t.co/zhvxAE7vIL",
+      "url": "https://x.com/Rockies/status/2130353498852335799",
+      "published": "2026-12-08T17:27:08+00:00",
+      "likes": 44,
       "author": "Colorado Rockies",
       "handle": "Rockies",
       "avatar": "https://pbs.twimg.com/profile_images/1916167715200634881/QPsdtkda_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HYux13eaAAAqgPj.jpg",
+      "media": "https://pbs.twimg.com/media/HZCGYElbEAAuFOt.png",
       "quoted_text": "",
       "quoted_author": "",
       "quoted_handle": ""
     }
   ],
-  "popular": []
+  "popular": [
+    {
+      "id": "2130353498852335799",
+      "text": "We 🫶 Colorado For #ColoradoGivesDay, we’re shouting out three of our partners: @BGCMetroDenver, @ClothesToKids, and @GirlsIncDenver. To learn more, visit https://t.co/CbszxRdNST. https://t.co/zhvxAE7vIL",
+      "url": "https://x.com/Rockies/status/2130353498852335799",
+      "published": "2026-12-08T17:27:08+00:00",
+      "likes": 44,
+      "author": "Colorado Rockies",
+      "handle": "Rockies",
+      "avatar": "https://pbs.twimg.com/profile_images/1916167715200634881/QPsdtkda_normal.jpg",
+      "media": "https://pbs.twimg.com/media/HZCGYElbEAAuFOt.png",
+      "quoted_text": "",
+      "quoted_author": "",
+      "quoted_handle": ""
+    }
+  ]
 }
