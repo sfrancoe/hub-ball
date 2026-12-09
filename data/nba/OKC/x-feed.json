@@ -1,12 +1,26 @@
 {
-  "generated_at": "2026-12-08T11:05:02.269577+00:00",
+  "generated_at": "2026-12-08T20:40:02.410848+00:00",
   "source": "X",
   "source_kind": "syndication-lab",
   "source_url": "https://x.com/i/lists/2119451029213221258",
   "team_id": "25",
   "sport": "nba",
-  "likes_as_of": "2026-12-08T11:05:02.269577+00:00",
+  "likes_as_of": "2026-12-08T20:40:02.410848+00:00",
   "recent": [
+    {
+      "id": "2130318691233390796",
+      "text": "Jalen Williams sent the 4th grade class who made him homemade get well cards a signed jersey and Adidas backpacks. From Christian Heritage Academy’s Facebook: “Kindness came full circle. 💙🧡 You remember Mrs. Brumfield's 4th graders, the ones who made handmade get-well cards https://t.co/Gy8m8zEmHt",
+      "url": "https://x.com/BrandonRahbar/status/2130318691233390796",
+      "published": "2026-12-08T15:08:50+00:00",
+      "likes": 801,
+      "author": "Brandon Rahbar",
+      "handle": "BrandonRahbar",
+      "avatar": "https://pbs.twimg.com/profile_images/1176591648761012225/ozwHOBlo_normal.jpg",
+      "media": "https://pbs.twimg.com/media/HZBpjv8W8AAtSp3.jpg",
+      "quoted_text": "",
+      "quoted_author": "",
+      "quoted_handle": ""
+    },
     {
       "id": "2129779453261725953",
       "text": "SICK SICK SICK",
@@ -26,7 +40,7 @@
       "text": "Jared McCain has been excellent tonight.",
       "url": "https://x.com/BrandonRahbar/status/2129758869849059371",
       "published": "2026-12-07T02:04:18+00:00",
-      "likes": 99,
+      "likes": 100,
       "author": "Brandon Rahbar",
       "handle": "BrandonRahbar",
       "avatar": "https://pbs.twimg.com/profile_images/1176591648761012225/ozwHOBlo_normal.jpg",
@@ -82,7 +96,7 @@
       "text": "Shai Gilgeous-Alexander has scored 20+ points in 20 straight games. SGA gets to 20 by hitting an And-1 to give OKC a 2 point lead to end the 3rd quarter.",
       "url": "https://x.com/BrandonRahbar/status/2129754561409945957",
       "published": "2026-12-07T01:47:11+00:00",
-      "likes": 134,
+      "likes": 135,
       "author": "Brandon Rahbar",
       "handle": "BrandonRahbar",
       "avatar": "https://pbs.twimg.com/profile_images/1176591648761012225/ozwHOBlo_normal.jpg",
@@ -124,7 +138,7 @@
       "text": "Tonight is a matchup of the generally consensus two best guards/two best scorers in the NBA. Shai Gilgeous-Alexander vs Luka Doncic at halftime: SGA 10 PTS 3-8 FG/1-2 3PT/3-4 FT 8 AST 0 TO Doncic 11 PTS 3-11 FG/1-5 3PT/4-6 FT 5 AST 1 TO",
       "url": "https://x.com/BrandonRahbar/status/2129744370677215552",
       "published": "2026-12-07T01:06:41+00:00",
-      "likes": 67,
+      "likes": 68,
       "author": "Brandon Rahbar",
       "handle": "BrandonRahbar",
       "avatar": "https://pbs.twimg.com/profile_images/1176591648761012225/ozwHOBlo_normal.jpg",
@@ -330,5 +344,20 @@
       "quoted_handle": ""
     }
   ],
-  "popular": []
+  "popular": [
+    {
+      "id": "2130318691233390796",
+      "text": "Jalen Williams sent the 4th grade class who made him homemade get well cards a signed jersey and Adidas backpacks. From Christian Heritage Academy’s Facebook: “Kindness came full circle. 💙🧡 You remember Mrs. Brumfield's 4th graders, the ones who made handmade get-well cards https://t.co/Gy8m8zEmHt",
+      "url": "https://x.com/BrandonRahbar/status/2130318691233390796",
+      "published": "2026-12-08T15:08:50+00:00",
+      "likes": 801,
+      "author": "Brandon Rahbar",
+      "handle": "BrandonRahbar",
+      "avatar": "https://pbs.twimg.com/profile_images/1176591648761012225/ozwHOBlo_normal.jpg",
+      "media": "https://pbs.twimg.com/media/HZBpjv8W8AAtSp3.jpg",
+      "quoted_text": "",
+      "quoted_author": "",
+      "quoted_handle": ""
+    }
+  ]
 }
