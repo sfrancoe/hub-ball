@@ -283,7 +283,7 @@ private struct MyTeamCard: View {
                         }
                         if !game.status.isEmpty {
                             Text("· \(game.status)")
-                                .font(.caption.weight(.semibold))
+                                .font(.caption.weight(.semibold).monospacedDigit())
                                 .foregroundStyle(HubBallTheme.textPrimary)
                         }
                     } else {

@@ -207,6 +207,46 @@ import Testing
         #expect(games.filter { !$0.isFinal && !$0.isLive }.allSatisfy { $0.home.score == nil && $0.away.score == nil && $0.home.quarters.isEmpty })
         #expect(BDLParse.season(NBAParse.date("2027-02-01T01:00:00Z")!) == 2026)
     }
+    @Test func liveNBAGamesIncludeQuarterAndTimeLeft() throws {
+        let row = try NBAParse.json(Data(#"""
+        {
+          "id": 990001,
+          "datetime": "2026-12-08T00:30:00.000Z",
+          "status": "2nd Qtr",
+          "status_state": "in_progress",
+          "period": 2,
+          "time": "04:12",
+          "postponed": false,
+          "home_team_score": 54,
+          "visitor_team_score": 61,
+          "home_q1": 28,
+          "home_q2": 26,
+          "visitor_q1": 31,
+          "visitor_q2": 30,
+          "home_team": {"id": 20, "abbreviation": "NYK", "full_name": "New York Knicks"},
+          "visitor_team": {"id": 2, "abbreviation": "BOS", "full_name": "Boston Celtics"}
+        }
+        """#.utf8))
+        let game = try BDLParse.game(row)
+        #expect(game.isLive && !game.completed)
+        #expect(game.home.score == 54 && game.away.score == 61)
+        #expect(game.status == "Q2 4:12")
+        #expect(game.away.quarters == [31, 30] && game.home.quarters == [28, 26])
+
+        #expect(BDLParse.liveStatus(period: 4, time: "00:45", status: "4th Qtr") == "Q4 0:45")
+        #expect(BDLParse.liveStatus(period: 4, time: "4.2", status: "4th Qtr") == "Q4 4.2")
+        #expect(BDLParse.liveStatus(period: 5, time: "02:15", status: "OT") == "OT 2:15")
+        #expect(BDLParse.liveStatus(period: 6, time: "1:08", status: "2OT") == "2OT 1:08")
+        #expect(BDLParse.liveStatus(period: 3, time: "Q3 08:20", status: "3rd Qtr") == "Q3 8:20")
+        #expect(BDLParse.liveStatus(period: 2, time: "2nd Qtr 04:12", status: "2nd Qtr") == "Q2 4:12")
+        #expect(BDLParse.liveStatus(period: 0, time: "4:12 - 2nd", status: "") == "Q2 4:12")
+        #expect(BDLParse.liveStatus(period: 2, time: "Halftime", status: "Halftime") == "Halftime")
+        #expect(BDLParse.liveStatus(period: 2, time: "", status: "Halftime") == "Halftime")
+        #expect(BDLParse.liveStatus(period: 2, time: "0:00", status: "Halftime") == "Halftime")
+        #expect(BDLParse.liveStatus(period: 1, time: "End of 1st", status: "1st Qtr") == "End Q1")
+        #expect(BDLParse.liveStatus(period: 3, time: "   ", status: "3rd Qtr") == "Q3")
+        #expect(BDLParse.liveStatus(period: 0, time: "", status: "") == "Live")
+    }
     @Test func boxDoesNotInventDNPOrStarterStatus() throws {
         let row = try fixture("box")["data"].array[0], lineups = try fixture("lineups")["data"].array
         let box = try BDLParse.box(row, lineups: lineups)

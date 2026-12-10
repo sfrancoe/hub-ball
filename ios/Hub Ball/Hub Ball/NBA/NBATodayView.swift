@@ -252,6 +252,7 @@ struct NBATodayView: View {
         let location = isResult ? session.sport.result(game, team: session.team.id, abbreviated: false) : (game.home.teamID == session.team.id ? "vs" : "@")
         let showScore = isResult || game.isLive
         let detail = showScore ? "\(game.side(session.team.id).score.map(String.init) ?? "–")–\(opponent.score.map(String.init) ?? "–")" : scheduleTime(game.date)
+        let liveClock = liveClockLabel(game)
         let details = Button { open(game) } label: {
             Group {
                 if typeSize.usesExpandedReadingLayout {
@@ -270,7 +271,7 @@ struct NBATodayView: View {
                 }
             }.contentShape(Rectangle())
         }.buttonStyle(.plain)
-            .accessibilityLabel("Game details: \(opponent.name), \(game.date.formatted(date: .complete, time: .omitted)), \(detail)")
+            .accessibilityLabel("Game details: \(opponent.name), \(liveClock ?? game.date.formatted(date: .complete, time: .omitted)), \(detail)")
             .accessibilityIdentifier(isResult ? "\(session.sport.key).latestGame" : "\(session.sport.key).upcoming.\(game.id)")
         return VStack(alignment: .leading, spacing: 6) {
             HStack(alignment: .firstTextBaseline, spacing: 10) {
@@ -353,9 +354,15 @@ struct NBATodayView: View {
         return team.placeName
     }
 
+    private func liveClockLabel(_ game: NBAGame) -> String? {
+        guard session.sport == .nba, game.isLive else { return nil }
+        let trimmed = game.status.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty, trimmed.caseInsensitiveCompare("Live") != .orderedSame else { return nil }
+        return trimmed
+    }
+
     @ViewBuilder private func scheduleDetails(_ game: NBAGame, detail: String) -> some View {
         scheduleStatus(game)
-            .fixedSize()
             .frame(width: scheduleDateWidth, alignment: .leading)
         Text(detail)
             .monospacedDigit()
@@ -366,12 +373,34 @@ struct NBATodayView: View {
     @ViewBuilder private func scheduleStatus(_ game: NBAGame) -> some View {
         if game.isLive {
             if session.homeGameIsFresh(game) {
-                HomeLiveLabel()
+                if let liveClock = liveClockLabel(game) {
+                    HStack(alignment: .firstTextBaseline, spacing: 6) {
+                        HomeLiveLabel()
+                        Text(liveClock)
+                            .monospacedDigit()
+                            .foregroundStyle(AppColor.boneDim)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.8)
+                    }
+                } else {
+                    HomeLiveLabel()
+                }
+            } else if let liveClock = liveClockLabel(game) {
+                HStack(alignment: .firstTextBaseline, spacing: 6) {
+                    Text("Saved")
+                        .foregroundStyle(AppColor.boneMuted)
+                        .fixedSize()
+                    Text(liveClock)
+                        .monospacedDigit()
+                        .foregroundStyle(AppColor.boneDim)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                }
             } else {
-                Text("Last update").foregroundStyle(AppColor.boneMuted)
+                Text("Last update").foregroundStyle(AppColor.boneMuted).fixedSize()
             }
         } else {
-            scheduleDateLabel(game.date)
+            scheduleDateLabel(game.date).fixedSize()
         }
     }
 
@@ -442,11 +471,19 @@ struct NBAScoreCard: View {
     var verifiedLive = true
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    private var liveClockText: String? {
+        guard team.sport == .nba, game.isLive else { return nil }
+        let trimmed = game.status.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty, trimmed.caseInsensitiveCompare("Live") != .orderedSame else { return nil }
+        return trimmed
+    }
     var body: some View {
         if typeSize.usesExpandedReadingLayout {
             VStack(alignment: .leading, spacing: 12) {
                 Text(game.date, format: .dateTime.month(.abbreviated).day()).font(.headline)
-                Text(game.isLive ? (verifiedLive ? "In progress" : "Saved score") : game.status).font(AppFont.bodySmall)
+                Text(game.isLive ? ((verifiedLive ? "In progress" : "Saved score") + (liveClockText.map { " · \($0)" } ?? "")) : game.status)
+                    .font(AppFont.bodySmall)
+                    .monospacedDigit()
                 ForEach([game.away, game.home], id: \.teamID) { side in
                     VStack(alignment: .leading, spacing: 4) {
                         LabTeamLink(sport: team.sport, teamID: side.teamID, identifier: "\(team.sport.key).boxTeam.\(side.teamID)") { Text(side.name).font(.headline) }
@@ -461,8 +498,10 @@ struct NBAScoreCard: View {
             HStack {
                 Text(game.date, format: .dateTime.month(.abbreviated).day())
                     .font(.headline.weight(.bold))
-                Text(game.isLive ? (verifiedLive ? "LIVE" : "SAVED") : (game.isFinal ? "FINAL" : game.status.uppercased()))
-                    .font(AppFont.label).foregroundStyle(AppColor.amber)
+                Text(game.isLive ? ((verifiedLive ? "LIVE" : "SAVED") + (liveClockText.map { " · \($0)" } ?? "")) : (game.isFinal ? "FINAL" : game.status.uppercased()))
+                    .font(AppFont.label)
+                    .monospacedDigit()
+                    .foregroundStyle(AppColor.amber)
                 Spacer()
                 Text(team.sport == .mlb ? "R" : team.sport == .nhl ? "G" : "PTS").font(AppFont.label).frame(width: 50)
             }.padding(12).background(AppColor.nightRaised)

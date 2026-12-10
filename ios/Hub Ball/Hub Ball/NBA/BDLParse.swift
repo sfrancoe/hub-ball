@@ -23,11 +23,11 @@ nonisolated enum BDLParse {
         let state = row["postponed"].bool ? "postponed" : row["status_state"].string
         let final = state == "final"
         let live = state == "in_progress"
+        let period = Int(row["period"].number ?? 0)
         func side(_ key: String) throws -> NBASide {
             let team = row[key + "_team"], id = try teamID(team)
             var quarters: [Int] = []
             if final || live {
-                let period = Int(row["period"].number ?? 0)
                 for i in 1...4 where final || i <= period {
                     guard let score = row[key + "_q\(i)"].number else { break }
                     quarters.append(Int(score))
@@ -40,9 +40,95 @@ nonisolated enum BDLParse {
                            name: NBATeam.find(id)?.fullName ?? team["full_name"].string,
                            score: final || live ? row[key + "_team_score"].number.map(Int.init) : nil, quarters: quarters)
         }
-        let detail = live && !row["time"].string.isEmpty ? row["time"].string : row["status"].string
+        let detail = live
+            ? liveStatus(period: period, time: row["time"].string, status: row["status"].string)
+            : row["status"].string
         return NBAGame(id: "bdl-" + row["id"].string, date: date, home: try side("home"), away: try side("visitor"),
                        state: final ? "post" : live ? "in" : state == "scheduled" || state.isEmpty ? "pre" : state, status: detail, completed: final, venue: "", broadcast: "")
+    }
+
+    static func periodLabel(_ period: Int) -> String? {
+        guard period > 0 else { return nil }
+        if period <= 4 { return "Q\(period)" }
+        return period == 5 ? "OT" : "\(period - 4)OT"
+    }
+
+    static func liveStatus(period: Int, time: String, status: String) -> String {
+        let trimmedTime = time.trimmingCharacters(in: .whitespacesAndNewlines)
+        let trimmedStatus = status.trimmingCharacters(in: .whitespacesAndNewlines)
+        let lowerTime = trimmedTime.lowercased()
+        let lowerStatus = trimmedStatus.lowercased()
+
+        if lowerTime == "halftime" || lowerTime == "half" {
+            return "Halftime"
+        }
+        if (lowerStatus == "halftime" || lowerStatus == "half")
+            && (trimmedTime.isEmpty || normalizedClock(trimmedTime) == "0:00" || normalizedClock(trimmedTime) == "0.0") {
+            return "Halftime"
+        }
+
+        if let endLabel = endOfPeriodLabel(from: trimmedTime, period: period) {
+            return endLabel
+        }
+        if trimmedTime.isEmpty, let endLabel = endOfPeriodLabel(from: trimmedStatus, period: period) {
+            return endLabel
+        }
+
+        let periodTag = periodLabel(period) ?? periodFromText(trimmedStatus) ?? periodFromText(trimmedTime)
+
+        if let clock = normalizedClock(trimmedTime) {
+            if let periodTag { return "\(periodTag) \(clock)" }
+            return clock
+        }
+
+        if !trimmedTime.isEmpty {
+            if let clockMatch = trimmedTime.firstMatch(of: /\b(\d{1,2}:\d{2}|\d{1,2}\.\d)\b/),
+               let clock = normalizedClock(String(clockMatch.1)) {
+                let tag = periodFromText(trimmedTime) ?? periodTag
+                if let tag { return "\(tag) \(clock)" }
+                return clock
+            }
+            if let tag = periodFromText(trimmedTime) {
+                return tag
+            }
+            return trimmedTime
+        }
+
+        if let periodTag { return periodTag }
+        return trimmedStatus.isEmpty ? "Live" : trimmedStatus
+    }
+
+    private static func normalizedClock(_ raw: String) -> String? {
+        let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        if let match = trimmed.wholeMatch(of: /^(\d{1,2}):(\d{2})$/) {
+            let minutes = Int(match.1) ?? 0
+            return "\(minutes):\(match.2)"
+        }
+        if let match = trimmed.wholeMatch(of: /^(\d{1,2})\.(\d)$/) {
+            let seconds = Int(match.1) ?? 0
+            return "\(seconds).\(match.2)"
+        }
+        return nil
+    }
+
+    private static func periodFromText(_ text: String) -> String? {
+        let s = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        if let m = s.firstMatch(of: /(?i)\b([2-9])OT\b/) { return "\(m.1)OT" }
+        if let m = s.firstMatch(of: /(?i)\bOT([2-9])\b/) { return "\(m.1)OT" }
+        if let m = s.firstMatch(of: /(?i)\b([2-9])(?:nd|rd|th)\s*OT\b/) { return "\(m.1)OT" }
+        if s.firstMatch(of: /(?i)\b(?:1st\s*OT|OT1|OT)\b/) != nil { return "OT" }
+        if let m = s.firstMatch(of: /(?i)\bQ([1-4])\b/) { return "Q\(m.1)" }
+        if let m = s.firstMatch(of: /(?i)\b([1-4])(?:st|nd|rd|th)\s*(?:Qtr|Quarter|Q)\b/) { return "Q\(m.1)" }
+        if let m = s.firstMatch(of: /(?i)\b([1-4])(?:st|nd|rd|th)\b/) { return "Q\(m.1)" }
+        return nil
+    }
+
+    private static func endOfPeriodLabel(from text: String, period: Int) -> String? {
+        guard text.localizedCaseInsensitiveContains("end") else { return nil }
+        if let tag = periodFromText(text) { return "End \(tag)" }
+        if let m = text.firstMatch(of: /(?i)\b([1-4])(?:st|nd|rd|th)\b/) { return "End Q\(m.1)" }
+        if let tag = periodLabel(period) { return "End \(tag)" }
+        return text
     }
     static func standings(_ rows: [NBAJSON]) throws -> [NBAStanding] {
         let standings = try rows.map { row in

@@ -234,6 +234,7 @@ struct LabTeamCalendar: View {
                         VStack(spacing: 1) {
                             Text(detail(game))
                                 .font(typeSize.isAccessibilitySize ? .body : .system(size: 11))
+                                .monospacedDigit()
                                 .lineLimit(game.isLive ? nil : 1).minimumScaleFactor(0.75)
                                 .foregroundStyle(game.isLive ? AppColor.amber : AppColor.boneDim)
                             if !broadcast.isEmpty {
@@ -296,7 +297,8 @@ struct LabTeamCalendar: View {
         if game.isFinal || game.isLive {
             let score = "\(game.side(teamID).score.map(String.init) ?? "—")–\(game.opponent(teamID).score.map(String.init) ?? "—")"
             if game.isFinal { return "\(game.won(teamID).map { $0 ? "W" : "L" } ?? "T") \(score)" }
-            return "\(score) · \(game.status)"
+            let status = game.status.trimmingCharacters(in: .whitespacesAndNewlines)
+            return status.isEmpty ? score : "\(score) · \(status)"
         }
         if game.completed || ["postpon", "cancel", "TBD"].contains(where: { game.status.localizedCaseInsensitiveContains($0) }) { return game.status }
         let formatter = DateFormatter()

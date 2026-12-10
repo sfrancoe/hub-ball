@@ -154,12 +154,19 @@ struct LabPadHome: View {
         let isLive = game.isLive && session.homeGameIsFresh(game)
         let day = game.date.formatted(homeGameDateFormat)
         let time = game.date.formatted(date: .omitted, time: .shortened)
+        let liveDetail: String = {
+            let status = game.status.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard session.sport == .nba, !status.isEmpty, status.caseInsensitiveCompare("Live") != .orderedSame else {
+                return score(game)
+            }
+            return "\(score(game)) · \(status)"
+        }()
         return Button { openGame(game) } label: {
             VStack(spacing: 4) {
                 Text(day).font(.caption.weight(.semibold))
                     .foregroundStyle(palette.secondary)
                 Text("\(isHome ? "vs" : "at") \(opponent.abbreviation)").font(.subheadline.bold())
-                Text(isLive ? score(game) : time).font(.caption2.monospacedDigit())
+                Text(isLive ? liveDetail : time).font(.caption2.monospacedDigit())
                     .foregroundStyle(isLive ? palette.accent : palette.secondary)
             }
             .lineLimit(1)
@@ -170,7 +177,7 @@ struct LabPadHome: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("\(isHome ? "Home against" : "At") \(opponent.name), \(day), \(isLive ? "Live, \(score(game))" : time)")
+        .accessibilityLabel("\(isHome ? "Home against" : "At") \(opponent.name), \(day), \(isLive ? "Live, \(liveDetail)" : time)")
         .accessibilityIdentifier("\(session.sport.key).pad.game.\(game.id)")
     }
 
@@ -436,7 +443,9 @@ struct LabPadGameCard: View {
                 if showsScore {
                     Text(scoreline)
                         .font(.title.bold().monospacedDigit())
-                    Text(game.status).font(.caption).foregroundStyle(palette.secondary)
+                    if !game.status.isEmpty {
+                        Text(game.status).font(.caption).monospacedDigit().foregroundStyle(palette.secondary)
+                    }
                 } else {
                     Text(game.date, style: .time).font(.title2.bold().monospacedDigit())
                 }
@@ -519,7 +528,9 @@ struct LabPadGameCard: View {
                             else { Text("Saved score").font(.caption) }
                             Text(scoreline).font(.headline.monospacedDigit())
                         }
-                        Text(game.status).font(.caption).foregroundStyle(palette.secondary)
+                        if !game.status.isEmpty {
+                            Text(game.status).font(.caption).monospacedDigit().foregroundStyle(palette.secondary)
+                        }
                     } else {
                         Text(game.date, style: .time).font(.headline.monospacedDigit())
                         if game.awaitsScore(at: .now) {
@@ -612,7 +623,8 @@ struct LabPadGameRow: View {
             VStack(alignment: .trailing, spacing: 4) {
                 Text("\(game.away.abbreviation) \(game.away.score.map(String.init) ?? "—") · \(game.home.abbreviation) \(game.home.score.map(String.init) ?? "—")")
                     .font(.subheadline.weight(.semibold).monospacedDigit())
-                Text(game.status).font(.caption)
+                Text(game.status).font(.caption).monospacedDigit()
+                    .foregroundStyle(game.isLive ? LabPadPalette().accent : LabPadPalette().secondary)
             }.fixedSize(horizontal: false, vertical: true)
         }
         else { Text(game.date, style: .time).font(.subheadline.monospacedDigit()).fixedSize() }

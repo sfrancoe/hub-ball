@@ -242,7 +242,10 @@ nonisolated enum MyTeamsSorting {
                 record: record,
                 rankLabel: rankLabel,
                 isLive: isLive,
-                statusLabel: next?.status,
+                statusLabel: next.flatMap {
+                    let trimmed = $0.status.trimmingCharacters(in: .whitespacesAndNewlines)
+                    return trimmed.isEmpty ? nil : trimmed
+                },
                 opponentAbbr: opponent?.abbreviation,
                 opponentName: opponent?.name,
                 isHome: isHome,

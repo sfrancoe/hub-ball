@@ -131,6 +131,14 @@ struct LabPadCalendar: View {
                     VStack(alignment: .leading, spacing: 3) {
                         Text("\(game.home.teamID == session.team.id ? "vs" : "at") \(game.opponent(session.team.id).abbreviation)").font(.caption.weight(.semibold))
                         if game.isFinal { Text("\(session.sport.result(game, team: session.team.id)) \(game.side(session.team.id).score ?? 0)–\(game.opponent(session.team.id).score ?? 0)").font(.caption2) }
+                        else if game.isLive, session.sport == .nba, session.homeGameIsFresh(game) {
+                            let liveScore = "\(game.side(session.team.id).score.map(String.init) ?? "—")–\(game.opponent(session.team.id).score.map(String.init) ?? "—")"
+                            let status = game.status.trimmingCharacters(in: .whitespacesAndNewlines)
+                            Text(status.isEmpty ? liveScore : "\(liveScore) · \(status)")
+                                .font(.caption2.monospacedDigit())
+                                .foregroundStyle(palette.accent)
+                                .lineLimit(1).minimumScaleFactor(0.75)
+                        }
                         else { Text(game.date, style: .time).font(.caption2) }
                     }.frame(maxWidth: .infinity, alignment: .leading).padding(5)
                         .background(game.home.teamID == session.team.id ? palette.accent.opacity(0.13) : palette.raised, in: RoundedRectangle(cornerRadius: 5))

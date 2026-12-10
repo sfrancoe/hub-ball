@@ -145,7 +145,11 @@ private struct LabCompactGameRow: View {
             let result = game.won(favorite).map { $0 ? "W" : "L" } ?? "T"
             return "\(result) · \(game.status)"
         }
-        if game.isLive || game.completed || game.status.localizedCaseInsensitiveContains("postpon")
+        if game.isLive {
+            let trimmed = game.status.trimmingCharacters(in: .whitespacesAndNewlines)
+            return trimmed.isEmpty ? "Live" : trimmed
+        }
+        if game.completed || game.status.localizedCaseInsensitiveContains("postpon")
             || game.status.localizedCaseInsensitiveContains("cancel") || game.status.localizedCaseInsensitiveContains("TBD") {
             return game.status
         }
@@ -220,7 +224,7 @@ private struct LabCompactGameRow: View {
     }
     private var detail: some View {
         VStack(alignment: typeSize.isAccessibilitySize ? .leading : .trailing, spacing: 4) {
-            Text(status).font(.caption.weight(.semibold)).foregroundStyle(game.isLive ? AppColor.amber : AppColor.boneDim)
+            Text(status).font(.caption.weight(.semibold)).monospacedDigit().foregroundStyle(game.isLive ? AppColor.amber : AppColor.boneDim)
             if !broadcast.isEmpty {
                 Text(broadcast).font(.caption2).foregroundStyle(sport == .nfl ? AppColor.boneDim : AppColor.boneMuted)
                     .lineLimit(typeSize.isAccessibilitySize || sport == .nfl ? nil : 2)
