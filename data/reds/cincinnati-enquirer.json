@@ -2,20 +2,6 @@
   "articles": [
     {
       "category": "Reds",
-      "description": "With the elections of Dusty Baker and Bruce Bochy the only manager among the top 14 in wins not elected to the Hall of Fame is Terry Francona.",
-      "published": "2026-12-06T17:54:00+00:00",
-      "title": "Former Reds manager Dusty Baker wins historic election to Hall of Fame",
-      "url": "https://www.cincinnati.com/story/sports/mlb/reds/2026/12/06/dusty-baker-elected-to-hall-of-fame-lou-piniella-falls-short-again/93122418007/"
-    },
-    {
-      "category": "Reds",
-      "description": "Former Cincinnati Reds manager Dusty Baker was elected to the National Baseball Hall of Fame in Cooperstown, New York, and will be part of its 2027 class, per a Dec. 6 announcement. Baker is the first ...",
-      "published": "2026-12-06T19:07:00+00:00",
-      "title": "Dusty Baker elected to Hall of Fame; Lou Piniella isn't - Reactions",
-      "url": "https://www.cincinnati.com/story/sports/mlb/reds/2026/12/06/dusty-baker-earns-cooperstown-election-lou-piniella-falls-short/93115986007/"
-    },
-    {
-      "category": "Reds",
       "description": "The Reds ended up being more active in player acquisitions than anticipated prior to the MLB lockout, but there's more roster work to get done.",
       "published": "2026-12-05T12:09:00+00:00",
       "title": "The Reds were active prior to the lockout. Why there's more work to do",
@@ -23,10 +9,24 @@
     },
     {
       "category": "Reds",
+      "description": "With the elections of Dusty Baker and Bruce Bochy the only manager among the top 14 in wins not elected to the Hall of Fame is Terry Francona.",
+      "published": "2026-12-06T17:54:00+00:00",
+      "title": "Former Reds manager Dusty Baker wins historic election to Hall of Fame",
+      "url": "https://www.cincinnati.com/story/sports/mlb/reds/2026/12/06/dusty-baker-elected-to-hall-of-fame-lou-piniella-falls-short-again/93122418007/"
+    },
+    {
+      "category": "Reds",
       "description": "A potential MLB lockout could cost Cincinnati $337 million in economic impact and millions in city tax revenue.",
       "published": "2026-12-03T12:35:00+00:00",
       "title": "Canceled Reds season could cost region $337M. Here's where it would hurt most",
       "url": "https://www.cincinnati.com/story/news/politics/2026/12/03/economic-impact-mlb-lockout-cincinnati-reds-city-businesses/93037567007/"
+    },
+    {
+      "category": "Reds",
+      "description": "Former Cincinnati Reds manager Dusty Baker was elected to the National Baseball Hall of Fame in Cooperstown, New York, and will be part of its 2027 class, per a Dec. 6 announcement. Baker is the first ...",
+      "published": "2026-12-06T19:07:00+00:00",
+      "title": "Dusty Baker elected to Hall of Fame; Lou Piniella isn't - Reactions",
+      "url": "https://www.cincinnati.com/story/sports/mlb/reds/2026/12/06/dusty-baker-earns-cooperstown-election-lou-piniella-falls-short/93115986007/"
     },
     {
       "category": "Reds",
@@ -57,7 +57,7 @@
       "url": "https://www.cincinnati.com/story/sports/mlb/reds/2026/11/28/rhp-frankie-montas-back-with-cincinnati-reds-on-5-million-deal/92999248007/"
     }
   ],
-  "generated_at": "2026-12-09T22:19:40.482078+00:00",
+  "generated_at": "2026-12-10T10:34:32.628950+00:00",
   "source": "Enquirer",
   "source_url": "https://www.cincinnati.com/sports/reds/"
 }

@@ -2,17 +2,17 @@
   "articles": [
     {
       "category": "Braves",
-      "description": "The minor league phase of the Rule 5 Draft was conducted Wednesday, and the Braves gained and lost a player during the selection process.",
-      "published": "2026-12-08T23:59:00+00:00",
-      "title": "How the Atlanta Braves fared in the minor league phase of the Rule 5 Draft",
-      "url": "https://www.ajc.com/sports/2026/12/braves-minor-league-rule-5-draft/"
-    },
-    {
-      "category": "Braves",
       "description": "The Columbus Clingstones, Double-A affiliate of the Atlanta Braves, has a roster full of club's better prospects.",
       "published": "2026-12-09T10:41:00+00:00",
       "title": "A closer look at the Atlanta Braves’ Double-A affiliate Columbus Clingstones",
       "url": "https://www.ajc.com/sports/2026/12/atlanta-braves-columbus-clingstones/"
+    },
+    {
+      "category": "Braves",
+      "description": "The minor league phase of the Rule 5 Draft was conducted Wednesday, and the Braves gained and lost a player during the selection process.",
+      "published": "2026-12-08T23:59:00+00:00",
+      "title": "How the Atlanta Braves fared in the minor league phase of the Rule 5 Draft",
+      "url": "https://www.ajc.com/sports/2026/12/braves-minor-league-rule-5-draft/"
     },
     {
       "category": "Braves",
@@ -64,7 +64,7 @@
       "url": "https://www.ajc.com/sports/2026/12/atlanta-braves-mauricio-dubon-contract/"
     }
   ],
-  "generated_at": "2026-12-09T22:19:38.451070+00:00",
+  "generated_at": "2026-12-10T10:34:30.729452+00:00",
   "source": "AJC",
   "source_url": "https://www.ajc.com/sports/atlanta-braves/"
 }
