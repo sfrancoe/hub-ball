@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-09T09:15:02.374091+00:00",
+  "generated_at": "2026-12-10T09:20:03.048876+00:00",
   "source": "X",
   "source_kind": "syndication-lab",
   "source_url": "https://x.com/Twins",
   "team_id": "9",
   "sport": "mlb",
-  "likes_as_of": "2026-12-09T09:15:02.374091+00:00",
+  "likes_as_of": "2026-12-10T09:20:03.048876+00:00",
   "recent": [
     {
       "id": "2130328950685729144",
       "text": "Voting is now open for the 2027 Twins Hall of Fame! Vote now through December 18th: https://t.co/2TSw1Fo8JN https://t.co/ZfzfUAfrQR",
       "url": "https://x.com/Twins/status/2130328950685729144",
       "published": "2026-12-08T15:49:36+00:00",
-      "likes": 50,
+      "likes": 49,
       "author": "Minnesota Twins",
       "handle": "Twins",
       "avatar": "https://pbs.twimg.com/profile_images/2103933877475586048/p-wQEN3A_normal.jpg",
@@ -26,7 +26,7 @@
       "text": "We made so many memories with you - starting with the very first swing. THANK YOU EDDIE! https://t.co/pQB59oHjeR",
       "url": "https://x.com/Twins/status/2130059966773919772",
       "published": "2026-12-07T22:00:45+00:00",
-      "likes": 1042,
+      "likes": 1067,
       "author": "Minnesota Twins",
       "handle": "Twins",
       "avatar": "https://pbs.twimg.com/profile_images/2103933877475586048/p-wQEN3A_normal.jpg",
@@ -40,7 +40,7 @@
       "text": "Congratulations on your retirement to the original Bomba Squad member - Eddie Rosario! https://t.co/DpzBB1hUzB",
       "url": "https://x.com/Twins/status/2130058988628619642",
       "published": "2026-12-07T21:56:52+00:00",
-      "likes": 1768,
+      "likes": 1843,
       "author": "Minnesota Twins",
       "handle": "Twins",
       "avatar": "https://pbs.twimg.com/profile_images/2103933877475586048/p-wQEN3A_normal.jpg",
@@ -50,20 +50,5 @@
       "quoted_handle": ""
     }
   ],
-  "popular": [
-    {
-      "id": "2130328950685729144",
-      "text": "Voting is now open for the 2027 Twins Hall of Fame! Vote now through December 18th: https://t.co/2TSw1Fo8JN https://t.co/ZfzfUAfrQR",
-      "url": "https://x.com/Twins/status/2130328950685729144",
-      "published": "2026-12-08T15:49:36+00:00",
-      "likes": 50,
-      "author": "Minnesota Twins",
-      "handle": "Twins",
-      "avatar": "https://pbs.twimg.com/profile_images/2103933877475586048/p-wQEN3A_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HZBy1ykXcAAHcIK.jpg",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
-    }
-  ]
+  "popular": []
 }

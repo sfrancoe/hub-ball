@@ -1,18 +1,32 @@
 {
-  "generated_at": "2026-12-10T01:10:02.039181+00:00",
+  "generated_at": "2026-12-10T17:00:02.569803+00:00",
   "source": "X",
   "source_kind": "syndication-lab",
   "source_url": "https://x.com/i/lists/2119450785398378701",
   "team_id": "12",
   "sport": "nba",
-  "likes_as_of": "2026-12-10T01:10:02.039181+00:00",
+  "likes_as_of": "2026-12-10T17:00:02.569803+00:00",
   "recent": [
+    {
+      "id": "2130842418119631057",
+      "text": "Some of y’all get sensitive when injured players return against your team, so here’s more to add there 😆",
+      "url": "https://x.com/LawMurrayTheNU/status/2130842418119631057",
+      "published": "2026-12-10T01:49:56+00:00",
+      "likes": 0,
+      "author": "Law Murray 🎄",
+      "handle": "LawMurrayTheNU",
+      "avatar": "https://pbs.twimg.com/profile_images/2104353591385579520/jko-1489_normal.jpg",
+      "media": "",
+      "quoted_text": "Jazz Injury Report (as of 12/9) OUT - Jonas Aidoo (G League - Two-Way) OUT - Kobe Bufkin (G League - Two-Way) OUT - Josh Green (Right Ankle; Sprain) OUT - Harrison Ingram (G League - Two-Way) OUT - Jaren Jackson (Right Knee; MCL Tear) OUT - Svi Mykhailiuk (Left Calf;",
+      "quoted_author": "Utah Jazz",
+      "quoted_handle": "utahjazz"
+    },
     {
       "id": "2130058536822730762",
       "text": "A season-high performance for Brandon Ingram 📈 Performance of the Game presented by @Kia https://t.co/0PMzJYcTmK",
       "url": "https://x.com/LAClippers/status/2130058536822730762",
       "published": "2026-12-07T21:55:04+00:00",
-      "likes": 177,
+      "likes": 179,
       "author": "LA Clippers",
       "handle": "LAClippers",
       "avatar": "https://pbs.twimg.com/profile_images/1989092083047550976/r0D3rPvi_normal.png",
@@ -272,49 +286,22 @@
       "quoted_text": "",
       "quoted_author": "",
       "quoted_handle": ""
-    },
-    {
-      "id": "2129741783609581619",
-      "text": "Kris Dunn too smooth with it 😮‍💨 https://t.co/VgqPippbkM",
-      "url": "https://x.com/LAClippers/status/2129741783609581619",
-      "published": "2026-12-07T00:56:24+00:00",
-      "likes": 47,
-      "author": "LA Clippers",
-      "handle": "LAClippers",
-      "avatar": "https://pbs.twimg.com/profile_images/1989092083047550976/r0D3rPvi_normal.png",
-      "media": "https://pbs.twimg.com/amplify_video_thumb/2129741700491059200/img/eUhmqROkf1ziKYls.jpg",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
-    },
-    {
-      "id": "2129741588947702249",
-      "text": "And-one middy, courtesy of Brandon Ingram! 😤 https://t.co/Oxkwtfnzjv",
-      "url": "https://x.com/LAClippers/status/2129741588947702249",
-      "published": "2026-12-07T00:55:38+00:00",
-      "likes": 72,
-      "author": "LA Clippers",
-      "handle": "LAClippers",
-      "avatar": "https://pbs.twimg.com/profile_images/1989092083047550976/r0D3rPvi_normal.png",
-      "media": "https://pbs.twimg.com/amplify_video_thumb/2129741420261158913/img/Gs4FdjrSHSAfRBhf.jpg",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
-    },
-    {
-      "id": "2129741295371653492",
-      "text": "Max Strus speeds thru to the rack! 💨 https://t.co/eVbXPtgobO",
-      "url": "https://x.com/LAClippers/status/2129741295371653492",
-      "published": "2026-12-07T00:54:28+00:00",
-      "likes": 42,
-      "author": "LA Clippers",
-      "handle": "LAClippers",
-      "avatar": "https://pbs.twimg.com/profile_images/1989092083047550976/r0D3rPvi_normal.png",
-      "media": "https://pbs.twimg.com/amplify_video_thumb/2129741104644042752/img/EVCEjsLW6WKCY6Np.jpg",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
     }
   ],
-  "popular": []
+  "popular": [
+    {
+      "id": "2130842418119631057",
+      "text": "Some of y’all get sensitive when injured players return against your team, so here’s more to add there 😆",
+      "url": "https://x.com/LawMurrayTheNU/status/2130842418119631057",
+      "published": "2026-12-10T01:49:56+00:00",
+      "likes": 0,
+      "author": "Law Murray 🎄",
+      "handle": "LawMurrayTheNU",
+      "avatar": "https://pbs.twimg.com/profile_images/2104353591385579520/jko-1489_normal.jpg",
+      "media": "",
+      "quoted_text": "Jazz Injury Report (as of 12/9) OUT - Jonas Aidoo (G League - Two-Way) OUT - Kobe Bufkin (G League - Two-Way) OUT - Josh Green (Right Ankle; Sprain) OUT - Harrison Ingram (G League - Two-Way) OUT - Jaren Jackson (Right Knee; MCL Tear) OUT - Svi Mykhailiuk (Left Calf;",
+      "quoted_author": "Utah Jazz",
+      "quoted_handle": "utahjazz"
+    }
+  ]
 }
