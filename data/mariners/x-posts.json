@@ -1,14 +1,42 @@
 {
-  "generated_at": "2026-12-10T03:20:11.085054+00:00",
+  "generated_at": "2026-12-10T23:06:15.391215+00:00",
   "source": "X",
   "source_url": "https://x.com/Mariners",
   "recent": [
+    {
+      "id": "2131140398135324815",
+      "text": "The Kid knows a thing or two about Cooperstown. #FelixHOF https://t.co/wWmj2y9R0g",
+      "url": "https://x.com/Mariners/status/2131140398135324815",
+      "published": "2026-12-10T21:34:00+00:00",
+      "likes": 141,
+      "author": "Seattle Mariners",
+      "handle": "Mariners",
+      "avatar": "https://pbs.twimg.com/profile_images/2104339434053517312/BWFUb6PX_normal.jpg",
+      "media": "https://pbs.twimg.com/media/HZM83AKbAAEJ8vQ.jpg",
+      "quoted_text": "",
+      "quoted_author": "",
+      "quoted_handle": ""
+    },
+    {
+      "id": "2131087627432706163",
+      "text": "RT @TMobilePark: The @foofighters are coming back to Seattle! Tickets for their TAKE COVER TOUR 2027 with @viagraboys and @sprintsmusic on…",
+      "url": "https://x.com/Mariners/status/2131087627432706163",
+      "published": "2026-12-10T18:04:18+00:00",
+      "likes": 0,
+      "author": "Seattle Mariners",
+      "handle": "Mariners",
+      "avatar": "https://pbs.twimg.com/profile_images/2104339434053517312/BWFUb6PX_normal.jpg",
+      "media": "",
+      "quoted_text": "",
+      "quoted_author": "",
+      "quoted_handle": ""
+    },
     {
       "id": "2130053234668548180",
       "text": "The King is on the rise 📈 #FelixHOF https://t.co/3CAei8fHcs",
       "url": "https://x.com/Mariners/status/2130053234668548180",
       "published": "2026-12-07T21:34:00+00:00",
-      "likes": 301,
+      "likes": 302,
       "author": "Seattle Mariners",
       "handle": "Mariners",
       "avatar": "https://pbs.twimg.com/profile_images/2104339434053517312/BWFUb6PX_normal.jpg",
@@ -16,21 +44,36 @@
       "quoted_text": "",
       "quoted_author": "",
       "quoted_handle": ""
-    },
+    }
+  ],
+  "popular": [
     {
-      "id": "2129750350454472960",
-      "text": "Sweet Lou 💙 Lou Piniella will have another chance to be included on the @baseballhall Contemporary Era Committee Ballot in 2029. https://t.co/5yPsYfaYZs",
-      "url": "https://x.com/Mariners/status/2129750350454472960",
-      "published": "2026-12-07T01:30:27+00:00",
-      "likes": 503,
+      "id": "2131140398135324815",
+      "text": "The Kid knows a thing or two about Cooperstown. #FelixHOF https://t.co/wWmj2y9R0g",
+      "url": "https://x.com/Mariners/status/2131140398135324815",
+      "published": "2026-12-10T21:34:00+00:00",
+      "likes": 141,
       "author": "Seattle Mariners",
       "handle": "Mariners",
       "avatar": "https://pbs.twimg.com/profile_images/2104339434053517312/BWFUb6PX_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HY5jrXnaAAAoSgk.jpg",
+      "media": "https://pbs.twimg.com/media/HZM83AKbAAEJ8vQ.jpg",
+      "quoted_text": "",
+      "quoted_author": "",
+      "quoted_handle": ""
+    },
+    {
+      "id": "2131087627432706163",
+      "text": "RT @TMobilePark: The @foofighters are coming back to Seattle! Tickets for their TAKE COVER TOUR 2027 with @viagraboys and @sprintsmusic on…",
+      "url": "https://x.com/Mariners/status/2131087627432706163",
+      "published": "2026-12-10T18:04:18+00:00",
+      "likes": 0,
+      "author": "Seattle Mariners",
+      "handle": "Mariners",
+      "avatar": "https://pbs.twimg.com/profile_images/2104339434053517312/BWFUb6PX_normal.jpg",
+      "media": "",
       "quoted_text": "",
       "quoted_author": "",
       "quoted_handle": ""
     }
-  ],
-  "popular": []
+  ]
 }
