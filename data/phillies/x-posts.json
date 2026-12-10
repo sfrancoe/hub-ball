@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T11:41:08.234068+00:00",
+  "generated_at": "2026-12-10T03:20:11.086437+00:00",
   "source": "X",
   "source_url": "https://x.com/Phillies",
   "recent": [
@@ -18,20 +18,5 @@
       "quoted_handle": ""
     }
   ],
-  "popular": [
-    {
-      "id": "2130409821220250082",
-      "text": "RT @PhilsCharities: The Phillies Season of Giving presented by SEI continued last week with three special events: 🏫Surprising students in…",
-      "url": "https://x.com/Phillies/status/2130409821220250082",
-      "published": "2026-12-08T21:10:57+00:00",
-      "likes": 0,
-      "author": "Philadelphia Phillies",
-      "handle": "Phillies",
-      "avatar": "https://pbs.twimg.com/profile_images/2116277055369211904/hj9yGL5s_normal.jpg",
-      "media": "",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
-    }
-  ]
+  "popular": []
 }

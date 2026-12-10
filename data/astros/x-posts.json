@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T11:41:08.231681+00:00",
+  "generated_at": "2026-12-10T03:20:11.084041+00:00",
   "source": "X",
   "source_url": "https://x.com/astros",
   "recent": [
@@ -8,7 +8,7 @@
       "text": "Recently pinned📌 https://t.co/T26gyKsjJz",
       "url": "https://x.com/astros/status/2130401065455481086",
       "published": "2026-12-08T20:36:09+00:00",
-      "likes": 97,
+      "likes": 110,
       "author": "Houston Astros",
       "handle": "astros",
       "avatar": "https://pbs.twimg.com/profile_images/2105751822740639744/iBz_OazD_normal.jpg",
@@ -22,7 +22,7 @@
       "text": "The Astros Buddies Club presented by @HEB is back with exclusive perks, special events, Astros gear, and more for our youngest fans. Don't wait. Secure yours today: https://t.co/JVZEAxCAA8 https://t.co/tqYMskZNgV",
       "url": "https://x.com/astros/status/2130376876346491123",
       "published": "2026-12-08T19:00:02+00:00",
-      "likes": 40,
+      "likes": 43,
       "author": "Houston Astros",
       "handle": "astros",
       "avatar": "https://pbs.twimg.com/profile_images/2105751822740639744/iBz_OazD_normal.jpg",
@@ -46,34 +46,5 @@
       "quoted_handle": ""
     }
   ],
-  "popular": [
-    {
-      "id": "2130401065455481086",
-      "text": "Recently pinned📌 https://t.co/T26gyKsjJz",
-      "url": "https://x.com/astros/status/2130401065455481086",
-      "published": "2026-12-08T20:36:09+00:00",
-      "likes": 97,
-      "author": "Houston Astros",
-      "handle": "astros",
-      "avatar": "https://pbs.twimg.com/profile_images/2105751822740639744/iBz_OazD_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HZCzDPrXEAAKyCd.jpg",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
-    },
-    {
-      "id": "2130376876346491123",
-      "text": "The Astros Buddies Club presented by @HEB is back with exclusive perks, special events, Astros gear, and more for our youngest fans. Don't wait. Secure yours today: https://t.co/JVZEAxCAA8 https://t.co/tqYMskZNgV",
-      "url": "https://x.com/astros/status/2130376876346491123",
-      "published": "2026-12-08T19:00:02+00:00",
-      "likes": 40,
-      "author": "Houston Astros",
-      "handle": "astros",
-      "avatar": "https://pbs.twimg.com/profile_images/2105751822740639744/iBz_OazD_normal.jpg",
-      "media": "https://pbs.twimg.com/media/HZCA4HsWwAArooD.jpg",
-      "quoted_text": "",
-      "quoted_author": "",
-      "quoted_handle": ""
-    }
-  ]
+  "popular": []
 }
